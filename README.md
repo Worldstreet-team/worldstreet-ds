@@ -1,12 +1,6 @@
 <div align="center">
-  <a href="https://vercel.com/open-source-program">
-    <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" />
-  </a>
-</div>
 
-<div align="center">
-
-**A shadcn registry of rare, ready-to-use components and animations.**
+**A shadcn registry of ready-to-use components and animations.**
 
 <img src="https://img.shields.io/badge/Next.js-0a0a0a?logo=nextdotjs&logoColor=FCBE11" alt="Next.js" />
 <img src="https://img.shields.io/badge/Tailwind_CSS-0a0a0a?logo=tailwindcss&logoColor=FCBE11" alt="Tailwind CSS" />
@@ -21,23 +15,6 @@
 <br />
 
 WorldStreet is a shadcn registry built with Next.js, Tailwind CSS, and TypeScript. Every component is animated with Motion, honors `prefers-reduced-motion`, and installs straight into your codebase. You own the code: no package to depend on, restyle anything.
-
-## Sponsors
-
-<table align="center">
-<tr>
-<td align="center" width="340">
-  <a href="https://privatealps.net/?utm_source=worldstreet&utm_medium=referral&utm_campaign=readme">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/logos/privatealpswhite.png" />
-      <img src="public/logos/privatealpsdark.png" alt="PrivateAlps" width="200" />
-    </picture>
-  </a>
-  <br />
-  <sub>Diamond Sponsor</sub>
-</td>
-</tr>
-</table>
 
 ## Quick start
 

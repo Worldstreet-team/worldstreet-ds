@@ -3065,20 +3065,7 @@ export type ComponentSection = {
   items: ComponentItem[];
 };
 
-// gallery sections: New repeats its members so they still appear under their own category
 export const gallerySections: ComponentSection[] = [
-  {
-    id: "new",
-    label: "New releases",
-    items: components
-      .filter((c) => c.isNew)
-      .reverse()
-      .sort(
-        (a, b) =>
-          Number(b.href === "/components/toast") -
-          Number(a.href === "/components/toast"),
-      ),
-  },
   ...CATEGORY_ORDER.map((id) => ({
     id,
     label: CATEGORY_LABELS[id],
