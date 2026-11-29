@@ -365,7 +365,7 @@ export default function CommandMenu({
                         {results.length === 0 ? (
                           <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
                             <p className="text-[13px] font-semibold text-black dark:text-white">
-                              Nothing rare enough
+                              Nothing found
                             </p>
                             <p className="text-[13px] font-medium text-[#868593]">
                               No components match &ldquo;{query.trim()}&rdquo;

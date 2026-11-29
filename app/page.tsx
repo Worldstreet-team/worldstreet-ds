@@ -7,7 +7,7 @@ import { SITE_KEYWORDS, componentsJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   description:
-    "Browse every WorldStreet component in action — rare animated React components built with Tailwind CSS and Motion. Install any of them with the shadcn CLI.",
+    "Browse every WorldStreet component in action — animated React components built with Tailwind CSS and Motion. Install any of them with the shadcn CLI.",
   keywords: SITE_KEYWORDS,
   alternates: {
     canonical: "/",
