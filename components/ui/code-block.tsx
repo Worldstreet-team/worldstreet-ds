@@ -276,7 +276,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
 export function CodeBlock({
     code,
     language = 'tsx',
-    accent = '#F75001',
+    accent = '#FCBE11',
     mode = 'auto',
     filename,
     showFrame = true,

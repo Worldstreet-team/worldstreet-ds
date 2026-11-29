@@ -203,7 +203,7 @@ export function GooeyNav({
   defaultValue = 0,
   onChange,
   size = "md",
-  activeColor = "#FC4C01",
+  activeColor = "#FCBE11",
   activeLabelColor = "#ffffff",
   separation,
   radius,

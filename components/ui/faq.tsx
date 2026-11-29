@@ -150,7 +150,7 @@ export function Faq({
   value,
   defaultValue = null,
   onValueChange,
-  accent = "#FC4C01",
+  accent = "#FCBE11",
   avatar = <RareMark />,
   className,
   style,

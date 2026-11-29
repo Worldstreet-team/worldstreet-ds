@@ -6,7 +6,7 @@ import ColorSwatches from "@/components/preview/ColorSwatches";
 import { usePreviewControl } from "@/components/preview/PreviewControls";
 
 export default function VoiceNotePage() {
-  const [accent] = usePreviewControl("accent", "#FC4C01");
+  const [accent] = usePreviewControl("accent", "#FCBE11");
   const previewRef = useRef<HTMLDivElement>(null);
 
   return (

@@ -6,7 +6,7 @@ import AnimatedCounter from "@/components/ui/animated-counter";
 const MAX = 150_000;
 const ROLL = 0.5;
 const TICKS = 41;
-const ACCENT = "#FC4C01";
+const ACCENT = "#FCBE11";
 
 export default function AnimatedCounterPage() {
   const [value, setValue] = useState(12_480);

@@ -56,6 +56,9 @@
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
+  --brand: #FCBE11;
+  --brand-foreground: #1F1600;
+  --brand-text: #9A6A00;
 }
 
 .dark {
@@ -71,13 +74,13 @@
   --secondary-foreground: oklch(1.0000 0 0);
   --muted: #171717;
   --muted-foreground: oklch(0.7155 0 0);
-  --accent: oklch(0.6617 0.2215 36.9340);
-  --accent-foreground: oklch(1.0000 0 0);
+  --accent: #FCBE11;
+  --accent-foreground: #1F1600;
   --destructive: oklch(0.6368 0.2078 25.3313);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.3715 0 0);
   --input: oklch(0.3715 0 0);
-  --ring: oklch(0.6617 0.2215 36.9340);
+  --ring: #FCBE11;
   --chart-1: oklch(0.7137 0.1434 254.6240);
   --chart-2: oklch(0.6231 0.1880 259.8145);
   --chart-3: oklch(0.5461 0.2152 262.8809);
@@ -87,10 +90,10 @@
   --sidebar-foreground: oklch(0.9219 0 0);
   --sidebar-primary: oklch(0 0 0);
   --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.6617 0.2215 36.9340);
-  --sidebar-accent-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: #FCBE11;
+  --sidebar-accent-foreground: #1F1600;
   --sidebar-border: oklch(0.3715 0 0);
-  --sidebar-ring: oklch(0.6617 0.2215 36.9340);
+  --sidebar-ring: #FCBE11;
   --font-sans: Inter, sans-serif;
   --font-serif: Source Serif 4, serif;
   --font-mono: JetBrains Mono, monospace;
@@ -109,9 +112,13 @@
   --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
   --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
   --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --brand-text: #FCBE11;
 }
 
 @theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -202,8 +209,8 @@ html {
 }
 
 ::selection {
-  background-color: rgb(252 76 1 / 10%);
-  color: #fc4c01;
+  background-color: rgb(252 190 17 / 25%);
+  color: var(--brand-text);
 }
 
 .selection-contrast::selection,

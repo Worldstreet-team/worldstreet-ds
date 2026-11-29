@@ -13,7 +13,7 @@ import {
 import { cn } from "@/lib/utils";
 import { SCROLL_FADE, SCROLL_SELECTOR } from "./SidebarScroll";
 
-const ACTIVE_COLOR = "#FC4C01";
+const ACTIVE_COLOR = "#FCBE11";
 const CORNER = 6;
 const DASH =
   "repeating-linear-gradient(to top, transparent 0 2px, currentColor 2px 4px)";
@@ -139,7 +139,7 @@ const SidebarGroup = ({
   const activeY = activeIndex === -1 ? null : (centers[activeIndex] ?? null);
   const hoverY = hoverIndex === null ? null : (centers[hoverIndex] ?? null);
 
-  // starts the neutral line where the orange one ends, so the two never overlap
+  // starts the neutral line where the yellow one ends, so the two never overlap
   const hoverFrom =
     activeY === null
       ? 0

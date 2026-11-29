@@ -174,7 +174,7 @@ export function Demo() {
       {
         name: "dotColor",
         type: "string",
-        default: '"#FC4C01"',
+        default: '"#FCBE11"',
         description:
           "Any CSS color for the bouncing active marker (hex, rgb, hsl, var).",
       },
@@ -193,7 +193,7 @@ export function Demo() {
   ]
   
   export function Demo() {
-    return <BounceSidebar items={items} dotColor="#FC4C01" />
+    return <BounceSidebar items={items} dotColor="#FCBE11" />
   }`,
   },
   {
@@ -248,7 +248,7 @@ export function Demo() {
       {
         name: "color",
         type: "string",
-        default: '"#FC4C01"',
+        default: '"#FCBE11"',
         description:
           "Any CSS color for the active rail (hex, rgb, hsl, var). The hover rail stays neutral.",
       },
@@ -491,12 +491,12 @@ export function Demo() {
         name: "color",
         type: "string",
         default: '"#1A73F2"',
-        options: ["#1A73F2", "#FF3B30", "#F75001", "#34C759"],
+        options: ["#1A73F2", "#FF3B30", "#FCBE11", "#34C759"],
         control: "swatch",
         optionColors: {
           "#1A73F2": "#1A73F2",
           "#FF3B30": "#FF3B30",
-          "#F75001": "#F75001",
+          "#FCBE11": "#FCBE11",
           "#34C759": "#34C759",
         },
         description:
@@ -518,7 +518,7 @@ export function Demo() {
     usage: `import FluidOrb from "@/components/ui/fluid-orb"
 
 export function Demo() {
-  return <FluidOrb size={280} color="#F75001" />
+  return <FluidOrb size={280} color="#FCBE11" />
 }`,
     credits: ["Inspired by chatgpt.com"],
   },
@@ -721,11 +721,11 @@ export function Docs() {
       {
         name: "accent",
         type: "string",
-        default: '"#F75001"',
-        options: ["#F75001", "#1A73F2", "#FF3B30", "#34C759"],
+        default: '"#FCBE11"',
+        options: ["#FCBE11", "#1A73F2", "#FF3B30", "#34C759"],
         control: "swatch",
         optionColors: {
-          "#F75001": "#F75001",
+          "#FCBE11": "#FCBE11",
           "#1A73F2": "#1A73F2",
           "#FF3B30": "#FF3B30",
           "#34C759": "#34C759",
@@ -792,7 +792,7 @@ export function Demo() {
     <CodeBlock
       code={\`const greet = (name: string) => \\\`Hello, \\\${name}!\\\`\`}
       language="ts"
-      accent="#F75001"
+      accent="#FCBE11"
       filename="greet.ts"
     />
   )
@@ -843,13 +843,13 @@ export function Demo() {
         name: "color",
         type: "string",
         default: '"currentColor"',
-        options: ["#1A73F2", "#AF52DE", "#FF3B30", "#F75001", "#34C759"],
+        options: ["#1A73F2", "#AF52DE", "#FF3B30", "#FCBE11", "#34C759"],
         control: "swatch",
         optionColors: {
           "#1A73F2": "#1A73F2",
           "#AF52DE": "#AF52DE",
           "#FF3B30": "#FF3B30",
-          "#F75001": "#F75001",
+          "#FCBE11": "#FCBE11",
           "#34C759": "#34C759",
         },
         description:
@@ -1894,7 +1894,7 @@ export function Demo() {
       {
         name: "activeColor",
         type: "string",
-        default: '"#FC4C01"',
+        default: '"#FCBE11"',
         description:
           "Fill of the selected tile. The unselected bar follows the theme instead, light grey on light and near black on dark.",
       },
@@ -2123,7 +2123,7 @@ export function Revenue({ total }: { total: number }) {
       {
         name: "color",
         type: "string",
-        default: '"#F75001"',
+        default: '"#FCBE11"',
         description: "Any CSS color for the dots.",
       },
       {
@@ -2325,11 +2325,11 @@ export function Demo() {
       {
         name: "accent",
         type: "string",
-        default: '"#FC4C01"',
-        options: ["#FC4C01", "#1A73F2", "#4ADE80"],
+        default: '"#FCBE11"',
+        options: ["#FCBE11", "#1A73F2", "#4ADE80"],
         control: "swatch",
         optionColors: {
-          "#FC4C01": "#FC4C01",
+          "#FCBE11": "#FCBE11",
           "#1A73F2": "#1A73F2",
           "#4ADE80": "#4ADE80",
         },
@@ -2440,7 +2440,7 @@ export function Demo() {
       {
         name: "accent",
         type: "string",
-        default: '"#FC4C01"',
+        default: '"#FCBE11"',
         description: "Any CSS color for the answer bubbles.",
       },
       {

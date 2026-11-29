@@ -27,7 +27,7 @@ export function Orbit({ radius = 120, speed = 1 }: OrbitProps) {
 }`;
 
 export default function CodeBlockPage() {
-  const [accent] = usePreviewControl("accent", "#F75001");
+  const [accent] = usePreviewControl("accent", "#FCBE11");
   const previewRef = useRef<HTMLDivElement>(null);
 
   return (

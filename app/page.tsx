@@ -39,9 +39,9 @@ export default function Home() {
             </a>
             .{" "}
             <span className="hidden [@media(hover:hover)]:inline">
-              <span className="text-[#FC4C01]">[</span>
+              <span className="text-brand-text">[</span>
               Hover to play video
-              <span className="text-[#FC4C01]">]</span>
+              <span className="text-brand-text">]</span>
             </span>
           </p>
         </header>
@@ -55,9 +55,9 @@ export default function Home() {
             <h2 className="font-runde text-lg font-semibold tracking-tight sm:text-xl">
               {section.label}{" "}
               <span className="text-muted-foreground">
-                <span className="text-[#FC4C01]">[</span>
+                <span className="text-brand-text">[</span>
                 {section.items.length}
-                <span className="text-[#FC4C01]">]</span>
+                <span className="text-brand-text">]</span>
               </span>
             </h2>
 

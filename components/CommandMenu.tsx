@@ -68,7 +68,7 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
   return (
     <>
       {text.slice(0, start)}
-      <span className="text-[#FC4C01]">
+      <span className="text-brand-text">
         {text.slice(start, start + q.length)}
       </span>
       {text.slice(start + q.length)}
@@ -134,7 +134,7 @@ const Preview = ({ item }: { item: ComponentItem }) => {
         <h3 className="flex items-center gap-2 text-[15px] font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white">
           {item.name}
           {item.isNew && (
-            <span className="rounded-full bg-[#FC4C01]/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[#FC4C01]">
+            <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand-text">
               New
             </span>
           )}
@@ -320,13 +320,13 @@ export default function CommandMenu({
                               ? `command-item-${activeItem.href}`
                               : undefined
                           }
-                          className="h-full w-full bg-transparent text-[15px] font-medium text-black caret-[#FC4C01] outline-none placeholder:text-[#A1A0AB] dark:text-white dark:placeholder:text-[#6E6D78]"
+                          className="h-full w-full bg-transparent text-[15px] font-medium text-black caret-brand outline-none placeholder:text-[#A1A0AB] dark:text-white dark:placeholder:text-[#6E6D78]"
                         />
                         <button
                           type="button"
                           aria-label="Close"
                           onClick={close}
-                          className="group grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-[8px] bg-white text-[12px] font-semibold text-[#868593] outline-none transition-colors duration-150 hover:text-black focus-visible:ring-2 focus-visible:ring-[#FC4C01]/60 motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
+                          className="group grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-[8px] bg-white text-[12px] font-semibold text-[#868593] outline-none transition-colors duration-150 hover:text-black focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
                         >
                           <span className="col-start-1 row-start-1 hidden transition-[opacity,filter,scale] duration-200 ease-out group-hover:scale-75 group-hover:opacity-0 group-hover:blur-[2px] group-focus-visible:scale-75 group-focus-visible:opacity-0 group-focus-visible:blur-[2px] motion-reduce:transition-none sm:inline">
                             esc
@@ -413,7 +413,7 @@ export default function CommandMenu({
                                     </span>
                                   )}
                                   {selected && (
-                                    <span className="shrink-0 text-[#FC4C01]">
+                                    <span className="shrink-0 text-brand-text">
                                       <ArrowIcon />
                                     </span>
                                   )}

@@ -8,11 +8,11 @@
 
 **A shadcn registry of rare, ready-to-use components and animations.**
 
-<img src="https://img.shields.io/badge/Next.js-0a0a0a?logo=nextdotjs&logoColor=FC4C01" alt="Next.js" />
-<img src="https://img.shields.io/badge/Tailwind_CSS-0a0a0a?logo=tailwindcss&logoColor=FC4C01" alt="Tailwind CSS" />
-<img src="https://img.shields.io/badge/TypeScript-0a0a0a?logo=typescript&logoColor=FC4C01" alt="TypeScript" />
-<img src="https://img.shields.io/badge/shadcn-registry-FC4C01?labelColor=0a0a0a" alt="shadcn registry" />
-<img src="https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause%20%2B%20Attribution-0a0a0a?labelColor=0a0a0a&color=FC4C01" alt="MIT + Commons Clause + Attribution" />
+<img src="https://img.shields.io/badge/Next.js-0a0a0a?logo=nextdotjs&logoColor=FCBE11" alt="Next.js" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-0a0a0a?logo=tailwindcss&logoColor=FCBE11" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/TypeScript-0a0a0a?logo=typescript&logoColor=FCBE11" alt="TypeScript" />
+<img src="https://img.shields.io/badge/shadcn-registry-FCBE11?labelColor=0a0a0a" alt="shadcn registry" />
+<img src="https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause%20%2B%20Attribution-0a0a0a?labelColor=0a0a0a&color=FCBE11" alt="MIT + Commons Clause + Attribution" />
 
 [**worldstreet-ds.vercel.app**](https://worldstreet-ds.vercel.app) &nbsp;&middot;&nbsp; [Components](https://worldstreet-ds.vercel.app)
 
