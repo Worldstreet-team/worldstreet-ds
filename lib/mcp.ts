@@ -1,7 +1,7 @@
 import type { LogoName } from "@/components/logos";
 
 export const MCP_REGISTRY_URL =
-  "https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/r/{name}.json";
+  "https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/r/{name}.json";
 
 export const MCP_COMPONENTS_JSON = `{
   "registries": {
@@ -63,4 +63,4 @@ export const MCP_PROMPT = "add @worldstreet/fluid-orb";
 export const MCP_ASK = "Add the fluid orb from WorldStreet";
 
 export const MCP_CLI =
-  "npx shadcn@latest add swamimalode07/rare-ui/fluid-orb";
+  "npx shadcn@latest add millercreator/worldstreet-ds/fluid-orb";

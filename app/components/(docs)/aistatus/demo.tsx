@@ -12,8 +12,8 @@ const SQUIRCLE = { cornerRadius: 16, cornerSmoothing: 5 } as const;
 const COMMAND = [
   "npx shadcn@latest",
   "add",
-  "swamimalode07",
-  "/rare-ui",
+  "millercreator",
+  "/worldstreet-ds",
   "/ai-status",
 ];
 

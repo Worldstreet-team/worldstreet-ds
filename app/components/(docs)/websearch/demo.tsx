@@ -51,7 +51,7 @@ const SOURCES: WebSource[] = [
   {
     id: "github",
     title: "worldstreet: animated React components",
-    url: "https://github.com/swamimalode07/rare-ui",
+    url: "https://github.com/millercreator/worldstreet-ds",
     favicon: favicon("github.com"),
   },
   {

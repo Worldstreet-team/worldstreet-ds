@@ -44,13 +44,13 @@ WorldStreet is a shadcn registry built with Next.js, Tailwind CSS, and TypeScrip
 Install any component with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add swamimalode07/rare-ui/{component-name}
+npx shadcn@latest add millercreator/worldstreet-ds/{component-name}
 ```
 
 For example:
 
 ```bash
-npx shadcn@latest add swamimalode07/rare-ui/fluid-orb
+npx shadcn@latest add millercreator/worldstreet-ds/fluid-orb
 ```
 
 Browse every component, with live previews and props, at [rareui.com/components](https://rareui.com/components).
@@ -62,7 +62,7 @@ In your project, add this to `components.json`:
 ```json
 {
   "registries": {
-    "@worldstreet": "https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/r/{name}.json"
+    "@worldstreet": "https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/r/{name}.json"
   }
 }
 ```
@@ -85,8 +85,8 @@ Full steps: [rareui.com/mcp](https://rareui.com/mcp).
 ## Running locally
 
 ```bash
-git clone https://github.com/swamimalode07/rare-ui.git
-cd rare-ui
+git clone https://github.com/millercreator/worldstreet-ds.git
+cd worldstreet-ds
 npm install
 npm run dev
 ```

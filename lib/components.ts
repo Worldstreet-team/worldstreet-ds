@@ -58,8 +58,8 @@ export type ComponentItem = {
   credits?: string[];
 };
 
-export const REGISTRY_HOMEPAGE = "https://github.com/swamimalode07/rare-ui";
-export const REGISTRY_REPO = "swamimalode07/rare-ui";
+export const REGISTRY_HOMEPAGE = "https://github.com/millercreator/worldstreet-ds";
+export const REGISTRY_REPO = "millercreator/worldstreet-ds";
 
 export const PANEL_INFO = {
   sourceHint:

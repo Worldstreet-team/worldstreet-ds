@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "worldstreet",
-  "homepage": "https://github.com/swamimalode07/rare-ui",
+  "homepage": "https://github.com/millercreator/worldstreet-ds",
   "items": [
     {
       "name": "utils",
