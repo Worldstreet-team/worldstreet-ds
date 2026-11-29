@@ -81,7 +81,7 @@ export const PANEL_INFO = {
   ],
 } as const;
 
-export const components: ComponentItem[] = [
+const allComponents: ComponentItem[] = [
   {
     name: "Folder component",
     href: "/components/foldercomponent",
@@ -3031,6 +3031,13 @@ export function Toolbar() {
 }`,
   },
 ];
+
+// only these categories are listed; the other pages sit in _hidden folders so their routes 404
+export const VISIBLE_CATEGORIES: ComponentCategory[] = ["feedback"];
+
+export const components = allComponents.filter((c) =>
+  VISIBLE_CATEGORIES.includes(c.category),
+);
 
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 

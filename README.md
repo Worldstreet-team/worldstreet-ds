@@ -50,7 +50,7 @@ npx shadcn@latest add millercreator/worldstreet-ds/{component-name}
 For example:
 
 ```bash
-npx shadcn@latest add millercreator/worldstreet-ds/fluid-orb
+npx shadcn@latest add millercreator/worldstreet-ds/toast
 ```
 
 Browse every component, with live previews and props, at [worldstreet-ds.vercel.app](https://worldstreet-ds.vercel.app).
@@ -74,11 +74,11 @@ npx shadcn@latest mcp init --client claude
 # or: --client cursor | vscode
 ```
 
-Ask: `add @worldstreet/fluid-orb`
+Ask: `add @worldstreet/toast`
 
-Or just: `Add the fluid orb from WorldStreet`
+Or just: `Add the toast from WorldStreet`
 
-Not `add fluid-orb` on its own. That looks in the default shadcn registry.
+Not `add toast` on its own. That looks in the default shadcn registry.
 
 Full steps: [worldstreet-ds.vercel.app/mcp](https://worldstreet-ds.vercel.app/mcp).
 
