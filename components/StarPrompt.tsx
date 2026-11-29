@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import { Squircle } from "@squircle-js/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { GithubLogo, XLogo } from "@/components/logos";
+import { GithubLogo } from "@/components/logos";
 import { SITE_REPO } from "@/lib/site";
 
-const X_URL = "https://x.com/rareuiHQ";
 const SEEN_KEY = "worldstreet:star-prompt-seen";
 const SHOWN_KEY = "worldstreet:star-prompt-shown";
 const DELAY = 5_000;
@@ -115,7 +114,7 @@ export function StarPrompt() {
                       id="star-prompt-body"
                       className="mt-1 text-[13px] font-medium leading-[18px] text-[#868593]"
                     >
-                      Star the repo, or follow along on X for new components.
+                      Star the repo to keep up with new components.
                     </p>
                   </div>
 
@@ -130,18 +129,6 @@ export function StarPrompt() {
                       >
                         <GithubLogo className="size-3.5" />
                         Star
-                      </a>
-                    </Squircle>
-                    <Squircle asChild cornerRadius={BUTTON_RADIUS} cornerSmoothing={1}>
-                      <a
-                        href={X_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => setOpen(false)}
-                        className="flex h-9 flex-1 items-center justify-center gap-1.5 bg-[#F4F4F9] text-[13px] font-semibold text-[#5E5D68] outline-none transition-[background-color,color,transform] hover:bg-[#EDEDF3] hover:text-black focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FC4C01]/60 active:scale-[0.97] motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#A1A0AB] dark:hover:bg-[#3A3A3C] dark:hover:text-white"
-                      >
-                        <XLogo className="size-3" />
-                        Follow
                       </a>
                     </Squircle>
                   </div>

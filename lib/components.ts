@@ -1403,7 +1403,7 @@ export function Demo() {
     usage: `import GitHubActivity from "@/components/ui/github-activity"
 
 export function Demo() {
-  return <GitHubActivity username="swamimalode07" />
+  return <GitHubActivity username="octocat" />
 }
 
 // or pass everything yourself

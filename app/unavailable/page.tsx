@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HeroIntro from "@/components/HeroIntro";
-import CtaLink from "@/components/not-found/CtaLink";
 
 export const metadata: Metadata = {
   title: "Not available in your country",
@@ -27,12 +26,8 @@ export default function Unavailable() {
           <HeroIntro
             headline="WorldStreet isn't available in your country."
             badge={<img src="/logos/worldstreet.svg" alt="WorldStreet" className="h-12 w-auto" />}
-            sub="We're sorry. Access to WorldStreet is restricted in your region for now. If you think this is a mistake, let us know."
-          >
-            <div className="mt-4">
-              <CtaLink href="https://x.com/swamimalode" label="Contact us" primary />
-            </div>
-          </HeroIntro>
+            sub="We're sorry. Access to WorldStreet is restricted in your region for now."
+          />
         </div>
       </div>
     </section>

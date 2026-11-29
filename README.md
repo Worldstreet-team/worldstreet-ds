@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/shadcn-registry-FC4C01?labelColor=0a0a0a" alt="shadcn registry" />
 <img src="https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause%20%2B%20Attribution-0a0a0a?labelColor=0a0a0a&color=FC4C01" alt="MIT + Commons Clause + Attribution" />
 
-[**worldstreet-ds.vercel.app**](https://worldstreet-ds.vercel.app) &nbsp;&middot;&nbsp; [Components](https://worldstreet-ds.vercel.app) &nbsp;&middot;&nbsp; [Follow on X](https://x.com/swamimalode)
+[**worldstreet-ds.vercel.app**](https://worldstreet-ds.vercel.app) &nbsp;&middot;&nbsp; [Components](https://worldstreet-ds.vercel.app)
 
 </div>
 
@@ -110,5 +110,4 @@ The name WorldStreet, the logo and the site design are not covered by the licens
 <div align="center">
   <br />
   <img src="public/logos/worldstreet.svg" alt="" width="28" />
-  <p><sub>Built by <a href="https://x.com/swamimalode">@swamimalode</a></sub></p>
 </div>

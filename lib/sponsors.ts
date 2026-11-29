@@ -30,8 +30,6 @@ export type PlatformSponsor = SponsorBrand & { role: string };
 
 export const TIERS_HREF = "/sponsors#tiers";
 
-export const SPONSOR_X_URL = "https://x.com/swamimalode";
-
 // dodo does not echo the product back on the return url, so the tier is carried on redirect_url
 function checkoutUrl(productId: string, tier: SponsorTierId) {
   const redirect = `${SITE_URL}/sponsors/thank-you?tier=${tier}`;

@@ -20,7 +20,7 @@ export default function HeroIntro({
   headline: string;
   sub: React.ReactNode;
   badge?: React.ReactNode;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
 

@@ -8,7 +8,7 @@ import PanelCode from "./PanelCode";
 import InstallCommand from "./InstallCommand";
 import DependencyPill from "./DependencyPill";
 import PropsTable from "./PropsTable";
-import { MailIcon, XIcon } from "./icons";
+import { MailIcon } from "./icons";
 
 type DescriptionContentProps = {
   item?: ComponentItem;
@@ -134,17 +134,6 @@ export default function DescriptionContent({
               iconClassName="size-5"
               className="size-8 hover:text-foreground"
             />
-          </Tooltip>
-          <Tooltip label="@swamimalode">
-            <a
-              href="https://x.com/swamimalode"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X — @swamimalode"
-              className="inline-flex size-8 items-center justify-center text-foreground/60 transition-colors hover:text-foreground"
-            >
-              <XIcon className="size-5" />
-            </a>
           </Tooltip>
         </div>
       </div>

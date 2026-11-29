@@ -64,8 +64,6 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
-  authors: [{ name: "Swami Malode", url: "https://github.com/swamimalode07" }],
-  creator: "Swami Malode",
   publisher: SITE_NAME,
   alternates: {
     canonical: "/",
