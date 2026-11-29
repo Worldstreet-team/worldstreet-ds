@@ -1,4 +1,4 @@
-export const SITE_URL = "https://rareui.com";
+export const SITE_URL = "https://worldstreet-ds.vercel.app";
 
 export const SITE_NAME = "WorldStreet";
 

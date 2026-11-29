@@ -27,7 +27,7 @@ const STEPS: {
   {
     at: 2200,
     state: "researching",
-    detail: "rareui.com",
+    detail: "worldstreet-ds.vercel.app",
     favicon: "/logos/worldstreet.svg",
   },
   { at: 4600, state: "analyzing", detail: "Reading the registry" },

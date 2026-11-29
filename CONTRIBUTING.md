@@ -8,7 +8,7 @@ npx shadcn@latest add millercreator/worldstreet-ds/<component-name>
 
 This guide walks through adding a new component, from the first file to a working install command.
 
-People can also install from Claude Code, Cursor, or Codex. The setup is at [rareui.com/mcp](https://rareui.com/mcp): add `@worldstreet` in their `components.json`, then `npx shadcn@latest mcp init`.
+People can also install from Claude Code, Cursor, or Codex. The setup is at [worldstreet-ds.vercel.app/mcp](https://worldstreet-ds.vercel.app/mcp): add `@worldstreet` in their `components.json`, then `npx shadcn@latest mcp init`.
 
 ## Prerequisites
 

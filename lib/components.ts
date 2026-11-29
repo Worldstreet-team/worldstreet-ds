@@ -70,7 +70,7 @@ export const PANEL_INFO = {
   contactNote: "Found a bug or issue? Feel free to drop a DM.",
   license: [
     "MIT with the Commons Clause and an attribution requirement. Free to use, modify and ship in personal and commercial projects, closed source included. You own the code once it is in your project.",
-    "Credit is required. Any project shipping a WorldStreet component must credit WorldStreet with a visible link back to rareui.com, in a footer, an about page, a credits screen or a README.",
+    "Credit is required. Any project shipping a WorldStreet component must credit WorldStreet with a visible link back to worldstreet-ds.vercel.app, in a footer, an about page, a credits screen or a README.",
     "Don't strip the credit or the copyright notice from the source you copied.",
     "Don't sell, sublicense or redistribute the components themselves, on their own, bundled into a template, kit, theme or paid course, or ported to another framework.",
     "Don't republish them. No mirrors, no re-uploads, no listing them as your own work.",

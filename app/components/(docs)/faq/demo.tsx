@@ -25,7 +25,7 @@ const ITEMS: FaqItem[] = [
     id: "commercial-use",
     question: "Can I use it in commercial projects?",
     answer:
-      "Yes, closed source included, as long as you credit WorldStreet with a visible link to rareui.com.",
+      "Yes, closed source included, as long as you credit WorldStreet with a visible link to worldstreet-ds.vercel.app.",
   },
   {
     id: "resell",
