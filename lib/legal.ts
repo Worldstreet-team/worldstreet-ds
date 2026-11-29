@@ -7,9 +7,9 @@ export type LegalSection = {
   list?: string[];
 };
 
-export const SUPPORT_EMAIL = "swamimalodeofficial@gmail.com";
+export const SUPPORT_EMAIL = "support@example.com";
 
-export const BUSINESS_OWNER = "Swami Malode";
+export const BUSINESS_OWNER = "[Legal Name]";
 
 export const BUSINESS_COUNTRY = "India";
 

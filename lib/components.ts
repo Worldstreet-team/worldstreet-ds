@@ -1,5 +1,6 @@
 import { createElement, type ReactNode } from "react";
 import { MotionIcon } from "@/components/Description/icons";
+import { SUPPORT_EMAIL } from "@/lib/legal";
 
 export type Dependency = {
   name: string;
@@ -66,7 +67,7 @@ export const PANEL_INFO = {
     "Click the code icon in the top-right corner to view the source code.",
   keepInMind:
     "Most components here are recreations of great work from around the web. I don't claim to be the original creator - this is my attempt to reverse-engineer, replicate, and often add a few extra features. I've tried to credit everyone; if I missed someone, let me know.",
-  contactEmail: "swamimalodeofficial@gmail.com",
+  contactEmail: SUPPORT_EMAIL,
   contactNote: "Found a bug or issue? Feel free to drop a DM.",
   license: [
     "MIT with the Commons Clause and an attribution requirement. Free to use, modify and ship in personal and commercial projects, closed source included. You own the code once it is in your project.",
