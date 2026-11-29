@@ -29,8 +29,7 @@ export default function Home() {
             WorldStreet components
           </h1>
           <p className="max-w-lg text-balance text-sm font-medium text-muted-foreground sm:text-base">
-            Every component is a single file you own, not a dependency you
-            install. Add any of them with the shadcn CLI, or from{" "}
+            Add any of them with the shadcn CLI, or from{" "}
             <a
               href="/mcp"
               className="text-foreground underline decoration-foreground/25 underline-offset-4"
