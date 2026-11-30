@@ -1,0 +1,17 @@
+name: tokens
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: generated files match tokens/*.tokens.json, color pairs pass wcag 2.2 aa, typography checks pass
+        run: npm run tokens:check

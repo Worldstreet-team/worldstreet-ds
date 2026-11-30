@@ -76,7 +76,7 @@ export default function McpPage() {
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
         <header className="flex flex-col gap-3">
-          <h1 className="font-runde text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
             MCP
           </h1>
           <p className="font-medium text-muted-foreground">{DESCRIPTION}</p>
@@ -88,11 +88,11 @@ export default function McpPage() {
               key={step.heading}
               className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 pb-12 last:pb-0"
             >
-              <span className="flex size-6 items-center justify-center rounded-full bg-brand/15 font-mono text-xs font-medium text-brand-text">
+              <span className="flex size-6 items-center justify-center rounded-full bg-brand/15 font-mono text-12 font-medium text-brand-text">
                 {index + 1}
               </span>
               <section className="flex flex-col gap-3">
-                <h2 className="font-runde text-lg font-bold leading-6 tracking-tight">
+                <h2 className="font-sans text-20 font-semibold leading-6 tracking-tight">
                   {step.heading}
                 </h2>
                 {step.content}
@@ -102,10 +102,10 @@ export default function McpPage() {
         </ol>
 
         <section className="mt-16 flex flex-col gap-3 border-t border-foreground/10 pt-10">
-          <h2 className="font-runde text-lg font-bold tracking-tight">
+          <h2 className="font-sans text-20 font-semibold tracking-tight">
             Without MCP
           </h2>
-          <p className="text-[15px] leading-relaxed text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             The shadcn CLI installs the same files. Browse everything on the{" "}
             <Link
               href="/"

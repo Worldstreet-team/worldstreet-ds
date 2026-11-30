@@ -16,10 +16,10 @@ export default function ThemeSelectorPage() {
   );
 
   return (
-    <div className="relative flex h-full items-center justify-center px-6 font-runde">
+    <div className="relative flex h-full items-center justify-center px-6 font-sans">
       <div className="flex min-w-0 flex-col gap-4 rounded-[22px] bg-white px-5 py-4 dark:bg-black">
         <div className="flex flex-col gap-0.5">
-          <p className="text-base font-semibold tracking-[-0.01em] text-black dark:text-white">
+          <p className="text-16 font-semibold tracking-[-0.01em] text-black dark:text-white">
             Theme
           </p>
           <p className="text-[13px] font-medium text-[#868593]">

@@ -332,7 +332,7 @@ export function CodeBlock({
                     data-slot='code-block-header'
                     className='flex h-10 shrink-0 items-center gap-3 border-b border-(--cb-border) bg-(--cb-header-bg) px-3.5 backdrop-blur-md'
                 >
-                    <span className='min-w-0 flex-1 truncate font-mono text-xs text-(--cb-muted)'>
+                    <span className='min-w-0 flex-1 truncate font-mono text-12 text-(--cb-muted)'>
                         {filename ?? safeLanguage}
                     </span>
                     {showCopyButton && <CopyButton code={trimmed} />}

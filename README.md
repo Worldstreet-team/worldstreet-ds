@@ -70,6 +70,8 @@ npm run dev
 
 Components live in `components/ui`. After changing a component or `registry.json`, rebuild the registry output with `npm run registry:build`.
 
+Colors come from `tokens/color.tokens.json`. Read [tokens/README.md](tokens/README.md) before adding or changing a color.
+
 ## Contributing
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full walkthrough, from creating a component to a working install command.

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono, Cal_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { StarPrompt } from "@/components/StarPrompt";
 import { CommandMenuLoader } from "@/components/CommandMenuLoader";
@@ -13,46 +12,25 @@ import {
 import { SITE_KEYWORDS, siteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// family names and fallbacks live in tokens/typography.tokens.json
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const calSans = Cal_Sans({
-  variable: "--font-cal-sans",
+// marketing surface only, so app routes don't preload it
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: "400",
-});
-
-const openRunde = localFont({
-  variable: "--font-open-runde",
-  src: [
-    {
-      path: "../public/fonts/OpenRunde-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/OpenRunde-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/OpenRunde-Semibold.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/OpenRunde-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -106,7 +84,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} ${openRunde.variable} ${calSans.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${manrope.variable} h-full antialiased`}
     >
       <head>
         <script

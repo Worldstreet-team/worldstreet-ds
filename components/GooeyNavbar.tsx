@@ -67,7 +67,7 @@ export default function GooeyNavbar() {
             className={cn(pill, "flex h-12 items-center gap-2 px-4")}
           >
             <img src="/logos/worldstreet.svg" alt="" className="h-5 w-auto" />
-            <span className="font-runde text-md font-semibold text-neutral-900 dark:text-white">
+            <span className="font-sans text-md font-semibold text-neutral-900 dark:text-white">
               WorldStreet
             </span>
           </Link>
@@ -89,7 +89,7 @@ export default function GooeyNavbar() {
               <Link
                 href={link.href}
                 className={cn(
-                  "px-3.5 text-sm",
+                  "px-3.5 text-14",
                   pathname === link.href
                     ? "text-neutral-900 dark:text-white"
                     : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-white/60 dark:hover:text-white",
@@ -170,7 +170,7 @@ export default function GooeyNavbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "font-runde text-3xl font-semibold transition-colors duration-150 ease-out",
+                      "font-sans text-32 font-semibold transition-colors duration-150 ease-out",
                       pathname === link.href
                         ? "text-neutral-900 dark:text-white"
                         : "text-neutral-400 dark:text-white/50",

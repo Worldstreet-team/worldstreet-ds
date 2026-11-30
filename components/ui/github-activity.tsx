@@ -448,10 +448,10 @@ const RepoRow = ({
   const content = (
     <>
       <Avatar repo={repo} layoutId={layoutId} transition={transition} />
-      <span className="flex-1 truncate text-sm text-foreground">
+      <span className="flex-1 truncate text-14 text-foreground">
         {repo.name}
       </span>
-      <span className="text-sm tabular-nums text-foreground/70">
+      <span className="text-14 tabular-nums text-foreground/70">
         {repo.count}
       </span>
     </>
@@ -587,7 +587,7 @@ const GitHubActivity = ({
       style={{ width, ...style }}
       {...props}
     >
-      <p className="mb-4 text-base font-medium text-foreground px-1.5">
+      <p className="mb-4 text-16 font-medium text-foreground px-1.5">
         {heading}
       </p>
 
@@ -619,7 +619,7 @@ const GitHubActivity = ({
             transition={headerTransition}
             className="flex items-center justify-between gap-3 py-3 px-4"
           >
-            <span className="truncate text-sm text-foreground">{label}</span>
+            <span className="truncate text-14 text-foreground">{label}</span>
 
             <div className="flex items-center gap-3">
               {!open && (

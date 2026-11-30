@@ -35,17 +35,17 @@ const SIZES = {
     separation: 14,
   },
   sm: {
-    label: "gap-1.5 px-3.5 py-2 text-xs leading-4 [&_svg]:size-3",
+    label: "gap-1.5 px-3.5 py-2 text-12 leading-4 [&_svg]:size-3",
     radius: 10,
     separation: 16,
   },
   md: {
-    label: "gap-2 px-5 py-2.5 text-sm leading-5 [&_svg]:size-3.5",
+    label: "gap-2 px-5 py-2.5 text-14 leading-5 [&_svg]:size-3.5",
     radius: 12,
     separation: 20,
   },
   lg: {
-    label: "gap-2.5 px-6 py-3 text-base leading-6 [&_svg]:size-4",
+    label: "gap-2.5 px-6 py-3 text-16 leading-6 [&_svg]:size-4",
     radius: 14,
     separation: 24,
   },

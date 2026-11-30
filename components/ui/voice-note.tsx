@@ -123,8 +123,8 @@ const ICON_PAINT = {
 
 const SIZES = {
   sm: { height: 40, gap: 8, bar: 2, barGap: 2, pad: 12, text: "text-[11px]" },
-  md: { height: 52, gap: 10, bar: 3, barGap: 3, pad: 14, text: "text-xs" },
-  lg: { height: 64, gap: 12, bar: 3, barGap: 4, pad: 16, text: "text-sm" },
+  md: { height: 52, gap: 10, bar: 3, barGap: 3, pad: 14, text: "text-12" },
+  lg: { height: 64, gap: 12, bar: 3, barGap: 4, pad: 16, text: "text-14" },
 } as const;
 
 const SEEK_STEP = 5;

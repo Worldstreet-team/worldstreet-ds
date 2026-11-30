@@ -46,7 +46,7 @@ export default function ColorSwatches({
     <>
       {handle}
       {showLabel && (
-        <span className="mr-0.5 text-xs font-medium text-foreground/55">
+        <span className="mr-0.5 text-12 font-medium text-foreground/55">
           {prop.name}
         </span>
       )}

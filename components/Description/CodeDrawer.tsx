@@ -51,7 +51,7 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-foreground/25" />
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium">{item?.name ?? "Code"}</span>
+          <span className="text-14 font-medium">{item?.name ?? "Code"}</span>
         </div>
       </div>
 

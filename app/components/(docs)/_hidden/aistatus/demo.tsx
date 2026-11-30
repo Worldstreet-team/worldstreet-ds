@@ -59,7 +59,7 @@ export default function AiStatusPage() {
       ref={previewRef}
       className="relative flex h-full flex-col items-center justify-center p-6 pb-20"
     >
-      <div className="flex w-[480px] max-w-full flex-col gap-6 font-runde">
+      <div className="flex w-[480px] max-w-full flex-col gap-6 font-sans">
         <p className="ml-auto w-fit max-w-[80%] rounded-[20px] bg-[#F4F4F9] px-4 py-2.5 text-[14px] font-medium text-black dark:bg-[#262626] dark:text-white">
           How do I add a WorldStreet component to my project?
         </p>
@@ -73,7 +73,7 @@ export default function AiStatusPage() {
                 initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ type: "spring", duration: 0.6, bounce: 0 }}
-                className="text-[14px] leading-relaxed text-black dark:text-white"
+                className="text-[14px] text-black dark:text-white"
               >
                 Run the shadcn CLI with the component&apos;s name, like{" "}
                 <span className="sm:whitespace-nowrap">
@@ -113,7 +113,7 @@ export default function AiStatusPage() {
           <button
             type="button"
             onClick={replay}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-xs font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-12 font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Replay

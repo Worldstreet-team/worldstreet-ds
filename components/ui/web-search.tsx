@@ -197,7 +197,7 @@ function WebSearch({
       data-status={status}
       data-open={isOpen || undefined}
       className={cn(
-        "flex w-[560px] max-w-full flex-col font-runde text-black dark:text-white",
+        "flex w-[560px] max-w-full flex-col font-sans text-black dark:text-white",
         className,
       )}
       {...props}
@@ -566,7 +566,7 @@ function Favicon({ source, size }: { source: WebSource; size: number }) {
   return (
     <span
       aria-hidden
-      className="flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold uppercase leading-none text-white"
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold uppercase leading-none text-white"
       style={{
         width: size,
         height: size,
@@ -717,7 +717,7 @@ function WebSearchCitation({
         aria-label={`${source.title}, ${hostOf(source.url)}`}
         className={cn(
           !linked && "cursor-default",
-          "inline-flex h-[19px] -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-[3px] pr-1.5 font-runde text-[11px] font-semibold leading-none text-[#868593] no-underline outline-none transition-colors hover:bg-white hover:text-black hover:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#868593] dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
+          "inline-flex h-[19px] -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-[3px] pr-1.5 font-sans text-[11px] font-semibold leading-none text-[#868593] no-underline outline-none transition-colors hover:bg-white hover:text-black hover:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#868593] dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
           open &&
             "bg-white text-black shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:bg-[#2A2A2A] dark:text-white dark:shadow-none",
         )}
@@ -748,7 +748,7 @@ function WebSearchCitation({
             <a
               {...linkTo(source.url, linked)}
               tabIndex={-1}
-              className="block rounded-[16px] bg-white p-3 text-left font-runde no-underline shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-[#1C1C1C] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.07)]"
+              className="block rounded-[16px] bg-white p-3 text-left font-sans no-underline shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-[#1C1C1C] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.07)]"
             >
               <span className="flex items-center gap-1.5">
                 <Favicon source={source} size={18} />
@@ -902,7 +902,7 @@ function WebSearchAnswer({
       data-writing={writing || undefined}
       aria-busy={writing}
       className={cn(
-        "font-runde text-[15px] font-medium leading-7 text-black/80 dark:text-white/80",
+        "font-sans text-[15px] font-medium leading-7 text-black/80 dark:text-white/80",
         "[&_li]:pl-1 [&_li+li]:mt-1.5 [&_li::marker]:text-[#868593] [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-black [&_ul]:list-disc [&_ul]:pl-5 [&>*+*]:mt-3 dark:[&_strong]:text-white",
         className,
       )}

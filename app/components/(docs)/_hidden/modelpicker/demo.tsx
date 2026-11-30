@@ -70,7 +70,7 @@ const MODELS: PickerModel[] = [
 export default function ModelPickerDemo() {
   return (
     <div className="flex h-full items-center justify-center px-6">
-      <div className="w-[560px] max-w-full rounded-[22px] border border-black/[0.08] bg-white p-2 font-runde shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#1a1a1a]">
+      <div className="w-[560px] max-w-full rounded-[22px] border border-black/[0.08] bg-white p-2 font-sans shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#1a1a1a]">
         <p className="px-2.5 pt-2 pb-6 text-[15px] text-black/35 dark:text-white/35">Ask anything</p>
         <div className="flex items-center gap-1">
           <button

@@ -22,19 +22,19 @@ export default function NotFoundHero() {
 
           <Rise
             index={0}
-            className="font-runde text-[6.5rem] font-bold leading-[0.85] tracking-tight sm:text-[9rem] lg:text-[12rem]"
+            className="font-sans text-[6.5rem] font-semibold leading-[0.85] tracking-tight sm:text-[9rem] lg:text-[12rem]"
           >
             <DodgingDigits digits="404" accentIndex={1} />
           </Rise>
 
           <Rise index={1}>
-            <p className="font-runde text-2xl font-bold tracking-tight text-black dark:text-white sm:text-3xl">
+            <p className="font-sans text-24 font-semibold tracking-tight text-black dark:text-white sm:text-32">
               This page went missing.
             </p>
           </Rise>
 
           <Rise index={2}>
-            <p className="max-w-md font-medium text-black/60 dark:text-white/60 sm:text-lg">
+            <p className="max-w-md font-medium text-black/60 dark:text-white/60 sm:text-20">
               The link is broken or the page moved. Every component is still
               right where you left it.
             </p>

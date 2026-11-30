@@ -280,7 +280,7 @@ const RailToc = ({
     <nav
       data-slot="rail-toc"
       aria-label={title}
-      className={cn("w-max text-sm", railColor, className)}
+      className={cn("w-max text-14", railColor, className)}
       {...props}
     >
       <p

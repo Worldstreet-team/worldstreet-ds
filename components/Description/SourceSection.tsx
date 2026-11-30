@@ -26,7 +26,7 @@ export default function SourceSection({ registry }: { registry: string }) {
         aria-expanded={open}
         className="flex items-center justify-between gap-3 text-left"
       >
-        <span className="text-sm font-medium">
+        <span className="text-14 font-medium">
           {open ? "Hide source" : "View source"}
         </span>
         <motion.span

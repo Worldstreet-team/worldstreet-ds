@@ -357,19 +357,19 @@ export default function Page() {
               id={group.id}
               className="mt-10 scroll-mt-12 first:mt-0"
             >
-              <p className="mb-2 text-sm text-foreground/40">
+              <p className="mb-2 text-14 text-foreground/40">
                 {group.eyebrow}
               </p>
               {groupIndex === 0 ? (
-                <h1 className="font-cal text-5xl font-medium tracking-wider text-foreground">
+                <h1 className="font-display text-48 font-medium tracking-wider text-foreground">
                   {group.title}
                 </h1>
               ) : (
-                <h2 className="border-b pb-2 font-cal text-3xl font-medium tracking-wide text-foreground/90">
+                <h2 className="border-b pb-2 font-display text-32 font-medium tracking-wide text-foreground/90">
                   {group.title}
                 </h2>
               )}
-              <p className="mt-2 text-lg text-foreground/40">
+              <p className="mt-2 text-20 text-foreground/40">
                 {group.description}
               </p>
 
@@ -379,7 +379,7 @@ export default function Page() {
                     id="reference-props"
                     className="scroll-mt-12"
                   >
-                    <p className="font-sans text-sm leading-6 text-foreground/40">
+                    <p className="font-sans text-14 leading-6 text-foreground/40">
                       Pass <code>sections</code>, <code>side</code>,{" "}
                       <code>className</code>, and <code>activeOffset</code>.
                       The section ids should match elements in the document.
@@ -389,7 +389,7 @@ export default function Page() {
                     id="reference-output"
                     className="scroll-mt-12"
                   >
-                    <p className="font-sans text-sm leading-6 text-foreground/40">
+                    <p className="font-sans text-14 leading-6 text-foreground/40">
                       The component renders an accessible navigation rail where
                       each dash is a button tied to its matching content block.
                     </p>
@@ -403,7 +403,7 @@ export default function Page() {
                       id={item.id}
                       className="scroll-mt-12"
                     >
-                      <p className="font-sans text-sm leading-6 text-foreground/40">
+                      <p className="font-sans text-14 leading-6 text-foreground/40">
                         {item.description}
                       </p>
                     </section>

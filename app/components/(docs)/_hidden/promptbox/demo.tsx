@@ -169,7 +169,7 @@ export default function PromptBoxDemo() {
       <div className="flex min-h-0 w-[560px] max-w-full flex-1 flex-col">
         {empty ? (
           <div className="flex flex-1 flex-col items-center justify-end pb-6">
-            <h2 className="font-runde text-2xl font-semibold tracking-tight">
+            <h2 className="font-sans text-24 font-semibold tracking-tight">
               What should we think about?
             </h2>
           </div>
@@ -191,10 +191,10 @@ export default function PromptBoxDemo() {
                     className="flex flex-col gap-3"
                   >
                     <div className="flex flex-col items-end gap-1.5">
-                      <p className="max-w-[80%] rounded-[20px] bg-black/[0.05] px-4 py-2.5 font-runde text-[15px] leading-6 whitespace-pre-wrap break-words dark:bg-white/[0.08]">
+                      <p className="max-w-[80%] rounded-[20px] bg-black/[0.05] px-4 py-2.5 font-sans text-[15px] leading-6 whitespace-pre-wrap break-words dark:bg-white/[0.08]">
                         {message.prompt}
                       </p>
-                      <span className="flex items-center gap-1.5 pr-2 font-runde text-xs font-medium text-[#868593]">
+                      <span className="flex items-center gap-1.5 pr-2 font-sans text-12 font-medium text-[#868593]">
                         <span
                           className="size-1.5 rounded-full bg-current"
                           style={{ color: message.effort.color }}
@@ -210,7 +210,7 @@ export default function PromptBoxDemo() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             transition={SPRING}
-                            className="font-runde text-[15px] leading-6 text-foreground/90"
+                            className="font-sans text-[15px] leading-6 text-foreground/90"
                           >
                             {message.answer}
                           </motion.p>

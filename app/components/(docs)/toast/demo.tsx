@@ -63,7 +63,7 @@ const DEMOS = [
 
 export default function ToastPage() {
   return (
-    <div className="relative flex h-full items-center justify-center px-6 font-runde">
+    <div className="relative flex h-full items-center justify-center px-6 font-sans">
       <div className="flex max-w-sm flex-wrap justify-center gap-2">
         {DEMOS.map((demo) => (
           <button

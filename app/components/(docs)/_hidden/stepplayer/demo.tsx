@@ -17,7 +17,7 @@ export default function StepPlayerPage() {
         seekable
       />
 
-      <p className="text-sm text-[#868593] dark:text-[#9B9AA7]">
+      <p className="text-14 text-[#868593] dark:text-[#9B9AA7]">
         Step {step + 1} of 5
       </p>
     </div>

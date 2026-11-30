@@ -25,10 +25,10 @@ export default function Home() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-16 pt-32 sm:px-6 md:pt-40">
         <header className="flex flex-col items-center gap-3 text-center">
-          <h1 className="max-w-2xl text-balance font-runde text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+          <h1 className="max-w-2xl text-balance font-sans text-24 font-semibold tracking-tight sm:text-32 md:text-40">
             WorldStreet components
           </h1>
-          <p className="max-w-lg text-balance text-sm font-medium text-muted-foreground sm:text-base">
+          <p className="max-w-lg text-balance text-14 font-medium text-muted-foreground sm:text-16">
             Add any of them with the shadcn CLI, or from{" "}
             <a
               href="/mcp"
@@ -51,7 +51,7 @@ export default function Home() {
             id={section.id}
             className="mt-14 scroll-mt-28 first:mt-10"
           >
-            <h2 className="font-runde text-lg font-semibold tracking-tight sm:text-xl">
+            <h2 className="font-sans text-20 font-semibold tracking-tight sm:text-20">
               {section.label}{" "}
               <span className="text-muted-foreground">
                 <span className="text-brand-text">[</span>

@@ -291,7 +291,7 @@ export function ToastCard({
           >
             <p
               data-slot="toast-title"
-              className="text-sm font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
+              className="text-14 font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
             >
               {title}
             </p>

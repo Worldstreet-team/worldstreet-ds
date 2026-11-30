@@ -10,10 +10,11 @@ import {
   type ComponentCategory,
   type ComponentItem,
 } from "@/lib/components";
+import { foundations } from "@/lib/foundations";
 import { cn } from "@/lib/utils";
 import { SCROLL_FADE, SCROLL_SELECTOR } from "./SidebarScroll";
 
-const ACTIVE_COLOR = "#FCBE11";
+const ACTIVE_COLOR = "var(--ws-brand-solid)";
 const CORNER = 6;
 const DASH =
   "repeating-linear-gradient(to top, transparent 0 2px, currentColor 2px 4px)";
@@ -92,7 +93,7 @@ const SidebarGroup = ({
   onNavigate,
 }: {
   label: string;
-  items: ComponentItem[];
+  items: Pick<ComponentItem, "name" | "href">[];
   activeHref: string;
   onNavigate?: () => void;
 }) => {
@@ -190,7 +191,7 @@ const SidebarGroup = ({
               data-active={isActive}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "rounded-lg py-1.5 pl-5 pr-2 text-sm transition-colors duration-200",
+                "rounded-lg py-1.5 pl-5 pr-2 text-14 transition-colors duration-200",
                 isActive
                   ? "text-foreground"
                   : "text-foreground/50 hover:text-foreground/80",
@@ -220,6 +221,12 @@ const SidebarNav = ({
       data-slot="sidebar-nav"
       className={cn("flex flex-col gap-5", className)}
     >
+      <SidebarGroup
+        label="Foundations"
+        items={foundations}
+        activeHref={pathname}
+        onNavigate={onNavigate}
+      />
       {groups.map((group) => (
         <SidebarGroup
           key={group.category}

@@ -883,7 +883,7 @@ export function Demo() {
   return (
     <GravityLetters type="letters" className="h-96 w-full rounded-3xl border">
       {/* anything you render inside stays clickable-through */}
-      <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
+      <p className="absolute inset-0 grid place-items-center text-14 text-muted-foreground">
         Click anywhere
       </p>
     </GravityLetters>
@@ -2081,7 +2081,7 @@ export function Demo() {
 import { AnimatedCounter } from "@/components/ui/animated-counter"
 
 export function Revenue({ total }: { total: number }) {
-  return <AnimatedCounter value={total} className="text-6xl font-medium" />
+  return <AnimatedCounter value={total} className="text-60 font-medium" />
 }
 
 // money: two decimals and a currency mark that stays put

@@ -55,7 +55,7 @@ export default function FamilyDrawer() {
             <button
                 className="focus-visible:shadow-focus-ring-button absolute top-1/2 left-1/2 h-[44px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white px-4 py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] md:font-medium dark:border-none dark:bg-muted dark:shadow-sm dark:text-foreground dark:hover:bg-muted"
                 onClick={() => setIsOpen(true)}
-                style={{ fontFamily: "var(--font-open-runde)" }}
+                style={{ fontFamily: "var(--ws-font-body)" }}
             >
                 Try it out
             </button>
@@ -90,7 +90,7 @@ export default function FamilyDrawer() {
                                     animate={{ opacity: 1, scale: 1 }}
                                     ref={elementRef}
                                     className="px-6 pt-2.5 pb-12 antialiased"
-                                    style={{ fontFamily: "var(--font-open-runde)" }}
+                                    style={{ fontFamily: "var(--ws-font-body)" }}
                                 >
                                     {content}
                                 </motion.div>

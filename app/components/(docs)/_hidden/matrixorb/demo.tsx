@@ -50,7 +50,7 @@ export default function MatrixOrbPage() {
                 type="button"
                 onClick={() => setState(option)}
                 aria-pressed={selected}
-                className="relative h-8 cursor-pointer rounded-xl px-3.5 text-xs font-medium capitalize outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
+                className="relative h-8 cursor-pointer rounded-xl px-3.5 text-12 font-medium capitalize outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
               >
                 {selected && (
                   <motion.span

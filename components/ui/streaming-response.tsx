@@ -649,7 +649,7 @@ function renderBlock(block: Block, ctx: Ctx, caret: boolean, final = true): Reac
     if (block.type === 'h') {
         const Tag = (['h3', 'h4', 'h5'] as const)[block.level - 1]
         return (
-            <Tag className={cn('font-semibold tracking-tight', block.level === 1 ? 'text-xl' : block.level === 2 ? 'text-lg' : 'text-base')}>
+            <Tag className={cn('font-semibold tracking-tight', block.level === 1 ? 'text-20' : block.level === 2 ? 'text-20' : 'text-16')}>
                 {inline(block.text, caret)}
             </Tag>
         )

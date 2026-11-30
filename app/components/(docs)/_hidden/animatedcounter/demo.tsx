@@ -45,7 +45,7 @@ export default function AnimatedCounterPage() {
         grouping="indian"
         prefix={<span className="mr-0.5">$</span>}
         // a mono comma sits in a full character advance, so pull the gaps back in
-        className="font-mono text-6xl font-medium tracking-tight text-foreground [&_[data-slot=animated-counter-mark]]:-mx-[0.1em] sm:text-7xl"
+        className="font-mono text-60 font-medium tracking-tight text-foreground [&_[data-slot=animated-counter-mark]]:-mx-[0.1em] sm:text-76"
       />
 
       <div className="relative w-full max-w-sm rounded-xl px-px has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#868593]">

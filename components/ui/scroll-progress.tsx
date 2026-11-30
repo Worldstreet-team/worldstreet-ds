@@ -177,7 +177,7 @@ const ScrollProgress = ({
           <span className="h-5 w-5" />
           <span
             ref={labelRef}
-            className="whitespace-nowrap text-sm font-medium leading-none"
+            className="whitespace-nowrap text-14 font-medium leading-none"
           >
             {label}
           </span>
@@ -186,7 +186,7 @@ const ScrollProgress = ({
           {sections.map((s) => (
             <div
               key={s.id}
-              className="flex items-center gap-3 px-3 py-2 text-sm font-medium leading-none"
+              className="flex items-center gap-3 px-3 py-2 text-14 font-medium leading-none"
             >
               <span className="h-1.5 w-1.5" />
               <span className="whitespace-nowrap">{s.label}</span>
@@ -234,7 +234,7 @@ const ScrollProgress = ({
                         type="button"
                         onClick={() => selectSection(s.id)}
                         className={cn(
-                          "relative flex w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left text-sm font-medium leading-none transition-colors",
+                          "relative flex w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left text-14 font-medium leading-none transition-colors",
                           squircle,
                           isActive
                             ? "text-foreground"
@@ -341,7 +341,7 @@ const ScrollProgress = ({
                       <motion.span
                         key={labelVersion.current}
                         data-slot="scroll-progress-label"
-                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-sm font-medium leading-none text-foreground"
+                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-14 font-medium leading-none text-foreground"
                         initial={
                           reduceMotion
                             ? { opacity: 0 }

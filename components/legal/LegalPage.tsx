@@ -43,11 +43,11 @@ export default function LegalPage({
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
       <header className="flex flex-col gap-3">
-        <h1 className="font-runde text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
           {title}
         </h1>
         <p className="font-medium text-muted-foreground">{intro}</p>
-        <p className="text-sm text-muted-foreground/70">
+        <p className="text-14 text-muted-foreground/70">
           Last updated {updated}
         </p>
       </header>
@@ -55,21 +55,21 @@ export default function LegalPage({
       <div className="mt-12 flex flex-col gap-10">
         {sections.map((section) => (
           <section key={section.heading} className="flex flex-col gap-3">
-            <h2 className="font-runde text-lg font-bold tracking-tight">
+            <h2 className="font-sans text-20 font-semibold tracking-tight">
               {section.heading}
             </h2>
 
             {section.body?.map((paragraph) => (
               <p
                 key={paragraph}
-                className="text-[15px] leading-relaxed text-muted-foreground"
+                className="text-[15px] text-muted-foreground"
               >
                 {linkify(paragraph)}
               </p>
             ))}
 
             {section.list && (
-              <ul className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-muted-foreground">
+              <ul className="flex flex-col gap-2.5 text-[15px] text-muted-foreground">
                 {section.list.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span

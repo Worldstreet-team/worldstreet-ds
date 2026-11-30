@@ -119,7 +119,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         transition={{
           layout: { duration: 0.24, ease: EASE, delay: open ? 0 : 0.1 },
         }}
-        className="flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-popover px-2.5 text-xs font-medium"
+        className="flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-popover px-2.5 text-12 font-medium"
       >
         {/* an invisible copy of the active label sizes the pill, so layout can animate the width while both labels crossfade in place */}
         <span aria-hidden className="grid place-items-center">
@@ -170,7 +170,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-expanded={menuOpen}
                   aria-label="Change package manager"
-                  className="flex h-7 cursor-pointer items-center gap-1.5 rounded-[10px] bg-popover px-2.5 text-xs font-medium"
+                  className="flex h-7 cursor-pointer items-center gap-1.5 rounded-[10px] bg-popover px-2.5 text-12 font-medium"
                 >
                   {pm}
                   <ChevronsUpDown className="size-3 opacity-45" />
@@ -194,7 +194,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                               setMenuOpen(false);
                             }}
                             className={cn(
-                              "w-full cursor-pointer rounded-md px-2.5 py-1 text-left text-xs font-medium transition-colors",
+                              "w-full cursor-pointer rounded-md px-2.5 py-1 text-left text-12 font-medium transition-colors",
                               pm === manager
                                 ? "text-foreground"
                                 : "text-foreground/40 hover:text-foreground/70",
@@ -211,7 +211,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
 
               <span aria-hidden className="h-4 w-px bg-foreground/12" />
 
-              <code className="max-w-[34vw] truncate font-mono text-xs tracking-tight text-foreground/45">
+              <code className="max-w-[34vw] truncate font-mono text-12 tracking-tight text-foreground/45">
                 {prefix}
                 <span className="font-semibold text-foreground">{suffix}</span>
               </code>

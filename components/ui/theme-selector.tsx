@@ -246,7 +246,7 @@ export function ThemeSelector({
                 aria-hidden
                 data-slot="theme-selector-label"
                 className={cn(
-                  "text-xs font-medium transition-colors duration-150 motion-reduce:transition-none",
+                  "text-12 font-medium transition-colors duration-150 motion-reduce:transition-none",
                   active ? "text-black dark:text-white" : "text-[#868593]",
                 )}
               >

@@ -165,7 +165,7 @@ export default function WebSearchPage() {
           <button
             type="button"
             onClick={replay}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-xs font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-12 font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Replay

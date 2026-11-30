@@ -111,7 +111,7 @@ export default function BounceSidebarPage() {
   return (
     <div className="flex h-full gap-10 overflow-hidden p-6">
       <aside className="w-52 shrink-0">
-        <p className="mb-3 pl-2 mt-2 text-sm font-medium font-sans uppercase tracking-wide text-foreground">
+        <p className="mb-3 pl-2 mt-2 text-14 font-medium font-sans uppercase tracking-wide text-foreground">
           Contents
         </p>
         <BounceSidebar
@@ -134,14 +134,14 @@ export default function BounceSidebarPage() {
           <motion.h1
             variants={fadeUp}
             custom={order++}
-            className="text-5xl font-medium tracking-wider font-cal text-foreground"
+            className="text-48 font-medium tracking-wider font-display text-foreground"
           >
             WorldStreet
           </motion.h1>
           <motion.p
             variants={fadeUp}
             custom={order++}
-            className="mt-2 text-lg text-foreground/40"
+            className="mt-2 text-20 text-foreground/40"
           >
             From WorldStreet, the free component encyclopedia
           </motion.p>
@@ -157,7 +157,7 @@ export default function BounceSidebarPage() {
               <motion.h2
                 variants={fadeUp}
                 custom={order++}
-                className="border-b pb-2 font-cal tracking-wide text-3xl font-medium text-foreground/90"
+                className="border-b pb-2 font-display tracking-wide text-32 font-medium text-foreground/90"
               >
                 {section.title}
               </motion.h2>
@@ -170,11 +170,11 @@ export default function BounceSidebarPage() {
                   className="mt-6"
                 >
                   {"heading" in block && block.heading && (
-                    <h3 className="text-lg font-cal tracking-wide font-normal text-foreground/80">
+                    <h3 className="text-20 font-display tracking-wide font-normal text-foreground/80">
                       {block.heading}
                     </h3>
                   )}
-                  <p className="mt-3 font-sans text-sm leading-6 text-foreground/40">
+                  <p className="mt-3 font-sans text-14 leading-6 text-foreground/40">
                     {block.text}
                   </p>
                 </motion.div>

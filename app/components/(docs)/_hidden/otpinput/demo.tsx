@@ -19,7 +19,7 @@ export default function OtpInputPage() {
           setStatus(code === CORRECT_CODE ? "success" : "error")
         }
       />
-      <p className="text-sm text-foreground/50">
+      <p className="text-14 text-foreground/50">
         Enter {CORRECT_CODE} to pass. Any other code fails.
       </p>
     </div>

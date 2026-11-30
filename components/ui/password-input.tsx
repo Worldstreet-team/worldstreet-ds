@@ -250,7 +250,7 @@ export function PasswordInput({
               onBlur?.(event);
             }}
             className={cn(
-              "absolute inset-0 size-full bg-transparent pl-4 pr-2 font-mono text-base text-transparent caret-transparent outline-none [-webkit-text-fill-color:transparent] selection:bg-transparent placeholder:text-transparent autofill:shadow-[inset_0_0_0_100px_#F4F4F9] dark:autofill:shadow-[inset_0_0_0_100px_#262626] [&::-ms-reveal]:hidden",
+              "absolute inset-0 size-full bg-transparent pl-4 pr-2 font-mono text-16 text-transparent caret-transparent outline-none [-webkit-text-fill-color:transparent] selection:bg-transparent placeholder:text-transparent autofill:shadow-[inset_0_0_0_100px_#F4F4F9] dark:autofill:shadow-[inset_0_0_0_100px_#262626] [&::-ms-reveal]:hidden",
               inputClassName,
             )}
           />
@@ -258,7 +258,7 @@ export function PasswordInput({
           <div
             aria-hidden
             data-slot="password-input-display"
-            className="pointer-events-none absolute inset-y-0 left-4 right-2 overflow-hidden font-mono text-base"
+            className="pointer-events-none absolute inset-y-0 left-4 right-2 overflow-hidden font-mono text-16"
           >
             {!password && placeholder && (
               <span className="absolute inset-y-0 left-0 flex items-center font-sans text-black/40 dark:text-white/40">
@@ -349,7 +349,7 @@ export function PasswordInput({
                   </span>
                 ))}
               </div>
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-12">
                 <span className="text-black/40 dark:text-white/40">
                   Password strength
                 </span>
