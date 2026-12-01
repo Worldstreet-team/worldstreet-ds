@@ -13,8 +13,8 @@ function Slider({
   thumbLabel,
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root> & {
-  // accessible name for the thumb, the part that takes focus
-  thumbLabel?: string;
+  // accessible name for the thumb, the part that takes focus; one per thumb for a range
+  thumbLabel?: string | string[];
 }) {
   const values = React.useMemo(
     () =>
@@ -52,7 +52,7 @@ function Slider({
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
-          aria-label={thumbLabel}
+          aria-label={Array.isArray(thumbLabel) ? thumbLabel[index] : thumbLabel}
           className="relative block size-5 shrink-0 cursor-grab rounded-pill border-2 border-brand-solid bg-white shadow-sm transition-transform after:absolute after:-inset-1 hover:scale-110 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:scale-100"
         />
       ))}

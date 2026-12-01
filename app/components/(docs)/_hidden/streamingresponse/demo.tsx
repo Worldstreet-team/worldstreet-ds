@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { GripVertical, RotateCcw, Square } from "lucide-react";
+import { ArrowCounterClockwiseIcon, DotsSixVerticalIcon, SquareIcon } from "@phosphor-icons/react/ssr";
 import { Squircle } from "@squircle-js/react";
 import { AiStatus } from "@/components/ui/ai-status";
 import {
@@ -134,7 +134,7 @@ export default function StreamingResponseDemo() {
             className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="size-icon-md" />
+            <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
           </span>
           <button
             type="button"
@@ -142,9 +142,9 @@ export default function StreamingResponseDemo() {
             className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground shadow-sm transition-transform active:scale-95"
           >
             {busy ? (
-              <Square className="size-icon-xs fill-current" />
+              <SquareIcon weight="fill" className="size-glyph-xs" />
             ) : (
-              <RotateCcw className="size-icon-sm" />
+              <ArrowCounterClockwiseIcon weight="regular" className="size-glyph-sm" />
             )}
             {busy ? "Stop" : "Replay"}
           </button>

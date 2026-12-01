@@ -200,15 +200,20 @@
       "$value": "{ws.space.3}",
       "$description": "Items in a list; field to field."
     },
+    "stack-grid": {
+      "$type": "dimension",
+      "$value": "{ws.space.4}",
+      "$description": "Between repeated items in a collection: product grids, card carousels, tiles."
+    },
     "stack-md": {
       "$type": "dimension",
       "$value": "{ws.space.6}",
-      "$description": "Groups inside a card."
+      "$description": "Groups inside a card; a collection's heading to its items."
     },
     "stack-lg": {
       "$type": "dimension",
       "$value": "{ws.space.10}",
-      "$description": "Card to card; heading to content block."
+      "$description": "Between distinct cards or blocks that are not a collection; heading to content block."
     },
     "stack-xl": {
       "$type": "dimension",

@@ -10,4 +10,5 @@ export const foundations: FoundationItem[] = [
   { name: "Sizing", href: "/foundations/sizing" },
   { name: "Radius", href: "/foundations/radius" },
   { name: "Border", href: "/foundations/border" },
+  { name: "Icons", href: "/foundations/icons" },
 ];

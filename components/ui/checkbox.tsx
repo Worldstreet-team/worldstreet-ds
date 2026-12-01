@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, MinusIcon } from "lucide-react";
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react/ssr";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -20,15 +20,15 @@ function Checkbox({
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-current [&>svg]:size-icon-xs"
+        className="grid place-content-center text-current [&>svg]:size-glyph-xs"
       >
         <CheckIcon
-          strokeWidth={3}
-          className="hidden group-data-[state=checked]/checkbox:block"
+          weight="bold"
+          className="hidden size-glyph-xs group-data-[state=checked]/checkbox:block"
         />
         <MinusIcon
-          strokeWidth={3}
-          className="hidden group-data-[state=indeterminate]/checkbox:block"
+          weight="bold"
+          className="hidden size-glyph-xs group-data-[state=indeterminate]/checkbox:block"
         />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "A frame that keeps an image or video at a fixed shape as its width changes.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/aspect-ratio.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n// css aspect-ratio instead of radix's padding box, so a container or breakpoint class can change the ratio\nfunction AspectRatio({\n  ratio = 1,\n  className,\n  style,\n  ...props\n}: React.ComponentProps<\"div\"> & { ratio?: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={{ \"--ratio\": ratio, ...style } as React.CSSProperties}\n      className={cn(\n        \"relative aspect-(--ratio) w-full overflow-hidden bg-surface-hover [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

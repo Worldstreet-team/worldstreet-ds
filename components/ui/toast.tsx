@@ -331,7 +331,7 @@ export function ToastCard({
         >
           <svg
             viewBox="0 0 24 24"
-            className="size-icon-xs"
+            className="size-glyph-xs"
             fill="none"
             stroke="currentColor"
             strokeWidth={3}

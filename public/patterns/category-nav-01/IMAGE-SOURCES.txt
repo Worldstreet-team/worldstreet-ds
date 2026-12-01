@@ -1,0 +1,10 @@
+Photos in this folder are CC0 (public domain) images from stocksnap.io, found through the Openverse API (api.openverse.org), cropped to 4:5 and resized to WebP.
+
+phones.webp       Jenu Prasad          https://stocksnap.io/photo/OTXXTGE7H1
+electronics.webp  Icons8 team          https://stocksnap.io/photo/1IXTRXOWOE
+fashion.webp      Mohammad Faruque     https://stocksnap.io/photo/people-man-CXIK3C9TLV
+beauty.webp       Authentic Stock      https://stocksnap.io/photo/OWEFBCWPTH
+home.webp         Dane Deaner          https://stocksnap.io/photo/M235DH8I3H
+baby.webp         Direct Media         https://stocksnap.io/photo/BNAI6KA86B
+food.webp         Travel Coffee Book   https://stocksnap.io/photo/EF15873BBA
+sports.webp       Markus Spiske        https://stocksnap.io/photo/BUSCCIC7KV

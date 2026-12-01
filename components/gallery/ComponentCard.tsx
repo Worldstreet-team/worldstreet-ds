@@ -16,7 +16,7 @@ const ArrowIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     xmlns="http://www.w3.org/2000/svg"
-    className="size-icon-md"
+    className="size-icon-sm"
     aria-hidden="true"
   >
     <path d="M7 17 17 7M8 7h9v9" />

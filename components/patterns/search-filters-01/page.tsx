@@ -1,0 +1,68 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/patterns/product-card-01/product-card";
+import {
+  SearchFilters,
+  emptyFilters,
+} from "@/components/patterns/search-filters-01/search-filters";
+import {
+  LISTINGS,
+  LISTING_OPTIONS,
+  LISTING_SORTS,
+  findListings,
+} from "@/components/patterns/search-filters-01/data";
+
+export default function Page() {
+  const [filters, setFilters] = useState(() => emptyFilters(LISTING_OPTIONS));
+  const [sort, setSort] = useState("relevance");
+  const results = findListings(LISTINGS, filters, sort);
+
+  return (
+    <main className="mx-auto max-w-7xl p-card">
+      <SearchFilters
+        query="gadgets"
+        resultCount={results.length}
+        values={filters}
+        options={LISTING_OPTIONS}
+        onValuesChange={setFilters}
+        sorts={LISTING_SORTS}
+        sort={sort}
+        onSortChange={setSort}
+        currency="NGN"
+        locale="en-NG"
+      >
+        {results.length === 0 && (
+          <div className="flex flex-col items-start gap-stack-md rounded-card border border-dashed border-line p-card">
+            <div className="flex flex-col gap-1">
+              <p className="type-heading-4 text-fg">No matches</p>
+              <p className="type-body-sm text-fg-muted">Try a wider price range or fewer filters.</p>
+            </div>
+            <Button variant="outline" onClick={() => setFilters(emptyFilters(LISTING_OPTIONS))}>
+              Clear all filters
+            </Button>
+          </div>
+        )}
+        <div className="grid grid-cols-1 gap-stack-md @lg:grid-cols-2 @3xl:grid-cols-3">
+          {results.map((item) => (
+            <ProductCard
+              key={item.id}
+              title={item.title}
+              href="#"
+              image={item.image}
+              price={item.price}
+              originalPrice={item.originalPrice}
+              rating={item.rating}
+              reviewCount={item.reviewCount}
+              distance={`${item.distanceKm} km away`}
+              options={[item.condition]}
+              currency="NGN"
+              locale="en-NG"
+            />
+          ))}
+        </div>
+      </SearchFilters>
+    </main>
+  );
+}

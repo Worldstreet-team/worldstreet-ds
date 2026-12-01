@@ -54,6 +54,14 @@
           "control-x": "md",
           "control-x-lg": "lg"
         }
+      },
+      "proximity": {
+        "rule": "law of proximity: each level of grouping is at least minRatio times the level inside it, so related items read as one group",
+        "minRatio": 1.5,
+        "ladder": ["stack-xs", "stack-sm", "stack-grid", "stack-md", "section"],
+        "exceptions": {
+          "stack-grid": "16px is the nearest grid step above 12px (1.33x); 18px would be off the 4px grid"
+        }
       }
     }
   },
@@ -259,15 +267,20 @@
         "$value": "{ws.space.3}",
         "$description": "Items in a list; field to field."
       },
+      "stack-grid": {
+        "$type": "dimension",
+        "$value": "{ws.space.4}",
+        "$description": "Between repeated items in a collection: product grids, card carousels, tiles."
+      },
       "stack-md": {
         "$type": "dimension",
         "$value": "{ws.space.6}",
-        "$description": "Groups inside a card."
+        "$description": "Groups inside a card; a collection's heading to its items."
       },
       "stack-lg": {
         "$type": "dimension",
         "$value": "{ws.space.8}",
-        "$description": "Card to card; heading to content block."
+        "$description": "Between distinct cards or blocks that are not a collection; heading to content block."
       },
       "stack-xl": {
         "$type": "dimension",
@@ -338,15 +351,20 @@
         "$value": "{ws.space.3}",
         "$description": "Items in a list; field to field."
       },
+      "stack-grid": {
+        "$type": "dimension",
+        "$value": "{ws.space.4}",
+        "$description": "Between repeated items in a collection: product grids, card carousels, tiles."
+      },
       "stack-md": {
         "$type": "dimension",
         "$value": "{ws.space.6}",
-        "$description": "Groups inside a card."
+        "$description": "Groups inside a card; a collection's heading to its items."
       },
       "stack-lg": {
         "$type": "dimension",
         "$value": "{ws.space.10}",
-        "$description": "Card to card; heading to content block."
+        "$description": "Between distinct cards or blocks that are not a collection; heading to content block."
       },
       "stack-xl": {
         "$type": "dimension",

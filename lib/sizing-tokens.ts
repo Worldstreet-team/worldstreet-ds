@@ -14,6 +14,7 @@ const cfg = tokens.$extensions["ws.size"];
 const doc = tokens as unknown as {
   control: Record<string, SizeToken>;
   icon: Record<string, SizeToken>;
+  glyph: Record<string, SizeToken>;
   avatar: Record<string, SizeToken>;
   indicator: Record<string, SizeToken>;
   target: SizeToken;
@@ -45,6 +46,8 @@ export const TARGET = { ...entry("target", doc.target), utility: "min-h-target m
 
 const appStyles = typography.surface.app as unknown as Record<string, { $extensions: { "ws.type": { lineHeightPx: number } }; $value: { fontSize: string } }>;
 const pairs = cfg.iconRule.pairs as Record<string, string>;
+export const MIN_ICON_PX: number = cfg.iconRule.minIconPx;
+export const GLYPHS = Object.entries(doc.glyph).map(([k, t]) => ({ ...entry(k, t), utility: `size-glyph-${k}` }));
 export const ICONS = Object.entries(doc.icon).map(([k, t]) => {
   const style = pairs[k] ?? null;
   return {
@@ -86,7 +89,7 @@ export const CHECKS = [
     total: CONTROLS.length,
   },
   {
-    rule: `Each icon is its text's line height minus ${ICON_OFFSET_PX}px`,
+    rule: ICON_OFFSET_PX ? `Each icon is its text's line height minus ${ICON_OFFSET_PX}px` : "Each paired icon is its text's line height",
     detail: "Paired type styles, app surface",
     passed: ICONS.filter((i) => i.lineHeightPx !== null && i.lineHeightPx - ICON_OFFSET_PX === i.px).length,
     total: ICONS.filter((i) => i.style).length,

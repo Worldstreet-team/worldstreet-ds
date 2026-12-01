@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Copy, RotateCcw, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { ArrowCounterClockwiseIcon, CheckIcon, CopyIcon, ThumbsDownIcon, ThumbsUpIcon } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
@@ -376,7 +376,7 @@ function CodeBlock({ lang, text, children }: { lang: string; text: string; child
             <div className="flex h-10 items-center justify-between pr-2 pl-4 text-[12px] text-black/45 dark:text-white/45">
                 <span className="font-mono">{lang || 'code'}</span>
                 <IconButton label={copied ? 'Copied' : 'Copy code'} onClick={copy} className="size-control-sm">
-                    <SwapIcon on={copied} off={<Copy className="size-4" />} onIcon={<Check className="size-4" />} />
+                    <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
                 </IconButton>
             </div>
             <pre className="overflow-x-auto px-4 pb-4 font-mono text-[13px] leading-6">
@@ -565,7 +565,7 @@ function StreamingResponse({
                     >
                         <motion.span variants={itemVariants}>
                             <IconButton label={copied ? 'Copied' : 'Copy'} onClick={copy}>
-                                <SwapIcon on={copied} off={<Copy className="size-4" />} onIcon={<Check className="size-4" />} />
+                                <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
                             </IconButton>
                         </motion.span>
                         {onRetry && (
@@ -584,14 +584,14 @@ function StreamingResponse({
                                         animate={{ rotate: -360 }}
                                         transition={{ type: 'spring', duration: 0.7, bounce: 0.2 }}
                                     >
-                                        <RotateCcw className="size-4" />
+                                        <ArrowCounterClockwiseIcon weight="regular" className="size-4" />
                                     </motion.span>
                                 </IconButton>
                             </motion.span>
                         )}
                         {(['up', 'down'] as const).map((value) => {
                             const active = feedback === value
-                            const Icon = value === 'up' ? ThumbsUp : ThumbsDown
+                            const Icon = value === 'up' ? ThumbsUpIcon : ThumbsDownIcon
                             return (
                                 <motion.span key={value} variants={itemVariants}>
                                     <IconButton
@@ -608,7 +608,7 @@ function StreamingResponse({
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={POP}
                                         >
-                                            <Icon className="size-icon-sm" fill={active ? 'currentColor' : 'none'} fillOpacity={0.2} />
+                                            <Icon className="size-icon-sm" weight={active ? 'fill' : 'duotone'} />
                                         </motion.span>
                                     </IconButton>
                                 </motion.span>

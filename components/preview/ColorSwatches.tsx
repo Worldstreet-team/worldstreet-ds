@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { GripVertical } from "lucide-react";
+import { DotsSixVerticalIcon } from "@phosphor-icons/react/ssr";
 import { Squircle } from "@squircle-js/react";
 import { activeComponent, cleanDefault, swatchProp } from "@/lib/components";
 import { usePreviewControl } from "./PreviewControls";
@@ -38,7 +38,7 @@ export default function ColorSwatches({
       className="-ml-1 cursor-grab text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
       aria-hidden
     >
-      <GripVertical className="size-icon-md" />
+      <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
     </span>
   );
 

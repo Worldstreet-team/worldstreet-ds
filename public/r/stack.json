@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stack",
+  "title": "Stack",
+  "description": "Lays out related items with a gap from the proximity ladder, so grouping comes from space, not boxes.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/stack.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { Slot } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\n// Stack lays out related items with a gap from the proximity ladder\n// (tokens/spacing.tokens.json, $extensions ws.space.proximity). Each level of\n// grouping is at least 1.5x the level inside it:\n//   xs 4 (label to helper) < sm 12 (inside an item) < grid 16 (item to item)\n//   < md 24 (a collection's heading to its items) < section 64 / 96 (section to section)\n// Nest stacks from the inside out with growing gaps; never give a child a gap\n// as big as its parent's.\nconst stackVariants = cva(\"flex\", {\n  variants: {\n    gap: {\n      none: \"gap-0\",\n      xs: \"gap-stack-xs\",\n      sm: \"gap-stack-sm\",\n      grid: \"gap-stack-grid\",\n      md: \"gap-stack-md\",\n      lg: \"gap-stack-lg\",\n      xl: \"gap-stack-xl\",\n      section: \"gap-section\",\n    },\n    direction: {\n      column: \"flex-col\",\n      row: \"flex-row\",\n    },\n    align: {\n      start: \"items-start\",\n      center: \"items-center\",\n      end: \"items-end\",\n      baseline: \"items-baseline\",\n      stretch: \"items-stretch\",\n    },\n    justify: {\n      start: \"justify-start\",\n      center: \"justify-center\",\n      end: \"justify-end\",\n      between: \"justify-between\",\n    },\n    wrap: {\n      true: \"flex-wrap\",\n      false: \"flex-nowrap\",\n    },\n  },\n  defaultVariants: {\n    gap: \"sm\",\n    direction: \"column\",\n  },\n});\n\ntype StackProps = React.ComponentProps<\"div\"> &\n  VariantProps<typeof stackVariants> & {\n    asChild?: boolean;\n  };\n\nfunction Stack({ className, gap, direction, align, justify, wrap, asChild = false, ...props }: StackProps) {\n  const Comp = asChild ? Slot.Root : \"div\";\n  return (\n    <Comp\n      data-slot=\"stack\"\n      data-gap={gap ?? \"sm\"}\n      className={cn(stackVariants({ gap, direction, align, justify, wrap }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { Stack, stackVariants };\nexport type { StackProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

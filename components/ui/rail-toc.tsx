@@ -289,7 +289,7 @@ const RailToc = ({
       >
         <svg
           viewBox="0 0 16 16"
-          className="-ml-1 size-icon-sm"
+          className="-ml-1 size-glyph-sm"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -419,7 +419,7 @@ const RailToc = ({
             style={{ x, y, rotate: reduceMotion ? heading : turn }}
             aria-hidden
           >
-            <svg viewBox="0 0 24 24" className="size-icon-sm overflow-visible">
+            <svg viewBox="0 0 24 24" className="size-glyph-sm overflow-visible">
               <path
                 d={PLANE}
                 fill="currentColor"

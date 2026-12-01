@@ -101,6 +101,22 @@ export function spacing(root) {
         }
       }
     }
+    // proximity ladder: each level is at least minRatio x the level inside it (base values, every surface)
+    const prox = cfg.proximity;
+    for (const [surface, set] of Object.entries(surfaces)) {
+      const px = (k) => Number(ref(set[k].$value)) * basePx;
+      prox.ladder.slice(1).forEach((outer, i) => {
+        const inner = prox.ladder[i];
+        const ratio = px(outer) / px(inner);
+        const exempt = prox.exceptions[outer];
+        test(
+          `${surface} proximity: ${outer} is ${exempt ? "larger than" : `at least ${prox.minRatio}x`} ${inner}`,
+          exempt ? px(outer) > px(inner) : ratio >= prox.minRatio,
+          `${px(inner)}px -> ${px(outer)}px (${ratio.toFixed(2)}x)${exempt ? `; exception: ${exempt}` : ""}`,
+        );
+      });
+    }
+    for (const k of Object.keys(prox.exceptions)) test(`proximity exception ${k} is on the ladder`, prox.ladder.includes(k));
     return results;
   }
 

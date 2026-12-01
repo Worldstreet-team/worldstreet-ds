@@ -481,7 +481,7 @@ const Chevron = ({
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden
-    className="size-icon-xl text-[#C4C9CC] dark:text-[#3E4346]"
+    className="size-icon-lg text-[#C4C9CC] dark:text-[#3E4346]"
     initial={false}
     animate={{ rotate: open ? 180 : 0 }}
     transition={transition}

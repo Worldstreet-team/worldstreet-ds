@@ -69,7 +69,7 @@ const Roles = () => (
         </div>
         <div className="flex flex-col gap-1 self-end rounded-panel bg-surface-elevated p-1 shadow-md inset-ring inset-ring-line-subtle">
           {["Schedule", "Split"].map((item) => (
-            <span key={item} className="type-body-sm flex h-control-sm items-center rounded-md px-control-x-sm text-fg hover:bg-brand-bg-subtle">
+            <span key={item} className="type-body-sm flex h-control-sm items-center rounded-md px-control-x-sm text-fg hover:bg-surface-strong">
               {item}
             </span>
           ))}

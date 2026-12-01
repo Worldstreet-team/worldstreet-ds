@@ -101,7 +101,7 @@ function Eye({ open, reduceMotion }: { open: boolean; reduceMotion: boolean }) {
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-icon-md overflow-visible"
+      className="size-icon-sm overflow-visible"
     >
       <clipPath id={clipId}>
         <motion.path initial={false} animate={lid} transition={transition} />

@@ -310,7 +310,7 @@ const ScrollProgress = ({
                 transition={LAYER_FADE}
               >
                 <span className="shrink-0">
-                  <svg viewBox="0 0 24 24" className="size-icon-md -rotate-90" aria-hidden>
+                  <svg viewBox="0 0 24 24" className="size-icon-sm -rotate-90" aria-hidden>
                     <circle
                       cx="12"
                       cy="12"

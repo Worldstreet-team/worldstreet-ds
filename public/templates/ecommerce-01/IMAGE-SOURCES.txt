@@ -1,0 +1,30 @@
+Product photos in this folder, apart from headphones.webp, are CC0 (public domain) images from rawpixel.com, found through the Openverse API (api.openverse.org) and resized to WebP.
+
+camera.webp        Vintage analog 35mm film camera
+handbag.webp       Free luxurious handbag image
+lipstick.webp      Free lipsticks photo
+speaker.webp       Free mini bluetooth speaker image
+perfume.webp       Sai Angel perfume bottle
+phone.webp         Blank smartphone screen
+sports-watch.webp  Free close GPS Smartwatch image
+sneakers.webp      Sport Sneaker Shoe
+sunglasses.webp    Free sunglasses isolated white background
+tablet.webp        Free tablet image
+wristwatch.webp    Free close wristwatch black and white
+
+headphones.webp comes from the product card design file.
+
+Category photos are CC0 images from stocksnap.io, also found through Openverse and cropped to 4:5.
+
+category-phones.webp       Jenu Prasad          https://stocksnap.io/photo/OTXXTGE7H1
+category-electronics.webp  Icons8 team          https://stocksnap.io/photo/1IXTRXOWOE
+category-fashion.webp      Mohammad Faruque     https://stocksnap.io/photo/people-man-CXIK3C9TLV
+category-beauty.webp       Authentic Stock      https://stocksnap.io/photo/OWEFBCWPTH
+category-home.webp         Dane Deaner          https://stocksnap.io/photo/M235DH8I3H
+category-vehicles.webp     Tim Sullivan         https://stocksnap.io/photo/EPFDH8JR3U
+category-property.webp     Matt Bango           https://stocksnap.io/photo/EH3CULAOSY
+category-baby.webp         Direct Media         https://stocksnap.io/photo/BNAI6KA86B
+category-food.webp         Travel Coffee Book   https://stocksnap.io/photo/EF15873BBA
+category-fitness.webp      Matt Moloney         https://stocksnap.io/photo/EJEVZOGS4W
+category-sports.webp       Markus Spiske        https://stocksnap.io/photo/BUSCCIC7KV
+category-services.webp     The World is a Stage https://stocksnap.io/photo/CZ2V9D9RVP

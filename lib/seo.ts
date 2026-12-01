@@ -30,9 +30,15 @@ export function componentPageMetadata(href: string): Metadata {
   if (!item) return {};
 
   const name = item.name.toLowerCase();
+  const kind =
+    item.category === "patterns"
+      ? "React Pattern"
+      : item.category === "templates"
+        ? "React Template"
+        : "Animated React Component";
 
   return {
-    title: `${item.name} — Animated React Component`,
+    title: `${item.name} — ${kind}`,
     description: item.description,
     keywords: [
       name,
@@ -53,6 +59,12 @@ export function componentJsonLd(href: string) {
   if (!item) return null;
 
   const url = `${SITE_URL}${item.href}`;
+  const section =
+    item.category === "patterns"
+      ? "Patterns"
+      : item.category === "templates"
+        ? "Templates"
+        : "Components";
 
   return {
     "@context": "https://schema.org",
@@ -64,8 +76,8 @@ export function componentJsonLd(href: string) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Components",
-            item: `${SITE_URL}/components`,
+            name: section,
+            item: `${SITE_URL}/${section.toLowerCase()}`,
           },
           { "@type": "ListItem", position: 3, name: item.name, item: url },
         ],

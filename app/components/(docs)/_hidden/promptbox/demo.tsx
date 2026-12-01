@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Globe, Paperclip } from "lucide-react";
+import { GlobeIcon, PaperclipIcon } from "@phosphor-icons/react/ssr";
 import { AiStatus } from "@/components/ui/ai-status";
 import {
   PromptBox,
@@ -234,10 +234,10 @@ export default function PromptBoxDemo() {
             actions={
               <>
                 <ActionButton label="Attach a file">
-                  <Paperclip className="size-icon-sm" />
+                  <PaperclipIcon weight="duotone" className="size-icon-sm" />
                 </ActionButton>
                 <ActionButton label="Search the web">
-                  <Globe className="size-icon-sm" />
+                  <GlobeIcon weight="duotone" className="size-icon-sm" />
                 </ActionButton>
               </>
             }

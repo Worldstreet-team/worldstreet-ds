@@ -1,4 +1,4 @@
-import { Check, Clock } from "lucide-react";
+import { CheckIcon, ClockIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
 
 export default function BadgeDemo() {
@@ -12,11 +12,11 @@ export default function BadgeDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-stack-sm">
         <Badge variant="success">
-          <Check />
+          <CheckIcon weight="bold" className="size-glyph-xs" />
           Paid
         </Badge>
         <Badge variant="warning">
-          <Clock />
+          <ClockIcon weight="bold" className="size-glyph-xs" />
           Pending
         </Badge>
         <Badge variant="info">Processing</Badge>

@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDownLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,11 +28,11 @@ export default function CardDemo() {
         </CardContent>
         <CardFooter>
           <Button className="flex-1">
-            <ArrowDownLeft />
+            <ArrowDownLeftIcon weight="regular" />
             Add money
           </Button>
           <Button variant="outline" className="flex-1">
-            <ArrowUpRight />
+            <ArrowUpRightIcon weight="regular" />
             Send
           </Button>
         </CardFooter>

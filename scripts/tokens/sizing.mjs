@@ -5,7 +5,7 @@ export function sizing(root) {
   const doc = JSON.parse(readFileSync(`${root}tokens/sizing.tokens.json`, "utf8"));
   const type = JSON.parse(readFileSync(`${root}tokens/typography.tokens.json`, "utf8"));
   const cfg = doc.$extensions["ws.size"];
-  const { control, icon, avatar, indicator, target, shell } = doc;
+  const { control, icon, glyph, avatar, indicator, target, shell } = doc;
 
   const unit = ({ value, unit }) => `${value}${unit}`;
   const px = (d) => d.value * (d.unit === "rem" ? 16 : 1);
@@ -19,6 +19,7 @@ export function sizing(root) {
   const vars = [
     ...Object.entries(control).flatMap(([k, t]) => [[`--height-control-${k}`, t], [`--size-control-${k}`, t]]),
     ...Object.entries(icon).map(([k, t]) => [`--size-icon-${k}`, t]),
+    ...Object.entries(glyph).map(([k, t]) => [`--size-glyph-${k}`, t]),
     ...Object.entries(avatar).map(([k, t]) => [`--size-avatar-${k}`, t]),
     ...Object.entries(indicator).map(([k, t]) => [`--size-indicator-${k}`, t]),
     ["--height-target", target],
@@ -56,7 +57,7 @@ export function sizing(root) {
     $value: surface === "marketing" ? shell.header.$extensions["ws.surface"].marketing : shell.header.$value,
   });
   const figma = (surface) =>
-    JSON.stringify({ size: { control, icon, avatar, indicator, target, shell: { ...shell, header: resolveHeader(surface) } } }, null, 2) + "\n";
+    JSON.stringify({ size: { control, icon, glyph, avatar, indicator, target, shell: { ...shell, header: resolveHeader(surface) } } }, null, 2) + "\n";
 
   function checks() {
     const results = [];
@@ -64,6 +65,7 @@ export function sizing(root) {
     const all = [
       ...Object.entries(control).map(([k, t]) => [`control ${k}`, t]),
       ...Object.entries(icon).map(([k, t]) => [`icon ${k}`, t]),
+      ...Object.entries(glyph).map(([k, t]) => [`glyph ${k}`, t]),
       ...Object.entries(avatar).map(([k, t]) => [`avatar ${k}`, t]),
       ...Object.entries(indicator).map(([k, t]) => [`indicator ${k}`, t]),
       ["target", target],
@@ -85,15 +87,19 @@ export function sizing(root) {
     test("target is the minimum", px(target.$value) === cfg.minTargetPx, `${px(target.$value)}px`);
     test("target on coarse pointers is the touch minimum", px(coarseOf(target)) === cfg.coarseTargetPx);
 
-    // icon = line height - 4 of the paired app style
+    // icon = line height of the paired app style (minus the offset, now 0)
     const styles = type.surface[cfg.iconRule.surface];
     for (const [k, style] of Object.entries(cfg.iconRule.pairs)) {
       const line = styles[style]?.$extensions["ws.type"].lineHeightPx;
       test(`icon ${k} = ${style} line height - ${cfg.iconRule.lineHeightMinusPx}px`, line - cfg.iconRule.lineHeightMinusPx === px(icon[k].$value), `${line}px line, ${px(icon[k].$value)}px icon`);
     }
     const ascending = (set) => Object.values(set).every((t, i, a) => !i || px(t.$value) > px(a[i - 1].$value));
-    test("controls, icons, avatars and indicators ascend", ascending(control) && ascending(icon) && ascending(avatar) && ascending(indicator));
-    test("indicators are smaller than the smallest icon", Object.values(indicator).every((t) => px(t.$value) < px(Object.values(icon)[0].$value)));
+    const smallest = (set) => Math.min(...Object.values(set).map((t) => px(t.$value)));
+    const largest = (set) => Math.max(...Object.values(set).map((t) => px(t.$value)));
+    test("controls, icons, glyphs, avatars and indicators ascend", ascending(control) && ascending(icon) && ascending(glyph) && ascending(avatar) && ascending(indicator));
+    test(`the smallest icon is ${cfg.iconRule.minIconPx}px`, smallest(icon) === cfg.iconRule.minIconPx, `${smallest(icon)}px`);
+    test("glyphs are smaller than the smallest icon", largest(glyph) < smallest(icon), `${largest(glyph)}px glyph, ${smallest(icon)}px icon`);
+    test("indicators are smaller than the smallest glyph", largest(indicator) < smallest(glyph));
     test("avatars xs to lg match control heights", ["xs", "sm", "md", "lg"].every((k) => px(avatar[k].$value) === px(control[k].$value)));
 
     // header = control height + vertical padding on each surface
@@ -106,7 +112,7 @@ export function sizing(root) {
     const utils = readFileSync(`${root}lib/utils.ts`, "utf8");
     const listed = JSON.parse(utils.match(/SIZE_NAMES = (\{[^}]*\})/)?.[1] ?? "{}");
     const expected = {
-      size: [...Object.keys(control).map((k) => `control-${k}`), ...Object.keys(icon).map((k) => `icon-${k}`), ...Object.keys(avatar).map((k) => `avatar-${k}`), ...Object.keys(indicator).map((k) => `indicator-${k}`)],
+      size: [...Object.keys(control).map((k) => `control-${k}`), ...Object.keys(icon).map((k) => `icon-${k}`), ...Object.keys(glyph).map((k) => `glyph-${k}`), ...Object.keys(avatar).map((k) => `avatar-${k}`), ...Object.keys(indicator).map((k) => `indicator-${k}`)],
       h: [...Object.keys(control).map((k) => `control-${k}`), "target", "header"],
       w: ["sidebar", "rail"],
       "min-w": ["target"],

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Plus, Trash2 } from "lucide-react";
+import { ArrowUpRightIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
 
 export default function ButtonDemo() {
@@ -6,7 +6,7 @@ export default function ButtonDemo() {
     <div className="flex h-full flex-col items-center justify-center gap-stack-lg p-card">
       <div className="flex flex-wrap items-center justify-center gap-stack-sm">
         <Button>
-          <Plus />
+          <PlusIcon weight="regular" />
           Add money
         </Button>
         <Button variant="inverse">Withdraw</Button>
@@ -14,12 +14,12 @@ export default function ButtonDemo() {
         <Button variant="outline">Statements</Button>
         <Button variant="ghost">Cancel</Button>
         <Button variant="destructive">
-          <Trash2 />
+          <TrashIcon weight="duotone" />
           Close account
         </Button>
         <Button variant="link">
           View rates
-          <ArrowUpRight />
+          <ArrowUpRightIcon weight="regular" />
         </Button>
       </div>
 
@@ -29,7 +29,7 @@ export default function ButtonDemo() {
         <Button>Default</Button>
         <Button size="lg">Large</Button>
         <Button size="icon" variant="outline" aria-label="Add">
-          <Plus />
+          <PlusIcon weight="regular" />
         </Button>
         <Button disabled>Disabled</Button>
       </div>

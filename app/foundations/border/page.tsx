@@ -45,7 +45,7 @@ const Widths = () => (
     </div>
     <p className="type-caption text-fg-muted">
       Left: drawn at {ZOOM}× on a pixel grid. Right: real size. Applies to <Code>border</Code>, <Code>ring</Code>, <Code>inset-ring</Code>,{" "}
-      <Code>outline</Code> and dividers. Lucide icon strokes follow the icon set instead.
+      <Code>outline</Code> and dividers. Icon strokes follow the icon weight instead (see Icons).
     </p>
   </div>
 );

@@ -93,8 +93,27 @@ export const CONTAINERS = Object.entries(tokens.container).map(([name, t]) => ({
 export const fmtRole = (v: RoleValue) =>
   [String(v.base), ...v.at.map((a) => `${a.px} from ${a.minPx}`)].join(", ");
 
+// the proximity ladder: each level of grouping is at least minRatio x the level inside it
+const prox = cfg.proximity as { minRatio: number; ladder: string[]; exceptions: Record<string, string> };
+export const PROXIMITY_MIN_RATIO = prox.minRatio;
+export const PROXIMITY = SURFACES.flatMap((surface) =>
+  prox.ladder.map((name, i) => {
+    const px = role(name)[surface].base;
+    const inner = i ? role(prox.ladder[i - 1])[surface].base : null;
+    const ratio = inner ? px / inner : null;
+    const exception = prox.exceptions[name] ?? null;
+    return { surface, name, px, ratio, exception, pass: ratio === null || (exception ? px > inner! : ratio >= prox.minRatio) };
+  }),
+);
+
 // mirrors the checks in scripts/tokens/spacing.mjs
 export const CHECKS = [
+  {
+    rule: `Each proximity level is at least ${prox.minRatio}× the level inside it`,
+    detail: `${prox.ladder.join(" → ")}, both surfaces; exceptions must still be larger`,
+    passed: PROXIMITY.filter((p) => p.ratio !== null && p.pass).length,
+    total: PROXIMITY.filter((p) => p.ratio !== null).length,
+  },
   {
     rule: "Primitives are exactly the values the scale rule allows",
     detail: `${SCALE.length} values from 0 to ${MAX_PX}px`,

@@ -91,7 +91,7 @@ const ArrowIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden
-    className="size-icon-sm"
+    className="size-glyph-sm"
   >
     <path d="M7 17 17 7M8 7h9v9" />
   </svg>
@@ -338,7 +338,7 @@ export default function CommandMenu({
                             strokeWidth={2.5}
                             strokeLinecap="round"
                             aria-hidden
-                            className="col-start-1 row-start-1 size-icon-sm transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
+                            className="col-start-1 row-start-1 size-glyph-sm transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
                           >
                             <path d="M7 7l10 10M17 7L7 17" />
                           </svg>

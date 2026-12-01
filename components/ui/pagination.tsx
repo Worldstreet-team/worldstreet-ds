@@ -1,9 +1,5 @@
 import * as React from "react";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  MoreHorizontalIcon,
-} from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { buttonVariants, type Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +73,7 @@ function PaginationPrevious({
       className={cn("gap-1 px-control-x-sm", className)}
       {...props}
     >
-      <ChevronLeftIcon />
+      <CaretLeftIcon weight="regular" />
       <span className="hidden sm:block">Previous</span>
     </PaginationLink>
   );
@@ -95,7 +91,7 @@ function PaginationNext({
       {...props}
     >
       <span className="hidden sm:block">Next</span>
-      <ChevronRightIcon />
+      <CaretRightIcon weight="regular" />
     </PaginationLink>
   );
 }
@@ -114,7 +110,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <MoreHorizontalIcon className="size-icon-sm" />
+      <DotsThreeIcon weight="regular" className="size-glyph-sm" />
       <span className="sr-only">More pages</span>
     </span>
   );

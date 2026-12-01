@@ -1,6 +1,6 @@
 'use client'
 
-import { Copy } from 'lucide-react'
+import { CopyIcon } from "@phosphor-icons/react/ssr";
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Highlight, type PrismTheme } from 'prism-react-renderer'
 import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
@@ -247,7 +247,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                             strokeWidth={2.5}
                             strokeLinecap='round'
                             strokeLinejoin='round'
-                            className='size-icon-sm'
+                            className='size-glyph-sm'
                             aria-hidden
                         >
                             <motion.path
@@ -265,7 +265,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                         {...swap}
                         transition={reduceMotion ? { duration: 0.15 } : SWAP_SPRING}
                     >
-                        <Copy className='size-4' />
+                        <CopyIcon weight="duotone" className='size-4' />
                     </motion.span>
                 )}
             </AnimatePresence>

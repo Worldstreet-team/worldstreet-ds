@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { ChevronsUpDown, X } from "lucide-react";
+import { CaretUpDownIcon, XIcon } from "@phosphor-icons/react/ssr";
 import {
   installCommand,
   PACKAGE_MANAGERS,
@@ -124,7 +124,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         {/* an invisible copy of the active label sizes the pill, so layout can animate the width while both labels crossfade in place */}
         <span aria-hidden className="grid place-items-center">
           <span className="invisible col-start-1 row-start-1">
-            {open ? <X className="size-icon-sm" /> : "Install"}
+            {open ? <XIcon weight="regular" className="size-glyph-sm" /> : "Install"}
           </span>
           <motion.span
             className="col-start-1 row-start-1"
@@ -144,7 +144,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
             }}
             transition={crossTransition}
           >
-            <X className="size-icon-sm" />
+            <XIcon weight="regular" className="size-glyph-sm" />
           </motion.span>
         </span>
       </motion.button>
@@ -173,7 +173,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <ChevronsUpDown className="size-icon-xs opacity-45" />
+                  <CaretUpDownIcon weight="bold" className="size-glyph-xs opacity-45" />
                 </button>
 
                 <AnimatePresence>

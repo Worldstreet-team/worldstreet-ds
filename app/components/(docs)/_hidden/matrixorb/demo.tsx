@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { GripVertical } from "lucide-react";
+import { DotsSixVerticalIcon } from "@phosphor-icons/react/ssr";
 import { Squircle } from "@squircle-js/react";
 import MatrixOrb, { type MatrixOrbState } from "@/components/ui/matrix-orb";
 import { usePreviewControl } from "@/components/preview/PreviewControls";
@@ -39,7 +39,7 @@ export default function MatrixOrbPage() {
             className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="size-icon-md" />
+            <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
           </span>
 
           {STATES.map((option) => {

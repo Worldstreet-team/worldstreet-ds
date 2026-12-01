@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react/ssr";
 import { Emoji, EmojiProvider, type EmojiData } from "react-apple-emojis";
 import { cn } from "@/lib/utils";
 
@@ -589,7 +589,7 @@ export function EmojiReaction({
           {asChild ? (
             children
           ) : open ? (
-            <X className={s.icon} strokeWidth={2} />
+            <XIcon weight="regular" className={s.icon} />
           ) : last ? (
             <Emoji
               name={last}

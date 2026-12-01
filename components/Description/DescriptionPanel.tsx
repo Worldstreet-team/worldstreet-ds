@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { CodeXml, Maximize, Minimize, X } from "lucide-react";
+import { ArrowsInIcon, ArrowsOutIcon, CodeIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { activeComponent } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CodeDrawer from "./CodeDrawer";
@@ -59,9 +59,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
               className="cursor-pointer rounded-full bg-popover p-1"
             >
               {open ? (
-                <Maximize className="size-icon-md" />
+                <ArrowsOutIcon weight="regular" className="size-icon-sm" />
               ) : (
-                <Minimize className="size-icon-md" />
+                <ArrowsInIcon weight="regular" className="size-icon-sm" />
               )}
             </button>
           </Tooltip>
@@ -75,9 +75,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
                 className="cursor-pointer rounded-full bg-popover p-1"
               >
                 {codeOpen ? (
-                  <X className="size-icon-md" />
+                  <XIcon weight="regular" className="size-icon-sm" />
                 ) : (
-                  <CodeXml className="size-icon-md" />
+                  <CodeIcon weight="duotone" className="size-icon-sm" />
                 )}
               </button>
             </Tooltip>

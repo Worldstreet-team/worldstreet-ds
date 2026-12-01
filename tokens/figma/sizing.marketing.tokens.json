@@ -61,26 +61,18 @@
       }
     },
     "icon": {
-      "xs": {
-        "$type": "dimension",
-        "$value": {
-          "value": 0.75,
-          "unit": "rem"
-        },
-        "$description": "With type-caption and type-label-sm (16px line)."
-      },
       "sm": {
         "$type": "dimension",
         "$value": {
-          "value": 1,
+          "value": 1.25,
           "unit": "rem"
         },
-        "$description": "With type-label and type-body-sm (20px line)."
+        "$description": "With type-label and type-body-sm (20px line). The smallest icon."
       },
       "md": {
         "$type": "dimension",
         "$value": {
-          "value": 1.25,
+          "value": 1.5,
           "unit": "rem"
         },
         "$description": "With type-body and type-heading-4 (24px line)."
@@ -88,18 +80,44 @@
       "lg": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 2,
           "unit": "rem"
         },
-        "$description": "With type-heading-3 (28px line)."
+        "$description": "With type-heading-3 and larger headings."
       },
       "xl": {
         "$type": "dimension",
         "$value": {
-          "value": 2,
+          "value": 3,
           "unit": "rem"
         },
         "$description": "Empty states, feature icons."
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$description": "Marketing surface only: hero feature icons."
+      }
+    },
+    "glyph": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Marks inside small controls: checkbox and radio marks, badge icons, xs buttons. Bold or Fill."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Marks inside controls: carets, chip and close ×, pagination and breadcrumb marks, default rating stars. Regular, Bold or Fill."
       }
     },
     "avatar": {

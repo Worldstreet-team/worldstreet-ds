@@ -10,6 +10,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Sizing](#sizing) | `tokens/sizing.tokens.json` | `app/sizing.css`, `tokens/figma/sizing.app.tokens.json`, `tokens/figma/sizing.marketing.tokens.json` |
 | [Radius](#radius) | `tokens/radius.tokens.json` | `app/radius.css`, `tokens/figma/radius.tokens.json` |
 | [Border width and focus](#border-width-and-focus) | `tokens/border.tokens.json` | `app/border.css`, `tokens/figma/border.tokens.json` |
+| [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
 
@@ -303,9 +304,10 @@ Use a role for these jobs, not a raw step. Roles are Tailwind utilities, so they
 | `control-x-lg` | Horizontal padding, large button or input | 24 | 24 |
 | `icon-gap` | Icon to label inside a control | 8 | 8 |
 | `stack-xs` | Label to helper text | 4 | 4 |
-| `stack-sm` | List items, field to field | 12 | 12 |
-| `stack-md` | Groups inside a card | 24 | 24 |
-| `stack-lg` | Card to card, heading to content | 32 | 40 |
+| `stack-sm` | List items, field to field, inside an item | 12 | 12 |
+| `stack-grid` | Between repeated items in a collection: product grids, card carousels, tiles | 16 | 16 |
+| `stack-md` | Groups inside a card; a collection's heading to its items | 24 | 24 |
+| `stack-lg` | Between distinct cards or blocks that are not a collection; heading to content block | 32 | 40 |
 | `stack-xl` | Block to block in a section | 48 | 64 |
 | `card-sm` | Compact card or popover padding | 20 | 20 |
 | `card` | Card, panel, dialog padding | 32 | 40 |
@@ -313,6 +315,26 @@ Use a role for these jobs, not a raw step. Roles are Tailwind utilities, so they
 | `gutter` | Page side padding; from 768, 1024, 1536px | 20; 32, 40, 48 | 20; 32, 48, 64 |
 
 The scale is airy: a pill's horizontal padding is at least half its height (`control-x-sm` 16 for 32px, `control-x` 20 for 40px, `control-x-lg` 24 for 48px), so its curve and its text get equal room; `npm run tokens` checks this. Controls and component internals are the same on both surfaces, so a button keeps its size and target area. Only the space between blocks grows on marketing, in step with its larger display type.
+
+### Proximity ladder
+
+Related things sit closer together than unrelated things (the Gestalt law of proximity). Space does the grouping, not boxes, so every level of grouping needs a clearly bigger gap than the level inside it:
+
+$$g_{\text{outer}} \ge 1.5 \times g_{\text{inner}}$$
+
+| Level | Role | px | × the level inside |
+| --- | --- | --- | --- |
+| Label to helper text | `stack-xs` | 4 | |
+| Inside an item (image, title, price) | `stack-sm` | 12 | 3.00 |
+| Item to item in a collection | `stack-grid` | 16 | 1.33 (exception) |
+| A collection's heading to its items | `stack-md` | 24 | 1.50 |
+| Section to section | `section` | 64 (96 from 1024px) | 2.67 |
+
+- `stack-grid` is the one exception: 16px is the nearest grid step above 12px, and 18px would be off the 4px grid.
+- With cardless (outline-only) cards, the eye measures content to content: card padding + gap + card padding. At 24px a product grid read 20 + 24 + 20 = 64px between cards, the same as between sections. At 16px it is 56px.
+- **Plain cards** (no border or fill, like the product card's default `appearance="plain"`) group by space alone. In a grid of them, a card's text sits right above the next row's image, so the row gap must be at least 2× the largest gap inside the card: `gap-x-stack-grid gap-y-stack-lg` (16 between columns, 32 between rows, 2.67× the 12px inside).
+- The [Stack](/components/stack) component (`components/ui/stack.tsx`) applies these roles: `<Stack gap="grid">`. Nest stacks from the inside out with growing gaps.
+- The ladder lives in `tokens/spacing.tokens.json` (`$extensions["ws.space"].proximity`); `npm run tokens` checks it on both surfaces.
 
 Containers: `max-w-shell` (1760px, app shell), `max-w-page` (1280px, marketing content), `max-w-reading` (736px, long-form text).
 
@@ -332,10 +354,12 @@ Every pointer target is at least 24 × 24px (WCAG 2.2 SC 2.5.8). Primary control
 - Every role exists on both surfaces, and every value, at every breakpoint, points at a primitive.
 - The role list in `lib/utils.ts` matches the JSON, so `cn("p-4", "p-card")` keeps only `p-card`. The type check does the same for text sizes, so `cn("text-14", "text-fg")` keeps both.
 - Every breakpoint a role uses is defined, and every container is a multiple of 8px.
+- On both surfaces, each step of the proximity ladder is at least 1.5× the step before it, except where the JSON records a reason (`stack-grid`, which must still be larger).
 
 ### Do
 
 - Use a role for control padding, cards, stacks, sections and page gutters.
+- Space repeated items (product grids, carousels, tiles) with `stack-grid`, and keep their heading `stack-md` away.
 - Use a step for anything else: `gap-2`, `mt-4`.
 - Round an off-grid value to the nearest step. On a tie, pick the multiple of 8; if both are, round up. Never round a gap to 0.
 - Set `data-surface="marketing"` on the root of a marketing page; spacing follows the same switch as typography.
@@ -347,6 +371,7 @@ Every pointer target is at least 24 × 24px (WCAG 2.2 SC 2.5.8). Primary control
 - Don't change `--spacing`. Typography line heights depend on it.
 - Don't size a control with padding. Set its height (Sizing), then pad the sides.
 - Don't use Cryonix spacing tokens or `--cx-*` names.
+- Don't give items in a group the same gap as the group's distance from its heading or its neighbors; the grouping disappears.
 
 ### Figma
 
@@ -364,7 +389,7 @@ Fixed sizes for controls, icons, avatars, targets and the app shell, on the same
 
 ```tsx
 <button className="inline-flex h-control-md items-center gap-icon-gap rounded-pill px-control-x type-label">
-  <Plus className="size-icon-sm" aria-hidden />
+  <PlusIcon weight="regular" className="size-icon-sm" aria-hidden />
   Add money
 </button>
 ```
@@ -377,7 +402,7 @@ tokens/sizing.tokens.json   source of truth (W3C DTCG 2025.10)
         └─ npm run tokens ──▶ app/sizing.css                             imported by app/globals.css
                           ──▶ tokens/figma/sizing.app.tokens.json        Figma, app surface
                           ──▶ tokens/figma/sizing.marketing.tokens.json  Figma, marketing surface
-                          ──▶ 74 sizing checks
+                          ──▶ 78 sizing checks
 ```
 
 ### The scale rule
@@ -399,11 +424,13 @@ tokens/sizing.tokens.json   source of truth (W3C DTCG 2025.10)
 | `h-control-md`, `size-control-md` | 40 | 44 | Default button, input, select |
 | `h-control-lg`, `size-control-lg` | 48 | 48 | Primary form actions, marketing CTA |
 | `h-control-xl`, `size-control-xl` | 56 | 56 | Hero CTA, amount entry |
-| `size-icon-xs` | 12 | | With `type-caption`, `type-label-sm` |
-| `size-icon-sm` | 16 | | With `type-label`, `type-body-sm` |
-| `size-icon-md` | 20 | | With `type-body`, `type-heading-4` |
-| `size-icon-lg` | 24 | | With `type-heading-3` |
-| `size-icon-xl` | 32 | | Empty states, feature icons |
+| `size-icon-sm` | 20 | | With `type-label`, `type-body-sm`. The smallest icon |
+| `size-icon-md` | 24 | | With `type-body`, `type-heading-4` |
+| `size-icon-lg` | 32 | | With `type-heading-3` and larger headings |
+| `size-icon-xl` | 48 | | Empty states, feature icons |
+| `size-icon-2xl` | 64 | | Marketing hero feature icons only |
+| `size-glyph-xs` | 12 | | Marks inside small controls: checkbox and radio marks, badge icons, `xs` buttons |
+| `size-glyph-sm` | 16 | | Marks inside controls: carets, chip and close ×, pagination and breadcrumb marks |
 | `size-avatar-xs` … `size-avatar-2xl` | 24, 32, 40, 48, 64, 96 | | The first four match control heights |
 | `size-indicator-xs`, `size-indicator-sm` | 4, 8 | | Bullets, status dots, unread marks. Never a target on their own |
 | `min-h-target`, `min-w-target` | 24 | 44 | Any custom interactive element |
@@ -412,7 +439,7 @@ tokens/sizing.tokens.json   source of truth (W3C DTCG 2025.10)
 | `w-rail` | 320 | | Right rail |
 | `max-w-sheet` | 384 | | Sheets and side panels |
 
-Buttons, inputs and selects share `control-*`, so a button and a field of the same size always line up. An icon is its text's line height minus 4px: `type-label` has a 20px line, so its icon is 16px.
+Buttons, inputs and selects share `control-*`, so a button and a field of the same size always line up. An icon is its text's line height: `type-label` has a 20px line, so its icon is 20px. No icon is under 20px; the 12px and 16px glyph sizes are only for marks inside a control (see [Icons](#icons)).
 
 Containers (`max-w-shell`, `max-w-page`, `max-w-reading`) are in [Spacing](#spacing).
 
@@ -422,15 +449,15 @@ Containers (`max-w-shell`, `max-w-page`, `max-w-reading`) are in [Spacing](#spac
 
 - Every size is in `rem` and follows the scale rule, including its touch value. Each exception has a reason.
 - Every control is at least 24px, and at least 44px on touch.
-- Each icon equals its paired type style's app line height minus 4px.
-- Controls, icons, avatars and indicators ascend; indicators are smaller than the smallest icon; avatars `xs` to `lg` equal control heights.
+- Each paired icon equals its type style's app line height; the smallest icon is 20px.
+- Controls, icons, glyphs, avatars and indicators ascend; glyphs are smaller than the smallest icon and indicators smaller than the smallest glyph; avatars `xs` to `lg` equal control heights.
 - The app header is `control-md` + 2 × 8px; the marketing header is `control-lg` + 2 × 12px.
 - The size names in `lib/utils.ts` match the JSON, so `cn("size-4", "size-icon-sm")` keeps only `size-icon-sm`.
 
 ### Do
 
 - Give buttons, inputs and selects `h-control-*`; square icon buttons `size-control-*`.
-- Size icons with `size-icon-*`, picked by the text next to them.
+- Size icons with `size-icon-*`, picked by the text next to them; marks inside a control with `size-glyph-*`.
 - Give any custom clickable element `min-h-target min-w-target`, or padding that reaches 24px.
 
 ### Don't
@@ -438,7 +465,7 @@ Containers (`max-w-shell`, `max-w-page`, `max-w-reading`) are in [Spacing](#spac
 - Don't edit `app/sizing.css` or `tokens/figma/sizing.*`. They are overwritten, and CI fails on hand edits.
 - Don't size anything with a spacing token or role (`w-card`, `size-stack-md`).
 - Don't give an input a different height from a button of the same size.
-- Don't use 14px or 18px icons, or arbitrary lengths (`w-[370px]`).
+- Don't put an object icon under 20px, use 14px or 18px icons, or arbitrary lengths (`w-[370px]`).
 - Don't make a target smaller than 24px. The only exception is an inline link inside a sentence (WCAG 2.5.8), like the citation chips in `web-search`.
 
 ### Figma
@@ -600,7 +627,21 @@ Layout is bordered and cardless: a card is an outline on the canvas, not a fille
 | --- | --- | --- |
 | Card, tile, panel in the page flow (`Card`, `rounded-card`) | None | `border-line-subtle` / `inset-ring-line-subtle` |
 | Floating layer: popover, menu, dropdown, dialog, sheet, drawer, toast, tooltip | `bg-popover` / `bg-surface-elevated`, so content behind doesn't show through | `border-line-subtle` |
-| State or emphasis: selected or highlighted card, callout, code block | A subtle fill (or the brand tint) to mark the state | as needed |
+| State or emphasis: selected or current card, callout, code block | A subtle fill (or the brand tint) to mark the state | as needed |
+
+### Hover
+
+Hover is gray, and it steps up from the surface it sits on:
+
+| Where | Hover fill | Contrast with the surface (dark / light) |
+| --- | --- | --- |
+| Page and cards (`bg-canvas`) | `hover:bg-surface-hover` | 1.31 / 1.28 |
+| Menus, selects, sheets, popovers (`bg-surface-elevated`) | `hover:bg-surface-strong`, `data-[highlighted]:bg-surface-strong` | 1.45 / 1.66 |
+
+- Inside a floating layer, don't use `surface-hover`: in dark it is the same zinc-800 as the layer (1.00:1), so the hover disappears.
+- The brand tint (`bg-brand-bg-subtle`) is for state only: selected, current, checked. On dark it is 1.23:1 against the canvas and on light 1.04:1, too faint for hover, and gold over black reads poorly.
+- Hover text goes from muted to `text-fg`, never to `text-brand-text`. Gold text marks the current page or a checked option.
+- `npm run tokens` checks both pairs in every theme (at least 1.2:1) and fails if any `hover:`, `focus:`, `data-[highlighted]:` or `data-[state=open]:` class uses `brand-bg-subtle` or `brand-text`.
 
 Don't nest a bordered card inside another bordered card. Inside a card, group with spacing and dividers (`border-t`, `divide-y`), which are subtle by default. ESLint warns on `rounded-card` combined with a `bg-surface-*` or `bg-card` fill.
 
@@ -653,3 +694,100 @@ Import `tokens/figma/border.tokens.json` as one collection with no modes. Re-imp
 - 2 components that drew their ring inside (`ring-inset`) now use `focus-ring-inset`.
 - The base style's `outline-ring/50` (a 50% translucent outline color on every element) was removed from `app/globals.css`.
 - 2 `border-[1.5px]` became `border` (1px).
+
+## Icons
+
+WorldStreet uses one icon library, [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), with Duotone as the default weight. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The weight rules live in `lib/icon-tokens.ts`, and the page at `/foundations/icons` shows them.
+
+```tsx
+import { WalletIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
+
+<WalletIcon weight="duotone" aria-hidden className="size-icon-md" />
+<Button>Accounts <CaretDownIcon weight="regular" aria-hidden /></Button>
+```
+
+Import from `@phosphor-icons/react/ssr`. It works in server and client components and needs no context provider. Phosphor defaults to Regular and `1em`, so every icon sets `weight`, and an icon outside a Button, Chip, Badge or Breadcrumb sets `size-icon-*` or `size-glyph-*`.
+
+### Icons and glyphs
+
+An **icon** shows a thing (wallet, bell, house) and is 20px or larger. On an airy page anything smaller reads as a speck. A **glyph** is a mark inside a control (caret, ×, check, minus, dots, a breadcrumb separator, a badge mark). It may be 12 or 16px because the control around it is small, and it is never Duotone.
+
+### Weights
+
+Phosphor draws on a 256-unit grid. The stroke at a size is units / 256 × size, so a weight's look depends on the size.
+
+| Weight | Stroke units | Use for | Sizes |
+| --- | --- | --- | --- |
+| `duotone` | 16 + a 20% layer | Default. Objects: nav, list rows, menus, headings, cards, empty states | Icons, 20px and up |
+| `regular` | 16 | Glyphs with no inner area: carets, ×, check, plus, minus, arrows, dots, grip | 16px and up |
+| `fill` | none | Selected or on: active nav item, saved heart, rated star, stop | Any |
+| `bold` | 24 | Every 12px glyph | 12px glyphs only |
+| `light` | 12 | Large feature icons beside Manrope display type | Marketing surface, 32px and up |
+
+`thin` is never used.
+
+### Strokes by size
+
+| Size | Bold | Light | Regular / Duotone |
+| --- | --- | --- | --- |
+| 12 (`glyph-xs`) | **1.13** | 0.56 | 0.75 |
+| 16 (`glyph-sm`) | 1.5 | 0.75 | **1** (Regular only) |
+| 20 (`icon-sm`) | 1.88 | 0.94 | **1.25** |
+| 24 (`icon-md`) | 2.25 | 1.13 | **1.5** |
+| 32 (`icon-lg`) | 3 | **1.5** | **2** |
+| 48 (`icon-xl`) | 4.5 | **2.25** | **3** |
+| 64 (`icon-2xl`) | 6 | **3** | **4** |
+
+Numbers in bold are the weights allowed at that size (Fill is allowed everywhere). Every allowed stroke is at least 1px; thinner strokes blur on standard-density screens.
+
+### Choosing a weight
+
+1. Is it selected, saved or on? Use `fill`.
+2. Is it a 12px glyph? Use `bold`.
+3. Is it a glyph with no inner area? Use `regular`. Phosphor's Duotone plus, check or caret draws a 20% square or circle behind the mark.
+4. Otherwise use `duotone`. On the marketing surface at 32px and up, `light` is allowed when Duotone feels heavy beside display type.
+
+### Size and color
+
+- The text beside an icon picks its size: its line height (see [Sizing](#sizing)), so 20px beside a label and 24px beside body text. The icon sits `gap-icon-gap` (8px) from its label.
+- Buttons size an unsized icon to 20px (`size-icon-sm`); `xs` and `icon-xs` buttons to a 12px glyph. A 32px `icon-sm` button with a 20px icon has 6px on each side; a 40px `icon` button has 10px.
+- Icons use `currentColor` and take their color from text tokens (`text-fg`, `text-fg-muted`, `text-brand-text`). The Duotone layer is the same color at 20%; don't recolor it.
+- Gold icons go only with the one gold action in a view.
+- Decorative icons get `aria-hidden`. An icon-only button needs `aria-label`.
+
+### Checks
+
+`npm run tokens:check` runs `scripts/tokens/icons.mjs` over `components/`, `app/` and `lib/`:
+
+- No other icon library is imported (Lucide, Heroicons, Tabler, React Icons, Radix icons).
+- Every Phosphor icon tag sets `weight`.
+- No `strokeWidth` on Phosphor icons.
+- No `thin`.
+- A glyph with `size-glyph-xs` is `bold` or `fill`.
+- `bold` is used only with `size-glyph-xs`.
+- Nothing with `size-glyph-*` is `duotone` or `light`.
+- `light` is used only with `size-icon-lg`, `size-icon-xl` or `size-icon-2xl` (32px and up).
+
+The check reads icon tags written directly in a file. An icon passed as a component (`icon: WalletIcon`) is checked where it is rendered only if that tag sets a literal weight, so give those render sites a literal `weight` too.
+
+### Do
+
+- Set `weight` on every icon.
+- Switch to `fill` for the selected or on state.
+- Leave an icon unsized inside a Button; it gets 20px (a 12px glyph in `xs` sizes). Chips size their marks to a 16px glyph.
+
+### Don't
+
+- Don't import another icon library or draw a one-off SVG for something Phosphor has.
+- Don't put an object icon (wallet, bell, house) under 20px, and don't use `size-4` / `size-5` in new code.
+- Don't set `strokeWidth`, or use `thin`, or use `bold` above 12px.
+- Don't put a Duotone icon at a glyph size, or a Regular one at 12px.
+
+### Migration status
+
+- `lucide-react` was removed. 34 files moved to Phosphor (85 icon tags plus icons passed as components), and 12 registry items now depend on `@phosphor-icons/react`.
+- Lucide names that differ in Phosphor: `ChevronDown` → `CaretDown`, `ChevronsUpDown` → `CaretUpDown`, `MoreHorizontal` → `DotsThree`, `GripVertical` → `DotsSixVertical`, `ExternalLink` → `ArrowSquareOut`, `Search` → `MagnifyingGlass`, `Share2` → `ShareNetwork`, `RotateCcw` → `ArrowCounterClockwise`, `Trash2` → `Trash`, `CodeXml` → `Code`, `Maximize` / `Minimize` → `ArrowsOut` / `ArrowsIn`, `LayoutGrid` → `SquaresFour`, `Store` → `Storefront`, `Smartphone` / `Tablet` → `DeviceMobile` / `DeviceTablet`, `Dumbbell` → `Barbell`, `Bike` → `Bicycle`, `Shirt` → `TShirt`, `Sofa` → `Couch`, `Sparkles` → `Sparkle`, `Sprout` → `Plant`.
+- State icons that used `fill-current` or a `fill` prop now use `weight="fill"` (product card heart, feedback thumbs, stop button). Rating stars are `fill` in both the empty and the filled layer, so the two shapes match.
+- `strokeWidth` props from Lucide were removed (checkbox, emoji reaction). The checkbox mark is `bold` at 12px.
+- Icon sizes moved up (2026-12-01): no icon under 20px. Classes were migrated by pixel size: 12px → `size-glyph-xs` (18), 16px marks → `size-glyph-sm` (24: carets, ×, dots, breadcrumb and chip marks, retry and send arrows, the default rating star, and small hand-drawn close and check SVGs), 16px objects → `size-icon-sm` (now 20px), 20 → `size-icon-sm`, 24 → `size-icon-md`, 32 → `size-icon-lg`. The Button default for unsized icons is now 20px.
+- Hand-drawn inline SVG icons in site chrome (`components/Sidebar/icons.tsx`, `CopyButton`, `ThemeToggle`, `CommandMenu`, `Description/icons.tsx`, `gallery/ComponentCard`) and animated icons in `delete-button` and `family-drawer` are not migrated yet.

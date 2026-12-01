@@ -38,7 +38,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
         className,
       )}
     >
-      <ContrastIcon className="size-icon-md" />
+      <ContrastIcon className="size-icon-sm" />
     </button>
   );
 }

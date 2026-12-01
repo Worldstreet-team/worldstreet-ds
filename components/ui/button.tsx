@@ -22,16 +22,18 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-control-md px-control-x",
-        xs: "h-control-xs px-3 type-label-sm [&_svg:not([class*='size-'])]:size-icon-xs",
+        xs: "h-control-xs px-3 type-label-sm [&_svg:not([class*='size-'])]:size-glyph-xs",
         sm: "h-control-sm px-control-x-sm",
         lg: "h-control-lg px-control-x-lg",
         icon: "size-control-md rounded-control",
         "icon-xs":
-          "size-control-xs rounded-sm [&_svg:not([class*='size-'])]:size-icon-xs",
+          "size-control-xs rounded-sm [&_svg:not([class*='size-'])]:size-glyph-xs",
         "icon-sm": "size-control-sm rounded-control",
-        "icon-lg": "size-control-lg rounded-control [&_svg:not([class*='size-'])]:size-icon-md",
+        "icon-lg": "size-control-lg rounded-control [&_svg:not([class*='size-'])]:size-icon-sm",
       },
     },
+    // a link reads as text, so no size adds padding around it
+    compoundVariants: [{ variant: "link", className: "px-0" }],
     defaultVariants: {
       variant: "default",
       size: "default",

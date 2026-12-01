@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bell, Plus, Search, Star } from "lucide-react";
+import { BellIcon, MagnifyingGlassIcon, PlusIcon, StarIcon } from "@phosphor-icons/react/ssr";
 import { CheckList, DoDont, FoundationPage, FoundationSection, InlineCode as Code, Workflow } from "@/components/foundations/FoundationLayout";
 import { SizingControls } from "@/components/foundations/SizingControls";
 import { Avatar, AvatarFallback, type AvatarSize } from "@/components/ui/avatar";
@@ -12,9 +12,10 @@ import {
   COARSE_TARGET_PX,
   CONTROLS,
   EXCEPTIONS,
+  GLYPHS,
   ICONS,
-  ICON_OFFSET_PX,
   INDICATORS,
+  MIN_ICON_PX,
   MIN_TARGET_PX,
   MOBILE_BELOW_PX,
   RULE,
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
 // the values a section covers, shown beside its title
 const Meta = ({ children }: { children: string }) => <span className="font-mono text-12 text-fg-muted">{children}</span>;
 
-const ICON_GLYPH = { xs: Star, sm: Plus, md: Search, lg: Bell, xl: Bell } as const;
+const ICON_GLYPH = { sm: StarIcon, md: MagnifyingGlassIcon, lg: BellIcon, xl: BellIcon, "2xl": BellIcon } as const;
+// icons are 20px and up, so every specimen is Duotone
 const SAMPLE: Record<string, string> = {
   caption: "Updated 2 minutes ago",
   label: "Add money",
@@ -47,18 +49,18 @@ const Icons = () => (
           <code className="font-mono text-12 text-fg">{i.utility}</code>
           {i.style ? (
             <span className={cn("flex items-center gap-icon-gap text-fg", `type-${i.style}`)}>
-              <Glyph aria-hidden className={cn("shrink-0", i.utility)} />
+              <Glyph weight="duotone" aria-hidden className={cn("shrink-0", i.utility)} />
               {SAMPLE[i.style]}
             </span>
           ) : (
-            <span className="flex size-avatar-xl items-center justify-center rounded-sm bg-surface-hover text-fg-secondary">
-              <Glyph aria-hidden className={i.utility} />
+            <span className="flex size-avatar-2xl items-center justify-center rounded-sm bg-surface-hover text-fg-secondary">
+              <Glyph weight="duotone" aria-hidden className={i.utility} />
             </span>
           )}
           <span className="type-caption text-fg-muted">
             {i.style ? (
               <>
-                <Code>type-{i.style}</Code> {i.lineHeightPx}px line − {ICON_OFFSET_PX} = <span className="text-fg">{i.px}px</span>
+                <Code>type-{i.style}</Code> {i.lineHeightPx}px line = <span className="text-fg">{i.px}px</span>
               </>
             ) : (
               <>
@@ -133,7 +135,7 @@ const Targets = () => (
     <Card className="gap-stack-md px-card py-card">
       <div className="flex h-24 items-center justify-center">
         <span className="relative flex min-h-target min-w-target items-center justify-center rounded-xs bg-info-bg-subtle inset-ring inset-ring-info-border">
-          <Plus aria-hidden className="size-icon-sm text-fg" />
+          <PlusIcon weight="regular" aria-hidden className="size-icon-sm text-fg" />
         </span>
       </div>
       <p className="type-caption text-fg-muted">
@@ -145,7 +147,7 @@ const Targets = () => (
       <div className="flex h-24 items-center justify-center gap-stack-sm">
         {CONTROLS.slice(0, 3).map((c) => (
           <span key={c.name} className={buttonVariants({ variant: "outline", size: ICON_BUTTON[c.name as keyof typeof ICON_BUTTON] })}>
-            <Plus aria-hidden />
+            <PlusIcon weight="regular" aria-hidden />
           </span>
         ))}
       </div>
@@ -281,7 +283,7 @@ export default function SizingPage() {
         id="icons"
         title="Icons"
         aside={<Meta>{ICONS.map((i) => i.px).join(" / ") + "px"}</Meta>}
-        intro={`An icon is the line height of its text minus ${ICON_OFFSET_PX}px, measured on the app surface. Icon sizes don't change on marketing.`}
+        intro={`An icon is the line height of its text, measured on the app surface, and never under ${MIN_ICON_PX}px. Marks inside controls (carets, ×, checks) use the ${GLYPHS.map((g) => g.px).join(" and ")}px glyph sizes instead; see Icons. Icon sizes don't change on marketing.`}
       >
         <Icons />
       </FoundationSection>
@@ -322,7 +324,7 @@ export default function SizingPage() {
           rules={[
             { good: true, title: "Give controls a named height", text: <>Buttons, inputs and selects use <Code>h-control-md</Code>; square icon buttons <Code>size-control-md</Code>.</> },
             { good: false, title: "Don't size an input apart from its button", text: <>A 44px field next to a 40px button never lines up. Both use the same <Code>control-*</Code>.</> },
-            { good: true, title: "Size icons by their text", text: <>Next to <Code>type-label</Code> (20px line), the icon is <Code>size-icon-sm</Code>, 16px.</> },
+            { good: true, title: "Size icons by their text", text: <>Next to <Code>type-label</Code> (20px line), the icon is <Code>size-icon-sm</Code>, 20px.</> },
             { good: false, title: "Don't use 14px or 18px icons", text: <>size-3.5 and arbitrary sizes like h-[54px] are off the grid. ESLint flags them.</> },
             { good: true, title: "Reach 24px on anything clickable", text: <>Use <Code>min-h-target min-w-target</Code> or padding. Only links inside a sentence are exempt.</> },
             { good: false, title: "Don't size with spacing tokens", text: <>w-card or size-stack-md would resize when spacing changes. Sizes have their own names.</> },

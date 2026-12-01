@@ -1,0 +1,6 @@
+Photos in this folder are CC0 (public domain) images from stocksnap.io, found through the Openverse API (api.openverse.org), cropped to 4:5 and resized to WebP.
+
+denim-shirt.webp     Mohammad Faruque  https://stocksnap.io/photo/people-man-CXIK3C9TLV
+leather-jacket.webp  Alex Sheldon      https://stocksnap.io/photo/people-man-EG8XS8DH85
+cap.webp             Brooke Cagle      https://stocksnap.io/photo/people-guy-A26MYFX600
+jersey.webp          Matt Moloney      https://stocksnap.io/photo/fashion-woman-P5XQXI5R4O

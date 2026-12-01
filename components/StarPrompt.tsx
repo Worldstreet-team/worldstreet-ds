@@ -39,6 +39,8 @@ export function StarPrompt() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // template previews load the site in an iframe; the prompt belongs to the outer page only
+    if (window.self !== window.top) return;
     const shown = readShown();
     if (shown.count >= MAX_SHOWS || Date.now() - shown.last < GAP) return;
     const timer = setTimeout(() => {
@@ -89,7 +91,7 @@ export function StarPrompt() {
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="size-icon-sm"
+                      className="size-glyph-sm"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={2.5}

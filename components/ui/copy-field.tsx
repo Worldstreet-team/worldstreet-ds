@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 const RESET_MS = 2000;
@@ -66,7 +66,7 @@ function CopyField({
         disabled={props.disabled}
         className="absolute inset-y-1 right-1 inline-flex aspect-square cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-50 data-copied:text-success-text motion-reduce:transition-none [&_svg]:size-icon-sm"
       >
-        {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
+        {copied ? <CheckIcon weight="regular" aria-hidden /> : <CopyIcon weight="duotone" aria-hidden />}
       </button>
       <span role="status" className="sr-only">
         {copied ? "Copied to clipboard" : ""}

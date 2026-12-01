@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export function GET() {
-  const componentSections = components.map((item) => {
+  const describe = (item: (typeof components)[number]) => {
     const lines = [
       `### ${item.name}`,
       "",
@@ -24,7 +24,17 @@ export function GET() {
       );
     }
     return lines.join("\n");
-  });
+  };
+
+  const componentSections = components
+    .filter((item) => item.category !== "patterns" && item.category !== "templates")
+    .map(describe);
+  const templateSections = components
+    .filter((item) => item.category === "templates")
+    .map(describe);
+  const patternSections = components
+    .filter((item) => item.category === "patterns")
+    .map(describe);
 
   const body = [
     "# WorldStreet",
@@ -68,6 +78,18 @@ export function GET() {
     "## Components",
     "",
     componentSections.join("\n\n"),
+    "",
+    "## Patterns",
+    "",
+    "Patterns are multi-file blocks composed from the components above. Installing one also installs the components it uses.",
+    "",
+    patternSections.join("\n\n"),
+    "",
+    "## Templates",
+    "",
+    "Templates are whole pages built from the components and patterns above. Installing one adds its sections, its sample data and a page route.",
+    "",
+    templateSections.join("\n\n"),
     "",
     "## Notes",
     "",

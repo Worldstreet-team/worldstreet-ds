@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { CaretDownIcon } from "@phosphor-icons/react/ssr";
 import PanelCode from "./PanelCode";
 import { fetchSource, SOURCE_LOADING } from "./fetchSource";
 
@@ -35,7 +35,7 @@ export default function SourceSection({ registry }: { registry: string }) {
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
           className="text-foreground/60"
         >
-          <ChevronDown className="size-icon-md" />
+          <CaretDownIcon weight="regular" className="size-icon-sm" />
         </motion.span>
       </button>
 

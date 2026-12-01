@@ -1,0 +1,6 @@
+Photos in this folder are CC0 (public domain) images by Kristin Hardwick from stocksnap.io, found through the Openverse API (api.openverse.org), cropped to 4:3 and resized to WebP.
+
+backpack-front.webp     https://stocksnap.io/photo/backpacking-hiking-40ZTQ6FVOF
+backpack-outdoors.webp  https://stocksnap.io/photo/backpack-bag-7VXPY1OCJK
+backpack-detail.webp    https://stocksnap.io/photo/backpacking-trip-KTEGIF3PEA
+backpack-worn.webp      https://stocksnap.io/photo/backpacking-trip-W50PW8YI9U

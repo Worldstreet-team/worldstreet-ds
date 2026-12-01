@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { Plus } from "lucide-react";
+import { PlusIcon } from "@phosphor-icons/react/ssr";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -57,12 +57,12 @@ export function SizingControls() {
               <Measure heightClass={c.height} label={`${now}px`} />
               <div className="flex min-w-0 flex-1 items-center gap-stack-sm">
                 <span className={cn(buttonVariants({ size: BUTTON[size] }), c.height, size === "xl" && "px-8")}>
-                  <Plus aria-hidden />
+                  <PlusIcon weight="regular" aria-hidden />
                   Add money
                 </span>
                 <Input aria-label={`Amount, ${c.name}`} placeholder="Amount" className={cn("min-w-0 flex-1", c.height)} />
                 <span className={cn(buttonVariants({ variant: "outline", size: ICON_BUTTON[size] }), c.square)}>
-                  <Plus aria-hidden />
+                  <PlusIcon weight="regular" aria-hidden />
                 </span>
               </div>
               <span className="type-caption hidden w-48 shrink-0 text-fg-muted lg:block">{c.use}</span>

@@ -13,6 +13,8 @@ import {
   EXCEPTIONS,
   MAX_PX,
   MIN_TARGET_PX,
+  PROXIMITY,
+  PROXIMITY_MIN_RATIO,
   ROLES,
   RULE,
   SCALE,
@@ -22,6 +24,38 @@ import {
   valueAt,
 } from "@/lib/spacing-tokens";
 import { cn } from "@/lib/utils";
+
+const PROXIMITY_JOB: Record<string, string> = {
+  "stack-xs": "Label to helper text",
+  "stack-sm": "Inside an item: image, title, price",
+  "stack-grid": "Item to item in a collection",
+  "stack-md": "A collection's heading to its items",
+  section: "Section to section",
+};
+
+const Proximity = () => (
+  <div className="flex flex-col gap-stack-md">
+    <ol className="flex flex-col divide-y divide-line-subtle">
+      {PROXIMITY.filter((p) => p.surface === "app").map((p) => (
+        <li key={p.name} className="grid items-center gap-x-stack-md gap-y-1 py-stack-sm md:grid-cols-[8rem_4rem_1fr_5rem]">
+          <code className="font-mono text-12 text-fg">{p.name}</code>
+          <span className="type-label tabular-nums text-fg">{p.px}px</span>
+          <span className="flex min-w-0 items-center gap-stack-sm">
+            <span aria-hidden className="h-2 shrink-0 rounded-xs bg-brand-solid" style={{ width: p.px }} />
+            <span className="type-caption text-fg-muted">{PROXIMITY_JOB[p.name] ?? ""}</span>
+          </span>
+          <span className="type-caption tabular-nums text-fg-muted md:text-right">
+            {p.ratio ? `${p.ratio.toFixed(2)}×${p.exception ? " (exception)" : ""}` : ""}
+          </span>
+        </li>
+      ))}
+    </ol>
+    <p className="type-caption text-fg-muted">
+      App values; marketing uses the same ladder. stack-grid is the one exception: 16px is the nearest grid step above 12px. With outline-only cards the eye
+      measures content to content (padding + gap + padding), so a 24px gap between cards read as far apart as two sections.
+    </p>
+  </div>
+);
 
 export const metadata: Metadata = {
   title: "Spacing",
@@ -215,6 +249,7 @@ export default function SpacingPage() {
         ["inspect", "Inspect"],
         ["scale", "Scale"],
         ["roles", "Roles"],
+        ["proximity", "Proximity"],
         ["layout", "Page layout"],
         ["targets", "Targets"],
         ["round", "Rounding"],
@@ -236,6 +271,14 @@ export default function SpacingPage() {
 
       <FoundationSection id="roles" title="Roles" intro="Controls and component internals are the same on both surfaces. Space between blocks grows on marketing, in step with its larger display type.">
         <Roles />
+      </FoundationSection>
+
+      <FoundationSection
+        id="proximity"
+        title="Proximity"
+        intro={`Related things sit closer than unrelated things. Each level of grouping is at least ${PROXIMITY_MIN_RATIO}× the level inside it, so space does the grouping, not boxes. The Stack component applies these gaps.`}
+      >
+        <Proximity />
       </FoundationSection>
 
       <FoundationSection id="layout" title="Page layout" intro="Gutter and section spacing change with the viewport. Each strip is a viewport drawn to scale, with its gutters shaded.">

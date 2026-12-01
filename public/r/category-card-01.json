@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "category-card-01",
+  "title": "Category card",
+  "description": "A full-bleed photo card that promotes a product or collection.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "https://worldstreet-ds.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/category-card-01/category-card.tsx",
+      "content": "import * as React from \"react\";\nimport { ArrowRightIcon } from \"@phosphor-icons/react/ssr\";\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\ntype CategoryCardProps = Omit<React.ComponentProps<\"article\">, \"title\"> & {\n  title: string;\n  image: { src: string; alt: string };\n  href: string;\n  eyebrow?: string;\n  description?: string;\n  price?: number;\n  action?: string;\n  currency?: string;\n  locale?: string;\n};\n\nfunction CategoryCard({\n  title,\n  image,\n  href,\n  eyebrow,\n  description,\n  price,\n  action = \"Shop now\",\n  currency = \"USD\",\n  locale = \"en-US\",\n  className,\n  ...props\n}: CategoryCardProps) {\n  const money = React.useMemo(\n    () =>\n      new Intl.NumberFormat(locale, {\n        style: \"currency\",\n        currency,\n        maximumFractionDigits: 0,\n      }),\n    [locale, currency],\n  );\n\n  return (\n    // text sits on a photo, so the card keeps the dark tokens in either theme\n    <article\n      data-slot=\"category-card\"\n      className={cn(\n        \"dark group @container relative isolate flex aspect-4/5 flex-col rounded-card text-fg\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"absolute inset-0 -z-10 overflow-hidden rounded-card bg-canvas\">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img\n          src={image.src}\n          alt={image.alt}\n          loading=\"lazy\"\n          className=\"size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100\"\n        />\n        <div\n          aria-hidden\n          className=\"absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-md mask-t-from-40%\"\n        />\n        <div\n          aria-hidden\n          className=\"absolute inset-0 bg-linear-to-t from-canvas/90 via-canvas/40 via-40% to-transparent to-70%\"\n        />\n      </div>\n\n      <div className=\"flex flex-1 flex-col justify-between gap-stack-lg p-card-sm @xs:p-card\">\n        {eyebrow ? (\n          <div className=\"flex flex-col items-start gap-stack-sm\">\n            <span className=\"type-overline text-fg\">{eyebrow}</span>\n            <span aria-hidden className=\"w-6 border-t border-fg\" />\n          </div>\n        ) : (\n          <span />\n        )}\n\n        <div className=\"flex flex-col gap-stack-md\">\n          <div className=\"flex flex-col gap-2\">\n            {/* sized by the card, not the viewport: type-heading-* shrinks on small screens even when the card is wide */}\n            <h3\n              data-surface=\"marketing\"\n              className=\"line-clamp-2 font-display text-24 leading-7 font-semibold tracking-tight text-balance text-fg @2xs:text-32 @2xs:leading-9 @sm:text-40 @sm:leading-11\"\n            >\n              {title}\n            </h3>\n            {description && (\n              <p className=\"type-body-sm text-fg-secondary @2xs:type-body\">{description}</p>\n            )}\n          </div>\n\n          <div className=\"flex flex-wrap items-center justify-between gap-stack-sm\">\n            {price !== undefined && (\n              <span className=\"flex flex-col\">\n                <span className=\"type-label-sm text-fg-secondary\">From</span>\n                <span className=\"text-16 font-semibold text-fg tabular-nums @sm:text-20\">\n                  {money.format(price)}\n                </span>\n              </span>\n            )}\n            <Button\n              asChild\n              variant=\"inverse\"\n              className=\"@sm:h-control-lg @sm:px-control-x-lg\"\n            >\n              <a href={href} className=\"after:absolute after:inset-0 after:rounded-card\">\n                {action}\n                <span className=\"sr-only\">, {title}</span>\n                <ArrowRightIcon weight=\"regular\" />\n              </a>\n            </Button>\n          </div>\n        </div>\n      </div>\n    </article>\n  );\n}\n\nexport { CategoryCard, type CategoryCardProps };\n",
+      "type": "registry:component",
+      "target": "@components/patterns/category-card-01/category-card.tsx"
+    },
+    {
+      "path": "components/patterns/category-card-01/page.tsx",
+      "content": "import { CategoryCard } from \"@/components/patterns/category-card-01/category-card\";\n\nconst IMAGES = \"https://worldstreet-ds.vercel.app/patterns/category-card-01\";\n\nconst CARDS = [\n  {\n    eyebrow: \"New arrival\",\n    title: \"Washed denim overshirt\",\n    description: \"Soft wash. Wear it open or buttoned.\",\n    image: { src: `${IMAGES}/denim-shirt.webp`, alt: \"Man in a denim overshirt and striped tee\" },\n    action: \"Shop denim\",\n  },\n  {\n    eyebrow: \"Trending\",\n    title: \"Leather biker jacket\",\n    description: \"Real leather. Broken in from day one.\",\n    image: { src: `${IMAGES}/leather-jacket.webp`, alt: \"Man in a black leather jacket and round sunglasses\" },\n    price: 256,\n    action: \"Buy now\",\n  },\n  {\n    eyebrow: \"Essentials\",\n    title: \"Classic baseball cap\",\n    description: \"Small detail. Big difference.\",\n    image: { src: `${IMAGES}/cap.webp`, alt: \"Man in a red cap worn backwards and a denim jacket\" },\n    price: 28,\n    action: \"Buy now\",\n  },\n  {\n    eyebrow: \"Limited edition\",\n    title: \"Oversized mesh jersey\",\n    description: \"Light, loose and made for the heat.\",\n    image: { src: `${IMAGES}/jersey.webp`, alt: \"Woman in an oversized white mesh jersey\" },\n    price: 64,\n    action: \"Buy now\",\n  },\n];\n\nexport default function Page() {\n  return (\n    <main className=\"mx-auto max-w-6xl p-card\">\n      <section className=\"grid grid-cols-1 gap-stack-grid sm:grid-cols-2 lg:grid-cols-4\">\n        {CARDS.map((card) => (\n          <CategoryCard key={card.title} href=\"#\" {...card} />\n        ))}\n      </section>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/collections/page.tsx"
+    }
+  ],
+  "categories": [
+    "patterns",
+    "ecommerce",
+    "cards"
+  ],
+  "type": "registry:block"
+}

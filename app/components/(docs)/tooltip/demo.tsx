@@ -1,4 +1,4 @@
-import { Copy, Info, Share2, Star } from "lucide-react";
+import { CopyIcon, InfoIcon, ShareNetworkIcon, StarIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -8,9 +8,9 @@ import {
 } from "@/components/ui/tooltip";
 
 const ACTIONS = [
-  { label: "Copy", icon: Copy, side: "top" },
-  { label: "Share", icon: Share2, side: "bottom" },
-  { label: "Add to watchlist", icon: Star, side: "right" },
+  { label: "Copy", icon: CopyIcon, side: "top" },
+  { label: "Share", icon: ShareNetworkIcon, side: "bottom" },
+  { label: "Add to watchlist", icon: StarIcon, side: "right" },
 ] as const;
 
 export default function TooltipDemo() {
@@ -22,7 +22,7 @@ export default function TooltipDemo() {
             <Tooltip key={label}>
               <TooltipTrigger asChild>
                 <Button size="icon-sm" variant="ghost" aria-label={label}>
-                  <Icon />
+                  <Icon weight="duotone" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side={side}>{label}</TooltipContent>
@@ -36,7 +36,7 @@ export default function TooltipDemo() {
         <Tooltip>
           <TooltipTrigger asChild>
             <Button size="icon-xs" variant="ghost" aria-label="About fees">
-              <Info />
+              <InfoIcon weight="bold" className="size-glyph-xs" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>No fees on transfers under ₦10,000</TooltipContent>

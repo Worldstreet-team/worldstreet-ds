@@ -60,7 +60,7 @@ export function FocusPlayground() {
                   <button
                     type="button"
                     style={preview && i === 0 ? (demo.inset ? RING_INSET : RING) : undefined}
-                    className={cn("type-body-sm flex h-control-md w-full items-center px-control-x text-left text-fg hover:bg-brand-bg-subtle", demo.inset && "focus-ring-inset")}
+                    className={cn("type-body-sm flex h-control-md w-full items-center px-control-x text-left text-fg hover:bg-surface-hover", demo.inset && "focus-ring-inset")}
                   >
                     {item}
                   </button>

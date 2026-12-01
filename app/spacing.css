@@ -17,6 +17,7 @@
   --spacing-icon-gap: var(--ws-space-icon-gap);
   --spacing-stack-xs: var(--ws-space-stack-xs);
   --spacing-stack-sm: var(--ws-space-stack-sm);
+  --spacing-stack-grid: var(--ws-space-stack-grid);
   --spacing-stack-md: var(--ws-space-stack-md);
   --spacing-stack-lg: var(--ws-space-stack-lg);
   --spacing-stack-xl: var(--ws-space-stack-xl);
@@ -34,6 +35,7 @@
   --ws-space-icon-gap: calc(var(--spacing) * 2);
   --ws-space-stack-xs: calc(var(--spacing) * 1);
   --ws-space-stack-sm: calc(var(--spacing) * 3);
+  --ws-space-stack-grid: calc(var(--spacing) * 4);
   --ws-space-stack-md: calc(var(--spacing) * 6);
   --ws-space-stack-lg: calc(var(--spacing) * 8);
   --ws-space-stack-xl: calc(var(--spacing) * 12);
@@ -72,6 +74,7 @@
   --ws-space-icon-gap: calc(var(--spacing) * 2);
   --ws-space-stack-xs: calc(var(--spacing) * 1);
   --ws-space-stack-sm: calc(var(--spacing) * 3);
+  --ws-space-stack-grid: calc(var(--spacing) * 4);
   --ws-space-stack-md: calc(var(--spacing) * 6);
   --ws-space-stack-lg: calc(var(--spacing) * 10);
   --ws-space-stack-xl: calc(var(--spacing) * 16);

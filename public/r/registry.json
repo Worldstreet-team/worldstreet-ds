@@ -152,7 +152,7 @@
       "type": "registry:ui",
       "title": "Code Block",
       "description": "A clean code block that builds its entire theme from a single accent color. Pass code and a hex, it does the rest.",
-      "dependencies": ["motion", "prism-react-renderer", "lucide-react"],
+      "dependencies": ["motion", "prism-react-renderer", "@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -251,7 +251,7 @@
       "dependencies": [
         "motion",
         "react-apple-emojis",
-        "lucide-react",
+        "@phosphor-icons/react",
         "@radix-ui/react-slot"
       ],
       "registryDependencies": ["utils"],
@@ -448,7 +448,7 @@
       "type": "registry:ui",
       "title": "Streaming Response",
       "description": "An AI reply that develops into focus word by word, with markdown, a quiet caret, and a reply bar.",
-      "dependencies": ["motion", "lucide-react"],
+      "dependencies": ["motion", "@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -462,7 +462,7 @@
       "type": "registry:ui",
       "title": "Model Picker",
       "description": "A model switcher for AI chat inputs that unfolds out of its own pill into a searchable list.",
-      "dependencies": ["motion", "lucide-react"],
+      "dependencies": ["motion", "@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -500,6 +500,20 @@
       ]
     },
     {
+      "name": "stack",
+      "type": "registry:ui",
+      "title": "Stack",
+      "description": "Lays out related items with a gap from the proximity ladder, so grouping comes from space, not boxes.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -518,7 +532,7 @@
       "type": "registry:ui",
       "title": "Chip",
       "description": "A compact pill for a filter you toggle on and off, or a tag you can remove.",
-      "dependencies": ["lucide-react"],
+      "dependencies": ["@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -625,7 +639,7 @@
       "type": "registry:ui",
       "title": "Copy Field",
       "description": "A read-only field with a button that copies its value.",
-      "dependencies": ["lucide-react"],
+      "dependencies": ["@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -639,7 +653,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A checkbox with checked, unchecked and mixed states.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["radix-ui", "@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -709,7 +723,7 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "A trail of links that shows where a page sits in the hierarchy.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": ["radix-ui", "@phosphor-icons/react"],
       "registryDependencies": ["utils"],
       "files": [
         {
@@ -723,7 +737,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Page links for moving through long lists of results.",
-      "dependencies": ["lucide-react"],
+      "dependencies": ["@phosphor-icons/react"],
       "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
@@ -743,6 +757,688 @@
         {
           "path": "components/ui/tooltip.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A row of stars that shows a score, or lets someone give one.",
+      "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides that people swipe, drag or step through with arrow buttons.",
+      "dependencies": ["embla-carousel-react", "@phosphor-icons/react"],
+      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A row of site links whose items can open a panel of more links.",
+      "dependencies": ["radix-ui", "@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from an edge of the screen over the page.",
+      "dependencies": ["radix-ui", "@phosphor-icons/react"],
+      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "cssVars": {
+        "theme": {
+          "animate-fade-in": "fade-in 200ms ease-out",
+          "animate-fade-out": "fade-out 150ms ease-in",
+          "animate-sheet-in-left": "sheet-in-left 300ms cubic-bezier(0.32, 0.72, 0, 1)",
+          "animate-sheet-out-left": "sheet-out-left 200ms ease-in",
+          "animate-sheet-in-right": "sheet-in-right 300ms cubic-bezier(0.32, 0.72, 0, 1)",
+          "animate-sheet-out-right": "sheet-out-right 200ms ease-in",
+          "animate-sheet-in-top": "sheet-in-top 300ms cubic-bezier(0.32, 0.72, 0, 1)",
+          "animate-sheet-out-top": "sheet-out-top 200ms ease-in",
+          "animate-sheet-in-bottom": "sheet-in-bottom 300ms cubic-bezier(0.32, 0.72, 0, 1)",
+          "animate-sheet-out-bottom": "sheet-out-bottom 200ms ease-in"
+        }
+      },
+      "css": {
+        "@keyframes sheet-in-left": {
+          "from": {
+            "transform": "translateX(-100%)"
+          }
+        },
+        "@keyframes sheet-out-left": {
+          "to": {
+            "transform": "translateX(-100%)"
+          }
+        },
+        "@keyframes sheet-in-right": {
+          "from": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@keyframes sheet-out-right": {
+          "to": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@keyframes sheet-in-top": {
+          "from": {
+            "transform": "translateY(-100%)"
+          }
+        },
+        "@keyframes sheet-out-top": {
+          "to": {
+            "transform": "translateY(-100%)"
+          }
+        },
+        "@keyframes sheet-in-bottom": {
+          "from": {
+            "transform": "translateY(100%)"
+          }
+        },
+        "@keyframes sheet-out-bottom": {
+          "to": {
+            "transform": "translateY(100%)"
+          }
+        },
+        "@keyframes fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes fade-out": {
+          "to": {
+            "opacity": "0"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of headings that each show or hide the content under them.",
+      "dependencies": ["radix-ui", "@phosphor-icons/react"],
+      "registryDependencies": ["utils"],
+      "cssVars": {
+        "theme": {
+          "animate-accordion-down": "accordion-down 200ms ease-out",
+          "animate-accordion-up": "accordion-up 200ms ease-out"
+        }
+      },
+      "css": {
+        "@keyframes accordion-down": {
+          "from": {
+            "height": "0"
+          },
+          "to": {
+            "height": "var(--radix-accordion-content-height)"
+          }
+        },
+        "@keyframes accordion-up": {
+          "from": {
+            "height": "var(--radix-accordion-content-height)"
+          },
+          "to": {
+            "height": "0"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar that shows how far along something is.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A button that opens a list to pick one option from.",
+      "dependencies": ["radix-ui", "@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A set of buttons where one, or several, can be switched on.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A whole-number field with minus and plus buttons.",
+      "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A list of steps that shows which are done, which is current and which are next.",
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A frame that keeps an image or video at a fixed shape as its width changes.",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "send-money-01",
+      "type": "registry:block",
+      "title": "Send money",
+      "description": "A transfer form for sending money to a bank account.",
+      "categories": ["patterns", "payments", "forms"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/card.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/input.json",
+        "https://worldstreet-ds.vercel.app/r/label.json",
+        "https://worldstreet-ds.vercel.app/r/amount-input.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/send-money-01/send-money-form.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/send-money-01/send-money-form.tsx"
+        },
+        {
+          "path": "components/patterns/send-money-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/send-money/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-card-01",
+      "type": "registry:block",
+      "title": "Product card",
+      "description": "A storefront product card that adapts to the space it is given.",
+      "categories": ["patterns", "ecommerce", "cards"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/rating.json",
+        "https://worldstreet-ds.vercel.app/r/split-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/product-card-01/product-card.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/product-card-01/product-card.tsx"
+        },
+        {
+          "path": "components/patterns/product-card-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/products/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "category-card-01",
+      "type": "registry:block",
+      "title": "Category card",
+      "description": "A full-bleed photo card that promotes a product or collection.",
+      "categories": ["patterns", "ecommerce", "cards"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "files": [
+        {
+          "path": "components/patterns/category-card-01/category-card.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/category-card-01/category-card.tsx"
+        },
+        {
+          "path": "components/patterns/category-card-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/collections/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "category-nav-01",
+      "type": "registry:block",
+      "title": "Category navigation",
+      "description": "A strip of store categories that opens a panel of product types for each one.",
+      "categories": ["patterns", "ecommerce", "navigation"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/navigation-menu.json",
+        "https://worldstreet-ds.vercel.app/r/category-card-01.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/category-nav-01/category-nav.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/category-nav-01/category-nav.tsx"
+        },
+        {
+          "path": "components/patterns/category-nav-01/all-categories.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/category-nav-01/all-categories.tsx"
+        },
+        {
+          "path": "components/patterns/category-nav-01/data.tsx",
+          "type": "registry:lib",
+          "target": "@components/patterns/category-nav-01/data.tsx"
+        },
+        {
+          "path": "components/patterns/category-nav-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/shop/categories/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-gallery-01",
+      "type": "registry:block",
+      "title": "Product gallery",
+      "description": "A product's photos, one large with thumbnails to switch between them.",
+      "categories": ["patterns", "ecommerce", "product"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/product-gallery-01/product-gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/product-gallery-01/product-gallery.tsx"
+        },
+        {
+          "path": "components/patterns/product-gallery-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/product-gallery-01/data.ts"
+        },
+        {
+          "path": "components/patterns/product-gallery-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/products/gallery/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "buy-box-01",
+      "type": "registry:block",
+      "title": "Buy box",
+      "description": "The purchase panel on a product page: price, options, quantity and the buttons to buy.",
+      "categories": ["patterns", "ecommerce", "product"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/number-field.json",
+        "https://worldstreet-ds.vercel.app/r/rating.json",
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/buy-box-01/buy-box.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/buy-box-01/buy-box.tsx"
+        },
+        {
+          "path": "components/patterns/buy-box-01/data.tsx",
+          "type": "registry:lib",
+          "target": "@components/patterns/buy-box-01/data.tsx"
+        },
+        {
+          "path": "components/patterns/buy-box-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/products/buy/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "seller-card-01",
+      "type": "registry:block",
+      "title": "Seller card",
+      "description": "A summary of who sells a product, with ways to contact and follow them.",
+      "categories": ["patterns", "ecommerce", "marketplace"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/avatar.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/seller-card-01/seller-card.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/seller-card-01/seller-card.tsx"
+        },
+        {
+          "path": "components/patterns/seller-card-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/sellers/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reviews-01",
+      "type": "registry:block",
+      "title": "Reviews",
+      "description": "A product's rating summary and the reviews behind it.",
+      "categories": ["patterns", "ecommerce", "product"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/avatar.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/progress.json",
+        "https://worldstreet-ds.vercel.app/r/rating.json",
+        "https://worldstreet-ds.vercel.app/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/reviews-01/reviews.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/reviews-01/reviews.tsx"
+        },
+        {
+          "path": "components/patterns/reviews-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/reviews-01/data.ts"
+        },
+        {
+          "path": "components/patterns/reviews-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/products/reviews/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cart-drawer-01",
+      "type": "registry:block",
+      "title": "Cart drawer",
+      "description": "A side panel that lists what is in the cart and leads to checkout.",
+      "categories": ["patterns", "ecommerce", "checkout"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/number-field.json",
+        "https://worldstreet-ds.vercel.app/r/progress.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/cart-drawer-01/cart-drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/cart-drawer-01/cart-drawer.tsx"
+        },
+        {
+          "path": "components/patterns/cart-drawer-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/cart-drawer-01/data.ts"
+        },
+        {
+          "path": "components/patterns/cart-drawer-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/cart/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-filters-01",
+      "type": "registry:block",
+      "title": "Search filters",
+      "description": "Filters, sorting and a result count around a grid of search results.",
+      "categories": ["patterns", "ecommerce", "search"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/accordion.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/checkbox.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/label.json",
+        "https://worldstreet-ds.vercel.app/r/radio-group.json",
+        "https://worldstreet-ds.vercel.app/r/select.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/slider.json",
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json",
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/search-filters-01/search-filters.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/search-filters-01/search-filters.tsx"
+        },
+        {
+          "path": "components/patterns/search-filters-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/search-filters-01/data.ts"
+        },
+        {
+          "path": "components/patterns/search-filters-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/search/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-tracker-01",
+      "type": "registry:block",
+      "title": "Order tracker",
+      "description": "An order's progress from payment to delivery, with what to do next.",
+      "categories": ["patterns", "ecommerce", "orders"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/timeline.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/order-tracker-01/order-tracker.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/order-tracker-01/order-tracker.tsx"
+        },
+        {
+          "path": "components/patterns/order-tracker-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/order-tracker-01/data.ts"
+        },
+        {
+          "path": "components/patterns/order-tracker-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/orders/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flash-deals-01",
+      "type": "registry:block",
+      "title": "Flash deals",
+      "description": "A row of time-limited deals under a live countdown.",
+      "categories": ["patterns", "ecommerce", "promotion"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/carousel.json",
+        "https://worldstreet-ds.vercel.app/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/flash-deals-01/flash-deals.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/flash-deals-01/flash-deals.tsx"
+        },
+        {
+          "path": "components/patterns/flash-deals-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/flash-deals-01/data.ts"
+        },
+        {
+          "path": "components/patterns/flash-deals-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/deals/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ecommerce-01",
+      "type": "registry:block",
+      "title": "E-commerce storefront",
+      "description": "A marketplace front page with search, category navigation, flash deals and a cart.",
+      "categories": ["templates", "ecommerce", "marketplace"],
+      "dependencies": ["@phosphor-icons/react"],
+      "registryDependencies": [
+        "utils",
+        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/input.json",
+        "https://worldstreet-ds.vercel.app/r/toast.json",
+        "https://worldstreet-ds.vercel.app/r/tooltip.json",
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json",
+        "https://worldstreet-ds.vercel.app/r/category-card-01.json",
+        "https://worldstreet-ds.vercel.app/r/carousel.json",
+        "https://worldstreet-ds.vercel.app/r/category-nav-01.json",
+        "https://worldstreet-ds.vercel.app/r/flash-deals-01.json",
+        "https://worldstreet-ds.vercel.app/r/cart-drawer-01.json"
+      ],
+      "docs": "Product photos load from /templates/ecommerce-01/ in your public folder. Add your own there, or change the image paths in components/templates/ecommerce-01/data.ts. The demo photos are at https://worldstreet-ds.vercel.app/templates/ecommerce-01/headphones.webp and the same folder.",
+      "files": [
+        {
+          "path": "components/templates/ecommerce-01/data.ts",
+          "type": "registry:lib",
+          "target": "@components/templates/ecommerce-01/data.ts"
+        },
+        {
+          "path": "components/templates/ecommerce-01/store-header.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/store-header.tsx"
+        },
+        {
+          "path": "components/templates/ecommerce-01/hero-carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/hero-carousel.tsx"
+        },
+        {
+          "path": "components/templates/ecommerce-01/product-sections.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/product-sections.tsx"
+        },
+        {
+          "path": "components/templates/ecommerce-01/store-footer.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/store-footer.tsx"
+        },
+        {
+          "path": "components/templates/ecommerce-01/storefront.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/storefront.tsx"
+        },
+        {
+          "path": "components/templates/ecommerce-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/shop/page.tsx"
         }
       ]
     }
