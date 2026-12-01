@@ -146,6 +146,9 @@ function contrastChecks() {
     }
     test("brand-on-solid", "brand-solid", 4.5);
     test("brand-on-solid", "brand-solid-hover", 4.5);
+    test("inverse-on-solid", "inverse-solid", 4.5);
+    test("inverse-on-solid", "inverse-solid-hover", 4.5);
+    for (const bg of ["bg-canvas", "surface-default"]) test("inverse-solid", bg, 3);
     for (const bg of ["bg-canvas", "surface-default"]) {
       test("border-control", bg, 3);
       test("focus-ring", bg, 3);

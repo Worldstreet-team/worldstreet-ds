@@ -15,6 +15,8 @@ const buttonVariants = cva(
         outline:
           "border border-line bg-transparent text-fg hover:bg-surface-hover",
         secondary: "bg-surface-hover text-fg hover:bg-surface-strong",
+        // the neutral accent for actions that should not be gold: near white on dark, near black on light
+        inverse: "bg-inverse-solid text-inverse-on-solid hover:bg-inverse-solid-hover",
         ghost: "text-fg hover:bg-surface-hover",
         link: "h-auto px-0 text-brand-text underline-offset-4 hover:underline",
       },

@@ -63,6 +63,7 @@ Reach for a semantic utility first. It switches with the theme.
 | Input and control borders | `border-line-control` |
 | Focus | `ring-focus`, `outline-focus` |
 | Primary action | `bg-brand-solid hover:bg-brand-solid-hover text-brand-on-solid` |
+| Action that should not be gold (neutral accent) | `bg-inverse-solid hover:bg-inverse-solid-hover text-inverse-on-solid`, or `<Button variant="inverse">` |
 | Gold text | `text-brand-text` |
 | Status | `text-success-text`, `bg-error-bg-subtle`, `border-warning-border`, `bg-info-solid text-info-on-solid` |
 | Money up or down | `text-gain-text`, `text-loss-text`, `bg-gain-bg-subtle` |
@@ -81,6 +82,7 @@ In CSS, use the variable: `color: var(--ws-text-muted);`.
 - Use `gain` and `loss` for money changes, and always show a sign: `+2.4%`, `-₦1,200`.
 - Use `border-line-control` on anything a user can type into or toggle. Decorative borders fail 3:1 contrast as a control edge.
 - Put `text-brand-on-solid` on gold fills. White on gold fails contrast.
+- Use the inverse family (near white on dark, near black on light) when an action must stand out but gold would compete or mean the wrong thing. Put `text-inverse-on-solid` on it; both themes are checked at 4.5:1, and the fill at 3:1 against the page.
 - Use `text-brand-text` for gold text. It is a darker gold in light mode so it stays readable on white.
 - Add a new semantic token to both `theme.dark` and `theme.light`, then run `npm run tokens` and keep the contrast check green.
 - Commit the JSON and the generated files together.
@@ -534,6 +536,7 @@ These pairs are part of the checks, so a change to a role that breaks one fails 
 - Don't write `50%`, `999px` or `9999px` for a pill, in classes or in `style={{ borderRadius }}`. ESLint flags them.
 - Don't use arbitrary radii (`rounded-[14px]`). Container-relative values (`rounded-[2.4cqw]`) are fine.
 - Don't copy a Tailwind radius from elsewhere by name: `rounded-lg` and `rounded-xl` mean different values here.
+- Don't mix `rounded-pill` with a smaller corner on the same element (`rounded-pill rounded-r-sm`). The pill radius is infinite, so the browser scales every corner down and the smaller corners turn square. For a half-pill, set the round side to half the height (`rounded-l-xl` on a 40px control) and the other side to its own step, as `SplitButton` does.
 
 ### Figma
 

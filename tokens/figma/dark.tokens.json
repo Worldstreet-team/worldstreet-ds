@@ -1151,6 +1151,18 @@
         "$type": "color",
         "$value": "{ws.color.gold.800}"
       },
+      "inverse-solid": {
+        "$type": "color",
+        "$value": "{ws.color.zinc.50}"
+      },
+      "inverse-solid-hover": {
+        "$type": "color",
+        "$value": "{ws.color.zinc.200}"
+      },
+      "inverse-on-solid": {
+        "$type": "color",
+        "$value": "{ws.color.zinc.950}"
+      },
       "focus-ring": {
         "$type": "color",
         "$value": "{ws.color.gold.200}"

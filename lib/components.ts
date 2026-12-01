@@ -3040,7 +3040,7 @@ export function Toolbar() {
     isNew: true,
     registry: "button",
     description:
-      "A button for actions, in brand, secondary, outline, ghost, destructive and link styles.",
+      "A button for actions, in brand, inverse, secondary, outline, ghost, destructive and link styles.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/button.tsx`,
     dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
     interaction:
@@ -3048,11 +3048,11 @@ export function Toolbar() {
     props: [
       {
         name: "variant",
-        type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+        type: '"default" | "inverse" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
         default: '"default"',
-        options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
+        options: ["default", "inverse", "secondary", "outline", "ghost", "destructive", "link"],
         description:
-          "Visual style. default is the gold primary action; use one per view.",
+          "Visual style. default is the gold primary action; use one per view. inverse is the neutral accent (near white on dark, near black on light) for actions that should not be gold.",
       },
       {
         name: "size",
@@ -3086,6 +3086,71 @@ export function Demo() {
   <a href="/statements">Statements</a>
 </Button>`,
     credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Split Button",
+    href: "/components/splitbutton",
+    category: "core",
+    isNew: true,
+    registry: "split-button",
+    description:
+      "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/split-button.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
+    interaction:
+      "Click the wide part to run the action straight away. Click the square part to open more choices, like a size or quantity. Each part takes focus on its own, so Tab moves from the action to the trigger.",
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "inverse" | "secondary" | "outline" | "ghost" | "destructive"',
+        default: '"default"',
+        options: ["default", "inverse", "secondary", "outline", "ghost", "destructive"],
+        description: "Visual style, shared by both parts. Same styles as Button; inverse is the neutral accent.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "default" | "lg"',
+        default: '"default"',
+        options: ["sm", "default", "lg"],
+        description: "Height of both parts: 32, 40 or 48px. The trigger stays square at the same height.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description:
+          "On SplitButtonTrigger, renders your menu, popover or dialog trigger with the split styles. On SplitButtonAction, renders a link instead of a button.",
+      },
+      {
+        name: "aria-label",
+        type: "string",
+        description:
+          "Names the group for screen readers. Give the trigger its own label too, since it often shows only an icon.",
+      },
+    ],
+    usage: `import { DropdownMenu } from "radix-ui"
+import { Plus, ShoppingCart } from "lucide-react"
+import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button"
+
+export function Demo() {
+  return (
+    <SplitButton aria-label="Add to cart">
+      <SplitButtonAction onClick={addToCart}>
+        <ShoppingCart aria-hidden />
+        Add to cart
+      </SplitButtonAction>
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger asChild>
+          <SplitButtonTrigger aria-label="Choose size">
+            <Plus aria-hidden />
+          </SplitButtonTrigger>
+        </DropdownMenu.Trigger>
+        {/* menu content */}
+      </DropdownMenu.Root>
+    </SplitButton>
+  )
+}`,
+    credits: ["Built on the WorldStreet Button"],
   },
   {
     name: "Badge",

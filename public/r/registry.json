@@ -475,12 +475,26 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button for actions, in brand, secondary, outline, ghost, destructive and link styles.",
+      "description": "A button for actions, in brand, inverse, secondary, outline, ghost, destructive and link styles.",
       "dependencies": ["radix-ui", "class-variance-authority"],
       "registryDependencies": ["utils"],
       "files": [
         {
           "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "files": [
+        {
+          "path": "components/ui/split-button.tsx",
           "type": "registry:ui"
         }
       ]

@@ -125,6 +125,11 @@ export const SEMANTIC_GROUPS: SemanticGroup[] = [
     tokens: ["brand-solid", "brand-solid-hover", "brand-on-solid", "brand-text", "brand-bg-subtle", "brand-border"],
   },
   {
+    title: "Inverse",
+    description: "The neutral accent for actions that should not be gold: near white on dark, near black on light.",
+    tokens: ["inverse-solid", "inverse-solid-hover", "inverse-on-solid"],
+  },
+  {
     title: "Focus",
     description: "The keyboard focus ring.",
     tokens: ["focus-ring"],
@@ -156,6 +161,10 @@ export const CONTRAST: ContrastRow[] = [
   ),
   pair("brand-on-solid", "brand-solid", 4.5),
   pair("brand-on-solid", "brand-solid-hover", 4.5),
+  pair("inverse-on-solid", "inverse-solid", 4.5),
+  pair("inverse-on-solid", "inverse-solid-hover", 4.5),
+  pair("inverse-solid", "bg-canvas", 3),
+  pair("inverse-solid", "surface-default", 3),
   ...STATUS.flatMap((s) => [
     pair(`${s}-text`, "bg-canvas", 4.5),
     pair(`${s}-text`, `${s}-bg-subtle`, 4.5),

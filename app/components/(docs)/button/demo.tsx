@@ -9,7 +9,8 @@ export default function ButtonDemo() {
           <Plus />
           Add money
         </Button>
-        <Button variant="secondary">Withdraw</Button>
+        <Button variant="inverse">Withdraw</Button>
+        <Button variant="secondary">Transfer</Button>
         <Button variant="outline">Statements</Button>
         <Button variant="ghost">Cancel</Button>
         <Button variant="destructive">

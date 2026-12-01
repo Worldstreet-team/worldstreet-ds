@@ -60,6 +60,7 @@ Borders and surfaces:
 - Pick the lightest border the job allows: `border-line-subtle` (or plain `border`) for cards and dividers; `border-line` for outline buttons and chips; `border-line-control` (3:1) only for inputs, textareas, selects, checkboxes and radios.
 - Cards and panels in the page flow have no fill: outline only. Fields and chips have no fill either.
 - Floating layers (popover, menu, dropdown, dialog, sheet, drawer, toast, tooltip) keep `bg-popover` / `bg-surface-elevated`.
+- Gold (`default`) is the one primary action per view. An action or control that must not be gold uses the neutral accent: the `inverse` Button and Split Button variant, or `bg-inverse-solid` / `text-inverse-on-solid`.
 - A fill marks state or emphasis only: a selected card, a callout, code. Hover uses the brand tint (`hover:bg-brand-bg-subtle`), not gray.
 - Don't put a bordered card inside another; inside a card, group with spacing and subtle dividers.
 
