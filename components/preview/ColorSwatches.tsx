@@ -38,7 +38,7 @@ export default function ColorSwatches({
       className="-ml-1 cursor-grab text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
       aria-hidden
     >
-      <GripVertical className="h-5 w-5" />
+      <GripVertical className="size-icon-md" />
     </span>
   );
 
@@ -46,7 +46,7 @@ export default function ColorSwatches({
     <>
       {handle}
       {showLabel && (
-        <span className="mr-0.5 text-12 font-medium text-foreground/55">
+        <span className="mr-1 text-12 font-medium text-foreground/55">
           {prop.name}
         </span>
       )}
@@ -60,7 +60,7 @@ export default function ColorSwatches({
             aria-label={`Set ${prop.name} to ${option}`}
             aria-pressed={selected}
             title={option}
-            className={`h-7 w-7 cursor-pointer rounded-xl shadow-xl transition-transform duration-150  ${
+            className={`size-control-sm cursor-pointer rounded-sm shadow-xl transition-transform duration-150  ${
               selected
                 ? "ring-2 ring-neutral-700 ring-offset-1 ring-offset-background"
                 : ""
@@ -81,7 +81,7 @@ export default function ColorSwatches({
           dragMomentum={false}
           dragElastic={0}
           whileDrag={{ scale: 1.03 }}
-          className={`border-apple flex items-center gap-2.5 ${className}`}
+          className={`border-apple flex items-center gap-2 ${className}`}
         >
           {swatches}
         </motion.div>
@@ -92,7 +92,7 @@ export default function ColorSwatches({
   return (
     <Squircle
       {...SQUIRCLE}
-      className={`border-apple flex items-center gap-2.5 ${className}`}
+      className={`border-apple flex items-center gap-2 ${className}`}
     >
       {swatches}
     </Squircle>

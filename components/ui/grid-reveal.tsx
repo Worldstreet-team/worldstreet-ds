@@ -618,7 +618,7 @@ export function GridReveal({
       ref={frameRef}
       data-slot="grid-reveal"
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl bg-muted [corner-shape:squircle]",
+        "relative w-full overflow-hidden rounded-lg bg-muted [corner-shape:squircle]",
         className,
       )}
       style={{ aspectRatio: ratio, ...style }}
@@ -635,8 +635,8 @@ export function GridReveal({
       {caption ? (
         <motion.div
           layout
-          className="pointer-events-none absolute bottom-3 left-3 flex h-6 items-center overflow-hidden bg-black/45 px-2.5 backdrop-blur-md"
-          style={{ borderRadius: 9999 }}
+          className="pointer-events-none absolute bottom-3 left-3 flex h-6 items-center overflow-hidden bg-black/45 px-2 backdrop-blur-md"
+          style={{ borderRadius: "var(--radius-pill)" }}
           animate={{ opacity: finished ? 0 : 1 }}
           transition={{
             opacity: { duration: 0.28, ease: [0.4, 0, 0.2, 1] },

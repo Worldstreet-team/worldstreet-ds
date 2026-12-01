@@ -80,12 +80,12 @@ function Meter({ label, value }: { label: string; value: number }) {
     return (
         <span className="flex items-center gap-2">
             <span>{label}</span>
-            <span className="flex items-center gap-[3px]" role="img" aria-label={`${value} of ${METER_STEPS}`}>
+            <span className="flex items-center gap-1" role="img" aria-label={`${value} of ${METER_STEPS}`}>
                 {Array.from({ length: METER_STEPS }, (_, i) => (
                     <span
                         key={i}
                         className={cn(
-                            'h-2.5 w-[3px] rounded-full bg-current transition-opacity duration-300',
+                            'h-2 w-1 rounded-full bg-current transition-opacity duration-300',
                             i < value ? 'opacity-80' : 'opacity-15',
                         )}
                         style={{ transitionDelay: `${i * 30}ms` }}
@@ -431,7 +431,7 @@ function ModelPicker({
                 onClick={() => (open ? close(selectedId, 'pointer') : show())}
                 onKeyDown={onTriggerKey}
                 className={cn(
-                    'flex h-8 cursor-pointer items-center gap-2 rounded-full pr-2 pl-2.5 text-[13px] font-medium text-black/90 outline-none transition-colors hover:bg-black/[0.05] focus-visible:ring-2 focus-visible:ring-black/15 dark:text-white/90 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
+                    'flex h-control-sm cursor-pointer items-center gap-2 rounded-full pr-2 pl-2 text-[13px] font-medium text-black/90 transition-colors hover:bg-black/[0.05] dark:text-white/90 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
                     phase !== 'closed' && 'opacity-0',
                 )}
             >
@@ -456,7 +456,7 @@ function ModelPicker({
                     animate={{ opacity: phase === 'closed' ? 0.45 : 0 }}
                     transition={reduced || phase !== 'closed' ? INSTANT : { duration: 0.25 }}
                 >
-                    <ChevronsUpDown className="size-3.5" />
+                    <ChevronsUpDown className="size-4" />
                 </motion.span>
             </button>
 
@@ -478,8 +478,8 @@ function ModelPicker({
                         style={{ width: PANEL_WIDTH }}
                     >
                         {searchable && (
-                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-3.5 text-black/40 dark:border-white/[0.06] dark:text-white/40">
-                                <Search className="size-3.5 shrink-0" />
+                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-black/40 dark:border-white/[0.06] dark:text-white/40">
+                                <Search className="size-4 shrink-0" />
                                 <input
                                     ref={inputRef}
                                     value={query}
@@ -493,7 +493,7 @@ function ModelPicker({
                                     aria-controls={listId}
                                     aria-activedescendant={current ? `${id}-option-${active}` : undefined}
                                     aria-label="Search models"
-                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black outline-none placeholder:text-black/35 dark:text-white dark:placeholder:text-white/35"
+                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black placeholder:text-black/35 dark:text-white dark:placeholder:text-white/35"
                                 />
                             </div>
                         )}
@@ -505,18 +505,18 @@ function ModelPicker({
                             tabIndex={searchable ? undefined : -1}
                             aria-label="Models"
                             aria-activedescendant={!searchable && current ? `${id}-option-${active}` : undefined}
-                            className="relative overflow-y-auto p-1.5 outline-none [scrollbar-width:none]"
+                            className="relative overflow-y-auto p-2 [scrollbar-width:none]"
                             style={{ maxHeight: LIST_MAX_HEIGHT }}
                         >
                             <div
                                 ref={highlightRef}
                                 aria-hidden
-                                className="pointer-events-none absolute top-0 right-1.5 left-1.5 rounded-[10px] bg-black/[0.05] opacity-0 dark:bg-white/[0.07]"
+                                className="pointer-events-none absolute top-0 right-2 left-2 rounded-sm bg-black/[0.05] opacity-0 dark:bg-white/[0.07]"
                             />
                             {groups.map((group, g) => (
                                 <div key={`${group.provider ?? ''}-${g}`} role="group" aria-label={group.provider}>
                                     {group.provider && (
-                                        <div className="px-2.5 pt-2 pb-1 text-[11px] font-medium text-black/35 dark:text-white/35">
+                                        <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-black/35 dark:text-white/35">
                                             {group.provider}
                                         </div>
                                     )}
@@ -534,7 +534,7 @@ function ModelPicker({
                                                 onMouseDown={(event) => event.preventDefault()}
                                                 onClick={() => choose(model, 'pointer')}
                                                 className={cn(
-                                                    'relative flex h-9 cursor-pointer items-center gap-2.5 rounded-[10px] px-2.5 text-[13px] font-medium transition-colors',
+                                                    'relative flex h-control-md cursor-pointer items-center gap-2 rounded-control px-2 text-[13px] font-medium transition-colors',
                                                     i === active || model.id === foldTo
                                                         ? 'text-black/90 dark:text-white/90'
                                                         : 'text-black/65 dark:text-white/65',
@@ -550,7 +550,7 @@ function ModelPicker({
                                                 {isSelected && (
                                                     <Check
                                                         className={cn(
-                                                            'relative size-3.5 shrink-0 opacity-60 transition-opacity duration-150',
+                                                            'relative size-4 shrink-0 opacity-60 transition-opacity duration-150',
                                                             phase === 'closing' && 'opacity-0',
                                                         )}
                                                     />
@@ -561,14 +561,14 @@ function ModelPicker({
                                 </div>
                             ))}
                             {!filtered.length && (
-                                <div className="px-2.5 py-6 text-center text-[13px] text-black/40 dark:text-white/40">
+                                <div className="px-2 py-6 text-center text-[13px] text-black/40 dark:text-white/40">
                                     No models match
                                 </div>
                             )}
                         </div>
 
                         {detailed && current && (
-                            <div className="flex flex-col gap-1.5 border-t border-black/[0.06] px-3.5 py-3 text-[12px] text-black/45 dark:border-white/[0.06] dark:text-white/45">
+                            <div className="flex flex-col gap-2 border-t border-black/[0.06] px-4 py-3 text-[12px] text-black/45 dark:border-white/[0.06] dark:text-white/45">
                                 <span className="relative grid">
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         <motion.span

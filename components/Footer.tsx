@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="w-full border-t border-foreground/10">
       <nav
         aria-label="Legal"
-        className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-5 py-5 text-12 text-muted-foreground sm:px-6"
+        className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-5 py-5 text-12 text-muted-foreground sm:px-6"
       >
         {LINKS.map((link, index) => (
           <Fragment key={link.href}>

@@ -35,7 +35,7 @@ export default function SourceSection({ registry }: { registry: string }) {
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
           className="text-foreground/60"
         >
-          <ChevronDown className="h-5 w-5" />
+          <ChevronDown className="size-icon-md" />
         </motion.span>
       </button>
 

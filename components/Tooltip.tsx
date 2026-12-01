@@ -9,11 +9,11 @@ const SKIP_DELAY_MS = 400;
 const ALIGN = {
   center: { pill: "left-1/2 -translate-x-1/2", arrow: "left-1/2 -ml-2" },
   start: { pill: "left-0", arrow: "left-2" },
-  end: { pill: "right-0", arrow: "right-1.5" },
+  end: { pill: "right-0", arrow: "right-2" },
 } as const;
 
 const PILL =
-  "pointer-events-none absolute top-full z-50 mt-2.5 block whitespace-nowrap rounded-xl bg-popover px-3 py-1.5 text-14 font-medium text-foreground shadow-lg";
+  "pointer-events-none absolute top-full z-50 mt-2 block whitespace-nowrap rounded-panel bg-fg px-3 py-2 type-label-sm text-canvas";
 
 let lastClosedAt = 0;
 
@@ -51,9 +51,9 @@ function TooltipArrow({ className }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 0 16 9"
-      className={cn("absolute -top-2 h-[9px] w-4", className)}
+      className={cn("absolute -top-2 h-2 w-4", className)}
     >
-      <path d="M0 9L5.6 2.2Q8 0 10.4 2.2L16 9Z" className="fill-popover" />
+      <path d="M0 9L5.6 2.2Q8 0 10.4 2.2L16 9Z" className="fill-fg" />
     </svg>
   );
 }

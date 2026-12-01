@@ -1,0 +1,144 @@
+{
+  "$description": "WorldStreet border radius tokens (DTCG 2025.10). Source of truth for rare-ui. Edit here, then run npm run tokens. Radii are multiples of 4px up to 24px, then 32px, plus full. The same on both surfaces. Nested corners: inner = max(outer - inset, 4px).",
+  "$extensions": {
+    "ws.radius": {
+      "rule": {
+        "maxHalfStepPx": 24,
+        "multiplePx": 4,
+        "extraPx": [
+          32
+        ]
+      },
+      "nestedMinPx": 4,
+      "shadcnAlias": "control",
+      "nested": [
+        {
+          "outer": "card",
+          "insetPx": 20,
+          "inner": "xs",
+          "example": "Image inside a compact card (p-card-sm)."
+        },
+        {
+          "outer": "card",
+          "insetPx": 8,
+          "inner": "md",
+          "example": "Highlighted row inside a card."
+        },
+        {
+          "outer": "dialog",
+          "insetPx": 32,
+          "inner": "xs",
+          "example": "Field group inside a dialog (p-card)."
+        },
+        {
+          "outer": "panel",
+          "insetPx": 4,
+          "inner": "md",
+          "example": "Menu item inside a menu."
+        },
+        {
+          "outer": "control",
+          "insetPx": 4,
+          "inner": "sm",
+          "example": "Chip inside a field, like a currency selector in an amount input."
+        }
+      ]
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Fully round. CSS uses calc(infinity * 1px); 9999px is the Figma value.",
+      "$extensions": {
+        "ws.css": "calc(infinity * 1px)"
+      }
+    }
+  },
+  "role": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.md}",
+      "$description": "Inputs, selects, textareas, icon buttons."
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "Menus, popovers, dropdowns, toasts."
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.xl}",
+      "$description": "Cards, tiles, list groups."
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.2xl}",
+      "$description": "Dialogs, sheets, drawers."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Buttons (except icon buttons), chips, badges, avatars, toggles."
+    }
+  }
+}

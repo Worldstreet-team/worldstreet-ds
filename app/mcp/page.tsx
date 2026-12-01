@@ -45,7 +45,7 @@ const STEPS: { heading: string; content: ReactNode }[] = [
           language="json"
           showFrame={false}
           showLineNumbers={false}
-          className="rounded-lg bg-muted p-3"
+          className="rounded-sm bg-muted p-3"
         />
       </>
     ),

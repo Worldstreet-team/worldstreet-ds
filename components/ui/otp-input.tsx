@@ -12,7 +12,7 @@ const PATTERNS = {
 
 // success draws its own ring in svg, so no css ring here
 const RING = {
-  idle: "focus-visible:ring-2 focus-visible:ring-[#868593]/50",
+  idle: "",
   success: "",
   error: "ring-2 ring-[#FF3B30]/70 delay-150",
 } as const;
@@ -21,15 +21,15 @@ const SUCCESS = "#34C759";
 
 const SIZES = {
   sm: {
-    box: "size-10 rounded-lg",
+    box: "size-10 rounded-sm",
     text: "text-16",
     caret: "h-5",
-    gap: "gap-1.5",
+    gap: "gap-2",
     px: 40,
     radius: 8,
   },
   md: {
-    box: "size-12 rounded-xl",
+    box: "size-12 rounded-sm",
     text: "text-20",
     caret: "h-6",
     gap: "gap-2",
@@ -37,17 +37,17 @@ const SIZES = {
     radius: 12,
   },
   lg: {
-    box: "size-14 rounded-2xl",
+    box: "size-14 rounded-lg",
     text: "text-20",
-    caret: "h-7",
-    gap: "gap-2.5",
+    caret: "h-8",
+    gap: "gap-2",
     px: 56,
     radius: 16,
   },
 } as const;
 
 const SLOT_CLASS =
-  "bg-[#F4F4F9] dark:bg-[#262626] text-center font-medium text-transparent caret-transparent outline-none transition-shadow duration-200 selection:bg-transparent disabled:cursor-not-allowed disabled:opacity-50";
+  "bg-[#F4F4F9] dark:bg-[#262626] text-center font-medium text-transparent caret-transparent transition-shadow duration-200 selection:bg-transparent disabled:cursor-not-allowed disabled:opacity-50";
 
 const ROLL_SPRING = { type: "spring", stiffness: 500, damping: 34 } as const;
 const CARET_SPRING = { type: "spring", stiffness: 500, damping: 40 } as const;

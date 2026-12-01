@@ -361,7 +361,7 @@ function PromptBox({
             data-charging={charging || undefined}
             data-disabled={disabled || undefined}
             className={cn(
-                'relative flex w-[560px] max-w-full flex-col rounded-[24px] border border-black/[0.08] bg-white font-sans text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#0f0f0f] dark:text-white',
+                'relative flex w-144 max-w-full flex-col rounded-2xl border border-black/[0.08] bg-white font-sans text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#0f0f0f] dark:text-white',
                 disabled && 'opacity-60',
                 className,
             )}
@@ -420,7 +420,7 @@ function PromptBox({
                         }}
                         style={{ ...inputProps?.style, height: LINE }}
                         className={cn(
-                            'relative block w-full resize-none break-words bg-transparent text-[15px] leading-6 outline-none [scrollbar-width:thin] disabled:cursor-not-allowed',
+                            'relative block w-full resize-none break-words bg-transparent text-[15px] leading-6 [scrollbar-width:thin] disabled:cursor-not-allowed',
                             inputProps?.className,
                         )}
                     />
@@ -484,13 +484,13 @@ function PromptBox({
                             >
                                 <span
                                     aria-hidden
-                                    className="flex h-3 items-end gap-[2px] transition-colors duration-300"
+                                    className="flex h-3 items-end gap-1 transition-colors duration-300"
                                     style={{ color: effort.color ?? rgba(NEUTRAL, 1) }}
                                 >
                                     {efforts.map((item, i) => (
                                         <motion.span
                                             key={item.id}
-                                            className="w-[3px] origin-bottom rounded-full bg-current"
+                                            className="w-1 origin-bottom rounded-full bg-current"
                                             style={{ height: 5 + (7 * i) / Math.max(top, 1) }}
                                             initial={false}
                                             animate={i <= level ? { opacity: 1, scaleY: 1 } : { opacity: 0.2, scaleY: 0.7 }}
@@ -533,13 +533,13 @@ function PromptBox({
                     </AnimatePresence>
                 </span>
 
-                <div className="relative flex size-9 shrink-0 items-center justify-center">
+                <div className="relative flex size-control-md shrink-0 items-center justify-center">
                     <AnimatePresence>
                         {streaming && (
                             <motion.span
                                 key="spinner"
                                 aria-hidden
-                                className="pointer-events-none absolute -inset-[3px] rounded-full"
+                                className="pointer-events-none absolute -inset-1 rounded-full"
                                 style={{
                                     background: `conic-gradient(from 0deg, ${rgba(sent, 0)} 0%, ${rgba(sent, 0)} 35%, ${rgba(sent, 1)} 100%)`,
                                     mask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))',
@@ -616,7 +616,7 @@ function PromptBox({
                             }
                         }}
                         className={cn(
-                            'relative flex size-9 touch-none items-center justify-center overflow-hidden rounded-full transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-black/20 dark:focus-visible:ring-white/30',
+                            'relative flex size-control-md touch-none items-center justify-center overflow-hidden rounded-full transition-colors select-none dark:focus-visible:ring-white/30',
                             ready
                                 ? 'cursor-pointer bg-black text-white dark:bg-white dark:text-black'
                                 : 'cursor-default bg-black/[0.06] text-[#868593] dark:bg-white/[0.08]',
@@ -629,8 +629,8 @@ function PromptBox({
                         >
                             <motion.svg
                                 viewBox="0 0 72 6"
-                                className="absolute -top-[5px] left-0 h-1.5 w-[72px]"
-                                animate={charging && !reduced ? { x: [0, -36] } : { x: 0 }}
+                                className="absolute -top-1 left-0 h-2 w-20"
+                                animate={charging && !reduced ? { x: [0, -40] } : { x: 0 }}
                                 transition={charging && !reduced ? { duration: 1.6, ease: 'linear', repeat: Infinity } : INSTANT}
                             >
                                 <path
@@ -642,7 +642,7 @@ function PromptBox({
                         <motion.span
                             ref={iconRef}
                             // stays dark until the fill reaches it, or it vanishes on the white dark-mode button
-                            className={cn('relative grid size-[18px] place-items-center transition-colors duration-200', charging && level > 0 && 'text-white')}
+                            className={cn('relative grid size-4 place-items-center transition-colors duration-200', charging && level > 0 && 'text-white')}
                         >
                             {/* both icons share one cell; popLayout mismeasures svgs and drops the square low */}
                             <AnimatePresence initial={false}>

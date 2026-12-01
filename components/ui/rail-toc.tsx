@@ -289,7 +289,7 @@ const RailToc = ({
       >
         <svg
           viewBox="0 0 16 16"
-          className="-ml-0.5 h-3.5 w-3.5"
+          className="-ml-1 size-icon-sm"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -419,7 +419,7 @@ const RailToc = ({
             style={{ x, y, rotate: reduceMotion ? heading : turn }}
             aria-hidden
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 overflow-visible">
+            <svg viewBox="0 0 24 24" className="size-icon-sm overflow-visible">
               <path
                 d={PLANE}
                 fill="currentColor"
@@ -445,7 +445,7 @@ const RailToc = ({
                 onClick={() => select(i)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "block w-full rounded-md py-1.5 pr-2 text-left leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20",
+                  "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-200",
                   isActive
                     ? "font-medium text-foreground"
                     : "text-foreground/50 hover:text-foreground/80",

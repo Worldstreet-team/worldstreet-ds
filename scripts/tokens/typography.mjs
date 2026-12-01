@@ -119,6 +119,10 @@ export function typography(root) {
       test(`size ${k} is a multiple of ${grid}px or a listed exception`, sizePx % grid === 0 || allowed.includes(sizePx), `${sizePx}px`);
       test(`size ${k} line height is a multiple of ${grid}px`, t.$extensions["ws.leading"] % grid === 0, `${t.$extensions["ws.leading"]}px`);
     }
+    // cn() in lib/utils.ts lists the sizes inline so tailwind-merge keeps text-14 next to a text color
+    const utils = readFileSync(`${root}lib/utils.ts`, "utf8");
+    const listed = JSON.parse(utils.match(/TEXT_SIZES = (\[[^\]]*\])/)?.[1] ?? "[]");
+    test("lib/utils.ts TEXT_SIZES matches the sizes", JSON.stringify(listed) === JSON.stringify(Object.keys(font.size)), listed.join(" "));
     for (const [k, t] of Object.entries(font.weight)) test(`weight ${k} is at most ${cfg.maxWeight}`, t.$value <= cfg.maxWeight, `${t.$value}`);
     for (const t of Object.values(font.tracking)) test(`tracking ${unit(t.$value)} is em`, t.$value.unit === "em");
 

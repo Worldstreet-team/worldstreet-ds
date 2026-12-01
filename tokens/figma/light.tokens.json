@@ -1085,11 +1085,11 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "#FFFFFF"
+        "$value": "{ws.color.zinc.50}"
       },
       "surface-hover": {
         "$type": "color",
-        "$value": "{ws.color.zinc.50}"
+        "$value": "{ws.color.zinc.100}"
       },
       "surface-elevated": {
         "$type": "color",
@@ -1097,7 +1097,7 @@
       },
       "surface-strong": {
         "$type": "color",
-        "$value": "{ws.color.zinc.100}"
+        "$value": "{ws.color.zinc.200}"
       },
       "text-primary": {
         "$type": "color",
@@ -1141,7 +1141,7 @@
       },
       "brand-text": {
         "$type": "color",
-        "$value": "{ws.color.gold.700}"
+        "$value": "{ws.color.gold.800}"
       },
       "brand-bg-subtle": {
         "$type": "color",

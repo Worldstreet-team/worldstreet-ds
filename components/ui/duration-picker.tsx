@@ -147,7 +147,7 @@ const DurationField = ({ value, onValueChange, max, isEditing, shouldReduceMotio
                 style={{ x, width: isEditing ? 44 : collapsedWidth }}
                 animate={{ width: isEditing ? 44 : collapsedWidth }}
                 transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', ...WIDTH_SPRING }}
-                className='h-full text-center font-semibold text-black dark:text-white outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
+                className='h-full text-center font-semibold text-black dark:text-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
             />
             <span ref={measureRef} aria-hidden className="invisible absolute whitespace-pre font-semibold">{value || '0'}</span>
         </>
@@ -270,7 +270,7 @@ function DurationPicker({
                     onClick={toggleEdit}
                     disabled={disabled}
                     aria-label={isEditing ? 'Save duration' : 'Edit duration'}
-                    className='w-12 h-12 bg-[#F4F4F9] dark:bg-[#262626] flex justify-center items-center active:scale-90 transition-transform disabled:active:scale-100'
+                    className='w-12 h-control-lg bg-[#F4F4F9] dark:bg-[#262626] flex justify-center items-center active:scale-90 transition-transform disabled:active:scale-100'
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
                         <motion.path fill="#868593" stroke="#868593" strokeWidth={0} strokeLinejoin="round" strokeLinecap="round" style={{ strokeWidth: iconStrokeWidth, strokeOpacity: iconStrokeOpacity }} d={iconPath} />

@@ -27,12 +27,12 @@ export function Swatch({
       onClick={copy}
       aria-label={`Copy ${swatch.name}-${swatch.step}, ${swatch.hex}`}
       title={`${swatch.oklch}\nvar(${swatch.cssVar})`}
-      className="group flex min-w-0 cursor-pointer flex-col gap-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      className="group flex min-w-0 cursor-pointer flex-col gap-2 text-left"
     >
       <span
         style={{ background: `var(${swatch.cssVar})` }}
         className={cn(
-          "block h-14 w-full rounded-lg inset-ring inset-ring-line-subtle transition-transform duration-150 group-hover:scale-[1.04] motion-reduce:transition-none",
+          "block h-14 w-full rounded-sm inset-ring inset-ring-line-subtle transition-transform duration-150 group-hover:scale-[1.04] motion-reduce:transition-none",
           anchor && "ring-2 ring-fg ring-offset-2 ring-offset-canvas",
         )}
       />

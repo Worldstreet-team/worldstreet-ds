@@ -167,11 +167,11 @@ const Dash = ({
       aria-current={active ? "location" : undefined}
       aria-label={`Go to ${section.label}`}
       title={section.label}
-      className="group flex h-px w-[110px] items-center border-0 bg-transparent p-0 outline-none"
+      className="group flex h-px w-28 items-center border-0 bg-transparent p-0"
       onClick={() => onSelect(section.id)}
     >
       <motion.span
-        className={`block transition-colors duration-150 ease-out group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 ${preset.className}`}
+        className={`block transition-colors duration-150 ease-out ${preset.className}`}
         style={{
           height: preset.thickness,
           scaleX,

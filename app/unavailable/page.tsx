@@ -9,16 +9,16 @@ export const metadata: Metadata = {
 
 export default function Unavailable() {
   return (
-    <section className="relative w-full p-1.5 md:p-2.5">
+    <section className="relative w-full p-2 md:p-2">
       <div
-        className="relative flex min-h-[calc(100svh_-_0.75rem)] w-full items-center justify-center overflow-hidden rounded-[45px] border border-black/4 bg-[#F5F5F7] dark:border-transparent dark:border-apple dark:bg-[#121212] md:min-h-[calc(100svh_-_1.25rem)]"
+        className="relative flex min-h-[calc(100svh_-_0.75rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-black/4 bg-[#F5F5F7] dark:border-transparent dark:border-apple dark:bg-[#121212] md:min-h-[calc(100svh_-_1.25rem)]"
         style={{ cornerShape: "squircle" } as React.CSSProperties}
       >
         <img
           src="/logos/worldstreet.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[68%] w-[860px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
+          className="pointer-events-none absolute left-1/2 top-[68%] w-216 max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
         />
         <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(120%_75%_at_50%_-5%,rgba(255,255,255,0.07),transparent_60%)] dark:block" />
 

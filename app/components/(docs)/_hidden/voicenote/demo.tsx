@@ -14,12 +14,12 @@ export default function VoiceNotePage() {
       ref={previewRef}
       className="relative flex h-full items-center justify-center p-6"
     >
-      <VoiceNote accent={accent} className="w-[340px]" />
+      <VoiceNote accent={accent} className="w-88" />
 
       <ColorSwatches
         draggable
         constraintsRef={previewRef}
-        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-2xl bg-muted px-4 py-2.5 shadow-xl backdrop-blur"
+        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-xl backdrop-blur"
       />
     </div>
   );

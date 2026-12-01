@@ -60,9 +60,9 @@ export type ToastPromiseMessages<T> = {
 };
 
 // card radius = tile radius + padding, so the corners stay concentric
-const PADDING = 10;
+const PADDING = 8;
 const TILE = 36;
-const TILE_RADIUS = 11;
+const TILE_RADIUS = 12;
 const CARD_RADIUS = TILE_RADIUS + PADDING;
 
 const squircle = (width: number, height: number, radius: number) =>
@@ -113,7 +113,7 @@ function Glyph({
     return (
       <svg
         viewBox="0 0 24 24"
-        className="size-[18px] animate-spin motion-reduce:animate-none"
+        className="size-icon-sm animate-spin motion-reduce:animate-none"
         fill="none"
         stroke="currentColor"
         strokeWidth={2.75}
@@ -128,7 +128,7 @@ function Glyph({
   return (
     <svg
       viewBox="0 0 24 24"
-      className="size-[18px]"
+      className="size-icon-sm"
       fill="none"
       stroke="currentColor"
       strokeWidth={3}
@@ -285,8 +285,8 @@ export function ToastCard({
           {type !== "default" && <ToastIcon type={type} />}
           <div
             className={cn(
-              "flex min-h-9 min-w-0 flex-1 flex-col justify-center",
-              type === "default" && "pl-1.5",
+              "flex min-h-10 min-w-0 flex-1 flex-col justify-center",
+              type === "default" && "pl-2",
             )}
           >
             <p
@@ -313,7 +313,7 @@ export function ToastCard({
                 sonner.dismiss(toastId);
               }}
               style={{ borderRadius: TILE_RADIUS }}
-              className="h-9 shrink-0 cursor-pointer bg-[#F4F4F9] px-3.5 text-[13px] font-semibold text-black outline-none transition-[background-color,transform] hover:bg-[#EDEDF3] focus-visible:ring-2 focus-visible:ring-[#FCBE11]/60 active:scale-95 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-white dark:hover:bg-[#3A3A3C]"
+              className="h-control-md shrink-0 cursor-pointer bg-[#F4F4F9] px-control-x text-[13px] font-semibold text-black transition-[background-color,transform] hover:bg-[#EDEDF3] active:scale-95 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-white dark:hover:bg-[#3A3A3C]"
             >
               {action.label}
             </button>
@@ -327,11 +327,11 @@ export function ToastCard({
           data-slot="toast-close"
           onClick={() => sonner.dismiss(toastId)}
           // sits on the corner, outside the clipped card, so it never pushes the content around
-          className="absolute -left-1.5 -top-1.5 grid size-5 cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] outline-none transition-[opacity,color] hover:text-black focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#FCBE11]/60 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)] dark:hover:text-white [@media(hover:none)]:hidden"
+          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] transition-[opacity,color] hover:text-black focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)] dark:hover:text-white [@media(hover:none)]:hidden"
         >
           <svg
             viewBox="0 0 24 24"
-            className="size-2.5"
+            className="size-icon-xs"
             fill="none"
             stroke="currentColor"
             strokeWidth={3}

@@ -14,7 +14,7 @@ export default function McpAsk() {
 
       <div className="flex flex-col gap-2">
         <span className={LABEL}>Won&apos;t find it</span>
-        <div className="flex items-center gap-3 rounded-lg border border-dashed border-foreground/10 px-3 py-2.5">
+        <div className="flex items-center gap-3 rounded-sm border border-dashed border-foreground/10 px-3 py-2">
           <code className="font-mono text-12 text-foreground/40 line-through decoration-foreground/30">
             {MCP_PROMPT_DIRECT}
           </code>

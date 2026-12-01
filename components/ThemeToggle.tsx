@@ -34,11 +34,11 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
       className={cn(
-        "cursor-pointer rounded-lg bg-secondary p-2 text-foreground/80 transition-colors hover:text-foreground",
+        "cursor-pointer rounded-sm bg-secondary p-2 text-foreground/80 transition-colors hover:text-foreground",
         className,
       )}
     >
-      <ContrastIcon className="h-5 w-5" />
+      <ContrastIcon className="size-icon-md" />
     </button>
   );
 }

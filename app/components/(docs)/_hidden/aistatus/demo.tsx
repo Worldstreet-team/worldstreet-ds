@@ -59,8 +59,8 @@ export default function AiStatusPage() {
       ref={previewRef}
       className="relative flex h-full flex-col items-center justify-center p-6 pb-20"
     >
-      <div className="flex w-[480px] max-w-full flex-col gap-6 font-sans">
-        <p className="ml-auto w-fit max-w-[80%] rounded-[20px] bg-[#F4F4F9] px-4 py-2.5 text-[14px] font-medium text-black dark:bg-[#262626] dark:text-white">
+      <div className="flex w-120 max-w-full flex-col gap-6 font-sans">
+        <p className="ml-auto w-fit max-w-[80%] rounded-xl bg-[#F4F4F9] px-4 py-2 text-[14px] font-medium text-black dark:bg-[#262626] dark:text-white">
           How do I add a WorldStreet component to my project?
         </p>
 
@@ -77,7 +77,7 @@ export default function AiStatusPage() {
               >
                 Run the shadcn CLI with the component&apos;s name, like{" "}
                 <span className="sm:whitespace-nowrap">
-                  <code className="box-decoration-clone rounded-md bg-[#F4F4F9] px-1.5 py-0.5 font-mono text-[13px] dark:bg-[#262626]">
+                  <code className="box-decoration-clone rounded-xs bg-[#F4F4F9] px-2 py-1 font-mono text-[13px] dark:bg-[#262626]">
                     {COMMAND.map((part, i) => (
                       <Fragment key={part}>
                         {i > 0 && (part.startsWith("/") ? <wbr /> : " ")}
@@ -105,17 +105,17 @@ export default function AiStatusPage() {
           className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
         >
           <span
-            className="cursor-grab pr-0.5 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="h-5 w-5" />
+            <GripVertical className="size-icon-md" />
           </span>
           <button
             type="button"
             onClick={replay}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-12 font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground shadow-sm transition-transform active:scale-95"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="size-icon-sm" />
             Replay
           </button>
         </motion.div>

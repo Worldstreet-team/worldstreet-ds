@@ -77,7 +77,7 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
 };
 
 const Key = ({ children }: { children: React.ReactNode }) => (
-  <kbd className="grid h-5 min-w-5 place-items-center rounded-[6px] bg-[#F7F7FA] px-1 font-sans text-[10px] font-semibold text-[#868593] dark:bg-[#121212]">
+  <kbd className="grid h-5 min-w-5 place-items-center rounded-sm bg-[#F7F7FA] px-1 font-sans text-[10px] font-semibold text-[#868593] dark:bg-[#121212]">
     {children}
   </kbd>
 );
@@ -91,7 +91,7 @@ const ArrowIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden
-    className="size-4"
+    className="size-icon-sm"
   >
     <path d="M7 17 17 7M8 7h9v9" />
   </svg>
@@ -114,7 +114,7 @@ const Preview = ({ item }: { item: ComponentItem }) => {
       className="flex h-full flex-col"
     >
       <div
-        className="relative min-h-0 w-full flex-1 overflow-hidden rounded-[18px] border border-black/[0.06] bg-white dark:border-neutral-500/15 dark:bg-neutral-950"
+        className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg border border-black/[0.06] bg-white dark:border-neutral-500/15 dark:bg-neutral-950"
         style={{ cornerShape: "squircle" } as React.CSSProperties}
       >
         {!item.preview ? (
@@ -130,11 +130,11 @@ const Preview = ({ item }: { item: ComponentItem }) => {
         )}
       </div>
 
-      <div className="mt-3.5 shrink-0 px-1 pb-1">
+      <div className="mt-4 shrink-0 px-1 pb-1">
         <h3 className="flex items-center gap-2 text-[15px] font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white">
           {item.name}
           {item.isNew && (
-            <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand-text">
+            <span className="rounded-full bg-brand/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-brand-text">
               New
             </span>
           )}
@@ -278,7 +278,7 @@ export default function CommandMenu({
             }
             transition={reduceMotion ? { duration: 0.15 } : spring}
             // drop-shadow, since a box-shadow would be cut off by the squircle clip
-            className="relative w-full max-w-[760px] [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_12px_32px_rgba(0,0,0,0.12))] dark:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_16px_40px_rgba(0,0,0,0.5))]"
+            className="relative w-full max-w-192 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_12px_32px_rgba(0,0,0,0.12))] dark:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_16px_40px_rgba(0,0,0,0.5))]"
           >
             {/* the outer squircle shows through the 1px gap as a hairline, which a border can't do on a clipped shape */}
             <Squircle
@@ -302,7 +302,7 @@ export default function CommandMenu({
                       cornerSmoothing={1}
                     >
                       <label className="flex h-12 shrink-0 cursor-text items-center gap-3 bg-[#F7F7FA] pl-4 pr-3 dark:bg-[#121212]">
-                        <SearchIcon className="size-4 shrink-0 text-[#868593]" />
+                        <SearchIcon className="size-icon-sm shrink-0 text-[#868593]" />
                         <input
                           autoFocus
                           value={query}
@@ -320,13 +320,13 @@ export default function CommandMenu({
                               ? `command-item-${activeItem.href}`
                               : undefined
                           }
-                          className="h-full w-full bg-transparent text-[15px] font-medium text-black caret-brand outline-none placeholder:text-[#A1A0AB] dark:text-white dark:placeholder:text-[#6E6D78]"
+                          className="h-full w-full bg-transparent text-[15px] font-medium text-black caret-brand placeholder:text-[#A1A0AB] dark:text-white dark:placeholder:text-[#6E6D78]"
                         />
                         <button
                           type="button"
                           aria-label="Close"
                           onClick={close}
-                          className="group grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-[8px] bg-white text-[12px] font-semibold text-[#868593] outline-none transition-colors duration-150 hover:text-black focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
+                          className="group grid size-control-sm shrink-0 cursor-pointer place-items-center rounded-control bg-white text-[12px] font-semibold text-[#868593] transition-colors duration-150 hover:text-black motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
                         >
                           <span className="col-start-1 row-start-1 hidden transition-[opacity,filter,scale] duration-200 ease-out group-hover:scale-75 group-hover:opacity-0 group-hover:blur-[2px] group-focus-visible:scale-75 group-focus-visible:opacity-0 group-focus-visible:blur-[2px] motion-reduce:transition-none sm:inline">
                             esc
@@ -338,7 +338,7 @@ export default function CommandMenu({
                             strokeWidth={2.5}
                             strokeLinecap="round"
                             aria-hidden
-                            className="col-start-1 row-start-1 size-3.5 transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
+                            className="col-start-1 row-start-1 size-icon-sm transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
                           >
                             <path d="M7 7l10 10M17 7L7 17" />
                           </svg>
@@ -381,7 +381,7 @@ export default function CommandMenu({
                             return (
                               <Fragment key={item.href}>
                                 {header && (
-                                  <p className="px-3 pb-1.5 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A0AB] first:pt-2 dark:text-[#6E6D78]">
+                                  <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A0AB] first:pt-2 dark:text-[#6E6D78]">
                                     {CATEGORY_LABELS[item.category]}
                                   </p>
                                 )}
@@ -393,7 +393,7 @@ export default function CommandMenu({
                                   onMouseMove={() => setActive(index)}
                                   onClick={() => go(item)}
                                   className={cn(
-                                    "flex h-10 cursor-pointer items-center gap-2 rounded-[14px] px-3 text-[14px] font-semibold",
+                                    "flex h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-[14px] font-semibold",
                                     selected
                                       ? "bg-[#F4F4F9] text-black dark:bg-[#2C2C2E] dark:text-white"
                                       : "text-[#868593]",
@@ -424,24 +424,24 @@ export default function CommandMenu({
                         )}
                       </div>
 
-                      <div className="hidden w-[300px] shrink-0 p-1 sm:block">
+                      <div className="hidden w-72 shrink-0 p-1 sm:block">
                         {activeItem && (
                           <Preview key={activeItem.href} item={activeItem} />
                         )}
                       </div>
                     </div>
 
-                    <div className="hidden shrink-0 items-center gap-4 px-3 pb-1 pt-2.5 text-[12px] font-medium text-[#868593] sm:flex">
-                      <span className="flex items-center gap-1.5">
+                    <div className="hidden shrink-0 items-center gap-4 px-3 pb-1 pt-2 text-[12px] font-medium text-[#868593] sm:flex">
+                      <span className="flex items-center gap-2">
                         <Key>↑</Key>
                         <Key>↓</Key>
                         navigate
                       </span>
-                      <span className="flex items-center gap-1.5">
+                      <span className="flex items-center gap-2">
                         <Key>↵</Key>
                         open
                       </span>
-                      <span className="ml-auto flex items-center gap-1.5">
+                      <span className="ml-auto flex items-center gap-2">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src="/logos/worldstreet.svg"

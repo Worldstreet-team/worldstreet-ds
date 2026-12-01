@@ -1,0 +1,45 @@
+{
+  "border": {
+    "width": {
+      "none": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "No border."
+      },
+      "hairline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Default: dividers, card and input outlines, table rules. Tailwind border, ring, inset-ring, outline."
+      },
+      "strong": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Emphasis: selected state, active tab indicator, focus. Tailwind border-2, ring-2, outline-2."
+      }
+    },
+    "focus": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border.width.strong}",
+        "$description": "Focus outline width."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Gap between the element and its focus outline. focus-ring-inset draws it inside instead."
+      }
+    }
+  }
+}

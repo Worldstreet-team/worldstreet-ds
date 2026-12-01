@@ -3,6 +3,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { contrast } from "./color-math.mjs";
 import { typography } from "./typography.mjs";
+import { spacing } from "./spacing.mjs";
+import { sizing } from "./sizing.mjs";
+import { radius } from "./radius.mjs";
+import { border } from "./border.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const check = process.argv.includes("--check");
@@ -58,7 +62,7 @@ const shadcn = {
   "accent-foreground": "text-primary",
   destructive: "error-solid",
   "destructive-foreground": "error-on-solid",
-  border: "border-default",
+  border: "border-subtle",
   input: "border-control",
   ring: "focus-ring",
   sidebar: "bg-subtle",
@@ -67,7 +71,7 @@ const shadcn = {
   "sidebar-primary-foreground": "brand-on-solid",
   "sidebar-accent": "surface-hover",
   "sidebar-accent-foreground": "text-primary",
-  "sidebar-border": "border-default",
+  "sidebar-border": "border-subtle",
   "sidebar-ring": "focus-ring",
   brand: "brand-solid",
   "brand-foreground": "brand-on-solid",
@@ -146,6 +150,7 @@ function contrastChecks() {
       test("border-control", bg, 3);
       test("focus-ring", bg, 3);
     }
+    test("focus-ring", "surface-elevated", 3);
     test(name === "dark" ? "brand-solid" : "brand-border", "bg-canvas", 3);
     for (let i = 1; i <= 6; i++) test(`chart-${i}`, "bg-canvas", 3);
   }
@@ -153,11 +158,19 @@ function contrastChecks() {
 }
 
 const type = typography(root);
+const space = spacing(root);
+const size = sizing(root);
+const rad = radius(root);
+const bord = border(root);
 const outputs = {
   "app/tokens.css": css(),
   "tokens/figma/dark.tokens.json": figma("dark"),
   "tokens/figma/light.tokens.json": figma("light"),
   ...type.outputs,
+  ...space.outputs,
+  ...size.outputs,
+  ...rad.outputs,
+  ...bord.outputs,
 };
 
 let failed = false;
@@ -185,4 +198,20 @@ const typeResults = type.checks();
 const typeFails = typeResults.filter((r) => !r.pass);
 for (const f of typeFails) console.error(`typography: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`typography: ${typeResults.length - typeFails.length}/${typeResults.length} checks pass`);
-if (fails.length || typeFails.length || failed) process.exit(1);
+const spaceResults = space.checks();
+const spaceFails = spaceResults.filter((r) => !r.pass);
+for (const f of spaceFails) console.error(`spacing: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`spacing: ${spaceResults.length - spaceFails.length}/${spaceResults.length} checks pass`);
+const sizeResults = size.checks();
+const sizeFails = sizeResults.filter((r) => !r.pass);
+for (const f of sizeFails) console.error(`sizing: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`sizing: ${sizeResults.length - sizeFails.length}/${sizeResults.length} checks pass`);
+const radResults = rad.checks();
+const radFails = radResults.filter((r) => !r.pass);
+for (const f of radFails) console.error(`radius: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`radius: ${radResults.length - radFails.length}/${radResults.length} checks pass`);
+const bordResults = bord.checks();
+const bordFails = bordResults.filter((r) => !r.pass);
+for (const f of bordFails) console.error(`border: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`border: ${bordResults.length - bordFails.length}/${bordResults.length} checks pass`);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || failed) process.exit(1);

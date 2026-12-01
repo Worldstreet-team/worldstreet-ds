@@ -33,7 +33,7 @@ const WEEKS_PER_MONTH = 365.25 / 12 / 7;
 const STACK_LIMIT = 3;
 const MIN_CARD_WIDTH = 320;
 const MIN_LABEL_WEEKS = 3;
-// the p-4 on the card, both sides; the width math below has to add it back
+// the p-card-sm (16px) on the card, both sides; the width math below has to add it back
 const CARD_PADDING = 32;
 
 const gapFor = (cellSize: number) => Math.max(2, Math.round(cellSize / 4));
@@ -283,7 +283,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-[11px] font-medium text-background shadow-md"
+        className="whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background shadow-md"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -377,7 +377,7 @@ const ContributionGrid = ({
               <motion.div
                 key={day.date}
                 onPointerEnter={hover(day)}
-                className="shrink-0 rounded-[3px] bg-foreground/[0.08]"
+                className="shrink-0 rounded-xs bg-foreground/[0.08]"
                 style={{ width: cellSize, height: cellSize }}
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -387,7 +387,7 @@ const ContributionGrid = ({
                 }}
               >
                 <div
-                  className="h-full w-full rounded-[3px]"
+                  className="h-full w-full rounded-xs"
                   style={scale[day.level] ?? scale[0]}
                 />
               </motion.div>
@@ -424,7 +424,7 @@ const Avatar = ({
     layoutId={layoutId}
     transition={transition}
     className={cn(
-      "grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-neutral-200 text-[11px] font-medium uppercase text-foreground/70 ring-2 ring-background dark:bg-neutral-800",
+      "grid size-avatar-sm shrink-0 place-items-center overflow-hidden rounded-full bg-neutral-200 text-[11px] font-medium uppercase text-foreground/70 ring-2 ring-background dark:bg-neutral-800",
       "[&_img]:size-full [&_img]:object-cover [&_svg]:size-full",
       className,
     )}
@@ -443,7 +443,7 @@ const RepoRow = ({
   transition: Transition;
 }) => {
   const className =
-    "flex items-center gap-3 rounded-xl mx-2 px-2 py-2 transition-colors hover:bg-foreground/5";
+    "flex items-center gap-3 rounded-sm mx-2 px-2 py-2 transition-colors hover:bg-foreground/5";
 
   const content = (
     <>
@@ -481,7 +481,7 @@ const Chevron = ({
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden
-    className="size-7 text-[#C4C9CC] dark:text-[#3E4346]"
+    className="size-icon-xl text-[#C4C9CC] dark:text-[#3E4346]"
     initial={false}
     animate={{ rotate: open ? 180 : 0 }}
     transition={transition}
@@ -580,14 +580,14 @@ const GitHubActivity = ({
     <div
       data-slot="github-activity"
       className={cn(
-        "relative max-w-full overflow-hidden rounded-[28px] bg-white p-4 dark:bg-black",
-        repos.length > 0 && "pb-[76px]",
+        "relative max-w-full overflow-hidden rounded-card bg-white p-card-sm dark:bg-black",
+        repos.length > 0 && "pb-20",
         className,
       )}
       style={{ width, ...style }}
       {...props}
     >
-      <p className="mb-4 text-16 font-medium text-foreground px-1.5">
+      <p className="mb-4 text-16 font-medium text-foreground px-2">
         {heading}
       </p>
 
@@ -611,7 +611,7 @@ const GitHubActivity = ({
             "absolute inset-x-3 bottom-3 overflow-hidden bg-card/90 backdrop-blur-xl",
             open && "top-3",
           )}
-          style={{ borderRadius: 18 }}
+          style={{ borderRadius: 16 }}
           transition={transition}
         >
           <motion.div
@@ -644,7 +644,7 @@ const GitHubActivity = ({
                 aria-label={
                   open ? "Hide top repositories" : "Show top repositories"
                 }
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-card"
+                className="grid size-control-sm shrink-0 place-items-center rounded-full bg-card"
               >
                 <Chevron open={open} transition={transition} />
               </button>
@@ -658,7 +658,7 @@ const GitHubActivity = ({
                 layout="position"
                 {...listMotion}
                 transition={rowTransition}
-                className="px-0.5 pb-1"
+                className="px-1 pb-1"
               >
                 {repos.map((repo, index) => (
                   <li key={index}>

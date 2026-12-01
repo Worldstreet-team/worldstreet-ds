@@ -21,7 +21,7 @@ export default function AnimatedCounterPage() {
           <span
             key={index}
             style={{ backgroundColor: ACCENT }}
-            className="-mx-[0.5px] h-7 w-[3px] rounded-full"
+            className="-mx-px h-8 w-1 rounded-full"
           />
         ) : (
           <span
@@ -29,7 +29,7 @@ export default function AnimatedCounterPage() {
             className={`w-0.5 rounded-full transition-[height,background-color] duration-200 motion-reduce:transition-none ${
               index < marker
                 ? "h-5 bg-[#3C3C43] dark:bg-[#EBEBF5]"
-                : "h-3.5 bg-[#C2C2CC] dark:bg-[#3C3C43]"
+                : "h-4 bg-[#C2C2CC] dark:bg-[#3C3C43]"
             }`}
           />
         ),
@@ -43,12 +43,12 @@ export default function AnimatedCounterPage() {
         value={value}
         duration={ROLL}
         grouping="indian"
-        prefix={<span className="mr-0.5">$</span>}
+        prefix={<span className="mr-1">$</span>}
         // a mono comma sits in a full character advance, so pull the gaps back in
         className="font-mono text-60 font-medium tracking-tight text-foreground [&_[data-slot=animated-counter-mark]]:-mx-[0.1em] sm:text-76"
       />
 
-      <div className="relative w-full max-w-sm rounded-xl px-px has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#868593]">
+      <div className="relative w-full max-w-sm rounded-sm px-px has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[#868593]">
         <div aria-hidden className="flex h-8 items-end justify-between">
           {ticks}
         </div>
@@ -61,7 +61,7 @@ export default function AnimatedCounterPage() {
           value={value}
           aria-label="Counter value"
           onChange={(event) => setValue(event.target.valueAsNumber)}
-          className="absolute inset-0 h-full w-full cursor-grab appearance-none bg-transparent opacity-0 outline-none active:cursor-grabbing"
+          className="absolute inset-0 h-full w-full cursor-grab appearance-none bg-transparent opacity-0 active:cursor-grabbing"
         />
       </div>
     </div>

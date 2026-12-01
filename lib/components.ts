@@ -19,6 +19,7 @@ export type ComponentProp = {
 };
 
 export type ComponentCategory =
+  | "core"
   | "ai"
   | "navigation"
   | "inputs"
@@ -26,6 +27,7 @@ export type ComponentCategory =
   | "display";
 
 export const CATEGORY_LABELS: Record<ComponentCategory, string> = {
+  core: "Core",
   ai: "AI kit",
   navigation: "Navigation",
   inputs: "Inputs",
@@ -34,6 +36,7 @@ export const CATEGORY_LABELS: Record<ComponentCategory, string> = {
 };
 
 export const CATEGORY_ORDER: ComponentCategory[] = [
+  "core",
   "display",
   "ai",
   "navigation",
@@ -881,7 +884,7 @@ export function Demo() {
 
 export function Demo() {
   return (
-    <GravityLetters type="letters" className="h-96 w-full rounded-3xl border">
+    <GravityLetters type="letters" className="h-96 w-full rounded-2xl border">
       {/* anything you render inside stays clickable-through */}
       <p className="absolute inset-0 grid place-items-center text-14 text-muted-foreground">
         Click anywhere
@@ -894,7 +897,7 @@ export function Demo() {
 // <GravityLetters type="numbers" />
 
 // Or drop your own content: emoji, icons, any component:
-// <GravityLetters items={["🍎", "🍊", "🍇", <Sparkles key="s" className="size-7" />]} />`,
+// <GravityLetters items={["🍎", "🍊", "🍇", <Sparkles key="s" className="size-icon-xl" />]} />`,
   },
   {
     name: "OTP Input",
@@ -1490,7 +1493,7 @@ export function Demo() {
 
 // or hang the bar off your own element
 <EmojiReaction asChild>
-  <button className="rounded-2xl bg-card p-4">Nice work</button>
+  <button className="rounded-lg bg-card p-4">Nice work</button>
 </EmojiReaction>`,
   },
   {
@@ -2383,7 +2386,7 @@ export function Demo() {
 import { VoiceNote } from "@/components/ui/voice-note"
 
 export function Demo() {
-  return <VoiceNote src="/audio/note.mp3" className="w-[340px]" />
+  return <VoiceNote src="/audio/note.mp3" className="w-88" />
 }
 
 // no file yet: pass a length and it runs on a timer
@@ -3030,10 +3033,856 @@ export function Toolbar() {
   return <ModelPicker models={models} value={model} onChange={setModel} />
 }`,
   },
+  {
+    name: "Button",
+    href: "/components/button",
+    category: "core",
+    isNew: true,
+    registry: "button",
+    description:
+      "A button for actions, in brand, secondary, outline, ghost, destructive and link styles.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/button.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
+    interaction:
+      "Click or press Enter or Space to run the action. Hover darkens the fill. Disabled buttons fade out and ignore the pointer.",
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+        default: '"default"',
+        options: ["default", "secondary", "outline", "ghost", "destructive", "link"],
+        description:
+          "Visual style. default is the gold primary action; use one per view.",
+      },
+      {
+        name: "size",
+        type: '"xs" | "sm" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
+        default: '"default"',
+        options: ["xs", "sm", "default", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"],
+        description:
+          "Height from 24 to 48px. The icon sizes are square, for a button with only an icon.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description:
+          "Renders your child element, like a link, with the button styles instead of a button.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the button.",
+      },
+    ],
+    usage: `import { Button } from "@/components/ui/button"
+
+export function Demo() {
+  return <Button>Add money</Button>
+}
+
+// as a link
+<Button asChild variant="outline">
+  <a href="/statements">Statements</a>
+</Button>`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Badge",
+    href: "/components/badge",
+    category: "core",
+    isNew: true,
+    registry: "badge",
+    description: "A small pill label for a status, a count or a tag.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/badge.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
+    interaction:
+      "Badges are static labels. Rendered as a link, they darken on hover.",
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "secondary" | "success" | "warning" | "info" | "destructive" | "outline" | "ghost" | "link"',
+        default: '"default"',
+        options: ["default", "secondary", "success", "warning", "info", "destructive", "outline", "ghost", "link"],
+        description:
+          "Color and fill. The status variants use the WorldStreet success, warning, info and error colors.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description: "Renders your child element, like a link, with the badge styles.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the badge.",
+      },
+    ],
+    usage: `import { Badge } from "@/components/ui/badge"
+
+export function Demo() {
+  return <Badge variant="success">Paid</Badge>
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Chip",
+    href: "/components/chip",
+    category: "core",
+    isNew: true,
+    registry: "chip",
+    description:
+      "A compact pill for a filter you toggle on and off, or a tag you can remove.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/chip.tsx`,
+    dependencies: [{ name: "lucide-react" }],
+    interaction:
+      "Click a filter chip to select it; it turns gold and shows a check. Click again to clear it. A removable chip has its own close button that takes it away.",
+    props: [
+      {
+        name: "selected",
+        type: "boolean",
+        description:
+          "Whether a filter chip is on. Screen readers announce it as a pressed toggle.",
+      },
+      {
+        name: "onRemove",
+        type: "() => void",
+        description:
+          "Makes the chip a removable tag with a close button, called when it is clicked. Can't be combined with selected.",
+      },
+      {
+        name: "removeLabel",
+        type: "string",
+        default: '"Remove"',
+        description: "Accessible name for the close button. Name the tag, like Remove Lagos.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the chip.",
+      },
+    ],
+    usage: `import { Chip } from "@/components/ui/chip"
+
+export function Demo() {
+  const [on, setOn] = useState(false)
+  return (
+    <Chip selected={on} onClick={() => setOn(!on)}>
+      Pending
+    </Chip>
+  )
+}
+
+// a removable tag
+<Chip onRemove={() => remove("lagos")} removeLabel="Remove Lagos">
+  Lagos
+</Chip>`,
+  },
+  {
+    name: "Avatar",
+    href: "/components/avatar",
+    category: "core",
+    isNew: true,
+    registry: "avatar",
+    description:
+      "A round picture of a person or account, with an initials fallback, a status dot and stacked groups.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/avatar.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "The image shows once it loads. Until then, or if it fails, the fallback initials show instead.",
+    props: [
+      {
+        name: "size",
+        type: '"xs" | "sm" | "md" | "lg" | "xl" | "2xl"',
+        default: '"md"',
+        options: ["xs", "sm", "md", "lg", "xl", "2xl"],
+        description:
+          "Diameter from 24 to 96px. xs to lg match the button heights, so an avatar lines up with a control beside it.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the root. AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup and AvatarGroupCount take one too.",
+      },
+    ],
+    usage: `import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+export function Demo() {
+  return (
+    <Avatar size="lg">
+      <AvatarImage src="/ada.jpg" alt="Ada Obi" />
+      <AvatarFallback>AO</AvatarFallback>
+      <AvatarBadge />
+    </Avatar>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Card",
+    href: "/components/card",
+    category: "core",
+    isNew: true,
+    registry: "card",
+    description: "A bordered surface that groups a title, content and actions.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/card.tsx`,
+    interaction:
+      "Cards are static containers. Put a button in CardAction to pin it to the top-right corner of the header.",
+    props: [
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the card. CardHeader, CardTitle, CardDescription, CardAction, CardContent and CardFooter take one too.",
+      },
+    ],
+    usage: `import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+
+export function Demo() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Wallet</CardTitle>
+        <CardDescription>Available balance</CardDescription>
+      </CardHeader>
+      <CardContent>₦482,100.00</CardContent>
+    </Card>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Table",
+    href: "/components/table",
+    category: "core",
+    isNew: true,
+    registry: "table",
+    description: "A data table with muted column headers, row hover and aligned figures.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/table.tsx`,
+    interaction:
+      "Rows highlight on hover. A row with data-state set to selected stays tinted gold. Wide tables scroll sideways inside their container.",
+    props: [
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the table. Every part, from TableHeader to TableCaption, takes one too.",
+      },
+    ],
+    usage: `import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+
+export function Demo() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Reference</TableHead>
+          <TableHead className="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>TRX-1042</TableCell>
+          <TableCell className="text-right">₦12,500.00</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Text field",
+    href: "/components/textfield",
+    category: "core",
+    isNew: true,
+    registry: "input",
+    description: "A single-line text field.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/input.tsx`,
+    interaction:
+      "Click or tab in and type. Set aria-invalid to give the field an error border. Read-only and disabled fields get a tinted fill.",
+    props: [
+      {
+        name: "type",
+        type: "string",
+        default: '"text"',
+        description: "Any HTML input type, like email, password, search or file.",
+      },
+      {
+        name: "aria-invalid",
+        type: "boolean",
+        description: "Shows the error border. Pair it with a message linked by aria-describedby.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the input. Every other input prop passes through.",
+      },
+    ],
+    usage: `import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+export function Demo() {
+  return (
+    <div className="grid gap-stack-xs">
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" placeholder="you@example.com" />
+    </div>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Textarea",
+    href: "/components/textarea",
+    category: "core",
+    isNew: true,
+    registry: "textarea",
+    description: "A multi-line text field that grows with its content.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/textarea.tsx`,
+    interaction:
+      "Type to fill it; it grows a line at a time from 96px tall. Set aria-invalid for the error border.",
+    props: [
+      {
+        name: "aria-invalid",
+        type: "boolean",
+        description: "Shows the error border.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the textarea. Every other textarea prop passes through.",
+      },
+    ],
+    usage: `import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+
+export function Demo() {
+  return (
+    <div className="grid gap-stack-xs">
+      <Label htmlFor="note">Note</Label>
+      <Textarea id="note" placeholder="What is this payment for?" />
+    </div>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Amount input",
+    href: "/components/amountinput",
+    category: "core",
+    isNew: true,
+    registry: "amount-input",
+    description:
+      "A money field that shows the currency symbol and groups the digits as you type.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/amount-input.tsx`,
+    interaction:
+      "Type a number and separators appear as you go, with the cursor staying put. Letters are ignored, and decimals stop at the currency's limit, 2 for naira and none for yen. Backspace steps over a separator. Leave the field and the decimals fill out, so 12.5 becomes 12.50.",
+    props: [
+      {
+        name: "value",
+        type: "number | null",
+        description: "The amount, for a controlled field. null when empty.",
+      },
+      {
+        name: "defaultValue",
+        type: "number | null",
+        description: "Starting amount for an uncontrolled field.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value: number | null) => void",
+        description: "Called with the parsed number whenever the amount changes.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        default: '"NGN"',
+        description: "ISO 4217 code. Sets the symbol and how many decimals are allowed.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        default: '"en-NG"',
+        description:
+          "Sets the separators and which side the symbol sits on, so de-DE gives 1.234,50 €.",
+      },
+      {
+        name: "size",
+        type: '"md" | "xl"',
+        default: '"md"',
+        options: ["md", "xl"],
+        description: "md matches the other fields; xl is a 56px field with large digits for amount entry.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the wrapper. Other input props go to the input.",
+      },
+    ],
+    usage: `import { AmountInput } from "@/components/ui/amount-input"
+
+export function Demo() {
+  const [amount, setAmount] = useState<number | null>(null)
+  return (
+    <AmountInput
+      aria-label="Amount to send"
+      value={amount}
+      onValueChange={setAmount}
+      size="xl"
+    />
+  )
+}`,
+  },
+  {
+    name: "Copy field",
+    href: "/components/copyfield",
+    category: "core",
+    isNew: true,
+    registry: "copy-field",
+    description: "A read-only field with a button that copies its value.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/copy-field.tsx`,
+    dependencies: [{ name: "lucide-react" }],
+    interaction:
+      "Click the copy button and the value goes to your clipboard; the icon turns to a green check for 2 seconds and screen readers hear Copied. Focusing the field selects the whole value.",
+    props: [
+      {
+        name: "value",
+        type: "string",
+        required: true,
+        description: "The text shown and copied.",
+      },
+      {
+        name: "onCopy",
+        type: "(value: string) => void",
+        description: "Called after the value lands on the clipboard.",
+      },
+      {
+        name: "copyLabel",
+        type: "string",
+        default: '"Copy"',
+        description: "Accessible name for the button. Name what it copies, like Copy account number.",
+      },
+      {
+        name: "mono",
+        type: "boolean",
+        default: "false",
+        description: "Shows the value in the code font, for keys, addresses and references.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the wrapper. Other input props go to the input.",
+      },
+    ],
+    usage: `import { CopyField } from "@/components/ui/copy-field"
+
+export function Demo() {
+  return (
+    <CopyField
+      aria-label="Account number"
+      value="0123456789"
+      copyLabel="Copy account number"
+    />
+  )
+}`,
+  },
+  {
+    name: "Checkbox",
+    href: "/components/checkbox",
+    category: "core",
+    isNew: true,
+    registry: "checkbox",
+    description: "A checkbox with checked, unchecked and mixed states.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/checkbox.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "lucide-react" }],
+    interaction:
+      "Click the box or its label, or press Space, to toggle it. It fills gold with a check. A mixed checkbox shows a dash, for a parent whose children are only partly checked.",
+    props: [
+      {
+        name: "checked",
+        type: 'boolean | "indeterminate"',
+        description: "The state, for a controlled checkbox. indeterminate shows the dash.",
+      },
+      {
+        name: "onCheckedChange",
+        type: '(checked: boolean | "indeterminate") => void',
+        description: "Called when the user toggles it.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the box. The rest of the Radix Checkbox props pass through.",
+      },
+    ],
+    usage: `import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+export function Demo() {
+  return (
+    <Label>
+      <Checkbox defaultChecked />
+      Email me receipts
+    </Label>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Radio group",
+    href: "/components/radiogroup",
+    category: "core",
+    isNew: true,
+    registry: "radio-group",
+    description: "A set of options where only one can be picked.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/radio-group.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Click an option or its label to pick it. Tab moves into the group and arrow keys move between options.",
+    props: [
+      {
+        name: "value",
+        type: "string",
+        description: "The picked option, for a controlled group. Use defaultValue otherwise.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value: string) => void",
+        description: "Called with the newly picked option.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description:
+          "Extra classes merged onto the group. RadioGroupItem takes one too, and the rest of the Radix props pass through.",
+      },
+    ],
+    usage: `import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+export function Demo() {
+  return (
+    <RadioGroup defaultValue="bank">
+      <Label><RadioGroupItem value="bank" /> Bank transfer</Label>
+      <Label><RadioGroupItem value="card" /> Card</Label>
+    </RadioGroup>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Switch",
+    href: "/components/switch",
+    category: "core",
+    isNew: true,
+    registry: "switch",
+    description: "A toggle for a setting that takes effect right away.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/switch.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Click it or press Space to flip it. The thumb slides across and the track turns gold when on.",
+    props: [
+      {
+        name: "size",
+        type: '"sm" | "default"',
+        default: '"default"',
+        options: ["sm", "default"],
+        description: "A 40 by 24px switch, or a 28 by 16px one for dense rows. Both have a 24px tap area or more.",
+      },
+      {
+        name: "checked",
+        type: "boolean",
+        description: "Whether it is on, for a controlled switch. Use defaultChecked otherwise.",
+      },
+      {
+        name: "onCheckedChange",
+        type: "(checked: boolean) => void",
+        description: "Called when the user flips it.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the track.",
+      },
+    ],
+    usage: `import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+
+export function Demo() {
+  return (
+    <Label>
+      <Switch defaultChecked />
+      Price alerts
+    </Label>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Slider",
+    href: "/components/slider",
+    category: "core",
+    isNew: true,
+    registry: "slider",
+    description: "A slider for picking a value or a range along a track.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/slider.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Drag a thumb or click the track to jump there. Arrow keys nudge by one step, Page Up and Page Down by ten, Home and End to the ends. Pass two values for a range with two thumbs.",
+    props: [
+      {
+        name: "defaultValue",
+        type: "number[]",
+        description: "Starting value, one number per thumb. Use value and onValueChange to control it.",
+      },
+      {
+        name: "min",
+        type: "number",
+        default: "0",
+        description: "Lowest value.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "Highest value.",
+      },
+      {
+        name: "step",
+        type: "number",
+        default: "1",
+        description: "Amount each move snaps to.",
+      },
+      {
+        name: "orientation",
+        type: '"horizontal" | "vertical"',
+        default: '"horizontal"',
+        options: ["horizontal", "vertical"],
+        description: "Direction of the track. A vertical slider is at least 176px tall.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the root. The rest of the Radix Slider props pass through.",
+      },
+    ],
+    usage: `import { Slider } from "@/components/ui/slider"
+
+export function Demo() {
+  return <Slider defaultValue={[40]} aria-label="Volume" />
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Tabs",
+    href: "/components/tabs",
+    category: "core",
+    isNew: true,
+    registry: "tabs",
+    description:
+      "Tabs that switch between panels, as a segmented control or an underlined row.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/tabs.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
+    interaction:
+      "Click a tab to show its panel. Arrow keys move between tabs. The active tab lifts out of the track, or gets a gold underline in the line style.",
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "line"',
+        default: '"default"',
+        options: ["default", "line"],
+        description: "Set on TabsList. default is a segmented control; line is a row of tabs with an underline.",
+      },
+      {
+        name: "defaultValue",
+        type: "string",
+        description: "Set on Tabs. The tab open at first; use value and onValueChange to control it.",
+      },
+      {
+        name: "orientation",
+        type: '"horizontal" | "vertical"',
+        default: '"horizontal"',
+        options: ["horizontal", "vertical"],
+        description: "Set on Tabs. Stacks the tabs in a column beside the panel.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto each part.",
+      },
+    ],
+    usage: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+export function Demo() {
+  return (
+    <Tabs defaultValue="buy">
+      <TabsList>
+        <TabsTrigger value="buy">Buy</TabsTrigger>
+        <TabsTrigger value="sell">Sell</TabsTrigger>
+      </TabsList>
+      <TabsContent value="buy">Buy gold at today's price.</TabsContent>
+      <TabsContent value="sell">Sell from your holdings.</TabsContent>
+    </Tabs>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Breadcrumb",
+    href: "/components/breadcrumb",
+    category: "core",
+    isNew: true,
+    registry: "breadcrumb",
+    description: "A trail of links that shows where a page sits in the hierarchy.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/breadcrumb.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "lucide-react" }],
+    interaction:
+      "Click a parent link to go back up. The current page is plain text, and long trails wrap onto a second line.",
+    props: [
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description: "Set on BreadcrumbLink. Renders your own link, like Next.js Link, with the breadcrumb styles.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto each part.",
+      },
+    ],
+    usage: `import {
+  Breadcrumb, BreadcrumbItem, BreadcrumbLink,
+  BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+export function Demo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Settings</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Pagination",
+    href: "/components/pagination",
+    category: "core",
+    isNew: true,
+    registry: "pagination",
+    description: "Page links for moving through long lists of results.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/pagination.tsx`,
+    dependencies: [{ name: "lucide-react" }],
+    interaction:
+      "Click a number to jump to that page, or Previous and Next to step. The current page is outlined. On narrow screens Previous and Next shrink to arrows.",
+    props: [
+      {
+        name: "isActive",
+        type: "boolean",
+        default: "false",
+        description: "Set on PaginationLink. Marks the current page, outlined and announced as the current page.",
+      },
+      {
+        name: "size",
+        type: '"xs" | "sm" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
+        default: '"icon"',
+        description: "Set on PaginationLink. Uses the Button sizes.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto each part.",
+      },
+    ],
+    usage: `import {
+  Pagination, PaginationContent, PaginationItem,
+  PaginationLink, PaginationNext, PaginationPrevious,
+} from "@/components/ui/pagination"
+
+export function Demo() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem><PaginationPrevious href="?page=1" /></PaginationItem>
+        <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
+        <PaginationItem><PaginationNext href="?page=3" /></PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Tooltip",
+    href: "/components/tooltip",
+    category: "core",
+    isNew: true,
+    registry: "tooltip",
+    description: "A short label that appears when you hover or focus an element.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/tooltip.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Hover the trigger for 200ms or tab to it and the label fades in beside it. Move away, press Escape or click and it hides. It flips side when it would run off screen.",
+    props: [
+      {
+        name: "side",
+        type: '"top" | "right" | "bottom" | "left"',
+        default: '"top"',
+        options: ["top", "right", "bottom", "left"],
+        description: "Set on TooltipContent. Preferred side of the trigger.",
+      },
+      {
+        name: "sideOffset",
+        type: "number",
+        default: "4",
+        description: "Set on TooltipContent. Gap from the trigger in pixels.",
+      },
+      {
+        name: "delayDuration",
+        type: "number",
+        default: "200",
+        description:
+          "Set on Tooltip or TooltipProvider. Milliseconds of hover before it opens. Wrap a toolbar in one TooltipProvider so moving between its tooltips skips the delay.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto TooltipContent.",
+      },
+    ],
+    usage: `import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+
+export function Demo() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Fees</Button>
+      </TooltipTrigger>
+      <TooltipContent>No fees on transfers under ₦10,000</TooltipContent>
+    </Tooltip>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
 ];
 
 // only these categories are listed; the other pages sit in _hidden folders so their routes 404
-export const VISIBLE_CATEGORIES: ComponentCategory[] = ["feedback"];
+export const VISIBLE_CATEGORIES: ComponentCategory[] = ["core", "feedback"];
 
 export const components = allComponents.filter((c) =>
   VISIBLE_CATEGORIES.includes(c.category),

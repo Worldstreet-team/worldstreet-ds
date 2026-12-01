@@ -6,4 +6,8 @@ export type FoundationItem = {
 export const foundations: FoundationItem[] = [
   { name: "Color", href: "/foundations/color" },
   { name: "Typography", href: "/foundations/typography" },
+  { name: "Spacing", href: "/foundations/spacing" },
+  { name: "Sizing", href: "/foundations/sizing" },
+  { name: "Radius", href: "/foundations/radius" },
+  { name: "Border", href: "/foundations/border" },
 ];

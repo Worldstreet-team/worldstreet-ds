@@ -46,13 +46,13 @@ const INSTANT = { duration: 0 } as const;
 const SURFACE = "bg-[#F4F4F9] dark:bg-[#262626]";
 const RECESS = "bg-[#E7E7EF] dark:bg-[#1B1B1B]";
 const GLYPH = "text-[#868593] dark:text-[#9B9AA7]";
-const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-[#868593]";
+const FOCUS = "";
 const ACCENT = "#FF5F2E";
 
 const LIFT =
   "shadow-[0_0.5px_1px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.08),inset_0_0.5px_0_rgba(255,255,255,0.9)] dark:shadow-[0_0.5px_1px_rgba(0,0,0,0.35),0_1.5px_4px_rgba(0,0,0,0.25),inset_0_0.5px_0_rgba(255,255,255,0.07)]";
 
-const CIRCLE = `grid h-7 w-7 place-items-center rounded-full transition-colors duration-200 hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${LIFT}`;
+const CIRCLE = `grid size-control-sm place-items-center rounded-full transition-colors duration-200 hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${LIFT}`;
 
 const ICON = {
   viewBox: "0 0 24 24",
@@ -169,7 +169,7 @@ export function DeleteButton({
       data-slot="delete-button"
       data-state={open ? "open" : "closed"}
       data-status={status}
-      className={cn("relative h-12 rounded-2xl", SURFACE, GLYPH, className)}
+      className={cn("relative h-12 rounded-lg", SURFACE, GLYPH, className)}
       animate={{ width: open ? TILE + PANEL : TILE }}
       transition={timing(WIDTH)}
       onKeyDown={(event) => {
@@ -190,7 +190,7 @@ export function DeleteButton({
         whileTap={reduced ? undefined : { scale: 0.94 }}
         transition={TAP}
         className={cn(
-          "relative z-10 grid h-12 w-12 place-items-center rounded-2xl",
+          "relative z-10 grid h-12 w-12 place-items-center rounded-lg",
           FOCUS,
         )}
       >
@@ -254,7 +254,7 @@ export function DeleteButton({
             key="panel"
             style={{ width: PANEL }}
             className={cn(
-              "absolute inset-y-0 right-0 flex items-center justify-center gap-2 rounded-2xl",
+              "absolute inset-y-0 right-0 flex items-center justify-center gap-2 rounded-lg",
               RECESS,
             )}
             variants={reduced ? undefined : panelMotion}
@@ -265,7 +265,7 @@ export function DeleteButton({
             <span
               aria-hidden
               className={cn(
-                "absolute -left-1.25 top-1/2 z-20 h-2.5 w-1.5 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
+                "absolute -left-1 top-1/2 z-20 h-2 w-2 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
                 RECESS,
               )}
             />

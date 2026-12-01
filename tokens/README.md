@@ -6,6 +6,10 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | --- | --- | --- |
 | [Color](#color) | `tokens/color.tokens.json` | `app/tokens.css`, `tokens/figma/dark.tokens.json`, `tokens/figma/light.tokens.json` |
 | [Typography](#typography) | `tokens/typography.tokens.json` | `app/typography.css`, `tokens/figma/typography.app.tokens.json`, `tokens/figma/typography.marketing.tokens.json` |
+| [Spacing](#spacing) | `tokens/spacing.tokens.json` | `app/spacing.css`, `tokens/figma/spacing.app.tokens.json`, `tokens/figma/spacing.marketing.tokens.json` |
+| [Sizing](#sizing) | `tokens/sizing.tokens.json` | `app/sizing.css`, `tokens/figma/sizing.app.tokens.json`, `tokens/figma/sizing.marketing.tokens.json` |
+| [Radius](#radius) | `tokens/radius.tokens.json` | `app/radius.css`, `tokens/figma/radius.tokens.json` |
+| [Border width and focus](#border-width-and-focus) | `tokens/border.tokens.json` | `app/border.css`, `tokens/figma/border.tokens.json` |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
 
@@ -138,7 +142,7 @@ tokens/typography.tokens.json   source of truth (W3C DTCG 2025.10)
         └─ npm run tokens ──▶ app/typography.css                             imported by app/globals.css
                           ──▶ tokens/figma/typography.app.tokens.json        Figma, app surface
                           ──▶ tokens/figma/typography.marketing.tokens.json  Figma, marketing surface
-                          ──▶ 275 typography checks
+                          ──▶ 276 typography checks
 ```
 
 ### The scale and the grid
@@ -242,3 +246,407 @@ Import `tokens/figma/typography.app.tokens.json` and `tokens/figma/typography.ma
 - Existing Tailwind type classes were moved to the nearest step in one pass: `text-sm` to `text-14`, `text-base` to `text-16`, `text-xs` to `text-12`, `text-2xl` to `text-24`, `font-bold` to `font-semibold`; named line heights were removed so text uses its size's grid line height.
 - 97 arbitrary type values (`text-[15px]`, `text-[13px]`, `text-[11px]` ...) are ESLint warnings until components move to `type-*` styles. Then the rule switches to `error`.
 - Which routes count as marketing is decided when those pages are built.
+
+## Spacing
+
+Padding, margin, gap and offsets on WorldStreet's 8px grid, with 4px half-steps for small values. Tailwind's `--spacing` stays `0.25rem`, so step `n` is `n × 4px` and `leading-6` (24px) still works for typography.
+
+```tsx
+<section className="px-gutter py-section">
+  <div className="flex flex-col gap-stack-lg">
+    <article className="rounded-xl p-card">
+      <h3 className="type-heading-3">Balance</h3>
+      <p className="mt-stack-xs type-caption">Updated just now</p>
+    </article>
+  </div>
+</section>
+```
+
+### How it works
+
+```
+tokens/spacing.tokens.json   source of truth (W3C DTCG 2025.10)
+        │
+        └─ npm run tokens ──▶ app/spacing.css                             imported by app/globals.css
+                          ──▶ tokens/figma/spacing.app.tokens.json        Figma, app surface
+                          ──▶ tokens/figma/spacing.marketing.tokens.json  Figma, marketing surface
+                          ──▶ 100 spacing checks
+```
+
+### The scale rule
+
+A spacing value is valid only if it is 0, or:
+
+| Range | Multiple of | Values (px) | Tailwind steps |
+| --- | --- | --- | --- |
+| up to 24px | 4px | 4, 8, 12, 16, 20, 24 | 1, 2, 3, 4, 5, 6 |
+| 25 to 64px | 8px | 32, 40, 48, 56, 64 | 8, 10, 12, 14, 16 |
+| 65 to 128px | 16px | 80, 96, 112, 128 | 20, 24, 28, 32 |
+| 129 to 256px | 32px | 160, 192, 224, 256 | 40, 48, 56, 64 |
+
+That is 20 values including 0. Half-steps (4, 12, 20px) exist only at 24px and below, where control internals need them.
+
+**`px` (1px) is the one exception**, for offsets that compensate a 1px border (`-mt-px`, `inset-px`).
+
+Fractional steps (`p-1.5`, `gap-2.5`), other numbers (`p-7`, `mt-18`) and arbitrary lengths (`p-[13px]`) are off the grid, and ESLint flags them. Relative arbitrary values that scale with their container (`pt-[5cqw]`, `top-[68%]`) are allowed.
+
+### Roles
+
+Use a role for these jobs, not a raw step. Roles are Tailwind utilities, so they work with every spacing prefix: `p-card`, `px-control-x`, `gap-stack-md`, `py-section`, `px-gutter`.
+
+| Role | Use for | App (px) | Marketing (px) |
+| --- | --- | --- | --- |
+| `control-x-sm` | Horizontal padding, small button, tab or input | 16 | 16 |
+| `control-x` | Horizontal padding, default button or input | 20 | 20 |
+| `control-x-lg` | Horizontal padding, large button or input | 24 | 24 |
+| `icon-gap` | Icon to label inside a control | 8 | 8 |
+| `stack-xs` | Label to helper text | 4 | 4 |
+| `stack-sm` | List items, field to field | 12 | 12 |
+| `stack-md` | Groups inside a card | 24 | 24 |
+| `stack-lg` | Card to card, heading to content | 32 | 40 |
+| `stack-xl` | Block to block in a section | 48 | 64 |
+| `card-sm` | Compact card or popover padding | 20 | 20 |
+| `card` | Card, panel, dialog padding | 32 | 40 |
+| `section` | Between page sections; from 1024px | 64; 96 | 64; 128 |
+| `gutter` | Page side padding; from 768, 1024, 1536px | 20; 32, 40, 48 | 20; 32, 48, 64 |
+
+The scale is airy: a pill's horizontal padding is at least half its height (`control-x-sm` 16 for 32px, `control-x` 20 for 40px, `control-x-lg` 24 for 48px), so its curve and its text get equal room; `npm run tokens` checks this. Controls and component internals are the same on both surfaces, so a button keeps its size and target area. Only the space between blocks grows on marketing, in step with its larger display type.
+
+Containers: `max-w-shell` (1760px, app shell), `max-w-page` (1280px, marketing content), `max-w-reading` (736px, long-form text).
+
+In CSS, use the variables: `padding: var(--ws-space-card);`, or `calc(var(--spacing) * 4)` for a step.
+
+### Targets
+
+Every pointer target is at least 24 × 24px (WCAG 2.2 SC 2.5.8). Primary controls are at least 44px tall on touch screens (`pointer: coarse`). If an icon is smaller than 24px, give the button padding so the hit area reaches 24px: a 16px icon with `p-1`.
+
+### Checks
+
+`npm run tokens` fails if any of these break:
+
+- The primitives are exactly the values the scale rule allows, each in `rem` and equal to its step × 4px.
+- The base is `0.25rem`, so `leading-<n>` keeps working.
+- Each exception has a reason.
+- Every role exists on both surfaces, and every value, at every breakpoint, points at a primitive.
+- The role list in `lib/utils.ts` matches the JSON, so `cn("p-4", "p-card")` keeps only `p-card`. The type check does the same for text sizes, so `cn("text-14", "text-fg")` keeps both.
+- Every breakpoint a role uses is defined, and every container is a multiple of 8px.
+
+### Do
+
+- Use a role for control padding, cards, stacks, sections and page gutters.
+- Use a step for anything else: `gap-2`, `mt-4`.
+- Round an off-grid value to the nearest step. On a tie, pick the multiple of 8; if both are, round up. Never round a gap to 0.
+- Set `data-surface="marketing"` on the root of a marketing page; spacing follows the same switch as typography.
+
+### Don't
+
+- Don't edit `app/spacing.css` or `tokens/figma/spacing.*`. They are overwritten, and CI fails on hand edits.
+- Don't use fractional steps (`p-1.5`, `gap-2.5`) or arbitrary lengths (`p-[13px]`). ESLint flags them.
+- Don't change `--spacing`. Typography line heights depend on it.
+- Don't size a control with padding. Set its height (Sizing), then pad the sides.
+- Don't use Cryonix spacing tokens or `--cx-*` names.
+
+### Figma
+
+Import `tokens/figma/spacing.app.tokens.json` and `tokens/figma/spacing.marketing.tokens.json` as two modes of one collection. Re-import after every token change.
+
+### Migration status
+
+- 213 off-grid classes in 64 files were moved to the nearest step in one pass: `gap-1.5` to `gap-2`, `py-2.5` to `py-2`, `px-3.5` to `px-4`, `mt-7` to `mt-8`, `gap-[15px]` to `gap-4`. No interactive target dropped below 24px.
+- Role utilities are used in `family-drawer`, `toast` and `github-activity`. The other `components/ui` entries are showcase components without a control or card role.
+- Control heights, sidebar and header widths are part of [Sizing](#sizing).
+
+## Sizing
+
+Fixed sizes for controls, icons, avatars, targets and the app shell, on the same 8px grid as spacing and type. Sizes are the same on both surfaces; a component picks a size (`md`, `lg`) instead of changing with the page. The one mode is touch: on `pointer: coarse`, small controls grow to 44px.
+
+```tsx
+<button className="inline-flex h-control-md items-center gap-icon-gap rounded-pill px-control-x type-label">
+  <Plus className="size-icon-sm" aria-hidden />
+  Add money
+</button>
+```
+
+### How it works
+
+```
+tokens/sizing.tokens.json   source of truth (W3C DTCG 2025.10)
+        │
+        └─ npm run tokens ──▶ app/sizing.css                             imported by app/globals.css
+                          ──▶ tokens/figma/sizing.app.tokens.json        Figma, app surface
+                          ──▶ tokens/figma/sizing.marketing.tokens.json  Figma, marketing surface
+                          ──▶ 74 sizing checks
+```
+
+### The scale rule
+
+| Range | Multiple of | Tailwind steps |
+| --- | --- | --- |
+| up to 64px | 4px | 1 to 16 |
+| 65 to 256px | 8px | even steps from 18 to 64 |
+| above 256px | 32px | multiples of 8 from 72 |
+
+**Two stroke exceptions:** `px` (1px) and `0.5` (2px), for dividers, indicators and progress tracks only. Tailwind's named widths (`max-w-sm` to `max-w-7xl`) are multiples of 32px and stay valid. Relative values (`w-1/2`, `h-[70svh]`, `w-[8cqw]`) are allowed; arbitrary lengths (`h-[54px]`) and off-rule steps (`size-3.5`, `w-90`) are flagged by ESLint.
+
+### Named sizes
+
+| Class | px | Touch (`pointer: coarse`) | Use for |
+| --- | --- | --- | --- |
+| `h-control-xs`, `size-control-xs` | 24 | 44 | Row actions in dense tables |
+| `h-control-sm`, `size-control-sm` | 32 | 44 | Toolbars, filters, chips |
+| `h-control-md`, `size-control-md` | 40 | 44 | Default button, input, select |
+| `h-control-lg`, `size-control-lg` | 48 | 48 | Primary form actions, marketing CTA |
+| `h-control-xl`, `size-control-xl` | 56 | 56 | Hero CTA, amount entry |
+| `size-icon-xs` | 12 | | With `type-caption`, `type-label-sm` |
+| `size-icon-sm` | 16 | | With `type-label`, `type-body-sm` |
+| `size-icon-md` | 20 | | With `type-body`, `type-heading-4` |
+| `size-icon-lg` | 24 | | With `type-heading-3` |
+| `size-icon-xl` | 32 | | Empty states, feature icons |
+| `size-avatar-xs` … `size-avatar-2xl` | 24, 32, 40, 48, 64, 96 | | The first four match control heights |
+| `size-indicator-xs`, `size-indicator-sm` | 4, 8 | | Bullets, status dots, unread marks. Never a target on their own |
+| `min-h-target`, `min-w-target` | 24 | 44 | Any custom interactive element |
+| `h-header` | 56; marketing 72 (56 below 768px) | | App and site header |
+| `w-sidebar` | 224 | | App sidebar |
+| `w-rail` | 320 | | Right rail |
+| `max-w-sheet` | 384 | | Sheets and side panels |
+
+Buttons, inputs and selects share `control-*`, so a button and a field of the same size always line up. An icon is its text's line height minus 4px: `type-label` has a 20px line, so its icon is 16px.
+
+Containers (`max-w-shell`, `max-w-page`, `max-w-reading`) are in [Spacing](#spacing).
+
+### Checks
+
+`npm run tokens` fails if any of these break:
+
+- Every size is in `rem` and follows the scale rule, including its touch value. Each exception has a reason.
+- Every control is at least 24px, and at least 44px on touch.
+- Each icon equals its paired type style's app line height minus 4px.
+- Controls, icons, avatars and indicators ascend; indicators are smaller than the smallest icon; avatars `xs` to `lg` equal control heights.
+- The app header is `control-md` + 2 × 8px; the marketing header is `control-lg` + 2 × 12px.
+- The size names in `lib/utils.ts` match the JSON, so `cn("size-4", "size-icon-sm")` keeps only `size-icon-sm`.
+
+### Do
+
+- Give buttons, inputs and selects `h-control-*`; square icon buttons `size-control-*`.
+- Size icons with `size-icon-*`, picked by the text next to them.
+- Give any custom clickable element `min-h-target min-w-target`, or padding that reaches 24px.
+
+### Don't
+
+- Don't edit `app/sizing.css` or `tokens/figma/sizing.*`. They are overwritten, and CI fails on hand edits.
+- Don't size anything with a spacing token or role (`w-card`, `size-stack-md`).
+- Don't give an input a different height from a button of the same size.
+- Don't use 14px or 18px icons, or arbitrary lengths (`w-[370px]`).
+- Don't make a target smaller than 24px. The only exception is an inline link inside a sentence (WCAG 2.5.8), like the citation chips in `web-search`.
+
+### Figma
+
+Import `tokens/figma/sizing.app.tokens.json` and `tokens/figma/sizing.marketing.tokens.json` as two modes of one collection. Re-import after every token change.
+
+### Migration status
+
+- 139 size classes were changed in one pass: icons to `size-icon-*` (46), fixed-height buttons, inputs and links to `h-control-*` / `size-control-*` (30), and other off-rule sizes rounded (63), for example `size-3.5` to `size-4`, `h-2.5` to `h-2`, `w-[560px]` to `w-144`.
+- The `toast` close button grew from 20px to 24px (`size-control-xs`), the one control that was under the WCAG minimum.
+- 13 more controls and avatars whose classes sat in constants or `cn()` strings moved to named sizes during verification; 28px and 36px icon buttons grew to 32px and 40px.
+- `components/ui`: 10 / 10 icon elements and 14 / 14 sized controls use named sizes.
+- Indicator sizes were added after verification. 5 dots moved to `size-indicator-*`, and the last 9 unnamed 28px and 36px sizes were rounded to 32px and 40px.
+
+## Radius
+
+Corner radii on the same 4px grid as spacing and sizing. Components name a role (`rounded-card`), and the role points at a step. Radii are the same on both surfaces.
+
+```tsx
+<div className="rounded-card bg-surface-default p-card">
+  <img className="rounded-xs" src="/chart.png" alt="" />
+  <button className="h-control-md rounded-pill px-control-x type-label">Send</button>
+</div>
+```
+
+### How it works
+
+```
+tokens/radius.tokens.json   source of truth (W3C DTCG 2025.10)
+        │
+        └─ npm run tokens ──▶ app/radius.css                 imported by app/globals.css
+                          ──▶ tokens/figma/radius.tokens.json  Figma
+                          ──▶ 23 radius checks
+```
+
+### The scale
+
+| Class | px | Role classes that use it |
+| --- | --- | --- |
+| `rounded-none` | 0 | |
+| `rounded-xs` | 4 | |
+| `rounded-sm` | 8 | |
+| `rounded-md` | 12 | `rounded-control` |
+| `rounded-lg` | 16 | `rounded-panel` |
+| `rounded-xl` | 20 | `rounded-card` |
+| `rounded-2xl` | 24 | `rounded-dialog` |
+| `rounded-3xl` | 32 | |
+| `rounded-full` | fully round | `rounded-pill` |
+
+Rule: multiples of 4px up to 24px, then 32px, then fully round. Tailwind's default radius names are reset, so these values replace Tailwind's (`rounded-lg` is 16px here, not 8px). shadcn components read `--radius`, which points at `control`.
+
+### Roles
+
+| Class | px | Use for |
+| --- | --- | --- |
+| `rounded-control` | 12 | Inputs, selects, textareas, icon buttons (`size-control-sm` and up). Line tabs have no radius |
+| `rounded-panel` | 16 | Menus, popovers, dropdowns, toasts |
+| `rounded-card` | 20 | Cards, tiles, list groups |
+| `rounded-dialog` | 24 | Dialogs, sheets, drawers |
+| `rounded-pill` | fully round | Buttons (all except icon buttons), default tabs and their list, segmented controls, chips, badges, avatars, toggles |
+
+### Nested corners
+
+When a child sits in its parent's corner, inset `d` px from both edges (a full-bleed image, a highlighted row, a chip inside a field), its radius is `max(R − d, 4)`, rounded down to the scale. The same radius on both looks wrong unless they touch. Content placed inside a body, like a button below a heading or a card in a dialog, isn't concentric and keeps its own role.
+
+| Outer | Inset | Inner |
+| --- | --- | --- |
+| `rounded-card` (20) | 20 (`p-card-sm`) | `rounded-xs` (4) |
+| `rounded-card` (20) | 8 | `rounded-md` (12) |
+| `rounded-dialog` (24) | 32 (`p-card`) | `rounded-xs` (4) |
+| `rounded-panel` (16) | 4 | `rounded-md` (12) |
+| `rounded-control` (12) | 4 | `rounded-sm` (8) |
+
+These pairs are part of the checks, so a change to a role that breaks one fails the build.
+
+### Checks
+
+`npm run tokens` fails if any of these break:
+
+- The primitives are exactly the values the rule allows; `full` is the only fully round value.
+- Every role points at a primitive, no two roles share a value, and no role reuses a primitive's name.
+- Every nested pair above still holds.
+- `--radius` (for shadcn) points at `control`.
+- The role list in `lib/utils.ts` matches the JSON, so `cn("rounded-lg", "rounded-card")` keeps only `rounded-card`.
+
+### Do
+
+- Use a role for controls, panels, cards, dialogs and pills. Buttons are `rounded-pill`; icon buttons and fields are `rounded-control`. The `Button` component does this for you.
+- Use `rounded-full` or `rounded-pill` for anything fully round.
+- Shape a chat-bubble tail with a corner class from the scale: `rounded-2xl rounded-bl-xs`.
+
+### Don't
+
+- Don't edit `app/radius.css` or `tokens/figma/radius.tokens.json`. They are overwritten, and CI fails on hand edits.
+- Don't write `50%`, `999px` or `9999px` for a pill, in classes or in `style={{ borderRadius }}`. ESLint flags them.
+- Don't use arbitrary radii (`rounded-[14px]`). Container-relative values (`rounded-[2.4cqw]`) are fine.
+- Don't copy a Tailwind radius from elsewhere by name: `rounded-lg` and `rounded-xl` mean different values here.
+
+### Figma
+
+Import `tokens/figma/radius.tokens.json` as one collection with no modes. Re-import after every token change.
+
+### Migration status
+
+- 214 radius values in 71 files were rewritten from their old pixel value, not their name: `rounded-lg` (6px) and `rounded-xl` (10px) to `rounded-sm` (8px), `rounded-2xl` (16px) to `rounded-lg`, `rounded-md` and `rounded` (4px) to `rounded-xs`, `rounded-[14px]` to `rounded-lg`, large frames at 36 and 45px to `rounded-3xl`, and 3 inline `borderRadius: 999` to `var(--radius-pill)`.
+- 16 controls moved to `rounded-control` and 12 cards to `rounded-card`.
+- The migration also caught a `rounded` variable in `grid-reveal` and five comments or descriptions that use the word "rounded"; all were restored.
+
+## Border width and focus
+
+Two widths, 1px and 2px, and one focus ring drawn for you.
+
+```tsx
+<div className="rounded-card border border-line-subtle p-card">
+  <button className="h-control-md rounded-pill px-control-x type-label">Send</button>
+</div>
+```
+
+The button above needs no focus classes: base CSS gives every `:focus-visible` element the ring.
+
+### How it works
+
+```
+tokens/border.tokens.json   source of truth (W3C DTCG 2025.10)
+        │
+        └─ npm run tokens ──▶ app/border.css                 imported by app/globals.css
+                          ──▶ tokens/figma/border.tokens.json  Figma
+                          ──▶ 8 border checks, plus focus contrast in the color checks
+```
+
+### Widths
+
+| Token | px | Tailwind | Use for |
+| --- | --- | --- | --- |
+| `none` | 0 | `border-0`, `ring-0` | Removing a border |
+| `hairline` | 1 | `border`, `border-b`, `ring`, `inset-ring`, `outline` | Dividers, card and input outlines, table rules |
+| `strong` | 2 | `border-2`, `ring-2`, `outline-2` | Selected state, active tab indicator |
+
+Nothing else: no `border-4`, no `border-[1.5px]`. ESLint flags other widths. Widths are the same on both surfaces and both themes.
+
+### Border colors
+
+Borders look light because of their color, not their width. Pick the lightest color the job allows:
+
+| Class | Dark / light | Contrast | Use for |
+| --- | --- | --- | --- |
+| `border-line-subtle` (also any `border` with no color class) | zinc-800 / zinc-100 | about 1.3:1 | Cards, dividers, table rules, panels: decoration |
+| `border-line` | zinc-700 / zinc-200 | 1.66 to 1.90:1 | Outline buttons, chips: controls a label already identifies |
+| `border-line-control` | zinc-500 | 3.6 to 4.8:1 | Inputs, textareas, selects, checkboxes, radios: the border is what shows it is a field (WCAG 1.4.11, 3:1, checked by `npm run tokens`) |
+
+ESLint warns when a pill with side padding (a button or chip) uses `border-line-control`. Fields have no fill (`bg-transparent`): the `line-control` border identifies them on any surface. Only disabled and read-only fields get `bg-surface-hover`.
+
+### Cards and surfaces
+
+Layout is bordered and cardless: a card is an outline on the canvas, not a filled box.
+
+| Element | Fill | Border |
+| --- | --- | --- |
+| Card, tile, panel in the page flow (`Card`, `rounded-card`) | None | `border-line-subtle` / `inset-ring-line-subtle` |
+| Floating layer: popover, menu, dropdown, dialog, sheet, drawer, toast, tooltip | `bg-popover` / `bg-surface-elevated`, so content behind doesn't show through | `border-line-subtle` |
+| State or emphasis: selected or highlighted card, callout, code block | A subtle fill (or the brand tint) to mark the state | as needed |
+
+Don't nest a bordered card inside another bordered card. Inside a card, group with spacing and dividers (`border-t`, `divide-y`), which are subtle by default. ESLint warns on `rounded-card` combined with a `bg-surface-*` or `bg-card` fill.
+
+### Focus
+
+Every element that receives keyboard focus gets the same ring, from base CSS:
+
+| Part | Value |
+| --- | --- |
+| Width | `--ws-focus-width`, 2px |
+| Offset | `--ws-focus-offset`, 2px outside the element |
+| Color | `--ws-focus-ring` (Color token): gold-200 on dark, gold-700 on light |
+
+The color is at least 3:1 against the canvas, default and elevated surfaces in both themes, checked by `npm run tokens`. A 2px solid outline also meets WCAG 2.4.13 (Focus Appearance).
+
+| Class | Use when |
+| --- | --- |
+| (nothing) | Almost always. The base rule draws the ring |
+| `focus-ring-inset` | The element sits in a parent with `overflow: hidden`, which would clip an outside ring (WCAG 2.4.11) |
+| `focus-ring` | A custom widget that the base rule doesn't reach |
+
+### Checks
+
+`npm run tokens` fails if any of these break:
+
+- Widths are exactly 0, 1 and 2px, in px.
+- The focus width points at a width and is at least 2px; the offset is not negative.
+- The focus color exists in every color theme, and is at least 3:1 on the canvas, default and elevated surfaces (color checks).
+
+### Do
+
+- Leave focus alone. Remove any focus ring you are about to add.
+- Use `focus-ring-inset` for items inside clipped lists, menus and scroll areas.
+- Show selection with `border-2` or `ring-2` in a color token, not with a thicker border.
+
+### Don't
+
+- Don't use `outline-none` or `outline-hidden`. They hide the focus ring, and ESLint flags them.
+- Don't add `focus-visible:ring-*`, `focus:outline-*` or a focus `box-shadow`. ESLint flags them.
+- Don't use translucent focus indicators (halos, `ring-*/30`). They fail 3:1.
+- Don't edit `app/border.css` or `tokens/figma/border.tokens.json`. They are overwritten, and CI fails on hand edits.
+
+### Figma
+
+Import `tokens/figma/border.tokens.json` as one collection with no modes. Re-import after every token change.
+
+### Migration status
+
+- 100 hand-rolled focus classes in 34 files were removed (`focus-visible:ring-2` ×25, `focus-visible:outline-2` ×14, `outline-focus` ×7, `outline-[#868593]` ×7, `shadow-focus-ring-button` ×5, and rings in foreground, brand, black, white and component accent colors), plus 40 `outline-none` / `outline-hidden`.
+- 2 components that drew their ring inside (`ring-inset`) now use `focus-ring-inset`.
+- The base style's `outline-ring/50` (a 50% translucent outline color on every element) was removed from `app/globals.css`.
+- 2 `border-[1.5px]` became `border` (1px).

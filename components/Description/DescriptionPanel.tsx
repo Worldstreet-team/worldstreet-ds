@@ -48,7 +48,7 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
         <div
           className={cn(
             "flex items-center gap-2 border border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple",
-            item?.registry ? "rounded-r-2xl border-l-0" : "rounded-2xl",
+            item?.registry ? "rounded-r-lg border-l-0" : "rounded-lg",
           )}
         >
           <Tooltip label={open ? "Close description" : "Open description"}>
@@ -59,9 +59,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
               className="cursor-pointer rounded-full bg-popover p-1"
             >
               {open ? (
-                <Maximize className="h-5 w-5" />
+                <Maximize className="size-icon-md" />
               ) : (
-                <Minimize className="h-5 w-5" />
+                <Minimize className="size-icon-md" />
               )}
             </button>
           </Tooltip>
@@ -75,9 +75,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
                 className="cursor-pointer rounded-full bg-popover p-1"
               >
                 {codeOpen ? (
-                  <X className="h-5 w-5" />
+                  <X className="size-icon-md" />
                 ) : (
-                  <CodeXml className="h-5 w-5" />
+                  <CodeXml className="size-icon-md" />
                 )}
               </button>
             </Tooltip>
@@ -93,13 +93,13 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
         initial={false}
         animate={{ x: open ? 0 : PANEL_SHIFT }}
         transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="pointer-events-auto relative flex h-full w-140 flex-col overflow-hidden rounded-2xl bg-background"
+        className="pointer-events-auto relative flex h-full w-144 flex-col overflow-hidden rounded-lg bg-card"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-card to-transparent" />
 
         <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
-          <DescriptionContent item={item} className="p-8 pt-60" />
+          <DescriptionContent item={item} className="p-8 pt-64" />
         </div>
 
         <CodeDrawer

@@ -71,7 +71,7 @@ export function StarPrompt() {
           exit={reduceMotion ? { opacity: 0 } : { x: "120%" }}
           transition={reduceMotion ? { duration: 0.15 } : spring}
           // drop-shadow, since a box-shadow would be cut off by the squircle clip
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] font-sans [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.05))_drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_6px_10px_rgba(0,0,0,0.06))] sm:bottom-6 sm:right-6 sm:w-[300px] dark:[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))_drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_6px_10px_rgba(0,0,0,0.4))]"
+          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] font-sans [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.05))_drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_6px_10px_rgba(0,0,0,0.06))] sm:bottom-6 sm:right-6 sm:w-72 dark:[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))_drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_6px_10px_rgba(0,0,0,0.4))]"
         >
           {/* the outer squircle shows through the 1px gap as a hairline, which a border can't do on a clipped shape */}
           <Squircle asChild cornerRadius={CARD_RADIUS + 1} cornerSmoothing={1}>
@@ -85,11 +85,11 @@ export function StarPrompt() {
                     type="button"
                     aria-label="Close"
                     onClick={() => setOpen(false)}
-                    className="absolute right-2 top-2 grid size-8 cursor-pointer place-items-center rounded-full text-[#A1A0AB] outline-none transition-colors hover:bg-[#F4F4F9] hover:text-black focus-visible:ring-2 focus-visible:ring-brand/60 motion-reduce:transition-none dark:text-[#6E6D78] dark:hover:bg-[#2C2C2E] dark:hover:text-white"
+                    className="absolute right-2 top-2 grid size-control-sm cursor-pointer place-items-center rounded-full text-[#A1A0AB] transition-colors hover:bg-[#F4F4F9] hover:text-black motion-reduce:transition-none dark:text-[#6E6D78] dark:hover:bg-[#2C2C2E] dark:hover:text-white"
                   >
                     <svg
                       viewBox="0 0 24 24"
-                      className="size-4"
+                      className="size-icon-sm"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={2.5}
@@ -106,7 +106,7 @@ export function StarPrompt() {
 
                     <h2
                       id="star-prompt-title"
-                      className="mt-3.5 text-[15px] font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
+                      className="mt-4 text-[15px] font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
                     >
                       Liking WorldStreet so far?
                     </h2>
@@ -125,9 +125,9 @@ export function StarPrompt() {
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex h-9 flex-1 items-center justify-center gap-1.5 bg-[linear-gradient(135deg,#FBF1D3,#F4E2AE)] text-[13px] font-semibold text-[#7A5300] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] outline-none transition-[filter,transform] hover:brightness-[1.03] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F2C14E]/70 dark:bg-[linear-gradient(135deg,#3B3018,#2B2414)] dark:text-[#F2C14E] dark:shadow-[inset_0_1px_0_rgba(255,214,120,0.12)] dark:hover:brightness-125 active:scale-[0.97] motion-reduce:transition-none"
+                        className="flex h-control-md flex-1 items-center justify-center gap-2 bg-[linear-gradient(135deg,#FBF1D3,#F4E2AE)] text-[13px] font-semibold text-[#7A5300] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[filter,transform] hover:brightness-[1.03] dark:bg-[linear-gradient(135deg,#3B3018,#2B2414)] dark:text-[#F2C14E] dark:shadow-[inset_0_1px_0_rgba(255,214,120,0.12)] dark:hover:brightness-125 active:scale-[0.97] motion-reduce:transition-none focus-ring-inset"
                       >
-                        <GithubLogo className="size-3.5" />
+                        <GithubLogo className="size-4" />
                         Star
                       </a>
                     </Squircle>

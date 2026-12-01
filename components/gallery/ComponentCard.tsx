@@ -16,7 +16,7 @@ const ArrowIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
     xmlns="http://www.w3.org/2000/svg"
-    className="h-5 w-5"
+    className="size-icon-md"
     aria-hidden="true"
   >
     <path d="M7 17 17 7M8 7h9v9" />
@@ -45,7 +45,7 @@ export default function ComponentCard({
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
       className={cn(
-        "group flex flex-col rounded-[32px] border border-black/[0.04] bg-[#F5F5F7] p-2 transition-colors duration-200 ease-out dark:border-transparent dark:border-apple dark:bg-[#121212] dark:hover:bg-muted",
+        "group flex flex-col rounded-3xl border border-black/[0.04] bg-[#F5F5F7] p-2 transition-colors duration-200 ease-out dark:border-transparent dark:border-apple dark:bg-[#121212] dark:hover:bg-muted",
         large && "lg:h-full",
         className,
       )}
@@ -53,7 +53,7 @@ export default function ComponentCard({
     >
       <div
         className={cn(
-          "relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-black/[0.06] bg-white dark:border-neutral-500/15 dark:bg-neutral-950",
+          "relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white dark:border-neutral-500/15 dark:bg-neutral-950",
           large && "lg:aspect-auto lg:flex-1",
         )}
         style={{ cornerShape: "squircle" } as React.CSSProperties}
@@ -75,7 +75,7 @@ export default function ComponentCard({
           <h3 className="flex items-center gap-2 font-sans text-16 font-semibold tracking-tight">
             {item.name}
             {item.isNew && (
-              <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-brand-text">
+              <span className="rounded-full bg-brand/15 px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-brand-text">
                 New
               </span>
             )}

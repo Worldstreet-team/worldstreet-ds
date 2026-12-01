@@ -69,12 +69,12 @@ export default function LegalPage({
             ))}
 
             {section.list && (
-              <ul className="flex flex-col gap-2.5 text-[15px] text-muted-foreground">
+              <ul className="flex flex-col gap-2 text-[15px] text-muted-foreground">
                 {section.list.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
+                  <li key={item} className="flex items-start gap-2">
                     <span
                       aria-hidden="true"
-                      className="mt-2.5 size-1 shrink-0 rounded-full bg-brand"
+                      className="mt-2 size-indicator-xs shrink-0 rounded-full bg-brand"
                     />
                     <span>{linkify(item)}</span>
                   </li>

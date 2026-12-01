@@ -66,7 +66,7 @@ const Rail = ({
             ? { backgroundImage: DASH }
             : { backgroundColor: "currentColor" }
         }
-        className="absolute left-0.5 w-px"
+        className="absolute left-1 w-px"
       />
       <motion.svg
         initial={false}
@@ -76,7 +76,7 @@ const Rail = ({
         height="7"
         viewBox="0 0 12 7"
         fill="none"
-        className="absolute left-0.5"
+        className="absolute left-1"
       >
         <path
           d="M0.5 0a6 6 0 0 0 6 6H12"
@@ -152,7 +152,7 @@ export function HookSidebar({
       {label && (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-3 pl-0.5 pr-2 font-sans text-14 font-medium uppercase tracking-wide text-foreground"
+          className="pb-3 pl-1 pr-2 font-sans text-14 font-medium uppercase tracking-wide text-foreground"
         >
           {label}
         </span>
@@ -161,7 +161,7 @@ export function HookSidebar({
       <div
         ref={listRef}
         onMouseLeave={() => setPointerInside(false)}
-        className="relative flex flex-col gap-0.5"
+        className="relative flex flex-col"
       >
         <Rail
           from={hoverFrom}
@@ -198,7 +198,7 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "rounded-lg py-1.5 pl-5 pr-2 text-left text-14 transition-colors duration-200 motion-reduce:transition-none",
+              "flex h-control-sm items-center rounded-control pl-5 pr-2 text-left text-14 transition-colors duration-200 motion-reduce:transition-none",
               isActive
                 ? "text-foreground"
                 : "text-foreground/50 hover:text-foreground/80",

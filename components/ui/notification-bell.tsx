@@ -339,7 +339,7 @@ export function NotificationBell({
       type="button"
       data-slot="notification-bell"
       className={cn(
-        "relative grid place-items-center rounded-full outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:active:scale-100",
+        "relative grid place-items-center rounded-full transition-transform active:scale-90 motion-reduce:active:scale-100",
         SURFACE,
         GLYPH,
         className,

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 
 type Surface = "app" | "marketing";
 
@@ -17,33 +17,17 @@ export function SurfaceProvider({ children }: { children: ReactNode }) {
 
 export function SurfaceToggle({ className }: { className?: string }) {
   const { surface, setSurface } = useContext(SurfaceContext);
-  const options: [Surface, string, string][] = [
-    ["app", "App", "Geist"],
-    ["marketing", "Marketing", "Manrope"],
-  ];
   return (
-    <div
-      role="radiogroup"
-      aria-label="Preview surface"
-      className={cn("inline-flex rounded-lg bg-surface-default p-1 inset-ring inset-ring-line-subtle", className)}
-    >
-      {options.map(([value, label, font]) => (
-        <button
-          key={value}
-          type="button"
-          role="radio"
-          aria-checked={surface === value}
-          onClick={() => setSurface(value)}
-          className={cn(
-            "type-label flex items-baseline gap-1.5 rounded-md px-3 py-1.5 text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none",
-            surface === value && "bg-surface-hover text-fg",
-          )}
-        >
-          {label}
-          <span className="type-caption text-fg-muted">{font}</span>
-        </button>
-      ))}
-    </div>
+    <SegmentedControl
+      label="Preview surface"
+      value={surface}
+      onValueChange={setSurface}
+      className={className}
+      options={[
+        { value: "app", label: <>App <span className="type-caption text-fg-muted">Geist</span></> },
+        { value: "marketing", label: <>Marketing <span className="type-caption text-fg-muted">Manrope</span></> },
+      ]}
+    />
   );
 }
 

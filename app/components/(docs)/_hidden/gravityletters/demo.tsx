@@ -17,7 +17,7 @@ export default function GravityLettersPage() {
       <GravityLetters
         color={color}
         type="both"
-        className="h-[26rem] w-full max-w-xl rounded-3xl border border-foreground/20 dark:border-foreground/10"
+        className="h-104 w-full max-w-xl rounded-2xl border border-foreground/20 dark:border-foreground/10"
       >
         <div className="pointer-events-none flex h-full items-center justify-center">
           <span className="text-14 font-medium text-foreground/40">
@@ -29,7 +29,7 @@ export default function GravityLettersPage() {
       <ColorSwatches
         draggable
         constraintsRef={previewRef}
-        className="absolute bottom-4 inset-x-0 mx-auto w-fit rounded-2xl bg-muted px-4 py-2.5 shadow-xl backdrop-blur"
+        className="absolute bottom-4 inset-x-0 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-xl backdrop-blur"
       />
     </div>
   );

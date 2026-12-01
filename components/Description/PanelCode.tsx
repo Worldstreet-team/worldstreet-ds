@@ -24,7 +24,7 @@ export default function PanelCode({
     <div
       className={cn(
         "flex overflow-hidden",
-        !isMobile && "rounded-xl bg-muted p-3",
+        !isMobile && "rounded-sm bg-muted p-3",
         className,
         isMobile && "p-0",
       )}

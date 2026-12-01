@@ -139,7 +139,7 @@ export function BounceSidebar({
               role="presentation"
               data-slot="bounce-sidebar-heading"
               style={{ color: dotColor }}
-              className="px-1 pb-1 pt-7 text-[11px] font-semibold uppercase tracking-[0.14em] first:pt-0"
+              className="px-1 pb-1 pt-8 text-[11px] font-semibold uppercase tracking-[0.14em] first:pt-0"
             >
               {label}
             </li>
@@ -149,7 +149,7 @@ export function BounceSidebar({
         const href = typeof item === "string" ? undefined : item.href;
         const isActive = index === activeIndex;
         const itemClassName = cn(
-          "flex w-full cursor-pointer items-center rounded-lg p-1 text-left text-14 transition-colors duration-200",
+          "flex w-full cursor-pointer items-center rounded-sm p-1 text-left text-14 transition-colors duration-200",
           isActive ? "text-foreground" : "text-foreground/50",
         );
 

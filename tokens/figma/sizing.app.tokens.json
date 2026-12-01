@@ -1,0 +1,234 @@
+{
+  "size": {
+    "control": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "Row actions in dense tables.",
+        "$extensions": {
+          "ws.coarse": {
+            "value": 2.75,
+            "unit": "rem"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Toolbars, filters, chips.",
+        "$extensions": {
+          "ws.coarse": {
+            "value": 2.75,
+            "unit": "rem"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        },
+        "$description": "Default button, input, select.",
+        "$extensions": {
+          "ws.coarse": {
+            "value": 2.75,
+            "unit": "rem"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Primary form actions, marketing CTA."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "Hero CTA, amount entry."
+      }
+    },
+    "icon": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "With type-caption and type-label-sm (16px line)."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "With type-label and type-body-sm (20px line)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "With type-body and type-heading-4 (24px line)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "With type-heading-3 (28px line)."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Empty states, feature icons."
+      }
+    },
+    "avatar": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "Inline mentions, dense rows."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Lists, comments."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        },
+        "$description": "Default."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Profile rows."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$description": "Profile headers."
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "rem"
+        },
+        "$description": "Profile pages."
+      }
+    },
+    "indicator": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$description": "Bullet dots, thin progress bars."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$description": "Status dots, unread marks, toggle lights."
+      }
+    },
+    "target": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Minimum pointer target (WCAG 2.2 SC 2.5.8).",
+      "$extensions": {
+        "ws.coarse": {
+          "value": 2.75,
+          "unit": "rem"
+        }
+      }
+    },
+    "shell": {
+      "header": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "App header: control-md plus 8px above and below.",
+        "$extensions": {
+          "ws.surface": {
+            "marketing": {
+              "value": 4.5,
+              "unit": "rem"
+            }
+          },
+          "ws.mobile": {
+            "value": 3.5,
+            "unit": "rem"
+          }
+        }
+      },
+      "sidebar": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        },
+        "$description": "App sidebar width."
+      },
+      "rail": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "rem"
+        },
+        "$description": "Right rail width."
+      },
+      "sheet": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        },
+        "$description": "Sheet and side-panel max width."
+      }
+    }
+  }
+}

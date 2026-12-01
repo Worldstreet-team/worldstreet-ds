@@ -43,21 +43,21 @@ const SIZES = {
     trigger: "size-8",
     icon: "size-4",
     emoji: 26,
-    pill: "gap-0.5 p-1",
+    pill: "gap-1 p-1",
     burst: 26,
   },
   md: {
     trigger: "size-10",
     icon: "size-5",
     emoji: 34,
-    pill: "gap-1 p-1.5",
+    pill: "gap-1 p-2",
     burst: 34,
   },
   lg: {
     trigger: "size-12",
     icon: "size-6",
     emoji: 42,
-    pill: "gap-1.5 p-2",
+    pill: "gap-2 p-2",
     burst: 42,
   },
 } as const;
@@ -512,7 +512,7 @@ export function EmojiReaction({
                       event.detail === 0 &&
                       react(name, event.currentTarget.getBoundingClientRect())
                     }
-                    className="relative z-10 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative z-10 rounded-full p-1"
                     initial={reduced ? false : { scale: 0.4, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{
@@ -545,7 +545,7 @@ export function EmojiReaction({
               />
               <span
                 className={cn(
-                  "absolute size-1.5 -translate-x-1/2 rounded-full",
+                  "absolute size-indicator-sm -translate-x-1/2 rounded-full",
                   SURFACE,
                   top ? "-bottom-4" : "-top-4",
                 )}
@@ -580,7 +580,7 @@ export function EmojiReaction({
             asChild
               ? undefined
               : cn(
-                  "relative z-10 grid place-items-center rounded-full text-foreground/60 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "relative z-10 grid place-items-center rounded-full text-foreground/60 transition-colors hover:text-foreground",
                   SURFACE,
                   s.trigger,
                 )

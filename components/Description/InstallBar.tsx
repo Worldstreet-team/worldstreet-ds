@@ -108,7 +108,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   return (
     <div
       ref={ref}
-      className="flex items-center rounded-l-2xl border border-r-0 border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple"
+      className="flex items-center rounded-l-lg border border-r-0 border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple"
     >
       <motion.button
         layout={reduceMotion ? false : "size"}
@@ -119,12 +119,12 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         transition={{
           layout: { duration: 0.24, ease: EASE, delay: open ? 0 : 0.1 },
         }}
-        className="flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-popover px-2.5 text-12 font-medium"
+        className="flex h-control-sm shrink-0 cursor-pointer items-center justify-center rounded-pill bg-popover px-control-x-sm text-12 font-medium"
       >
         {/* an invisible copy of the active label sizes the pill, so layout can animate the width while both labels crossfade in place */}
         <span aria-hidden className="grid place-items-center">
           <span className="invisible col-start-1 row-start-1">
-            {open ? <X className="size-3.5" /> : "Install"}
+            {open ? <X className="size-icon-sm" /> : "Install"}
           </span>
           <motion.span
             className="col-start-1 row-start-1"
@@ -144,7 +144,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
             }}
             transition={crossTransition}
           >
-            <X className="size-3.5" />
+            <X className="size-icon-sm" />
           </motion.span>
         </span>
       </motion.button>
@@ -170,10 +170,10 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-expanded={menuOpen}
                   aria-label="Change package manager"
-                  className="flex h-7 cursor-pointer items-center gap-1.5 rounded-[10px] bg-popover px-2.5 text-12 font-medium"
+                  className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <ChevronsUpDown className="size-3 opacity-45" />
+                  <ChevronsUpDown className="size-icon-xs opacity-45" />
                 </button>
 
                 <AnimatePresence>
@@ -183,7 +183,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.12, ease: "easeOut" }}
-                      className="absolute left-0 top-full z-50 mt-1.5 rounded-lg bg-popover p-1 shadow-lg"
+                      className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-lg"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (
                         <li key={manager}>
@@ -194,7 +194,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                               setMenuOpen(false);
                             }}
                             className={cn(
-                              "w-full cursor-pointer rounded-md px-2.5 py-1 text-left text-12 font-medium transition-colors",
+                              "w-full cursor-pointer rounded-xs px-2 py-1 text-left text-12 font-medium transition-colors",
                               pm === manager
                                 ? "text-foreground"
                                 : "text-foreground/40 hover:text-foreground/70",

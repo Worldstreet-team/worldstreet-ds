@@ -43,7 +43,7 @@ export default function GridRevealPage() {
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5">
-      <div className="w-[260px]">
+      <div className="w-64">
         <GridReveal
           key={run}
           src={src}

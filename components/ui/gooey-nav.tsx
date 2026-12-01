@@ -30,22 +30,22 @@ const BAR_TEXT = "text-[#F4F4F9] dark:text-[#262626]";
 
 const SIZES = {
   xs: {
-    label: "gap-1 px-2 py-1.5 text-[11px] leading-4 [&_svg]:size-[11px]",
+    label: "gap-1 px-2 py-2 text-[11px] leading-4 [&_svg]:size-icon-xs",
     radius: 8,
     separation: 14,
   },
   sm: {
-    label: "gap-1.5 px-3.5 py-2 text-12 leading-4 [&_svg]:size-3",
+    label: "gap-2 px-4 py-2 text-12 leading-4 [&_svg]:size-icon-xs",
     radius: 10,
     separation: 16,
   },
   md: {
-    label: "gap-2 px-5 py-2.5 text-14 leading-5 [&_svg]:size-3.5",
+    label: "gap-2 px-5 py-2 text-14 leading-5 [&_svg]:size-icon-sm",
     radius: 12,
     separation: 20,
   },
   lg: {
-    label: "gap-2.5 px-6 py-3 text-16 leading-6 [&_svg]:size-4",
+    label: "gap-2 px-6 py-3 text-16 leading-6 [&_svg]:size-icon-sm",
     radius: 14,
     separation: 24,
   },

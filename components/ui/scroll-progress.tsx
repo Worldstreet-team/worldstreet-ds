@@ -159,7 +159,7 @@ const ScrollProgress = ({
   }
 
   const size = open ? openSize : collapsedSize
-  const radius = open ? 26 : (collapsedSize?.height ?? 32) / 2
+  const radius = open ? 24 : (collapsedSize?.height ?? 32) / 2
   const squircle = "[corner-shape:squircle]"
 
   return (
@@ -172,7 +172,7 @@ const ScrollProgress = ({
       <div className="pointer-events-none invisible absolute" aria-hidden>
         <div
           ref={collapsedRef}
-          className="inline-flex items-center gap-2.5 py-1.5 pl-2 pr-4"
+          className="inline-flex items-center gap-2 py-2 pl-2 pr-4"
         >
           <span className="h-5 w-5" />
           <span
@@ -182,13 +182,13 @@ const ScrollProgress = ({
             {label}
           </span>
         </div>
-        <div ref={openRef} className="w-max p-1.5">
+        <div ref={openRef} className="w-max p-2">
           {sections.map((s) => (
             <div
               key={s.id}
               className="flex items-center gap-3 px-3 py-2 text-14 font-medium leading-none"
             >
-              <span className="h-1.5 w-1.5" />
+              <span className="h-2 w-2" />
               <span className="whitespace-nowrap">{s.label}</span>
             </div>
           ))}
@@ -214,7 +214,7 @@ const ScrollProgress = ({
             {open ? (
               <motion.ul
                 key="list"
-                className="absolute inset-0 flex flex-col p-1.5"
+                className="absolute inset-0 flex flex-col p-2"
                 initial={{
                   opacity: 0,
                   filter: reduceMotion ? undefined : "blur(4px)",
@@ -234,7 +234,7 @@ const ScrollProgress = ({
                         type="button"
                         onClick={() => selectSection(s.id)}
                         className={cn(
-                          "relative flex w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left text-14 font-medium leading-none transition-colors",
+                          "relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-14 font-medium leading-none transition-colors",
                           squircle,
                           isActive
                             ? "text-foreground"
@@ -245,7 +245,7 @@ const ScrollProgress = ({
                           <motion.span
                             layoutId={`${layoutId}-active`}
                             className={cn(
-                              "absolute inset-0 rounded-[14px] bg-foreground/10",
+                              "absolute inset-0 rounded-lg bg-foreground/10",
                               squircle
                             )}
                             transition={
@@ -255,7 +255,7 @@ const ScrollProgress = ({
                         )}
                         <motion.span
                           className={cn(
-                            "relative h-1.5 w-1.5 shrink-0 rounded-full",
+                            "relative h-2 w-2 shrink-0 rounded-full",
                             isActive ? "bg-foreground" : "bg-foreground/30"
                           )}
                           initial={
@@ -297,7 +297,7 @@ const ScrollProgress = ({
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Show sections"
-                className="absolute inset-0 flex items-center gap-2.5 py-1.5 pl-2 pr-4"
+                className="absolute inset-0 flex items-center gap-2 py-2 pl-2 pr-4"
                 initial={{
                   opacity: 0,
                   filter: reduceMotion ? undefined : "blur(4px)",
@@ -310,7 +310,7 @@ const ScrollProgress = ({
                 transition={LAYER_FADE}
               >
                 <span className="shrink-0">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 -rotate-90" aria-hidden>
+                  <svg viewBox="0 0 24 24" className="size-icon-md -rotate-90" aria-hidden>
                     <circle
                       cx="12"
                       cy="12"

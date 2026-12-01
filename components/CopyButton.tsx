@@ -47,7 +47,7 @@ export default function CopyButton({
   value,
   label = "Copy",
   idleIcon,
-  iconClassName = "size-3.5",
+  iconClassName = "size-4",
   className,
   children,
   title,
@@ -76,8 +76,8 @@ export default function CopyButton({
       aria-label={copied ? "Copied" : label}
       title={title === undefined ? label : title || undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/60 transition-colors hover:text-white",
-        children ? "h-7 gap-1.5 px-2" : "size-7",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-foreground/60 transition-colors hover:text-white",
+        children ? "h-control-sm gap-2 px-2" : "size-control-sm",
         className,
       )}
     >

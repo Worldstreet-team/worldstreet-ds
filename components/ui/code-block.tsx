@@ -225,11 +225,11 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
             whileTap={reduceMotion ? undefined : { scale: 0.9 }}
             transition={TAP_SPRING}
             className={cn(
-                'relative grid size-7 place-items-center rounded-lg text-(--cb-gutter) outline-none transition-[background-color,color] duration-150 ease-out hover:bg-(--cb-hover-wash) hover:text-(--cb-plain) focus-visible:ring-2 focus-visible:ring-(--cb-accent)/60',
+                'relative grid size-control-sm place-items-center rounded-control text-(--cb-gutter) transition-[background-color,color] duration-150 ease-out hover:bg-(--cb-hover-wash) hover:text-(--cb-plain)',
                 copied &&
                     'bg-(--cb-accent)/12 text-(--cb-accent) hover:bg-(--cb-accent)/12 hover:text-(--cb-accent)',
                 floating &&
-                    'absolute top-2.5 right-2.5 z-10 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
+                    'absolute top-2 right-2 z-10 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
             )}
         >
             <AnimatePresence initial={false}>
@@ -247,7 +247,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                             strokeWidth={2.5}
                             strokeLinecap='round'
                             strokeLinejoin='round'
-                            className='size-3.5'
+                            className='size-icon-sm'
                             aria-hidden
                         >
                             <motion.path
@@ -265,7 +265,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                         {...swap}
                         transition={reduceMotion ? { duration: 0.15 } : SWAP_SPRING}
                     >
-                        <Copy className='size-3.5' />
+                        <Copy className='size-4' />
                     </motion.span>
                 )}
             </AnimatePresence>
@@ -321,7 +321,7 @@ export function CodeBlock({
             data-slot='code-block'
             className={cn(
                 'group relative flex flex-col overflow-hidden text-left',
-                showFrame && 'rounded-2xl border border-(--cb-border) bg-(--cb-bg)',
+                showFrame && 'rounded-lg border border-(--cb-border) bg-(--cb-bg)',
                 className,
             )}
             style={{ ...cssVars, ...style }}
@@ -330,7 +330,7 @@ export function CodeBlock({
             {showFrame && showHeader && (
                 <div
                     data-slot='code-block-header'
-                    className='flex h-10 shrink-0 items-center gap-3 border-b border-(--cb-border) bg-(--cb-header-bg) px-3.5 backdrop-blur-md'
+                    className='flex h-10 shrink-0 items-center gap-3 border-b border-(--cb-border) bg-(--cb-header-bg) px-4 backdrop-blur-md'
                 >
                     <span className='min-w-0 flex-1 truncate font-mono text-12 text-(--cb-muted)'>
                         {filename ?? safeLanguage}
@@ -347,7 +347,7 @@ export function CodeBlock({
                 aria-label={filename ?? `${safeLanguage} code`}
                 tabIndex={0}
                 className={cn(
-                    'min-h-0 flex-1 overflow-auto outline-none selection:bg-(--cb-selection) focus-visible:ring-2 focus-visible:ring-(--cb-accent)/40 [scrollbar-width:thin] [scrollbar-color:var(--cb-border)_transparent]',
+                    'min-h-0 flex-1 overflow-auto selection:bg-(--cb-selection) [scrollbar-width:thin] [scrollbar-color:var(--cb-border)_transparent]',
                     showFrame && 'py-3',
                 )}
             >
@@ -367,7 +367,7 @@ export function CodeBlock({
                                             {...lineProps}
                                             className={cn(
                                                 'relative flex min-w-full',
-                                                showFrame && 'px-3.5',
+                                                showFrame && 'px-4',
                                                 highlighted.has(i + 1) && 'bg-(--cb-line-wash)',
                                                 lineProps.className,
                                             )}
@@ -381,7 +381,7 @@ export function CodeBlock({
                                                     {i + 1}
                                                 </span>
                                             )}
-                                            <span className='pr-3.5'>
+                                            <span className='pr-4'>
                                                 {line.map((token, key) => (
                                                     <span key={key} {...getTokenProps({ token })} />
                                                 ))}

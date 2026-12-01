@@ -123,7 +123,7 @@ const ICON_PAINT = {
 
 const SIZES = {
   sm: { height: 40, gap: 8, bar: 2, barGap: 2, pad: 12, text: "text-[11px]" },
-  md: { height: 52, gap: 10, bar: 3, barGap: 3, pad: 14, text: "text-12" },
+  md: { height: 52, gap: 8, bar: 3, barGap: 3, pad: 16, text: "text-12" },
   lg: { height: 64, gap: 12, bar: 3, barGap: 4, pad: 16, text: "text-14" },
 } as const;
 
@@ -413,7 +413,7 @@ function VoiceNote({
         whileTap={shouldReduceMotion || blocked ? undefined : { scale: 0.9 }}
         transition={shouldReduceMotion ? INSTANT : TAP}
         style={{ width: control, height: control }}
-        className="z-10 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#868593] disabled:cursor-default disabled:opacity-40 dark:bg-[#0E0E0E] dark:text-white"
+        className="z-10 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black disabled:cursor-default disabled:opacity-40 dark:bg-[#0E0E0E] dark:text-white"
       >
         <TransportIcon
           playing={isPlaying}
@@ -432,7 +432,7 @@ function VoiceNote({
         onPointerCancel={() => (scrubbing.current = false)}
         onKeyDown={handleKeyDown}
         className={cn(
-          "relative h-full flex-1 touch-none rounded-sm outline-none transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#868593]",
+          "relative h-full flex-1 touch-none rounded-xs transition-opacity",
           seekable && !blocked && "cursor-pointer",
           blocked && "opacity-40",
         )}
@@ -685,7 +685,7 @@ function TimeLabel({
       aria-label={`Playback speed, ${speed} times. Press to change`}
       className={cn(
         className,
-        "cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#868593]",
+        "cursor-pointer rounded-full",
       )}
     >
       {children}

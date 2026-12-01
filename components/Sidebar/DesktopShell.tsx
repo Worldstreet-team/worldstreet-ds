@@ -40,7 +40,7 @@ export default function DesktopShell({
         className="h-full"
       >
         <div
-          className="relative z-0 h-full rounded-[45px] bg-card p-4"
+          className="relative z-0 h-full rounded-3xl bg-background p-4"
           style={{ cornerShape: "squircle" } as React.CSSProperties}
         >
           {children}

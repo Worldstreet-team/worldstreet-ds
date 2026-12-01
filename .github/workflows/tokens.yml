@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: generated files match tokens/*.tokens.json, color pairs pass wcag 2.2 aa, typography checks pass
+      - name: generated files match tokens/*.tokens.json, color pairs pass wcag 2.2 aa, typography, spacing, sizing, radius and border checks pass
         run: npm run tokens:check

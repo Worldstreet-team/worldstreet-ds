@@ -89,8 +89,8 @@ export default function StreamingResponseDemo() {
     <div ref={previewRef} className="relative h-full">
       <div className="flex h-full flex-col overflow-y-auto px-6 pt-16 pb-28 [scrollbar-width:none]">
         {/* min height holds the finished answer, so the centered column never creeps up while it streams */}
-        <div className="m-auto flex min-h-[380px] w-[560px] max-w-full flex-col gap-6 font-sans">
-          <p className="ml-auto w-fit max-w-[80%] rounded-[20px] bg-[#F4F4F9] px-4 py-2.5 text-[14px] font-medium text-black dark:bg-[#262626] dark:text-white">
+        <div className="m-auto flex min-h-96 w-144 max-w-full flex-col gap-6 font-sans">
+          <p className="ml-auto w-fit max-w-[80%] rounded-xl bg-[#F4F4F9] px-4 py-2 text-[14px] font-medium text-black dark:bg-[#262626] dark:text-white">
             {QUESTION}
           </p>
 
@@ -131,20 +131,20 @@ export default function StreamingResponseDemo() {
           className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
         >
           <span
-            className="cursor-grab pr-0.5 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="h-5 w-5" />
+            <GripVertical className="size-icon-md" />
           </span>
           <button
             type="button"
             onClick={busy ? stop : replay}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-12 font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground shadow-sm transition-transform active:scale-95"
           >
             {busy ? (
-              <Square className="h-3 w-3 fill-current" />
+              <Square className="size-icon-xs fill-current" />
             ) : (
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="size-icon-sm" />
             )}
             {busy ? "Stop" : "Replay"}
           </button>

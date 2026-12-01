@@ -3,7 +3,7 @@
 import { Toaster, toast } from "@/components/ui/toast";
 
 const BUTTON =
-  "h-9 cursor-pointer rounded-full bg-[#F4F4F9] px-4 text-[13px] font-semibold text-black transition-[transform,background-color] hover:bg-[#EDEDF3] active:scale-95 motion-reduce:transition-none dark:bg-[#262626] dark:text-white dark:hover:bg-[#2C2C2C]";
+  "h-control-md cursor-pointer rounded-full bg-[#F4F4F9] px-control-x text-[13px] font-semibold text-black transition-[transform,background-color] hover:bg-[#EDEDF3] active:scale-95 motion-reduce:transition-none dark:bg-[#262626] dark:text-white dark:hover:bg-[#2C2C2C]";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

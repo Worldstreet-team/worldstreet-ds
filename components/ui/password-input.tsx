@@ -101,7 +101,7 @@ function Eye({ open, reduceMotion }: { open: boolean; reduceMotion: boolean }) {
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-5 overflow-visible"
+      className="size-icon-md overflow-visible"
     >
       <clipPath id={clipId}>
         <motion.path initial={false} animate={lid} transition={transition} />
@@ -218,7 +218,7 @@ export function PasswordInput({
     >
       <div
         data-slot="password-input-field"
-        className="relative flex h-12 items-center rounded-xl bg-[#F4F4F9] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#262626] dark:text-white dark:shadow-none"
+        className="relative flex h-12 items-center rounded-sm bg-[#F4F4F9] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#262626] dark:text-white dark:shadow-none"
       >
         <div className="relative h-full min-w-0 flex-1">
           <input
@@ -250,7 +250,7 @@ export function PasswordInput({
               onBlur?.(event);
             }}
             className={cn(
-              "absolute inset-0 size-full bg-transparent pl-4 pr-2 font-mono text-16 text-transparent caret-transparent outline-none [-webkit-text-fill-color:transparent] selection:bg-transparent placeholder:text-transparent autofill:shadow-[inset_0_0_0_100px_#F4F4F9] dark:autofill:shadow-[inset_0_0_0_100px_#262626] [&::-ms-reveal]:hidden",
+              "absolute inset-0 size-full bg-transparent pl-4 pr-2 font-mono text-16 text-transparent caret-transparent [-webkit-text-fill-color:transparent] selection:bg-transparent placeholder:text-transparent autofill:shadow-[inset_0_0_0_100px_#F4F4F9] dark:autofill:shadow-[inset_0_0_0_100px_#262626] [&::-ms-reveal]:hidden",
               inputClassName,
             )}
           />
@@ -272,7 +272,7 @@ export function PasswordInput({
             >
               {focused && selection.end > selection.start && (
                 <span
-                  className="absolute top-1/2 h-6 -translate-y-1/2 rounded bg-[#FCBE11]/25"
+                  className="absolute top-1/2 h-6 -translate-y-1/2 rounded-xs bg-[#FCBE11]/25"
                   style={{
                     left: `${selection.start}ch`,
                     width: `${selection.end - selection.start}ch`,
@@ -312,7 +312,7 @@ export function PasswordInput({
           disabled={disabled}
           onPointerDown={(event) => event.preventDefault()}
           onClick={toggle}
-          className="mr-1.5 grid size-9 shrink-0 place-items-center rounded-lg text-black/50 outline-none transition-colors hover:text-black focus-visible:ring-2 focus-visible:ring-[#FCBE11]/50 dark:text-white/50 dark:hover:text-white"
+          className="mr-2 grid size-control-md shrink-0 place-items-center rounded-control text-black/50 transition-colors hover:text-black dark:text-white/50 dark:hover:text-white"
         >
           <Eye open={visible} reduceMotion={reduceMotion} />
         </button>
@@ -331,7 +331,7 @@ export function PasswordInput({
             className="absolute inset-x-0 top-full"
           >
             <div className="flex flex-col gap-2 px-1 pt-3">
-              <div className="flex gap-1.5">
+              <div className="flex gap-2">
                 {LEVELS.map((entry, index) => (
                   <span
                     key={entry.label}

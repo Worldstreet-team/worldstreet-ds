@@ -71,7 +71,7 @@ function ActionButton({
     <button
       type="button"
       aria-label={label}
-      className="flex size-8 cursor-pointer items-center justify-center rounded-full text-[#868593] transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
+      className="flex size-control-sm cursor-pointer items-center justify-center rounded-full text-[#868593] transition-colors hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.08]"
     >
       {children}
     </button>
@@ -166,7 +166,7 @@ export default function PromptBoxDemo() {
 
   return (
     <div className="relative flex h-full flex-col items-center px-6 pt-6 pb-8">
-      <div className="flex min-h-0 w-[560px] max-w-full flex-1 flex-col">
+      <div className="flex min-h-0 w-144 max-w-full flex-1 flex-col">
         {empty ? (
           <div className="flex flex-1 flex-col items-center justify-end pb-6">
             <h2 className="font-sans text-24 font-semibold tracking-tight">
@@ -190,13 +190,13 @@ export default function PromptBoxDemo() {
                     transition={SPRING}
                     className="flex flex-col gap-3"
                   >
-                    <div className="flex flex-col items-end gap-1.5">
-                      <p className="max-w-[80%] rounded-[20px] bg-black/[0.05] px-4 py-2.5 font-sans text-[15px] leading-6 whitespace-pre-wrap break-words dark:bg-white/[0.08]">
+                    <div className="flex flex-col items-end gap-2">
+                      <p className="max-w-[80%] rounded-xl bg-black/[0.05] px-4 py-2 font-sans text-[15px] leading-6 whitespace-pre-wrap break-words dark:bg-white/[0.08]">
                         {message.prompt}
                       </p>
-                      <span className="flex items-center gap-1.5 pr-2 font-sans text-12 font-medium text-[#868593]">
+                      <span className="flex items-center gap-2 pr-2 font-sans text-12 font-medium text-[#868593]">
                         <span
-                          className="size-1.5 rounded-full bg-current"
+                          className="size-indicator-sm rounded-full bg-current"
                           style={{ color: message.effort.color }}
                         />
                         {message.effort.label}
@@ -234,10 +234,10 @@ export default function PromptBoxDemo() {
             actions={
               <>
                 <ActionButton label="Attach a file">
-                  <Paperclip className="size-[18px]" />
+                  <Paperclip className="size-icon-sm" />
                 </ActionButton>
                 <ActionButton label="Search the web">
-                  <Globe className="size-[18px]" />
+                  <Globe className="size-icon-sm" />
                 </ActionButton>
               </>
             }

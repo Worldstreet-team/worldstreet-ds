@@ -45,12 +45,12 @@ export function CommandMenuTrigger({
           openCommandMenu();
         }}
         className={cn(
-          "flex h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center bg-[#F4F4F9] px-2 font-sans text-[12px] font-semibold text-[#868593] outline-none transition-[color,transform] duration-200 hover:text-black focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/60 active:scale-95 motion-reduce:transition-none dark:bg-popover dark:hover:text-white",
+          "flex h-control-sm min-w-8 shrink-0 cursor-pointer items-center justify-center bg-[#F4F4F9] px-2 font-sans text-[12px] font-semibold text-[#868593] transition-[color,transform] duration-200 hover:text-black active:scale-95 motion-reduce:transition-none dark:bg-popover dark:hover:text-white focus-ring-inset",
           className,
         )}
       >
         {/* touch screens have no keyboard shortcut to show, so they get the icon */}
-        <SearchIcon className="size-3.5 [@media(hover:hover)]:hidden" />
+        <SearchIcon className="size-icon-sm [@media(hover:hover)]:hidden" />
         <kbd className="hidden font-sans tracking-wide [@media(hover:hover)]:inline">
           ⌘K
         </kbd>

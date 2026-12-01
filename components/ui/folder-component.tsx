@@ -112,7 +112,7 @@ const FolderComponent = ({
               style={{
                 width: BASE_WIDTH,
                 height: BASE_HEIGHT,
-                borderRadius: 25,
+                borderRadius: 24,
                 backgroundColor: theme.backFill,
                 boxShadow: theme.backInsetShadow,
               }}

@@ -43,13 +43,13 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
       initial={false}
       animate={{ y: open ? "0%" : "110%" }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="absolute inset-x-0 bottom-0 z-10 flex h-full flex-col rounded-2xl  bg-card shadow-2xl shadow-black/30"
+      className="absolute inset-x-0 bottom-0 z-10 flex h-full flex-col rounded-lg bg-background shadow-2xl shadow-black/30"
     >
       <div
         onPointerDown={(event) => dragControls.start(event)}
         className="shrink-0 cursor-grab touch-none px-4 pb-2 pt-3 active:cursor-grabbing"
       >
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-foreground/25" />
+        <div className="mx-auto mb-3 h-2 w-12 rounded-full bg-foreground/25" />
         <div className="flex items-center gap-2">
           <span className="text-14 font-medium">{item?.name ?? "Code"}</span>
         </div>

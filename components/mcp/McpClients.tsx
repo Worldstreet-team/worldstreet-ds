@@ -29,13 +29,13 @@ export default function McpClients() {
               data-active={selected}
               style={selected && client.color ? { color: client.color } : undefined}
               className={cn(
-                "flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-12 font-medium transition-colors",
+                "flex cursor-pointer items-center gap-2 rounded-pill px-2 py-1 text-12 font-medium transition-colors",
                 selected
                   ? "bg-muted text-foreground"
                   : "text-foreground/40 hover:text-foreground/70",
               )}
             >
-              <Logo className="size-3.5" />
+              <Logo className="size-4" />
               {client.label}
             </button>
           );
@@ -51,7 +51,7 @@ export default function McpClients() {
             language="toml"
             showFrame={false}
             showLineNumbers={false}
-            className="rounded-lg bg-muted p-3"
+            className="rounded-sm bg-muted p-3"
           />
         ) : null}
       </div>

@@ -46,7 +46,7 @@ export default function GooeyNavbar() {
   const animateLayout = !reduceMotion;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-50 flex justify-center px-5  sm:px-6 md:top-7.5">
+    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-50 flex justify-center px-5  sm:px-6 md:top-8">
       <motion.nav
         layout={animateLayout}
         transition={spring}
@@ -89,7 +89,7 @@ export default function GooeyNavbar() {
               <Link
                 href={link.href}
                 className={cn(
-                  "px-3.5 text-14",
+                  "px-4 text-14",
                   pathname === link.href
                     ? "text-neutral-900 dark:text-white"
                     : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-white/60 dark:hover:text-white",
@@ -153,7 +153,7 @@ export default function GooeyNavbar() {
             transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
             className="pointer-events-auto fixed inset-0 z-0 bg-[#F5F5F7]/85 backdrop-blur-2xl md:hidden dark:bg-neutral-950/85"
           >
-            <div className="flex h-full flex-col items-center justify-center gap-7 px-6">
+            <div className="flex h-full flex-col items-center justify-center gap-8 px-6">
               {LINKS.map((link, i) => (
                 <motion.div
                   key={link.href}

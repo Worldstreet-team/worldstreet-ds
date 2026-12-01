@@ -125,7 +125,7 @@ export default function WebSearchPage() {
       ref={previewRef}
       className="relative flex h-full flex-col items-center justify-center p-6 pb-20"
     >
-      <div className="flex w-[560px] max-w-full flex-col gap-5">
+      <div className="flex w-144 max-w-full flex-col gap-5">
         <WebSearch
           key={run}
           status={status}
@@ -157,17 +157,17 @@ export default function WebSearchPage() {
           className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
         >
           <span
-            className="cursor-grab pr-0.5 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="h-5 w-5" />
+            <GripVertical className="size-icon-md" />
           </span>
           <button
             type="button"
             onClick={replay}
-            className="flex h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-background px-3.5 text-12 font-medium text-foreground shadow-sm outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-foreground/30"
+            className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground shadow-sm transition-transform active:scale-95"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="size-icon-sm" />
             Replay
           </button>
         </motion.div>

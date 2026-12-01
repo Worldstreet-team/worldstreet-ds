@@ -205,10 +205,10 @@
   color-scheme: light;
   --ws-bg-canvas: var(--color-white);
   --ws-bg-subtle: var(--color-zinc-50);
-  --ws-surface-default: var(--color-white);
-  --ws-surface-hover: var(--color-zinc-50);
+  --ws-surface-default: var(--color-zinc-50);
+  --ws-surface-hover: var(--color-zinc-100);
   --ws-surface-elevated: var(--color-white);
-  --ws-surface-strong: var(--color-zinc-100);
+  --ws-surface-strong: var(--color-zinc-200);
   --ws-text-primary: var(--color-zinc-950);
   --ws-text-secondary: var(--color-zinc-700);
   --ws-text-muted: var(--color-zinc-600);
@@ -219,7 +219,7 @@
   --ws-brand-solid: var(--color-gold-500);
   --ws-brand-solid-hover: var(--color-gold-400);
   --ws-brand-on-solid: var(--color-zinc-950);
-  --ws-brand-text: var(--color-gold-700);
+  --ws-brand-text: var(--color-gold-800);
   --ws-brand-bg-subtle: var(--color-gold-50);
   --ws-brand-border: var(--color-gold-700);
   --ws-focus-ring: var(--color-gold-700);
@@ -304,7 +304,7 @@
   --accent-foreground: var(--ws-text-primary);
   --destructive: var(--ws-error-solid);
   --destructive-foreground: var(--ws-error-on-solid);
-  --border: var(--ws-border-default);
+  --border: var(--ws-border-subtle);
   --input: var(--ws-border-control);
   --ring: var(--ws-focus-ring);
   --sidebar: var(--ws-bg-subtle);
@@ -313,7 +313,7 @@
   --sidebar-primary-foreground: var(--ws-brand-on-solid);
   --sidebar-accent: var(--ws-surface-hover);
   --sidebar-accent-foreground: var(--ws-text-primary);
-  --sidebar-border: var(--ws-border-default);
+  --sidebar-border: var(--ws-border-subtle);
   --sidebar-ring: var(--ws-focus-ring);
   --brand: var(--ws-brand-solid);
   --brand-foreground: var(--ws-brand-on-solid);

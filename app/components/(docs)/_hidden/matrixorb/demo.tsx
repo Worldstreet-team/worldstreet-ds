@@ -36,10 +36,10 @@ export default function MatrixOrbPage() {
           className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
         >
           <span
-            className="cursor-grab pr-0.5 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
             aria-hidden
           >
-            <GripVertical className="h-5 w-5" />
+            <GripVertical className="size-icon-md" />
           </span>
 
           {STATES.map((option) => {
@@ -50,13 +50,13 @@ export default function MatrixOrbPage() {
                 type="button"
                 onClick={() => setState(option)}
                 aria-pressed={selected}
-                className="relative h-8 cursor-pointer rounded-xl px-3.5 text-12 font-medium capitalize outline-none focus-visible:ring-2 focus-visible:ring-foreground/30"
+                className="relative h-control-sm cursor-pointer rounded-pill px-4 text-12 font-medium capitalize"
               >
                 {selected && (
                   <motion.span
                     layoutId="matrix-orb-state-pill"
                     transition={slide}
-                    className="absolute inset-0 rounded-xl bg-background shadow-sm"
+                    className="absolute inset-0 rounded-sm bg-background shadow-sm"
                   />
                 )}
                 <span

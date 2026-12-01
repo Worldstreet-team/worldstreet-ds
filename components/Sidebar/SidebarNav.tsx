@@ -46,7 +46,7 @@ const Rail = ({
         height: Math.max(0, (y ?? 0) - CORNER - from),
         backgroundImage: DASH,
       }}
-      className="absolute left-0.5 w-px transition-[top,height] duration-200 motion-reduce:transition-none"
+      className="absolute left-1 w-px transition-[top,height] duration-200 motion-reduce:transition-none"
     />
     <svg
       width="12"
@@ -54,7 +54,7 @@ const Rail = ({
       viewBox="0 0 12 7"
       fill="none"
       style={{ top: (y ?? 0) - CORNER }}
-      className="absolute left-0.5 transition-[top] duration-200 motion-reduce:transition-none"
+      className="absolute left-1 transition-[top] duration-200 motion-reduce:transition-none"
     >
       <path
         d="M0.5 0a6 6 0 0 0 6 6H12"
@@ -150,14 +150,14 @@ const SidebarGroup = ({
 
   return (
     <div className="flex flex-col">
-      <span className="pb-2 pl-0.5 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/40">
+      <span className="pb-2 pl-1 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/40">
         {label}
       </span>
 
       <div
         ref={listRef}
         onMouseLeave={() => setPointerInside(false)}
-        className="relative flex flex-col gap-0.5"
+        className="relative flex flex-col"
       >
         <Rail
           from={hoverFrom}
@@ -191,7 +191,7 @@ const SidebarGroup = ({
               data-active={isActive}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "rounded-lg py-1.5 pl-5 pr-2 text-14 transition-colors duration-200",
+                "flex h-control-sm items-center rounded-control pl-5 pr-2 text-14 transition-colors duration-200",
                 isActive
                   ? "text-foreground"
                   : "text-foreground/50 hover:text-foreground/80",

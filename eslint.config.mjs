@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
@@ -12,6 +13,45 @@ const staleMessage =
   "This Tailwind default is not in the WorldStreet type scale. Use a type-* style, a size step (text-12, text-14, text-16 ...) or font-semibold. See tokens/README.md.";
 const typeMessage =
   "Use a WorldStreet type style (type-body, type-label, type-caption ...) or a scale step (text-14) instead of an arbitrary value. See tokens/typography.tokens.json.";
+// spacing steps come from tokens/spacing.tokens.json; anything else is off the 8px grid
+const spaceSteps = Object.keys(
+  JSON.parse(readFileSync(new URL("./tokens/spacing.tokens.json", import.meta.url), "utf8")).ws.space,
+).join("|");
+const spaceUtil = "(p[xytrblse]?|m[xytrblse]?|gap(-[xy])?|space-[xy]|inset(-[xy])?|top|left|right|bottom|start|end|scroll-[mp][xytrblse]?)";
+const rawSpace = `/(^|[\\s:!"'\`(])-?${spaceUtil}-([0-9]+\\.[0-9]+|(?!(${spaceSteps})(?![0-9.]))[0-9]+|\\[-?[0-9.]+(px|rem)\\])(?=[\\s"'\`)]|$)/`;
+const spaceMessage =
+  "This spacing step is off the WorldStreet 8px grid. Use an allowed step (0-6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64), px for a 1px border offset, or a role (p-card, px-control-x, gap-stack-md, py-section, px-gutter). See tokens/spacing.tokens.json.";
+// size steps follow the rule in tokens/sizing.tokens.json (step n = n x 4px)
+const sizeRule = JSON.parse(readFileSync(new URL("./tokens/sizing.tokens.json", import.meta.url), "utf8")).$extensions["ws.size"].rule;
+const sizeSteps = [];
+for (let n = 1; n <= 512; n++) {
+  const px = n * 4;
+  if (sizeRule.some((r, i) => px > (i ? sizeRule[i - 1].maxPx : 0) && (r.maxPx === null || px <= r.maxPx) && px % r.multiplePx === 0)) sizeSteps.push(n);
+}
+const sizeUtil = "(w|h|size|min-w|min-h|max-w|max-h)";
+const rawSize = `/(^|[\\s:!"'\`(])${sizeUtil}-((?!0\\.5(?![0-9]))[0-9]+\\.[0-9]+|(?!(0|${sizeSteps.join("|")})(?![0-9.]))[0-9]+|\\[[0-9.]+(px|rem)\\])(?=[\\s"'\`)]|$)/`;
+const sizeMessage =
+  "This size is off the WorldStreet 8px grid. Use a named size (h-control-md, size-icon-sm, size-avatar-md, w-sidebar, max-w-sheet) or a step that follows the rule: multiples of 4px up to 64px, 8px up to 256px, 32px above. px and 0.5 are for strokes only. See tokens/sizing.tokens.json.";
+
+// radii come from tokens/radius.tokens.json; arbitrary lengths and hand-written pills are off the scale
+const rawRadius = `/(^|[\\s:!"'\`(])rounded(-(t|b|l|r|s|e|tl|tr|bl|br|ss|se|es|ee))?-\\[[0-9.]+(px|rem|%)\\](?=[\\s"'\`)]|$)/`;
+const pillLiteral = "/^['\"]?(50%|9{3,}(px)?)['\"]?$/";
+const radiusMessage =
+  "Use a WorldStreet radius: a role (rounded-control, rounded-panel, rounded-card, rounded-dialog, rounded-pill) or a step (rounded-xs to rounded-3xl, rounded-full). See tokens/radius.tokens.json.";
+// widths are 0, 1 or 2px (tokens/border.tokens.json); focus is drawn once by base css
+const rawWidth = `/(^|[\\s:!"'\`(])(border(-[xytrblse])?|ring|inset-ring|outline|divide-[xy])-([3-9]|[1-9][0-9]+|\\[[0-9.]+(px|rem)\\])(?=[\\s"'\`)]|$)/`;
+const widthMessage = "Border, ring and outline widths are 0, 1 (the default) or 2px. See tokens/border.tokens.json.";
+const handFocus = `/(^|[\\s"'\`])((group-|peer-)?focus(-visible|-within)?:(ring|outline|shadow-focus)|outline-(none|hidden))(?=[-\\s"'\`]|$)/`;
+const focusMessage =
+  "Don't draw or hide focus by hand. Every :focus-visible element gets the WorldStreet ring from base CSS; use focus-ring-inset inside an overflow-hidden parent. See tokens/border.tokens.json.";
+// line-control (3:1) is for fields, checkboxes and radios; a labelled pill (button, chip) uses line
+const pillControlBorder = `/^(?=.*(^|\\s)rounded-pill(\\s|$))(?=.*(^|\\s)px-)(?=.*(border|inset-ring)-line-control(\\s|$))/`;
+// cards are outlined, not filled; floating layers (popover, menu, dialog, toast) keep a surface
+const filledCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)bg-(surface-(default|hover)|card)(\\s|$))/`;
+const filledCardMessage =
+  "Cards are outlined, not filled: use rounded-card with border-line-subtle (or inset-ring-line-subtle) and no bg-surface-*. Keep a fill for floating layers (bg-popover / bg-surface-elevated) and for state. See tokens/README.md.";
+const pillBorderMessage =
+  "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for fields, checkboxes and radios. See tokens/README.md.";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -28,6 +68,19 @@ const eslintConfig = defineConfig([
         { selector: `TemplateElement[value.raw=${rawType}]`, message: typeMessage },
         { selector: `Literal[value=${staleType}]`, message: staleMessage },
         { selector: `TemplateElement[value.raw=${staleType}]`, message: staleMessage },
+        { selector: `Literal[value=${rawSpace}]`, message: spaceMessage },
+        { selector: `TemplateElement[value.raw=${rawSpace}]`, message: spaceMessage },
+        { selector: `Literal[value=${rawSize}]`, message: sizeMessage },
+        { selector: `TemplateElement[value.raw=${rawSize}]`, message: sizeMessage },
+        { selector: `Literal[value=${rawRadius}]`, message: radiusMessage },
+        { selector: `TemplateElement[value.raw=${rawRadius}]`, message: radiusMessage },
+        { selector: `Property[key.name='borderRadius'] > Literal[raw=${pillLiteral}]`, message: radiusMessage },
+        { selector: `Literal[value=${rawWidth}]`, message: widthMessage },
+        { selector: `TemplateElement[value.raw=${rawWidth}]`, message: widthMessage },
+        { selector: `Literal[value=${handFocus}]`, message: focusMessage },
+        { selector: `TemplateElement[value.raw=${handFocus}]`, message: focusMessage },
+        { selector: `Literal[value=${pillControlBorder}]`, message: pillBorderMessage },
+        { selector: `Literal[value=${filledCard}]`, message: filledCardMessage },
       ],
     },
   },

@@ -173,7 +173,7 @@ function AiStatus({
                 animate={{ width: bounds.width || 'auto' }}
                 transition={swap}
             >
-                <div ref={measureRef} className="flex w-max items-center gap-1.5 whitespace-nowrap">
+                <div ref={measureRef} className="flex w-max items-center gap-2 whitespace-nowrap">
                     <span className="relative grid">
                         <AnimatePresence initial={false} mode="popLayout">
                             <motion.span
@@ -200,7 +200,7 @@ function AiStatus({
                                 animate="center"
                                 exit="exit"
                                 transition={swap}
-                                className="flex min-w-0 items-center gap-1.5 font-medium text-[#868593]/70"
+                                className="flex min-w-0 items-center gap-2 font-medium text-[#868593]/70"
                             >
                                 {typeof favicon === 'string' ? (
                                     // eslint-disable-next-line @next/next/no-img-element
@@ -211,10 +211,10 @@ function AiStatus({
                                         onError={(event) => {
                                             event.currentTarget.style.display = 'none'
                                         }}
-                                        className="size-3.5 shrink-0 rounded-[3px] object-contain"
+                                        className="size-4 shrink-0 rounded-xs object-contain"
                                     />
                                 ) : (
-                                    favicon && <span className="flex size-3.5 shrink-0 items-center justify-center">{favicon}</span>
+                                    favicon && <span className="flex size-4 shrink-0 items-center justify-center">{favicon}</span>
                                 )}
                                 <span className="max-w-56 truncate">{detail}</span>
                             </motion.span>
@@ -344,7 +344,7 @@ function AiStatusIcon({ state }: AiStatusIconProps) {
         default:
             return (
                 <motion.span
-                    className="size-2.5 rounded-full bg-[#868593]"
+                    className="size-indicator-sm rounded-full bg-[#868593]"
                     animate={reduced ? undefined : { scale: [1, 0.7, 1], opacity: [1, 0.5, 1] }}
                     transition={loop({ duration: 1.2, ...LOOP })}
                 />

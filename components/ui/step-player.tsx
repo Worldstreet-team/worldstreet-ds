@@ -280,7 +280,7 @@ function StepPlayer({
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
                     transition={shouldReduceMotion ? { duration: 0 } : TAP_SPRING}
                     style={{ width: metrics.track, height: metrics.track }}
-                    className="flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center rounded-full bg-[#F4F4F9] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#868593] dark:bg-[#262626]"
+                    className="flex shrink-0 cursor-pointer touch-manipulation select-none items-center justify-center rounded-full bg-[#F4F4F9] dark:bg-[#262626]"
                 >
                     <TransportIcon state={iconState} size={metrics.icon} reduced={!!shouldReduceMotion} />
                 </motion.button>
@@ -304,7 +304,7 @@ function StepPlayer({
                             whileHover={seekable && state !== 'active' && !shouldReduceMotion ? { scale: 1.35 } : undefined}
                             whileTap={seekable && !shouldReduceMotion ? { scale: 0.85 } : undefined}
                             transition={transition}
-                            style={{ height: metrics.dot, borderRadius: 999 }}
+                            style={{ height: metrics.dot, borderRadius: "var(--radius-pill)" }}
                             className={cn(
                                 'relative shrink-0 transition-colors duration-300 motion-reduce:transition-none',
                                 state === 'past' ? 'bg-[#3C3C43] dark:bg-[#EBEBF5]' : 'bg-[#868593]',
@@ -315,7 +315,7 @@ function StepPlayer({
                             {state === 'active' && (
                                 <motion.span
                                     data-slot="step-player-fill"
-                                    style={{ width: fillWidth, borderRadius: 999 }}
+                                    style={{ width: fillWidth, borderRadius: "var(--radius-pill)" }}
                                     className="absolute inset-y-0 left-0 bg-[#3C3C43] dark:bg-[#EBEBF5]"
                                 />
                             )}
@@ -329,7 +329,7 @@ function StepPlayer({
                                         commitPlaying(true)
                                     }}
                                     style={{ top: -metrics.hit, bottom: -metrics.hit }}
-                                    className="absolute inset-x-0 cursor-pointer touch-manipulation outline-none"
+                                    className="absolute inset-x-0 cursor-pointer touch-manipulation"
                                 />
                             )}
                         </motion.div>

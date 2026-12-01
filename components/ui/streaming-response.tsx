@@ -276,7 +276,7 @@ function renderInline(nodes: Inline[], ctx: Ctx): React.ReactNode[] {
             ctx.i += 1
             return [
                 <Word key={`w${ctx.i}`} animate={ctx.i > ctx.from} ink={ctx.ink}>
-                    <code className="rounded-md bg-black/[0.05] px-1.5 py-0.5 font-mono text-[0.85em] dark:bg-white/[0.08]">
+                    <code className="rounded-xs bg-black/[0.05] px-2 py-1 font-mono text-[0.85em] dark:bg-white/[0.08]">
                         {node.text}
                     </code>
                 </Word>,
@@ -353,7 +353,7 @@ function Caret({ ink, reduced, trackRef }: { ink?: string; reduced: boolean; tra
             ref={ref}
             aria-hidden
             data-slot="streaming-response-caret"
-            className="ml-1.5 inline-block size-[0.4em] rounded-full bg-current align-[0.05em] opacity-60 motion-safe:animate-pulse"
+            className="ml-2 inline-block size-[0.4em] rounded-full bg-current align-[0.05em] opacity-60 motion-safe:animate-pulse"
             style={ink ? { backgroundColor: ink } : undefined}
         />
     )
@@ -372,11 +372,11 @@ function CodeBlock({ lang, text, children }: { lang: string; text: string; child
     }
 
     return (
-        <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-black/[0.03] dark:border-white/[0.08] dark:bg-white/[0.04]">
-            <div className="flex h-9 items-center justify-between pr-1.5 pl-4 text-[12px] text-black/45 dark:text-white/45">
+        <div className="overflow-hidden rounded-lg border border-black/[0.06] bg-black/[0.03] dark:border-white/[0.08] dark:bg-white/[0.04]">
+            <div className="flex h-10 items-center justify-between pr-2 pl-4 text-[12px] text-black/45 dark:text-white/45">
                 <span className="font-mono">{lang || 'code'}</span>
-                <IconButton label={copied ? 'Copied' : 'Copy code'} onClick={copy} className="size-7">
-                    <SwapIcon on={copied} off={<Copy className="size-3.5" />} onIcon={<Check className="size-3.5" />} />
+                <IconButton label={copied ? 'Copied' : 'Copy code'} onClick={copy} className="size-control-sm">
+                    <SwapIcon on={copied} off={<Copy className="size-4" />} onIcon={<Check className="size-4" />} />
                 </IconButton>
             </div>
             <pre className="overflow-x-auto px-4 pb-4 font-mono text-[13px] leading-6">
@@ -399,7 +399,7 @@ function IconButton({
             title={label}
             aria-pressed={pressed}
             className={cn(
-                'relative flex size-8 cursor-pointer items-center justify-center rounded-full outline-none transition-colors hover:bg-black/[0.05] hover:text-black focus-visible:ring-2 focus-visible:ring-black/20 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-white/30',
+                'relative flex size-control-sm cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-black/[0.05] hover:text-black dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-white/30',
                 className,
             )}
             {...props}
@@ -608,7 +608,7 @@ function StreamingResponse({
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={POP}
                                         >
-                                            <Icon className="size-4" fill={active ? 'currentColor' : 'none'} fillOpacity={0.2} />
+                                            <Icon className="size-icon-sm" fill={active ? 'currentColor' : 'none'} fillOpacity={0.2} />
                                         </motion.span>
                                     </IconButton>
                                 </motion.span>
@@ -667,7 +667,7 @@ function renderBlock(block: Block, ctx: Ctx, caret: boolean, final = true): Reac
             <List
                 start={block.type === 'ol' && block.start !== 1 ? block.start : undefined}
                 className={cn(
-                    'flex flex-col gap-1.5 pl-5 marker:text-black/35 dark:marker:text-white/35',
+                    'flex flex-col gap-2 pl-5 marker:text-black/35 dark:marker:text-white/35',
                     block.type === 'ul' ? 'list-disc' : 'list-decimal marker:tabular-nums',
                 )}
             >
