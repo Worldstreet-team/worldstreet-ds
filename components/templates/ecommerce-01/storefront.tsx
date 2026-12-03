@@ -20,7 +20,7 @@ import {
   PRODUCTS,
   STORE,
   STORE_NAV,
-} from "@/components/templates/ecommerce-01/data";
+} from "@/components/templates/ecommerce-01/ecommerce-01-data";
 import { CartDrawer, type CartItem } from "@/components/patterns/cart-drawer-01/cart-drawer";
 import { FlashDeals, type FlashDeal } from "@/components/patterns/flash-deals-01/flash-deals";
 
@@ -51,20 +51,57 @@ function Storefront() {
   });
   const [saved, setSaved] = React.useState<Set<string>>(() => new Set(["lipstick"]));
 
+  const [failNext, setFailNext] = React.useState(false);
+  const adding = React.useRef(new Set<string>());
+
+  // stands in for your api: slow enough to see, and it fails when offline or when asked to
+  const request = () =>
+    new Promise<void>((resolve, reject) => {
+      setTimeout(() => {
+        if (!navigator.onLine) return reject(new Error("You're offline."));
+        if (failNext) {
+          setFailNext(false);
+          return reject(new Error("The server didn't answer."));
+        }
+        resolve();
+      }, 900);
+    });
+  const reasonOf = (error: unknown) => (error instanceof Error ? error.message : "Something went wrong.");
+
+  const mark = (id: string, on: boolean) =>
+    setSaved((current) => {
+      const updated = new Set(current);
+      if (on) updated.add(id);
+      else updated.delete(id);
+      return updated;
+    });
+
   const actions: ProductActions = {
     saved,
-    onToggleSave: (product, next) => {
-      setSaved((current) => {
-        const updated = new Set(current);
-        if (next) updated.add(product.id);
-        else updated.delete(product.id);
-        return updated;
-      });
-      toast(next ? "Saved for later" : "Removed from saved", {
-        description: product.title,
-      });
+    // shows at once, and goes back if it can't be saved
+    onToggleSave: async (product, next) => {
+      mark(product.id, next);
+      try {
+        await request();
+        toast(next ? "Saved for later" : "Removed from saved", { description: product.title });
+      } catch (error) {
+        mark(product.id, !next);
+        toast.error(next ? "Not saved" : "Not removed", { description: reasonOf(error) });
+      }
     },
-    onAddToCart: (product) => {
+    // the cart only changes once the item is really in it
+    onAddToCart: async (product) => {
+      if (adding.current.has(product.id)) return;
+      adding.current.add(product.id);
+      const pending = toast.loading("Adding to cart", { description: product.title });
+      try {
+        await request();
+      } catch (error) {
+        toast.error("Not added to cart", { id: pending, description: `${reasonOf(error)} Try again.` });
+        return;
+      } finally {
+        adding.current.delete(product.id);
+      }
       setCart((items) =>
         items.some((item) => item.id === product.id)
           ? items.map((item) =>
@@ -82,7 +119,7 @@ function Storefront() {
               },
             ],
       );
-      toast.success("Added to cart", { description: product.title });
+      toast.success("Added to cart", { id: pending, description: product.title });
     },
     onChooseOptions: (product) =>
       toast.info("Choose options", {
@@ -91,7 +128,7 @@ function Storefront() {
   };
 
   return (
-    <div data-slot="storefront" className="flex min-h-svh flex-col bg-canvas text-fg">
+    <div data-slot="storefront" data-experience="website" className="flex min-h-svh flex-col bg-canvas text-fg">
       <StoreHeader
         cartCount={cartCount}
         savedCount={saved.size}
@@ -105,7 +142,10 @@ function Storefront() {
               setCart((items) => items.map((item) => (item.id === id ? { ...item, quantity } : item)))
             }
             onRemove={(id) => setCart((items) => items.filter((item) => item.id !== id))}
-            onCheckout={() => toast.info("Checkout", { description: "This is where payment would start." })}
+            onCheckout={async () => {
+              await request();
+              toast.info("Checkout", { description: "This is where payment would start." });
+            }}
           />
         }
       />
@@ -124,7 +164,7 @@ function Storefront() {
         <DealsSection {...actions} />
         <RecentlyViewed {...actions} />
       </main>
-      <StoreFooter />
+      <StoreFooter failNext={failNext} onFailNextChange={setFailNext} />
       <Toaster />
     </div>
   );

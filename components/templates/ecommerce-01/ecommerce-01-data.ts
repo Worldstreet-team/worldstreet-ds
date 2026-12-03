@@ -1,4 +1,4 @@
-import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/data";
+import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/category-nav-01-data";
 import type { CategoryNavItem } from "@/components/patterns/category-nav-01/category-nav";
 
 // swap these for your own photos; the demo set is served from worldstreet-ds.vercel.app/templates/ecommerce-01

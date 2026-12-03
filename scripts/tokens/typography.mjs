@@ -60,7 +60,7 @@ export function typography(root) {
     L.push(":root {");
     for (const [k, t] of Object.entries(font.family)) {
       const next = t.$extensions?.["ws.css"]?.var;
-      L.push(`  --ws-font-family-${k}: ${[next && `var(${next})`, ...t.$value.map(quote)].filter(Boolean).join(", ")};`);
+      L.push(`  --ws-font-family-${k}: ${[next && `var(${next}, "${t.$value[0]} Variable")`, ...t.$value.map(quote)].filter(Boolean).join(", ")};`);
     }
     L.push("}", "");
 

@@ -1,4 +1,4 @@
-import { CheckIcon, ClockIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, Clock as ClockIcon } from "reicon-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function BadgeDemo() {
@@ -12,11 +12,11 @@ export default function BadgeDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-stack-sm">
         <Badge variant="success">
-          <CheckIcon weight="bold" className="size-glyph-xs" />
+          <CheckIcon strokeWidth={2} className="size-glyph-xs" />
           Paid
         </Badge>
         <Badge variant="warning">
-          <ClockIcon weight="bold" className="size-glyph-xs" />
+          <ClockIcon strokeWidth={2} className="size-glyph-xs" />
           Pending
         </Badge>
         <Badge variant="info">Processing</Badge>

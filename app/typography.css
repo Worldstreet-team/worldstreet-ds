@@ -46,9 +46,9 @@
 }
 
 :root {
-  --ws-font-family-brand: var(--font-manrope), Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ws-font-family-ui: var(--font-geist), Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ws-font-family-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --ws-font-family-brand: var(--font-manrope, "Manrope Variable"), Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ws-font-family-ui: var(--font-geist, "Geist Variable"), Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ws-font-family-mono: var(--font-geist-mono, "Geist Mono Variable"), "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
 }
 
 :root,

@@ -71,11 +71,11 @@ const squircle = (width: number, height: number, radius: number) =>
 const TILE_CLIP = `path('${squircle(TILE, TILE, TILE_RADIUS)}')`;
 
 const TONES: Record<Exclude<ToastType, "default">, string> = {
-  success: "bg-[#34C759] text-white dark:bg-[#30D158]",
-  error: "bg-[#FF3B30] text-white dark:bg-[#FF453A]",
-  warning: "bg-[#FF9500] text-white dark:bg-[#FF9F0A]",
-  info: "bg-[#007AFF] text-white dark:bg-[#0A84FF]",
-  loading: "bg-[#F4F4F9] text-[#868593] dark:bg-[#2C2C2E] dark:text-[#9B9AA7]",
+  success: "bg-success-solid text-success-on-solid",
+  error: "bg-error-solid text-error-on-solid",
+  warning: "bg-dispute-solid text-dispute-on-solid",
+  info: "bg-info-solid text-info-on-solid",
+  loading: "bg-surface-hover text-fg-muted",
 };
 
 const POP = { type: "spring", visualDuration: 0.25, bounce: 0.1 } as const;
@@ -262,7 +262,7 @@ export function ToastCard({
           borderRadius: CARD_RADIUS,
           clipPath: outline ? `path('${outline}')` : undefined,
         }}
-        className="relative flex h-full items-center bg-white dark:bg-[#1C1C1E]"
+        className="relative flex h-full items-center bg-popover"
       >
         {outline && (
           <svg
@@ -276,7 +276,7 @@ export function ToastCard({
               d={outline}
               fill="none"
               strokeWidth={2}
-              className="stroke-black/[0.07] dark:stroke-white/10"
+              className="stroke-line-subtle"
             />
           </svg>
         )}
@@ -291,14 +291,14 @@ export function ToastCard({
           >
             <p
               data-slot="toast-title"
-              className="text-14 font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
+              className="text-14 font-semibold leading-5 tracking-[-0.01em] text-fg"
             >
               {title}
             </p>
             {description && (
               <p
                 data-slot="toast-description"
-                className="text-[13px] font-medium leading-[18px] text-[#868593]"
+                className="text-[13px] font-medium leading-[18px] text-fg-muted"
               >
                 {description}
               </p>
@@ -313,7 +313,7 @@ export function ToastCard({
                 sonner.dismiss(toastId);
               }}
               style={{ borderRadius: TILE_RADIUS }}
-              className="h-control-md shrink-0 cursor-pointer bg-[#F4F4F9] px-control-x text-[13px] font-semibold text-black transition-[background-color,transform] hover:bg-[#EDEDF3] active:scale-95 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-white dark:hover:bg-[#3A3A3C]"
+              className="h-control-md shrink-0 cursor-pointer bg-surface-hover px-control-x text-[13px] font-semibold text-fg transition-[background-color,transform] hover:bg-surface-strong active:scale-95 motion-reduce:transition-none"
             >
               {action.label}
             </button>
@@ -327,7 +327,7 @@ export function ToastCard({
           data-slot="toast-close"
           onClick={() => sonner.dismiss(toastId)}
           // sits on the corner, outside the clipped card, so it never pushes the content around
-          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 ring ring-line-subtle transition-[opacity,color] hover:text-black focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:hover:text-white [@media(hover:none)]:hidden"
+          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-popover text-fg-muted opacity-0 ring ring-line-subtle transition-[opacity,color] hover:text-fg focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none [@media(hover:none)]:hidden"
         >
           <svg
             viewBox="0 0 24 24"

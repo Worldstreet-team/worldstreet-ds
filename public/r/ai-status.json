@@ -8,7 +8,7 @@
     "react-use-measure"
   ],
   "registryDependencies": [
-    "utils"
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
   ],
   "files": [
     {

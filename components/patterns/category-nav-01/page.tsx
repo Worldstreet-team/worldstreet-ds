@@ -1,5 +1,5 @@
 import { CategoryNav } from "@/components/patterns/category-nav-01/category-nav";
-import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/data";
+import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/category-nav-01-data";
 
 export default function Page() {
   return (

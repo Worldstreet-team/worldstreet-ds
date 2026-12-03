@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CartDrawer } from "@/components/patterns/cart-drawer-01/cart-drawer";
-import { FREE_DELIVERY_AT, SAMPLE_CART } from "@/components/patterns/cart-drawer-01/data";
+import { FREE_DELIVERY_AT, SAMPLE_CART } from "@/components/patterns/cart-drawer-01/cart-drawer-01-data";
 
 export default function Page() {
   const [items, setItems] = useState(SAMPLE_CART);

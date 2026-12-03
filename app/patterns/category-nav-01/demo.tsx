@@ -1,7 +1,7 @@
 "use client";
 
 import { CategoryNav, type CategoryNavItem } from "@/components/patterns/category-nav-01/category-nav";
-import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/data";
+import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/category-nav-01-data";
 
 // the sample data points at the deployed photos; the docs serve the same files locally
 const ITEMS: CategoryNavItem[] = CATEGORY_NAV.map((item) =>

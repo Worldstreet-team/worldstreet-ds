@@ -1,6 +1,6 @@
 'use client'
 
-import { CaretUpDownIcon, CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, ChevronExpandY as ChevronExpandYIcon, Search as SearchIcon } from "reicon-react";
 import {
     AnimatePresence,
     animate,
@@ -456,7 +456,7 @@ function ModelPicker({
                     animate={{ opacity: phase === 'closed' ? 0.45 : 0 }}
                     transition={reduced || phase !== 'closed' ? INSTANT : { duration: 0.25 }}
                 >
-                    <CaretUpDownIcon weight="regular" className="size-4" />
+                    <ChevronExpandYIcon className="size-4" />
                 </motion.span>
             </button>
 
@@ -479,7 +479,7 @@ function ModelPicker({
                     >
                         {searchable && (
                             <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-fg-muted dark:border-white/[0.06]">
-                                <MagnifyingGlassIcon weight="duotone" className="size-4 shrink-0" />
+                                <SearchIcon className="size-4 shrink-0" />
                                 <input
                                     ref={inputRef}
                                     value={query}
@@ -548,7 +548,7 @@ function ModelPicker({
                                                 </span>
                                                 <span className="relative min-w-0 flex-1 truncate">{model.name}</span>
                                                 {isSelected && (
-                                                    <CheckIcon weight="regular"
+                                                    <CheckIcon
                                                         className={cn(
                                                             'relative size-4 shrink-0 opacity-dim transition-opacity duration-fast',
                                                             phase === 'closing' && 'opacity-0',

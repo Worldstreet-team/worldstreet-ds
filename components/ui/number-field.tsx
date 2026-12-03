@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { MinusIcon, PlusIcon } from "@phosphor-icons/react/ssr";
+import { Minus as MinusIcon, Plus as PlusIcon } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 const numberFieldVariants = cva(
-  "inline-flex items-center rounded-control border border-line-control bg-transparent text-fg has-[input:disabled]:bg-surface-hover has-[input:disabled]:text-fg-disabled has-[input[aria-invalid=true]]:border-error-border",
+  "inline-flex items-center rounded-control bg-surface-hover text-fg has-[input:disabled]:text-fg-disabled has-[input[aria-invalid=true]]:bg-error-bg-subtle has-[input[aria-invalid=true]]:rounded-b-none has-[input[aria-invalid=true]]:border-b-2 has-[input[aria-invalid=true]]:border-error-default",
   {
     variants: {
       size: {
@@ -92,9 +92,9 @@ function NumberField({
         aria-label={decrementLabel}
         disabled={disabled || current <= min}
         onClick={() => commit(current - step)}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
+        className="press inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-[color,background-color,scale] hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
       >
-        <MinusIcon weight="regular" className="size-glyph-sm" />
+        <MinusIcon className="size-glyph-sm" />
       </button>
       <input
         id={id}
@@ -120,9 +120,9 @@ function NumberField({
         aria-label={incrementLabel}
         disabled={disabled || current >= max}
         onClick={() => commit(current + step)}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
+        className="press inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-[color,background-color,scale] hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
       >
-        <PlusIcon weight="regular" className="size-glyph-sm" />
+        <PlusIcon className="size-glyph-sm" />
       </button>
     </div>
   );

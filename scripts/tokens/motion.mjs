@@ -22,6 +22,7 @@ export function motion(root) {
       ":root {",
       ...durations.map(([k, t]) => `  --ws-duration-${k}: ${ms(t)}ms;`),
       ...easings.map(([k, t]) => `  --ws-ease-${k}: ${bezier(t)};`),
+      `  --ws-press-scale: ${cfg.pressScale};`,
       "}",
       "",
       "@theme {",
@@ -39,10 +40,23 @@ export function motion(root) {
       ...sheets,
       "  --animate-accordion-down: accordion-down var(--ws-duration-standard) var(--ws-ease-standard);",
       "  --animate-accordion-up: accordion-up var(--ws-duration-fast) var(--ws-ease-exit);",
+      "  --animate-pop: pop var(--ws-duration-slow) var(--ws-ease-standard);",
+      "  --animate-shake: shake var(--ws-duration-slow) var(--ws-ease-in-out);",
       "}",
       "",
       "@keyframes spin { to { transform: rotate(360deg); } }",
       "@keyframes pulse { 50% { opacity: 0.5; } }",
+      "@keyframes pop { 40% { transform: scale(1.3); } }",
+      "@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }",
+      "",
+      "/* press feedback: in at once, back out on the component's own transition */",
+      "@utility press {",
+      "  @media (prefers-reduced-motion: no-preference) {",
+      "    &:active:not(:disabled) {",
+      "      scale: var(--ws-press-scale);",
+      "    }",
+      "  }",
+      "}",
       "",
       ...durations.flatMap(([k]) => [
         `@utility duration-${k} {`,
@@ -105,6 +119,7 @@ export function motion(root) {
     test("ui durations ascend", ui.every(([, t], i) => i === 0 || ms(t) > ms(ui[i - 1][1])), ui.map(([, t]) => ms(t)).join(" "));
     for (const [k, t] of easings)
       test(`easing ${k} is a cubic bezier`, t.$type === "cubicBezier" && t.$value.length === 4 && [t.$value[0], t.$value[2]].every((x) => x >= 0 && x <= 1));
+    test("press scale shrinks, and only a little", cfg.pressScale < 1 && cfg.pressScale >= 0.95, String(cfg.pressScale));
     test("no two easings are the same", new Set(easings.map(([, t]) => t.$value.join())).size === easings.length);
     for (const [k, s] of Object.entries(cfg.springs)) test(`spring ${k} has a duration and bounce`, s.visualDuration > 0 && s.bounce >= 0 && s.bounce < 1);
     const utils = readFileSync(`${root}lib/utils.ts`, "utf8");

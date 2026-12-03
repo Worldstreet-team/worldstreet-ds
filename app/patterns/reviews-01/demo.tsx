@@ -1,5 +1,5 @@
 import { Reviews } from "@/components/patterns/reviews-01/reviews";
-import { BACKPACK_REVIEWS } from "@/components/patterns/reviews-01/data";
+import { BACKPACK_REVIEWS } from "@/components/patterns/reviews-01/reviews-01-data";
 
 export default function ReviewsDemo() {
   return (

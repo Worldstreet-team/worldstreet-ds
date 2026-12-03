@@ -1085,7 +1085,15 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.900}"
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1255
+          ],
+          "hex": "#1C1C20"
+        }
       },
       "surface-hover": {
         "$type": "color",

@@ -4,7 +4,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-icon-gap whitespace-nowrap rounded-pill type-label transition-colors disabled:pointer-events-none disabled:opacity-disabled aria-invalid:border-error-border motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-icon-gap whitespace-nowrap press rounded-pill type-label transition-[color,background-color,scale] disabled:pointer-events-none disabled:opacity-disabled aria-invalid:border-error-border motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const buttonVariants = cva(
         destructive:
           "bg-error-solid text-error-on-solid hover:bg-error-solid/90",
         outline:
-          "border border-line bg-transparent text-fg hover:bg-surface-hover",
+          "bg-surface-hover text-fg hover:bg-surface-strong",
         secondary: "bg-surface-hover text-fg hover:bg-surface-strong",
         // the neutral accent for actions that should not be gold: near white on dark, near black on light
         inverse: "bg-inverse-solid text-inverse-on-solid hover:bg-inverse-solid-hover",

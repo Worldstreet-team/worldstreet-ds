@@ -1,5 +1,5 @@
 import { OrderTracker } from "@/components/patterns/order-tracker-01/order-tracker";
-import { ORDER_ITEM, ORDER_STEPS } from "@/components/patterns/order-tracker-01/data";
+import { ORDER_ITEM, ORDER_STEPS } from "@/components/patterns/order-tracker-01/order-tracker-01-data";
 import { localizeAssets } from "@/lib/demo-assets";
 
 export default function OrderTrackerDemo() {

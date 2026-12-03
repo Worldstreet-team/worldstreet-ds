@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { HeartIcon, MapPinIcon, PlusIcon, ShoppingCartIcon } from "@phosphor-icons/react/ssr";
+import {
+  Heart as HeartIcon,
+  Location as LocationIcon,
+  Plus as PlusIcon,
+  ShoppingCart as ShoppingCartIcon,
+} from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,8 +27,8 @@ type ProductCardLayout =
   | "wide-row";
 
 // plain: no box; the image tile gives the card its shape and spacing does the grouping (cardless).
-// outline: a subtle border around the whole card. Row layouts always use outline, since a row with no edge reads as loose text.
-type ProductCardAppearance = "plain" | "outline";
+// surface: a borderless filled card. Row layouts always use it, since a row with nothing around it reads as loose text.
+type ProductCardAppearance = "plain" | "surface";
 
 const ROWS: ProductCardLayout[] = ["compact-row", "wide-row"];
 
@@ -31,7 +36,7 @@ const ROWS: ProductCardLayout[] = ["compact-row", "wide-row"];
 // auto turns into a row from 512px, so there it switches back to the outline treatment with a container query.
 const PLAIN: Partial<Record<ProductCardLayout, { root: string; media: string; details: string }>> = {
   auto: {
-    root: "@lg:overflow-hidden @lg:rounded-card @lg:border @lg:border-line-subtle",
+    root: "@lg:overflow-hidden @lg:rounded-card @lg:bg-surface-default",
     media: "rounded-card @lg:rounded-none",
     details: "px-0 pt-stack-sm pb-0 @lg:justify-center @lg:p-card-sm @xl:p-card",
   },
@@ -232,10 +237,10 @@ function ProductCard({
     <article
       data-slot="product-card"
       data-layout={layout}
-      data-appearance={plain ? "plain" : "outline"}
+      data-appearance={plain ? "plain" : "surface"}
       className={cn(
         "group/product relative",
-        plain ? plain.root : "overflow-hidden rounded-card border border-line-subtle",
+        plain ? plain.root : "overflow-hidden rounded-card bg-surface-default",
         slots.root,
         className,
       )}
@@ -259,7 +264,7 @@ function ProductCard({
             onClick={toggleWishlist}
             className="absolute top-3 right-3 z-1 rounded-pill bg-canvas/85 text-fg-muted backdrop-blur-sm hover:bg-canvas hover:text-fg aria-pressed:text-error-solid"
           >
-            <HeartIcon weight={saved ? "fill" : "duotone"} className="size-icon-sm" />
+            <HeartIcon weight={saved ? "Filled" : "Outline"} className={cn("size-icon-sm", saved && "animate-pop")} />
           </Button>
         </AspectRatio>
 
@@ -300,7 +305,7 @@ function ProductCard({
                       slots.distance,
                     )}
                   >
-                    <MapPinIcon weight="duotone" aria-hidden className="size-icon-sm shrink-0" />
+                    <LocationIcon aria-hidden className="size-icon-sm shrink-0" />
                     {distance}
                   </span>
                 )}
@@ -348,7 +353,7 @@ function ProductCard({
 
           <SplitButton variant="inverse" className="relative z-1 w-full">
             <SplitButtonAction type="button" onClick={onAddToCart}>
-              <ShoppingCartIcon weight="duotone" />
+              <ShoppingCartIcon />
               Add to cart
             </SplitButtonAction>
             <SplitButtonTrigger
@@ -356,7 +361,7 @@ function ProductCard({
               aria-label="Choose options"
               onClick={onChooseOptions}
             >
-              <PlusIcon weight="regular" />
+              <PlusIcon />
             </SplitButtonTrigger>
           </SplitButton>
         </div>

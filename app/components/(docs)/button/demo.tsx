@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpRight as ArrowUpRightIcon, Plus as PlusIcon, Trash2 as Trash2Icon } from "reicon-react";
 import { Button } from "@/components/ui/button";
 
 export default function ButtonDemo() {
@@ -6,7 +6,7 @@ export default function ButtonDemo() {
     <div className="flex h-full flex-col items-center justify-center gap-stack-lg p-card">
       <div className="flex flex-wrap items-center justify-center gap-stack-sm">
         <Button>
-          <PlusIcon weight="regular" />
+          <PlusIcon />
           Add money
         </Button>
         <Button variant="inverse">Withdraw</Button>
@@ -14,12 +14,12 @@ export default function ButtonDemo() {
         <Button variant="outline">Statements</Button>
         <Button variant="ghost">Cancel</Button>
         <Button variant="destructive">
-          <TrashIcon weight="duotone" />
+          <Trash2Icon />
           Close account
         </Button>
         <Button variant="link">
           View rates
-          <ArrowUpRightIcon weight="regular" />
+          <ArrowUpRightIcon />
         </Button>
       </div>
 
@@ -29,7 +29,7 @@ export default function ButtonDemo() {
         <Button>Default</Button>
         <Button size="lg">Large</Button>
         <Button size="icon" variant="outline" aria-label="Add">
-          <PlusIcon weight="regular" />
+          <PlusIcon />
         </Button>
         <Button disabled>Disabled</Button>
       </div>

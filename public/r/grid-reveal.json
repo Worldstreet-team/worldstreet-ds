@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "utils"
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
   ],
   "files": [
     {

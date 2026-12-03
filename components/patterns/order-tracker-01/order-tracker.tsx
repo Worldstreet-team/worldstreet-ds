@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChatCircleIcon, ShieldCheckIcon } from "@phosphor-icons/react/ssr";
+import { Comment as CommentIcon, ShieldCheck as ShieldCheckIcon } from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -68,10 +68,10 @@ function OrderTracker({
     <section
       data-slot="order-tracker"
       aria-labelledby={`${id}-title`}
-      className={cn("@container rounded-card border border-line-subtle", className)}
+      className={cn("@container rounded-card bg-surface-default", className)}
       {...props}
     >
-      <header className="flex flex-wrap items-start justify-between gap-stack-sm border-b border-line-subtle p-card-sm @lg:p-card">
+      <header className="flex flex-wrap items-start justify-between gap-stack-sm p-card-sm pb-0 @lg:p-card @lg:pb-0">
         <div className="flex flex-col gap-1">
           <h2 id={`${id}-title`} className="type-heading-4 text-fg">
             Order <span className="tabular-nums">{orderNumber}</span>
@@ -115,7 +115,7 @@ function OrderTracker({
           {confirmBy && !done && (
             <div className="flex flex-col gap-stack-md rounded-card bg-brand-bg-subtle p-card-sm">
               <div className="flex gap-stack-sm">
-                <ShieldCheckIcon weight="duotone" aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
+                <ShieldCheckIcon aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
                 <div className="flex flex-col gap-1">
                   <p className="type-label text-fg">Check your order by {day.format(new Date(confirmBy))}</p>
                   <p className="type-body-sm text-fg-secondary">
@@ -135,7 +135,7 @@ function OrderTracker({
 
           {onMessageSeller && (
             <Button variant="link" onClick={onMessageSeller} className="self-start">
-              <ChatCircleIcon weight="duotone" />
+              <CommentIcon />
               Message the seller
             </Button>
           )}

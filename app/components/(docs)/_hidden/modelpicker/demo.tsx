@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { ArrowUpIcon, PaperclipIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUp as ArrowUpIcon, Paperclip as PaperclipIcon } from "reicon-react";
 import { ModelPicker, type PickerModel } from "@/components/ui/model-picker";
 
 function Claude() {
@@ -78,7 +78,7 @@ export default function ModelPickerDemo() {
             aria-label="Attach"
             className="grid size-control-sm place-items-center rounded-full text-fg-muted transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.07]"
           >
-            <PaperclipIcon weight="duotone" className="size-icon-sm" />
+            <PaperclipIcon className="size-icon-sm" />
           </button>
           <ModelPicker models={MODELS} defaultValue="claude-opus-5-5" />
           <button
@@ -86,7 +86,7 @@ export default function ModelPickerDemo() {
             aria-label="Send"
             className="ml-auto grid size-control-sm place-items-center rounded-full bg-black text-white dark:bg-white dark:text-black"
           >
-            <ArrowUpIcon weight="regular" className="size-glyph-sm" />
+            <ArrowUpIcon className="size-glyph-sm" />
           </button>
         </div>
       </div>

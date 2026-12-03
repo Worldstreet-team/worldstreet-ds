@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ChevronDown as ChevronDownIcon } from "reicon-react";
 import PanelCode from "./PanelCode";
 import { fetchSource, SOURCE_LOADING } from "./fetchSource";
 import { duration, ease, spring } from "@/lib/motion-tokens";
@@ -36,7 +36,7 @@ export default function SourceSection({ registry }: { registry: string }) {
           transition={spring.smooth}
           className="text-fg-muted"
         >
-          <CaretDownIcon weight="regular" className="size-icon-sm" />
+          <ChevronDownIcon className="size-icon-sm" />
         </motion.span>
       </button>
 

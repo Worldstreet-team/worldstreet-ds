@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { HeartIcon, ShoppingCartIcon } from "@phosphor-icons/react/ssr";
+import { Heart as HeartIcon, ShoppingCart as ShoppingCartIcon } from "reicon-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NumberField } from "@/components/ui/number-field";
@@ -123,7 +123,7 @@ function BuyBox({
       </div>
 
       {options.length > 0 && (
-        <div className="flex flex-col gap-stack-md border-t border-line-subtle pt-stack-lg">
+        <div className="flex flex-col gap-stack-md pt-stack-md">
           {options.map((option) => {
             const current = option.values.find((v) => v.value === selected[option.name]);
             return (
@@ -159,7 +159,7 @@ function BuyBox({
         </div>
       )}
 
-      <div className="flex flex-col gap-stack-md border-t border-line-subtle pt-stack-lg">
+      <div className="flex flex-col gap-stack-md pt-stack-md">
         <div className="flex flex-wrap items-center gap-x-stack-md gap-y-2">
           <label htmlFor={`${id}-quantity`} className="type-label text-fg">
             Quantity
@@ -194,7 +194,7 @@ function BuyBox({
             onClick={() => onAddToCart?.(selection)}
             className="flex-1"
           >
-            <ShoppingCartIcon weight="duotone" />
+            <ShoppingCartIcon />
             Add to cart
           </Button>
           <Button
@@ -208,7 +208,7 @@ function BuyBox({
             }}
             className="aria-pressed:text-error-solid"
           >
-            <HeartIcon weight={saved ? "fill" : "duotone"} />
+            <HeartIcon weight={saved ? "Filled" : "Outline"} />
           </Button>
         </div>
         <Button
@@ -222,7 +222,7 @@ function BuyBox({
       </div>
 
       {perks.length > 0 && (
-        <ul className="flex flex-col gap-stack-md border-t border-line-subtle pt-stack-lg">
+        <ul className="flex flex-col gap-stack-md pt-stack-md">
           {perks.map((perk) => (
             <li key={perk.title} className="flex gap-stack-sm">
               <span

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ChevronDown as ChevronDownIcon } from "reicon-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-line-subtle last:border-b-0", className)}
+      className={cn(className)}
       {...props}
     />
   );
@@ -38,8 +38,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <CaretDownIcon
-          weight="regular"
+        <ChevronDownIcon
           aria-hidden
           className="pointer-events-none size-glyph-sm shrink-0 text-fg-muted transition-transform duration-standard group-hover:text-fg group-data-[state=open]:rotate-180 motion-reduce:transition-none"
         />

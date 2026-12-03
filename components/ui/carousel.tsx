@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowLeft as ArrowLeftIcon, ArrowRight as ArrowRightIcon } from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -188,7 +188,7 @@ function CarouselPrevious({
       className={cn(orientation === "vertical" && "rotate-90", className)}
       {...props}
     >
-      <ArrowLeftIcon weight="regular" />
+      <ArrowLeftIcon />
     </Button>
   );
 }
@@ -213,7 +213,7 @@ function CarouselNext({
       className={cn(orientation === "vertical" && "rotate-90", className)}
       {...props}
     >
-      <ArrowRightIcon weight="regular" />
+      <ArrowRightIcon />
     </Button>
   );
 }

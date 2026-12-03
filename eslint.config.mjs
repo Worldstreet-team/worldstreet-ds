@@ -44,14 +44,14 @@ const widthMessage = "Border, ring and outline widths are 0, 1 (the default) or 
 const handFocus = `/(^|[\\s"'\`])((group-|peer-)?focus(-visible|-within)?:(ring|outline|shadow-focus)|outline-(none|hidden))(?=[-\\s"'\`]|$)/`;
 const focusMessage =
   "Don't draw or hide focus by hand. Every :focus-visible element gets the WorldStreet ring from base CSS; use focus-ring-inset inside an overflow-hidden parent. See tokens/border.tokens.json.";
-// line-control (3:1) is for fields, checkboxes and radios; a labelled pill (button, chip) uses line
+// line-control (3:1) is for checkboxes and radios; a labelled pill (button, chip) has no border
 const pillControlBorder = `/^(?=.*(^|\\s)rounded-pill(\\s|$))(?=.*(^|\\s)px-)(?=.*(border|inset-ring)-line-control(\\s|$))/`;
-// cards are outlined, not filled; floating layers (popover, menu, dialog, toast) keep a surface
-const filledCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)bg-(surface-(default|hover)|card)(\\s|$))/`;
-const filledCardMessage =
-  "Cards are outlined, not filled: use rounded-card with border-line-subtle (or inset-ring-line-subtle) and no bg-surface-*. Keep a fill for floating layers (bg-popover / bg-surface-elevated) and for state. See tokens/README.md.";
+// layout is borderless: surfaces are tone, not outline
+const borderedCard = `/^(?=.*(^|\\s)rounded-(card|panel|dialog)(\\s|$))(?=.*(^|\\s)(border|inset-ring)(\\s|$))/`;
+const borderedCardMessage =
+  "Layout is borderless: let content sit on the canvas, or use bg-surface-default where an object needs its own boundary. Don't outline cards or panels. See tokens/README.md.";
 const pillBorderMessage =
-  "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for fields, checkboxes and radios. See tokens/README.md.";
+  "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for checkboxes and radios. See tokens/README.md.";
 
 // shadows are roles from tokens/shadow.tokens.json; autofill needs its inset fill
 const rawShadow = `/(^|[\\s"'\`])(?!autofill:|dark:autofill:)([^\\s"'\`]*:)?(shadow-(2xs|xs|sm|md|lg|xl|2xl|black|white|\\[[^\\s]*)|\\[filter:drop-shadow[^\\s]*|drop-shadow-(xs|sm|md|lg|xl|2xl|\\[[^\\s]*))(?=[\\s"'\`]|$)/`;
@@ -109,7 +109,7 @@ const eslintConfig = defineConfig([
         { selector: `Literal[value=${handFocus}]`, message: focusMessage },
         { selector: `TemplateElement[value.raw=${handFocus}]`, message: focusMessage },
         { selector: `Literal[value=${pillControlBorder}]`, message: pillBorderMessage },
-        { selector: `Literal[value=${filledCard}]`, message: filledCardMessage },
+        { selector: `Literal[value=${borderedCard}]`, message: borderedCardMessage },
         { selector: `Literal[value=${rawShadow}]`, message: shadowMessage },
         { selector: `TemplateElement[value.raw=${rawShadow}]`, message: shadowMessage },
         { selector: `Literal[value=${filledShadowCard}]`, message: shadowMessage },

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon } from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +70,7 @@ function CategoryCard({
         {eyebrow ? (
           <div className="flex flex-col items-start gap-stack-sm">
             <span className="type-overline text-fg">{eyebrow}</span>
-            <span aria-hidden className="w-6 border-t border-fg" />
+            <span aria-hidden className="h-0.5 w-6 bg-fg" />
           </div>
         ) : (
           <span />
@@ -107,7 +107,7 @@ function CategoryCard({
               <a href={href} className="after:absolute after:inset-0 after:rounded-card">
                 {action}
                 <span className="sr-only">, {title}</span>
-                <ArrowRightIcon weight="regular" />
+                <ArrowRightIcon />
               </a>
             </Button>
           </div>

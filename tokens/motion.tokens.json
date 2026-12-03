@@ -4,6 +4,7 @@
     "ws.motion": {
       "stepMs": 50,
       "loops": ["spin", "pulse"],
+      "pressScale": 0.97,
       "springs": {
         "snappy": { "visualDuration": 0.25, "bounce": 0.1, "use": "Thumbs, indicators, presses." },
         "smooth": { "visualDuration": 0.4, "bounce": 0, "use": "Panels and height changes." },

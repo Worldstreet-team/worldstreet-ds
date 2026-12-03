@@ -15,9 +15,9 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Motion](#motion) | `tokens/motion.tokens.json` | `app/motion.css`, `lib/motion-tokens.ts`, `tokens/figma/motion.tokens.json` |
 | [Z-index](#z-index) | `tokens/z-index.tokens.json` | `app/z-index.css`, `tokens/figma/z-index.tokens.json` |
 | [Breakpoint](#breakpoint) | `tokens/breakpoint.tokens.json` | `app/breakpoint.css`, `lib/breakpoints.ts`, `tokens/figma/breakpoint.tokens.json` |
-| [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
+| [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; styles in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
-`npm run tokens:check` verifies every generated file and every check, and runs in CI.
+`npm run tokens:check` verifies every generated file and every check, and runs in CI. How to use these tokens in a design is in `DESIGN.md`; projects get both through the `foundation` registry item.
 
 ## Color
 
@@ -66,7 +66,7 @@ Reach for a semantic utility first. It switches with the theme.
 | Cards, inputs, panels | `bg-surface-default`, `bg-surface-hover`, `bg-surface-elevated` |
 | Text | `text-fg`, `text-fg-secondary`, `text-fg-muted`, `text-fg-disabled` |
 | Dividers | `border-line`, `border-line-subtle` |
-| Input and control borders | `border-line-control` |
+| Checkbox and radio borders | `border-line-control` |
 | Focus | `ring-focus`, `outline-focus` |
 | Primary action | `bg-brand-solid hover:bg-brand-solid-hover text-brand-on-solid` |
 | Action that should not be gold (neutral accent) | `bg-inverse-solid hover:bg-inverse-solid-hover text-inverse-on-solid`, or `<Button variant="inverse">` |
@@ -86,7 +86,7 @@ In CSS, use the variable: `color: var(--ws-text-muted);`.
 - Edit `tokens/color.tokens.json`, then run `npm run tokens`.
 - Use semantic utilities in components: `text-fg-muted`, not `text-zinc-400`.
 - Use `gain` and `loss` for money changes, and always show a sign: `+2.4%`, `-₦1,200`.
-- Use `border-line-control` on anything a user can type into or toggle. Decorative borders fail 3:1 contrast as a control edge.
+- Use `border-line-control` on unchecked checkboxes and radios. Text fields are filled, with no border.
 - Put `text-brand-on-solid` on gold fills. White on gold fails contrast.
 - Use the inverse family (near white on dark, near black on light) when an action must stand out but gold would compete or mean the wrong thing. Put `text-inverse-on-solid` on it; both themes are checked at 4.5:1, and the fill at 3:1 against the page.
 - Use `text-brand-text` for gold text. It is a darker gold in light mode so it stays readable on white.
@@ -394,7 +394,7 @@ Fixed sizes for controls, icons, avatars, targets and the app shell, on the same
 
 ```tsx
 <button className="inline-flex h-control-md items-center gap-icon-gap rounded-pill px-control-x type-label">
-  <PlusIcon weight="regular" className="size-icon-sm" aria-hidden />
+  <PlusIcon className="size-icon-sm" aria-hidden />
   Add money
 </button>
 ```
@@ -620,19 +620,25 @@ Borders look light because of their color, not their width. Pick the lightest co
 | --- | --- | --- | --- |
 | `border-line-subtle` (also any `border` with no color class) | zinc-800 / zinc-100 | about 1.3:1 | Cards, dividers, table rules, panels: decoration |
 | `border-line` | zinc-700 / zinc-200 | 1.66 to 1.90:1 | Outline buttons, chips: controls a label already identifies |
-| `border-line-control` | zinc-500 | 3.6 to 4.8:1 | Inputs, textareas, selects, checkboxes, radios: the border is what shows it is a field (WCAG 1.4.11, 3:1, checked by `npm run tokens`) |
+| `border-line-control` | zinc-500 | 3.6 to 4.8:1 | Unchecked checkboxes and radios: the shape is the control (WCAG 1.4.11, 3:1, checked by `npm run tokens`) |
 
-ESLint warns when a pill with side padding (a button or chip) uses `border-line-control`. Fields have no fill (`bg-transparent`): the `line-control` border identifies them on any surface. Only disabled and read-only fields get `bg-surface-hover`.
+ESLint warns when a pill with side padding (a button or chip) uses `border-line-control`. Fields are filled and borderless.
 
-### Cards and surfaces
+### Surfaces
 
-Layout is bordered and cardless: a card is an outline on the canvas, not a filled box.
+Layout is content first and borderless. Content sits on the canvas; a surface is a borderless fill used only when an object needs its own boundary.
 
-| Element | Fill | Border |
+| Element | Fill | Edge |
 | --- | --- | --- |
-| Card, tile, panel in the page flow (`Card`, `rounded-card`) | None | `border-line-subtle` / `inset-ring-line-subtle` |
-| Floating layer: popover, menu, dropdown, dialog, sheet, drawer, toast, tooltip | `bg-popover` / `bg-surface-elevated`, so content behind doesn't show through | `border-line-subtle` |
-| State or emphasis: selected or current card, callout, code block | A subtle fill (or the brand tint) to mark the state | as needed |
+| Content, lists, sections, headers | None | None: space separates |
+| Object that needs a boundary (`Card`, sheet footer, order tracker) | `bg-surface-default` | None |
+| Field | `bg-surface-hover`; invalid: `bg-error-bg-subtle` | None; invalid only: 2px bottom line in `error-default` |
+| Tonal button, chip | `bg-surface-hover` | None |
+| Floating layer | `bg-popover` / `bg-surface-elevated` and a shadow | None |
+
+`surface-default` is a mix (`$extensions["ws.mix"]`) so it is visible against the page: about 1.15:1. `npm run tokens` checks it is at least 1.1:1, `surface-hover` at least 1.2:1, and placeholder text on `surface-hover`.
+
+Forced-colors and increased-contrast modes get 1px outlines back, because tones disappear there (`app/globals.css`; add `data-surface-box` to a custom surface).
 
 ### Hover
 
@@ -723,7 +729,7 @@ Squircle shapes clip a box-shadow, so use `drop-shadow-overlay` or `drop-shadow-
 ### Rules
 
 - Shadow only what floats. Cards, fields, chips, buttons, rows and media tiles have none.
-- A floating layer also has `bg-popover` or `bg-surface-elevated` and a `line-subtle` edge. In dark, a shadow alone barely shows, and forced-colors mode removes it.
+- A floating layer also has `bg-popover` or `bg-surface-elevated`; the tone and shadow separate it, with no border. Forced and increased contrast add an outline.
 - Tooltips have no shadow: the inverted fill separates them.
 - Never draw a border with a shadow; use `border`, `ring` or `inset-ring`.
 - No glows, no colored shadows, no lift on hover.
@@ -898,99 +904,49 @@ Import `tokens/figma/breakpoint.tokens.json`.
 - The mobile hook builds its query from `md`; two `min-[400px]` classes in the ecommerce template became container queries.
 - Reflow at 320px has not been checked.
 
+### Press and feedback
+
+`press` shrinks to `--ws-press-scale` (0.97) while held; include `scale` in the component's transition. `animate-pop` marks a selection, `animate-shake` an invalid field. All stop under reduced motion.
+
 ## Icons
 
-WorldStreet uses one icon library, [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), with Duotone as the default weight. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The weight rules live in `lib/icon-tokens.ts`, and the page at `/foundations/icons` shows them.
+WorldStreet uses one icon library, [Reicon](https://reicon.dev) (`reicon-react`), in two styles: Outline and Filled. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The page at `/foundations/icons` previews the essential set.
 
 ```tsx
-import { WalletIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { Wallet as WalletIcon, ChevronDown as ChevronDownIcon } from "reicon-react";
 
-<WalletIcon weight="duotone" aria-hidden className="size-icon-md" />
-<Button>Accounts <CaretDownIcon weight="regular" aria-hidden /></Button>
+<WalletIcon aria-hidden className="size-icon-md" />
+<Button>Accounts <ChevronDownIcon /></Button>
+<HeartIcon weight="Filled" aria-hidden className="size-icon-sm" />
 ```
 
-Import from `@phosphor-icons/react/ssr`. It works in server and client components and needs no context provider. Phosphor defaults to Regular and `1em`, so every icon sets `weight`, and an icon outside a Button, Chip, Badge or Breadcrumb sets `size-icon-*` or `size-glyph-*`.
+Reicon components are client components, and server components can render them.
 
-### Icons and glyphs
+### Styles
 
-An **icon** shows a thing (wallet, bell, house) and is 20px or larger. On an airy page anything smaller reads as a speck. A **glyph** is a mark inside a control (caret, ×, check, minus, dots, a breadcrumb separator, a badge mark). It may be 12 or 16px because the control around it is small, and it is never Duotone.
+| Style | Use for |
+| --- | --- |
+| Outline (default, not written) | Every icon at rest |
+| `weight="Filled"` | Selected or on: active nav item, saved heart, rated star, stop |
 
-### Weights
+### Sizes
 
-Phosphor draws on a 256-unit grid. The stroke at a size is units / 256 × size, so a weight's look depends on the size.
+An **icon** shows a thing and is 20px or larger. A **glyph** is a mark inside a control (chevron, ×, check, minus, dots) and may be 12 or 16px.
 
-| Weight | Stroke units | Use for | Sizes |
-| --- | --- | --- | --- |
-| `duotone` | 16 + a 20% layer | Default. Objects: nav, list rows, menus, headings, cards, empty states | Icons, 20px and up |
-| `regular` | 16 | Glyphs with no inner area: carets, ×, check, plus, minus, arrows, dots, grip | 16px and up |
-| `fill` | none | Selected or on: active nav item, saved heart, rated star, stop | Any |
-| `bold` | 24 | Every 12px glyph | 12px glyphs only |
-| `light` | 12 | Large feature icons beside Manrope display type | Marketing surface, 32px and up |
+Reicon draws on a 24-unit grid with a 1.5-unit line: 1px at 16, 1.25px at 20, 1.5px at 24, 2px at 32. At 12px that would be 0.75px, so 12px glyphs set `strokeWidth={2}` (a 1px line). Reicon draws at 24px unless sized, so size every icon, or let a Button, Chip, Badge or Breadcrumb do it.
 
-`thin` is never used.
+Icons use `currentColor` from text tokens. Gold icons go only with the one gold action. Decorative icons get `aria-hidden`; an icon-only button needs `aria-label`.
 
-### Strokes by size
+### Naming
 
-| Size | Bold | Light | Regular / Duotone |
-| --- | --- | --- | --- |
-| 12 (`glyph-xs`) | **1.13** | 0.56 | 0.75 |
-| 16 (`glyph-sm`) | 1.5 | 0.75 | **1** (Regular only) |
-| 20 (`icon-sm`) | 1.88 | 0.94 | **1.25** |
-| 24 (`icon-md`) | 2.25 | 1.13 | **1.5** |
-| 32 (`icon-lg`) | 3 | **1.5** | **2** |
-| 48 (`icon-xl`) | 4.5 | **2.25** | **3** |
-| 64 (`icon-2xl`) | 6 | **3** | **4** |
-
-Numbers in bold are the weights allowed at that size (Fill is allowed everywhere). Every allowed stroke is at least 1px; thinner strokes blur on standard-density screens.
-
-### Choosing a weight
-
-1. Is it selected, saved or on? Use `fill`.
-2. Is it a 12px glyph? Use `bold`.
-3. Is it a glyph with no inner area? Use `regular`. Phosphor's Duotone plus, check or caret draws a 20% square or circle behind the mark.
-4. Otherwise use `duotone`. On the marketing surface at 32px and up, `light` is allowed when Duotone feels heavy beside display type.
-
-### Size and color
-
-- The text beside an icon picks its size: its line height (see [Sizing](#sizing)), so 20px beside a label and 24px beside body text. The icon sits `gap-icon-gap` (8px) from its label.
-- Buttons size an unsized icon to 20px (`size-icon-sm`); `xs` and `icon-xs` buttons to a 12px glyph. A 32px `icon-sm` button with a 20px icon has 6px on each side; a 40px `icon` button has 10px.
-- Icons use `currentColor` and take their color from text tokens (`text-fg`, `text-fg-muted`, `text-brand-text`). The Duotone layer is the same color at 20%; don't recolor it.
-- Gold icons go only with the one gold action in a view.
-- Decorative icons get `aria-hidden`. An icon-only button needs `aria-label`.
+Import with an `Icon` alias (`Card as CardIcon`), because Reicon names such as `Card`, `Link` and `Search` clash with components. A few names differ from what you might guess: `X` (close), `Reorder` (drag handle), `MoreH` (more), `Verify` (verified), `Setting2` (settings), `Trash2` (trash), `Comment` (reply), `MoneyRecive` (receive, spelled that way in the package).
 
 ### Checks
 
-`npm run tokens:check` runs `scripts/tokens/icons.mjs` over `components/`, `app/` and `lib/`:
-
-- No other icon library is imported (Lucide, Heroicons, Tabler, React Icons, Radix icons).
-- Every Phosphor icon tag sets `weight`.
-- No `strokeWidth` on Phosphor icons.
-- No `thin`.
-- A glyph with `size-glyph-xs` is `bold` or `fill`.
-- `bold` is used only with `size-glyph-xs`.
-- Nothing with `size-glyph-*` is `duotone` or `light`.
-- `light` is used only with `size-icon-lg`, `size-icon-xl` or `size-icon-2xl` (32px and up).
-
-The check reads icon tags written directly in a file. An icon passed as a component (`icon: WalletIcon`) is checked where it is rendered only if that tag sets a literal weight, so give those render sites a literal `weight` too.
-
-### Do
-
-- Set `weight` on every icon.
-- Switch to `fill` for the selected or on state.
-- Leave an icon unsized inside a Button; it gets 20px (a 12px glyph in `xs` sizes). Chips size their marks to a 16px glyph.
-
-### Don't
-
-- Don't import another icon library or draw a one-off SVG for something Phosphor has.
-- Don't put an object icon (wallet, bell, house) under 20px, and don't use `size-4` / `size-5` in new code.
-- Don't set `strokeWidth`, or use `thin`, or use `bold` above 12px.
-- Don't put a Duotone icon at a glyph size, or a Regular one at 12px.
+`npm run tokens:check` runs `scripts/tokens/icons.mjs`: no other icon library is imported; every import is aliased as `<Name>Icon`; styles are only Outline or Filled; 12px outline glyphs set `strokeWidth={2}`; `strokeWidth` appears nowhere else. It does not check that every icon is sized.
 
 ### Migration status
 
-- `lucide-react` was removed. 34 files moved to Phosphor (85 icon tags plus icons passed as components), and 12 registry items now depend on `@phosphor-icons/react`.
-- Lucide names that differ in Phosphor: `ChevronDown` → `CaretDown`, `ChevronsUpDown` → `CaretUpDown`, `MoreHorizontal` → `DotsThree`, `GripVertical` → `DotsSixVertical`, `ExternalLink` → `ArrowSquareOut`, `Search` → `MagnifyingGlass`, `Share2` → `ShareNetwork`, `RotateCcw` → `ArrowCounterClockwise`, `Trash2` → `Trash`, `CodeXml` → `Code`, `Maximize` / `Minimize` → `ArrowsOut` / `ArrowsIn`, `LayoutGrid` → `SquaresFour`, `Store` → `Storefront`, `Smartphone` / `Tablet` → `DeviceMobile` / `DeviceTablet`, `Dumbbell` → `Barbell`, `Bike` → `Bicycle`, `Shirt` → `TShirt`, `Sofa` → `Couch`, `Sparkles` → `Sparkle`, `Sprout` → `Plant`.
-- State icons that used `fill-current` or a `fill` prop now use `weight="fill"` (product card heart, feedback thumbs, stop button). Rating stars are `fill` in both the empty and the filled layer, so the two shapes match.
-- `strokeWidth` props from Lucide were removed (checkbox, emoji reaction). The checkbox mark is `bold` at 12px.
-- Icon sizes moved up (2026-12-01): no icon under 20px. Classes were migrated by pixel size: 12px → `size-glyph-xs` (18), 16px marks → `size-glyph-sm` (24: carets, ×, dots, breadcrumb and chip marks, retry and send arrows, the default rating star, and small hand-drawn close and check SVGs), 16px objects → `size-icon-sm` (now 20px), 20 → `size-icon-sm`, 24 → `size-icon-md`, 32 → `size-icon-lg`. The Button default for unsized icons is now 20px.
-- Hand-drawn inline SVG icons in site chrome (`components/Sidebar/icons.tsx`, `CopyButton`, `ThemeToggle`, `CommandMenu`, `Description/icons.tsx`, `gallery/ComponentCard`) and animated icons in `delete-button` and `family-drawer` are not migrated yet.
+- Phosphor was replaced by Reicon, and `@phosphor-icons/react` removed. Registry items depend on `reicon-react`.
+- No Reicon match for a piggy bank, cooking pot or baby; they use `MoneyBag`, `Fridge` and `FaceSmile`.
+- Hand-drawn inline SVG icons in site chrome and animated icons in `delete-button` and `family-drawer` are not migrated.

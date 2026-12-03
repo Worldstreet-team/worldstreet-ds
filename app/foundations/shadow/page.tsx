@@ -18,7 +18,7 @@ const Roles = () => (
     {SHADOWS.map((s) => (
       <div key={s.name} className="flex flex-col gap-stack-md">
         <div className="flex h-40 items-center justify-center">
-          <div className={cn("h-16 w-32 rounded-panel border border-line-subtle bg-surface-elevated", CLASS[s.name])} />
+          <div className={cn("h-16 w-32 rounded-panel bg-surface-elevated", CLASS[s.name])} />
         </div>
         <div className="flex flex-col gap-1">
           <code className="font-mono text-12 text-fg">{s.utility}</code>
@@ -60,9 +60,9 @@ const Anatomy = () => (
   <div className="grid gap-stack-md md:grid-cols-3">
     {(
       [
-        ["Shadow only", "shadow-overlay", "In dark the edge nearly disappears."],
-        ["Edge and surface", "border border-line-subtle bg-surface-elevated", "The layer is already separate."],
-        ["All three", "border border-line-subtle bg-surface-elevated shadow-overlay", "The shadow adds depth. This is the rule."],
+        ["Shadow only", "shadow-overlay", "In dark the layer nearly disappears."],
+        ["Surface only", "bg-surface-elevated", "Enough in dark; in light it matches the page."],
+        ["Surface and shadow", "bg-surface-elevated shadow-overlay", "Separate in both themes. This is the rule."],
       ] as const
     ).map(([title, classes, note]) => (
       <Card key={title} className="items-center gap-stack-md py-card">
@@ -90,11 +90,11 @@ export default function ShadowPage() {
         { value: `${SHADOWS.length}`, label: "Roles" },
         { value: "2", label: "Themes" },
         { value: `${GRID_PX}px`, label: "Grid" },
-        { value: "1px", label: "Edge on every floating layer" },
+        { value: "0", label: "Borders on floating layers" },
       ]}
       nav={[
         ["roles", "Roles"],
-        ["edge", "Edge first"],
+        ["edge", "Surface first"],
         ["values", "Values"],
         ["rules", "Do and don't"],
         ["workflow", "Changing shadows"],
@@ -106,8 +106,8 @@ export default function ShadowPage() {
 
       <FoundationSection
         id="edge"
-        title="Edge first"
-        intro="A floating layer is separated by its surface and its 1px edge. The shadow supports them, and forced-colors mode removes it."
+        title="Surface first"
+        intro="A floating layer is separated by its surface and its shadow, with no border. Forced and increased contrast add an outline."
       >
         <Anatomy />
       </FoundationSection>
@@ -121,8 +121,8 @@ export default function ShadowPage() {
         <DoDont
           rules={[
             { good: true, title: "Shadow what floats", text: <>Menus, popovers, toasts, sheets, dialogs and floating bars.</> },
-            { good: false, title: "Don't shadow the page", text: <>Cards, fields, chips, buttons, rows and media tiles are outlined or plain.</> },
-            { good: true, title: "Keep the edge", text: <>Pair the shadow with <Code>bg-popover</Code> and a <Code>line-subtle</Code> border.</> },
+            { good: false, title: "Don't shadow the page", text: <>Cards, fields, chips, buttons, rows and media tiles are flat.</> },
+            { good: true, title: "Keep the surface", text: <>Pair the shadow with <Code>bg-popover</Code>. No border.</> },
             { good: false, title: "Don't draw borders with it", text: <>Use <Code>border</Code> or <Code>inset-ring</Code>, never a zero-blur shadow.</> },
             { good: true, title: "Use drop-shadow when clipped", text: <>Squircle shapes take <Code>drop-shadow-overlay</Code> or <Code>drop-shadow-modal</Code>.</> },
             { good: false, title: "Don't glow or lift", text: <>No colored shadows, no shadow that appears or grows on hover. Tooltips have none.</> },

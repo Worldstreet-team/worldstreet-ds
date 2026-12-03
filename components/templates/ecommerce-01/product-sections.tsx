@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon } from "reicon-react";
 import {
   Carousel,
   CarouselContent,
@@ -19,7 +19,7 @@ import {
   STORE,
   type Department,
   type Product,
-} from "@/components/templates/ecommerce-01/data";
+} from "@/components/templates/ecommerce-01/ecommerce-01-data";
 
 type ProductActions = {
   saved: Set<string>;
@@ -48,7 +48,7 @@ function SectionHeading({
           className="flex shrink-0 items-center gap-1 rounded-xs type-label text-fg-muted hover:text-fg"
         >
           {action}
-          <ArrowRightIcon weight="regular" aria-hidden className="size-glyph-sm" />
+          <ArrowRightIcon aria-hidden className="size-glyph-sm" />
         </a>
       )}
     </div>

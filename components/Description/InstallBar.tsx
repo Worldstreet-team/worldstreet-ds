@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { CaretUpDownIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ChevronExpandY as ChevronExpandYIcon, X as XIcon } from "reicon-react";
 import {
   installCommand,
   PACKAGE_MANAGERS,
@@ -109,7 +109,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   return (
     <div
       ref={ref}
-      className="flex items-center rounded-l-lg border border-r-0 border-line-subtle bg-muted p-2 shadow-overlay"
+      className="flex items-center rounded-l-lg bg-popover p-2 shadow-overlay"
     >
       <motion.button
         layout={reduceMotion ? false : "size"}
@@ -125,7 +125,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         {/* an invisible copy of the active label sizes the pill, so layout can animate the width while both labels crossfade in place */}
         <span aria-hidden className="grid place-items-center">
           <span className="invisible col-start-1 row-start-1">
-            {open ? <XIcon weight="regular" className="size-glyph-sm" /> : "Install"}
+            {open ? <XIcon className="size-glyph-sm" /> : "Install"}
           </span>
           <motion.span
             className="col-start-1 row-start-1"
@@ -145,7 +145,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
             }}
             transition={crossTransition}
           >
-            <XIcon weight="regular" className="size-glyph-sm" />
+            <XIcon className="size-glyph-sm" />
           </motion.span>
         </span>
       </motion.button>
@@ -174,7 +174,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <CaretUpDownIcon weight="bold" className="size-glyph-xs text-fg-muted" />
+                  <ChevronExpandYIcon strokeWidth={2} className="size-glyph-xs text-fg-muted" />
                 </button>
 
                 <AnimatePresence>
@@ -184,7 +184,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: duration.fast, ease: ease.standard }}
-                      className="absolute left-0 top-full z-popover mt-2 rounded-sm bg-popover p-1 shadow-overlay inset-ring inset-ring-line-subtle"
+                      className="absolute left-0 top-full z-popover mt-2 rounded-sm bg-popover p-1 shadow-overlay"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (
                         <li key={manager}>

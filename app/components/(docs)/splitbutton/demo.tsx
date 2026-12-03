@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { CaretDownIcon, PlusIcon, ShoppingCartIcon } from "@phosphor-icons/react/ssr";
+import {
+  ChevronDown as ChevronDownIcon,
+  Plus as PlusIcon,
+  ShoppingCart as ShoppingCartIcon,
+} from "reicon-react";
 import { DropdownMenu } from "radix-ui";
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button";
 
 const SIZES = ["Small", "Medium", "Large"];
 
 // a floating layer: elevated surface, panel radius, menu rows with a fixed height and the brand-tint hover
-const MENU = "z-popover min-w-48 rounded-panel bg-popover p-1 text-fg shadow-overlay inset-ring inset-ring-line-subtle";
+const MENU = "z-popover min-w-48 rounded-panel bg-popover p-1 text-fg shadow-overlay";
 const ITEM =
   "type-body-sm flex h-control-sm cursor-pointer items-center justify-between gap-stack-sm rounded-md px-control-x-sm focus-ring-inset data-[highlighted]:bg-surface-strong";
 
@@ -21,13 +25,13 @@ export default function SplitButtonDemo() {
       <div className="flex w-full max-w-xs flex-col gap-stack-sm">
         <SplitButton aria-label="Add to cart" className="w-full">
           <SplitButtonAction onClick={() => setAdded((n) => n + 1)}>
-            <ShoppingCartIcon weight="duotone" aria-hidden />
+            <ShoppingCartIcon aria-hidden />
             Add to cart
           </SplitButtonAction>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
               <SplitButtonTrigger aria-label="Choose size">
-                <PlusIcon weight="regular" aria-hidden />
+                <PlusIcon aria-hidden />
               </SplitButtonTrigger>
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
@@ -55,7 +59,7 @@ export default function SplitButtonDemo() {
           <SplitButton key={variant} variant={variant} aria-label="Withdraw">
             <SplitButtonAction>Withdraw</SplitButtonAction>
             <SplitButtonTrigger aria-label="More withdraw options">
-              <CaretDownIcon weight="regular" aria-hidden />
+              <ChevronDownIcon aria-hidden />
             </SplitButtonTrigger>
           </SplitButton>
         ))}
@@ -66,7 +70,7 @@ export default function SplitButtonDemo() {
           <SplitButton key={s} size={s} aria-label="Send">
             <SplitButtonAction>Send</SplitButtonAction>
             <SplitButtonTrigger aria-label="Send options">
-              <CaretDownIcon weight="regular" aria-hidden />
+              <ChevronDownIcon aria-hidden />
             </SplitButtonTrigger>
           </SplitButton>
         ))}

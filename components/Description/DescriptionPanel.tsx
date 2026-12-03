@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowsInIcon, ArrowsOutIcon, CodeIcon, XIcon } from "@phosphor-icons/react/ssr";
+import {
+  Code as CodeIcon,
+  Maximize as MaximizeIcon,
+  Minimize as MinimizeIcon,
+  X as XIcon,
+} from "reicon-react";
 import { activeComponent } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CodeDrawer from "./CodeDrawer";
@@ -48,8 +53,8 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
 
         <div
           className={cn(
-            "flex items-center gap-2 border border-line-subtle bg-muted p-2 shadow-overlay",
-            item?.registry ? "rounded-r-lg border-l-0" : "rounded-lg",
+            "flex items-center gap-2 bg-popover p-2 shadow-overlay",
+            item?.registry ? "rounded-r-lg" : "rounded-lg",
           )}
         >
           <Tooltip label={open ? "Close description" : "Open description"}>
@@ -60,9 +65,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
               className="cursor-pointer rounded-full bg-popover p-1"
             >
               {open ? (
-                <ArrowsOutIcon weight="regular" className="size-icon-sm" />
+                <MaximizeIcon className="size-icon-sm" />
               ) : (
-                <ArrowsInIcon weight="regular" className="size-icon-sm" />
+                <MinimizeIcon className="size-icon-sm" />
               )}
             </button>
           </Tooltip>
@@ -76,9 +81,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
                 className="cursor-pointer rounded-full bg-popover p-1"
               >
                 {codeOpen ? (
-                  <XIcon weight="regular" className="size-icon-sm" />
+                  <XIcon className="size-icon-sm" />
                 ) : (
-                  <CodeIcon weight="duotone" className="size-icon-sm" />
+                  <CodeIcon className="size-icon-sm" />
                 )}
               </button>
             </Tooltip>

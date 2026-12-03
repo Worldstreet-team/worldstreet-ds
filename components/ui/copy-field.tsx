@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, Copy as CopyIcon } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 const RESET_MS = 2000;
@@ -53,7 +53,7 @@ function CopyField({
           onFocus?.(event);
         }}
         className={cn(
-          "h-control-md w-full min-w-0 truncate rounded-control border border-line-control bg-transparent pr-12 pl-control-x text-fg disabled:cursor-not-allowed disabled:text-fg-disabled",
+          "h-control-md w-full min-w-0 truncate rounded-control bg-surface-hover pr-12 pl-control-x text-fg disabled:cursor-not-allowed disabled:text-fg-disabled",
           mono ? "type-code" : "type-body md:type-body-sm",
         )}
       />
@@ -64,9 +64,9 @@ function CopyField({
         aria-label={copied ? "Copied" : copyLabel}
         onClick={copy}
         disabled={props.disabled}
-        className="absolute inset-y-1 right-1 inline-flex aspect-square cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-disabled data-copied:text-success-text motion-reduce:transition-none [&_svg]:size-icon-sm"
+        className="press absolute inset-y-1 right-1 inline-flex aspect-square cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-[color,background-color,scale] hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-disabled data-copied:text-success-text motion-reduce:transition-none [&_svg]:size-icon-sm"
       >
-        {copied ? <CheckIcon weight="regular" aria-hidden /> : <CopyIcon weight="duotone" aria-hidden />}
+        {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
       </button>
       <span role="status" className="sr-only">
         {copied ? "Copied to clipboard" : ""}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FlashDeals } from "@/components/patterns/flash-deals-01/flash-deals";
-import { FLASH_DEALS } from "@/components/patterns/flash-deals-01/data";
+import { FLASH_DEALS } from "@/components/patterns/flash-deals-01/flash-deals-01-data";
 import { localizeAssets } from "@/lib/demo-assets";
 
 const DEALS = localizeAssets(FLASH_DEALS);

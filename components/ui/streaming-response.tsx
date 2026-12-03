@@ -1,6 +1,12 @@
 'use client'
 
-import { ArrowCounterClockwiseIcon, CheckIcon, CopyIcon, ThumbsDownIcon, ThumbsUpIcon } from "@phosphor-icons/react/ssr";
+import {
+  Check as CheckIcon,
+  Copy as CopyIcon,
+  RotateLeft as RotateLeftIcon,
+  ThumbsDown as ThumbsDownIcon,
+  ThumbsUp as ThumbsUpIcon,
+} from "reicon-react";
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
@@ -376,7 +382,7 @@ function CodeBlock({ lang, text, children }: { lang: string; text: string; child
             <div className="flex h-10 items-center justify-between pr-2 pl-4 text-[12px] text-fg-muted">
                 <span className="font-mono">{lang || 'code'}</span>
                 <IconButton label={copied ? 'Copied' : 'Copy code'} onClick={copy} className="size-control-sm">
-                    <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
+                    <SwapIcon on={copied} off={<CopyIcon className="size-4" />} onIcon={<CheckIcon className="size-4" />} />
                 </IconButton>
             </div>
             <pre className="overflow-x-auto px-4 pb-4 font-mono text-[13px] leading-6">
@@ -565,7 +571,7 @@ function StreamingResponse({
                     >
                         <motion.span variants={itemVariants}>
                             <IconButton label={copied ? 'Copied' : 'Copy'} onClick={copy}>
-                                <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
+                                <SwapIcon on={copied} off={<CopyIcon className="size-4" />} onIcon={<CheckIcon className="size-4" />} />
                             </IconButton>
                         </motion.span>
                         {onRetry && (
@@ -584,7 +590,7 @@ function StreamingResponse({
                                         animate={{ rotate: -360 }}
                                         transition={{ type: 'spring', duration: 0.7, bounce: 0.2 }}
                                     >
-                                        <ArrowCounterClockwiseIcon weight="regular" className="size-4" />
+                                        <RotateLeftIcon className="size-4" />
                                     </motion.span>
                                 </IconButton>
                             </motion.span>
@@ -608,7 +614,7 @@ function StreamingResponse({
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={POP}
                                         >
-                                            <Icon className="size-icon-sm" weight={active ? 'fill' : 'duotone'} />
+                                            <Icon className="size-icon-sm" weight={active ? 'Filled' : 'Outline'} />
                                         </motion.span>
                                     </IconButton>
                                 </motion.span>

@@ -1,6 +1,6 @@
 'use client'
 
-import { CopyIcon } from "@phosphor-icons/react/ssr";
+import { Copy as CopyIcon } from "reicon-react";
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Highlight, type PrismTheme } from 'prism-react-renderer'
 import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
@@ -265,7 +265,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                         {...swap}
                         transition={reduceMotion ? { duration: 0.15 } : SWAP_SPRING}
                     >
-                        <CopyIcon weight="duotone" className='size-4' />
+                        <CopyIcon className='size-4' />
                     </motion.span>
                 )}
             </AnimatePresence>

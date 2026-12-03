@@ -4,7 +4,7 @@
   "title": "Fluid Orb",
   "description": "An animated WebGL orb with drifting fluid shading. Supports size and color props.",
   "registryDependencies": [
-    "utils"
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
   ],
   "files": [
     {

@@ -1,63 +1,12 @@
 @import "tailwindcss";
-@import "./tokens.css";
-@import "./typography.css";
-@import "./spacing.css";
-@import "./sizing.css";
-@import "./radius.css";
-@import "./border.css";
-@import "./shadow.css";
-@import "./opacity.css";
-@import "./motion.css";
-@import "./z-index.css";
-@import "./breakpoint.css";
+@import "./worldstreet.css";
 
-@custom-variant dark (&:is(.dark *));
-
-/* enter and exit motion for sheets, overlays and accordions; components pair each with motion-reduce:animate-none */
-@keyframes fade-in { from { opacity: 0; } }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes sheet-in-left { from { transform: translateX(-100%); } }
-@keyframes sheet-out-left { to { transform: translateX(-100%); } }
-@keyframes sheet-in-right { from { transform: translateX(100%); } }
-@keyframes sheet-out-right { to { transform: translateX(100%); } }
-@keyframes sheet-in-top { from { transform: translateY(-100%); } }
-@keyframes sheet-out-top { to { transform: translateY(-100%); } }
-@keyframes sheet-in-bottom { from { transform: translateY(100%); } }
-@keyframes sheet-out-bottom { to { transform: translateY(100%); } }
-@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
-@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
-}
+/* agent skills contain example classes that must not end up in the stylesheet */
+@source not "../.claude";
 
 html {
   scrollbar-width: thin;
   scrollbar-color: gray transparent;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-@layer base {
-  * {
-    border-color: var(--border);
-  }
-}
-
-::selection {
-  background-color: color-mix(in oklab, var(--ws-brand-solid) 25%, transparent);
-  color: var(--brand-text);
 }
 
 .selection-contrast::selection,

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { DotsSixVerticalIcon } from "@phosphor-icons/react/ssr";
+import { Reorder as ReorderIcon } from "reicon-react";
 import { Squircle } from "@squircle-js/react";
 import { activeComponent, cleanDefault, swatchProp } from "@/lib/components";
 import { usePreviewControl } from "./PreviewControls";
@@ -38,7 +38,7 @@ export default function ColorSwatches({
       className="-ml-1 cursor-grab text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
       aria-hidden
     >
-      <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
+      <ReorderIcon className="size-icon-sm" />
     </span>
   );
 

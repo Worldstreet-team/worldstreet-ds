@@ -165,15 +165,15 @@ const RULES: {
     dontNote: "White on gold fails contrast.",
   },
   {
-    label: "Control borders",
+    label: "Fields",
     do: <Input aria-label="Email address" placeholder="Email address" />,
     dont: (
       <span className="w-full rounded-sm border border-line-subtle bg-surface-default px-3 py-2 text-14 text-fg-muted">
         Email address
       </span>
     ),
-    doNote: "Inputs use border-line-control, at least 3:1 against the page.",
-    dontNote: "A decorative border makes the field hard to find.",
+    doNote: "Fields are filled, with no border.",
+    dontNote: "An outlined field adds a line the layout does not need.",
   },
   {
     label: "Money changes",
@@ -436,7 +436,7 @@ export default function ColorPage() {
                 "text-fg, text-fg-secondary, text-fg-muted, text-fg-disabled",
               ],
               ["Dividers", "border-line, border-line-subtle"],
-              ["Inputs and controls", "border-line-control"],
+              ["Checkboxes and radios", "border-line-control"],
               ["Focus", "ring-focus, outline-focus"],
               [
                 "Primary action",

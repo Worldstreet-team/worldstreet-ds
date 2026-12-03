@@ -1,4 +1,9 @@
-import { ArrowCounterClockwiseIcon, ShieldCheckIcon, StorefrontIcon, TruckIcon } from "@phosphor-icons/react/ssr";
+import {
+  RotateLeft as RotateLeftIcon,
+  ShieldCheck as ShieldCheckIcon,
+  Store as StoreIcon,
+  Truck as TruckIcon,
+} from "reicon-react";
 import type { BuyBoxOption, BuyBoxPerk } from "@/components/patterns/buy-box-01/buy-box";
 
 export const BACKPACK = {
@@ -22,8 +27,8 @@ export const BACKPACK_OPTIONS: BuyBoxOption[] = [
 ];
 
 export const BACKPACK_PERKS: BuyBoxPerk[] = [
-  { icon: <TruckIcon weight="duotone" />, title: "Delivery to Lekki by Thu 4 Dec", detail: "₦2,500, or free on orders over ₦50,000" },
-  { icon: <StorefrontIcon weight="duotone" />, title: "Pick up in Yaba today", detail: "Free, from the seller's shop" },
-  { icon: <ShieldCheckIcon weight="duotone" />, title: "Buyer protection", detail: "The seller is paid only after you confirm it arrived as described" },
-  { icon: <ArrowCounterClockwiseIcon weight="duotone" />, title: "7-day returns", detail: "If the item is not as described" },
+  { icon: <TruckIcon />, title: "Delivery to Lekki by Thu 4 Dec", detail: "₦2,500, or free on orders over ₦50,000" },
+  { icon: <StoreIcon />, title: "Pick up in Yaba today", detail: "Free, from the seller's shop" },
+  { icon: <ShieldCheckIcon />, title: "Buyer protection", detail: "The seller is paid only after you confirm it arrived as described" },
+  { icon: <RotateLeftIcon />, title: "7-day returns", detail: "If the item is not as described" },
 ];

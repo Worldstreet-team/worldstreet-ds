@@ -43,7 +43,7 @@ const Scrim = () => (
     <Card className="relative h-48 items-center justify-center overflow-hidden">
       <p aria-hidden className="type-body px-card text-fg">The page behind a dialog stays visible, but steps back.</p>
       <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-scrim">
-        <div className="rounded-panel border border-line-subtle bg-surface-elevated px-card py-card-sm text-fg shadow-modal type-label">Dialog</div>
+        <div className="rounded-panel bg-surface-elevated px-card py-card-sm text-fg shadow-modal type-label">Dialog</div>
       </div>
     </Card>
     <dl className="flex flex-col justify-center divide-y divide-line-subtle">

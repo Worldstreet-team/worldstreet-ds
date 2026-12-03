@@ -16,6 +16,16 @@
 
 WorldStreet is a shadcn registry built with Next.js, Tailwind CSS, and TypeScript. Every component is animated with Motion, honors `prefers-reduced-motion`, and installs straight into your codebase. You own the code: no package to depend on, restyle anything.
 
+## For agents and new projects: foundation first
+
+```bash
+npx shadcn@latest init
+npx shadcn@latest add millercreator/worldstreet-ds/foundation --overwrite
+node worldstreet/setup.mjs
+```
+
+Then read `worldstreet/DESIGN.md`. The design rules are in [DESIGN.md](DESIGN.md).
+
 ## Quick start
 
 Install any component with the shadcn CLI:

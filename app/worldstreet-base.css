@@ -1,0 +1,76 @@
+/* worldstreet base rules that are not generated from a token file */
+
+@custom-variant dark (&:is(.dark *));
+
+/* enter and exit motion for sheets, overlays and accordions; components pair each with motion-reduce:animate-none */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes sheet-in-left { from { transform: translateX(-100%); } }
+@keyframes sheet-out-left { to { transform: translateX(-100%); } }
+@keyframes sheet-in-right { from { transform: translateX(100%); } }
+@keyframes sheet-out-right { to { transform: translateX(100%); } }
+@keyframes sheet-in-top { from { transform: translateY(-100%); } }
+@keyframes sheet-out-top { to { transform: translateY(-100%); } }
+@keyframes sheet-in-bottom { from { transform: translateY(100%); } }
+@keyframes sheet-out-bottom { to { transform: translateY(100%); } }
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* borderless layout relies on tone, which forced and increased contrast remove */
+@media (forced-colors: active), (prefers-contrast: more) {
+  [data-slot="card"],
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select-trigger"],
+  [data-slot="number-field"],
+  [data-slot="amount-input"] input,
+  [data-slot="copy-field"] input,
+  [data-slot="select-content"],
+  [data-slot="sheet-content"],
+  [data-slot="chip"],
+  [data-surface-box] {
+    outline: 1px solid var(--ws-border-control);
+  }
+}
+
+/* a field's usual fill matches a floating surface in dark, so inside one it steps down a tone; an invalid one keeps its tint */
+[data-slot="sheet-content"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="amount-input"] input, [data-slot="number-field"], [data-slot="copy-field"] input):not([aria-invalid="true"]) {
+  background-color: var(--ws-surface-default);
+}
+
+/* tonal buttons and chips share the sheet's tone in dark, so they step up one inside it */
+[data-slot="sheet-content"] :is([data-variant="secondary"], [data-variant="outline"], [data-slot="chip"]:not([aria-pressed="true"])) {
+  background-color: var(--ws-surface-strong);
+}
+[data-slot="sheet-content"] :is([data-variant="secondary"], [data-variant="outline"], [data-slot="chip"]:not([aria-pressed="true"])):hover {
+  background-color: color-mix(in srgb, var(--ws-surface-strong) 85%, var(--ws-text-primary));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--ws-brand-solid) 25%, transparent);
+  color: var(--brand-text);
+}

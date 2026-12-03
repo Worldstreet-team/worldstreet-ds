@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ChevronDown as ChevronDownIcon } from "reicon-react";
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -128,8 +128,7 @@ function NavigationMenuTrigger({
     >
       {children}
       {variant === "default" && (
-        <CaretDownIcon
-        weight="regular"
+        <ChevronDownIcon
         aria-hidden
         data-slot="navigation-menu-caret"
         className="size-glyph-sm text-fg-muted transition-transform duration-standard group-data-[state=open]:rotate-180 motion-reduce:transition-none"
@@ -154,7 +153,7 @@ function NavigationMenuContent({
       onPointerLeave={blockHover(openOnClick, onPointerLeave)}
       className={cn(
         "top-0 left-0 w-full p-stack-xs transition-opacity duration-standard starting:opacity-0 motion-reduce:transition-none md:absolute md:w-auto",
-        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:border-line-subtle group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-fg group-data-[viewport=false]/navigation-menu:shadow-overlay",
+        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-fg group-data-[viewport=false]/navigation-menu:shadow-overlay",
         className,
       )}
       {...props}
@@ -174,7 +173,7 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-panel border border-line-subtle bg-popover text-fg shadow-overlay transition-[opacity,scale] duration-standard ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none md:w-(--radix-navigation-menu-viewport-width)",
+          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-panel bg-popover text-fg shadow-overlay transition-[opacity,scale] duration-standard ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none md:w-(--radix-navigation-menu-viewport-width)",
           className,
         )}
         {...props}
@@ -229,7 +228,7 @@ function NavigationMenuIndicator({
       className={cn("top-full z-1 flex h-2 items-end justify-center overflow-hidden", className)}
       {...props}
     >
-      <div className="relative top-1/2 size-2 rotate-45 rounded-tl-xs border-t border-l border-line-subtle bg-popover" />
+      <div className="relative top-1/2 size-2 rotate-45 rounded-tl-xs bg-popover" />
     </NavigationMenuPrimitive.Indicator>
   );
 }

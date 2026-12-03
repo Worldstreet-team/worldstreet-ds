@@ -133,7 +133,7 @@
   color-scheme: dark;
   --ws-bg-canvas: var(--color-zinc-950);
   --ws-bg-subtle: var(--color-zinc-900);
-  --ws-surface-default: var(--color-zinc-900);
+  --ws-surface-default: color-mix(in srgb, var(--color-zinc-800) 60%, var(--color-zinc-950));
   --ws-surface-hover: var(--color-zinc-800);
   --ws-surface-elevated: var(--color-zinc-800);
   --ws-surface-strong: var(--color-zinc-700);
@@ -209,7 +209,7 @@
   color-scheme: light;
   --ws-bg-canvas: var(--color-white);
   --ws-bg-subtle: var(--color-zinc-50);
-  --ws-surface-default: var(--color-zinc-50);
+  --ws-surface-default: color-mix(in srgb, var(--color-zinc-100) 55%, var(--color-white));
   --ws-surface-hover: var(--color-zinc-100);
   --ws-surface-elevated: var(--color-white);
   --ws-surface-strong: var(--color-zinc-200);

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
+import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -53,7 +53,7 @@ function ProductGallery({
                   onClick={() => go(-1)}
                   className="rounded-pill bg-canvas/85 backdrop-blur-sm hover:bg-canvas"
                 >
-                  <CaretLeftIcon weight="regular" />
+                  <ChevronLeftIcon />
                 </Button>
                 <Button
                   type="button"
@@ -63,7 +63,7 @@ function ProductGallery({
                   onClick={() => go(1)}
                   className="rounded-pill bg-canvas/85 backdrop-blur-sm hover:bg-canvas"
                 >
-                  <CaretRightIcon weight="regular" />
+                  <ChevronRightIcon />
                 </Button>
               </div>
               <span

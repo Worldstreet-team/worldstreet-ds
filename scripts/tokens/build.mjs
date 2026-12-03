@@ -13,6 +13,7 @@ import { motion } from "./motion.mjs";
 import { zIndex } from "./z-index.mjs";
 import { breakpoint } from "./breakpoint.mjs";
 import { icons } from "./icons.mjs";
+import { registry } from "./registry.mjs";
 import { hover } from "./hover.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -37,7 +38,16 @@ const cssOf = (v) => {
   return `var(--color-${m[1]}-${m[2]})`;
 };
 // a semantic color may carry an alpha (the scrim); the reference still names a primitive
+const mixHex = (t) => {
+  const m = t.$extensions?.["ws.mix"];
+  if (!m) return hexOf(t.$value);
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [a, b] = [rgb(hexOf(t.$value)), rgb(hexOf(m.into))];
+  return `#${a.map((c, i) => Math.round(c * m.amount + b[i] * (1 - m.amount)).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+};
 const withAlpha = (t) => {
+  const mix = t.$extensions?.["ws.mix"];
+  if (mix) return `color-mix(in srgb, ${cssOf(t.$value)} ${Math.round(mix.amount * 100)}%, ${cssOf(mix.into)})`;
   const alpha = t.$extensions?.["ws.alpha"];
   return alpha === undefined ? cssOf(t.$value) : `color-mix(in srgb, ${cssOf(t.$value)} ${Math.round(alpha * 100)}%, transparent)`;
 };
@@ -135,6 +145,10 @@ function css() {
 function figma(theme) {
   const semantic = Object.fromEntries(
     Object.entries(themes[theme]).map(([k, v]) => {
+      if (v.$extensions?.["ws.mix"]) {
+        const hex = mixHex(v);
+        return [k, { $type: "color", $value: { colorSpace: "srgb", components: [1, 3, 5].map((i) => +(parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4)), hex } }];
+      }
       const alpha = v.$extensions?.["ws.alpha"];
       if (alpha === undefined) return [k, { $type: "color", $value: v.$value }];
       const m = refPath(v.$value);
@@ -149,11 +163,15 @@ function contrastChecks() {
   const status = ["success", "error", "warning", "info", "processing", "dispute"];
   const results = [];
   for (const [name, t] of Object.entries(themes)) {
-    const hex = (k) => hexOf(t[k].$value);
+    const hex = (k) => mixHex(t[k]);
     const test = (fg, bg, min) => {
       const ratio = contrast(hex(fg), hex(bg));
       results.push({ theme: name, pair: `${fg} on ${bg}`, ratio, min, pass: ratio >= min });
     };
+    // borderless layout: a surface must be visible against the page without an edge
+    for (const [surface, min] of [["surface-default", 1.1], ["surface-hover", 1.2]]) test(surface, "bg-canvas", min);
+    // fields are filled with surface-hover, so placeholder text must read on it
+    test("text-muted", "surface-hover", 4.5);
     for (const bg of ["bg-canvas", "surface-default", "surface-elevated"])
       for (const fg of ["text-primary", "text-secondary", "text-muted", "brand-text"]) test(fg, bg, 4.5);
     for (const s of status) {
@@ -265,6 +283,10 @@ const brkpResults = brkp.checks();
 const brkpFails = brkpResults.filter((r) => !r.pass);
 for (const f of brkpFails) console.error(`breakpoint: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`breakpoint: ${brkpResults.length - brkpFails.length}/${brkpResults.length} checks pass`);
+const regResults = registry(root).checks();
+const regFails = regResults.filter((r) => !r.pass);
+for (const f of regFails) console.error(`registry: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`registry: ${regResults.length - regFails.length}/${regResults.length} checks pass`);
 const iconResults = icons(root).checks();
 const iconFails = iconResults.filter((r) => !r.pass);
 for (const f of iconFails) console.error(`icons: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
@@ -273,4 +295,4 @@ const hoverResults = hover(root).checks();
 const hoverFails = hoverResults.filter((r) => !r.pass);
 for (const f of hoverFails) console.error(`hover: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`hover: ${hoverResults.length - hoverFails.length}/${hoverResults.length} checks pass`);
-if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || motiFails.length || zidxFails.length || brkpFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || motiFails.length || zidxFails.length || brkpFails.length || regFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);

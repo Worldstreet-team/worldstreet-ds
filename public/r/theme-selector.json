@@ -4,7 +4,7 @@
   "title": "Theme Selector",
   "description": "A row of miniature app previews, one per theme, with a ring that marks the one you pick.",
   "registryDependencies": [
-    "utils"
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
   ],
   "files": [
     {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FlashDeals } from "@/components/patterns/flash-deals-01/flash-deals";
-import { FLASH_DEALS } from "@/components/patterns/flash-deals-01/data";
+import { FLASH_DEALS } from "@/components/patterns/flash-deals-01/flash-deals-01-data";
 
 export default function Page() {
   // a sale that ends a few hours after the page opens

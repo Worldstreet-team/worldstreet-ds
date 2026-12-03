@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRightIcon, LightningIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon, Flash as FlashIcon } from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -149,7 +149,7 @@ function FlashDeals({
         <div className="flex flex-wrap items-center justify-between gap-stack-sm">
           <div className="flex flex-wrap items-center gap-x-stack-md gap-y-2">
             <h2 id={`${id}-title`} className="flex items-center gap-2 type-heading-3 text-fg">
-              <LightningIcon weight="duotone" aria-hidden className="size-icon-md text-brand-text" />
+              <FlashIcon aria-hidden className="size-icon-md text-brand-text" />
               {title}
             </h2>
             <Countdown endsAt={endsAt} />
@@ -158,7 +158,7 @@ function FlashDeals({
             {href && (
               <a href={href} className="mr-2 flex items-center gap-1 rounded-xs type-label text-fg-muted hover:text-fg">
                 See all
-                <ArrowRightIcon weight="regular" aria-hidden className="size-icon-sm" />
+                <ArrowRightIcon aria-hidden className="size-icon-sm" />
               </a>
             )}
             <CarouselPrevious aria-label="Previous deals" />

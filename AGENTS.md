@@ -6,9 +6,17 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 <!-- END:nextjs-agent-rules -->
 
+# Design rules
+
+Read `DESIGN.md` before building or changing any UI.
+
 # Project conventions
 
 Read `CONVENTIONS.md` before writing or editing any component, documentation, description, or comment. Follow it exactly.
+
+# Agent skills
+
+Reusable skills for layout, motion, components and native screens live in `.claude/skills/` (see its `README.md`). `CONVENTIONS.md` and the tokens win over any skill.
 
 # Comments
 

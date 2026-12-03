@@ -1,10 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowLeft as ArrowLeftIcon,
+  ArrowRight as ArrowRightIcon,
+  Pause as PauseIcon,
+  Play as PlayIcon,
+} from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
-import { SLIDES } from "@/components/templates/ecommerce-01/data";
+import { SLIDES } from "@/components/templates/ecommerce-01/ecommerce-01-data";
 
 const INTERVAL = 6000;
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -45,7 +50,7 @@ function HeroCarousel() {
       aria-label="Featured"
       className="mx-auto w-full max-w-page px-gutter"
     >
-      <div className="grid overflow-hidden rounded-card border border-line-subtle lg:grid-cols-2">
+      <div className="grid overflow-hidden rounded-card bg-surface-default lg:grid-cols-2">
         <div
           key={index}
           role="group"
@@ -62,7 +67,7 @@ function HeroCarousel() {
           <div>
             <Button variant="inverse" size="lg" className="rounded-pill">
               {slide.cta}
-              <ArrowRightIcon weight="regular" />
+              <ArrowRightIcon />
             </Button>
           </div>
         </div>
@@ -86,7 +91,7 @@ function HeroCarousel() {
               onClick={() => setChoice(!playing)}
               className="rounded-pill"
             >
-              {playing ? <PauseIcon weight="duotone" /> : <PlayIcon weight="duotone" />}
+              {playing ? <PauseIcon /> : <PlayIcon />}
             </Button>
             <Button
               variant="ghost"
@@ -95,7 +100,7 @@ function HeroCarousel() {
               onClick={() => go(-1)}
               className="rounded-pill"
             >
-              <ArrowLeftIcon weight="regular" />
+              <ArrowLeftIcon />
             </Button>
             <span className="px-1 type-label-sm text-fg tabular-nums">
               {index + 1} / {SLIDES.length}
@@ -107,7 +112,7 @@ function HeroCarousel() {
               onClick={() => go(1)}
               className="rounded-pill"
             >
-              <ArrowRightIcon weight="regular" />
+              <ArrowRightIcon />
             </Button>
           </div>
         </div>

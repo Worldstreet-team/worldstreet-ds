@@ -53,7 +53,7 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={Array.isArray(thumbLabel) ? thumbLabel[index] : thumbLabel}
-          className="relative block size-5 shrink-0 cursor-grab rounded-pill border-2 border-brand-solid bg-white shadow-raised transition-transform after:absolute after:-inset-1 hover:scale-110 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none motion-reduce:hover:scale-100"
+          className="relative block size-5 shrink-0 cursor-grab rounded-pill bg-brand-solid shadow-raised transition-transform after:absolute after:-inset-1 hover:scale-110 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none motion-reduce:hover:scale-100"
         />
       ))}
     </SliderPrimitive.Root>

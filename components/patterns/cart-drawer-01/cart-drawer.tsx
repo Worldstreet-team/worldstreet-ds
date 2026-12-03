@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { ShieldCheckIcon, ShoppingCartIcon, TrashIcon } from "@phosphor-icons/react/ssr";
+import {
+  Refresh as RefreshIcon,
+  ShieldCheck as ShieldCheckIcon,
+  ShoppingCart as ShoppingCartIcon,
+  Trash2 as Trash2Icon,
+} from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,7 +50,8 @@ function CartDrawer({
   items: CartItem[];
   onQuantityChange: (id: string, quantity: number) => void;
   onRemove: (id: string) => void;
-  onCheckout?: () => void;
+  // return a promise to show progress; reject with a readable reason to show a failure
+  onCheckout?: () => Promise<void> | void;
   freeDeliveryAt?: number;
   currency?: string;
   locale?: string;
@@ -63,6 +69,16 @@ function CartDrawer({
       }),
     [locale, currency, whole],
   );
+  const [checkout, setCheckout] = React.useState<{ pending: boolean; error?: string }>({ pending: false });
+  const startCheckout = async () => {
+    setCheckout({ pending: true });
+    try {
+      await onCheckout?.();
+      setCheckout({ pending: false });
+    } catch (reason) {
+      setCheckout({ pending: false, error: reason instanceof Error ? reason.message : "Something went wrong." });
+    }
+  };
   const units = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const remaining = freeDeliveryAt !== undefined ? Math.max(freeDeliveryAt - subtotal, 0) : 0;
@@ -74,10 +90,10 @@ function CartDrawer({
           <Button
             variant="ghost"
             size="icon"
-            aria-label={units ? `Cart, ${units} items` : "Cart"}
+            aria-label={units ? `Cart, ${units} ${units === 1 ? "item" : "items"}` : "Cart"}
             className="relative rounded-pill"
           >
-            <ShoppingCartIcon weight="duotone" />
+            <ShoppingCartIcon />
             {units > 0 && (
               <Badge
                 aria-hidden
@@ -101,7 +117,7 @@ function CartDrawer({
             ?.focus();
         }}
       >
-        <SheetHeader className="border-b border-line-subtle">
+        <SheetHeader>
           <SheetTitle>
             Cart <span className="text-fg-muted tabular-nums">({units})</span>
           </SheetTitle>
@@ -116,7 +132,7 @@ function CartDrawer({
               aria-hidden
               className="grid size-16 place-items-center rounded-pill bg-surface-hover text-fg-muted [&_svg]:size-icon-md"
             >
-              <ShoppingCartIcon weight="duotone" />
+              <ShoppingCartIcon />
             </span>
             <div className="flex flex-col gap-1">
               <p className="type-heading-4 text-fg">Your cart is empty</p>
@@ -129,7 +145,7 @@ function CartDrawer({
         ) : (
           <>
             {freeDeliveryAt !== undefined && (
-              <div className="flex flex-col gap-2 border-b border-line-subtle px-card-sm py-stack-md">
+              <div className="flex flex-col gap-2 px-card-sm py-stack-md">
                 <p className="type-body-sm text-fg" aria-live="polite">
                   {remaining > 0 ? (
                     <>
@@ -153,7 +169,7 @@ function CartDrawer({
               {items.map((item) => (
                 <li
                   key={item.id}
-                  className="flex gap-stack-sm border-b border-line-subtle py-stack-md last:border-b-0"
+                  className="flex gap-stack-sm py-stack-md"
                 >
                   <AspectRatio ratio={1} className="w-20 shrink-0 rounded-control">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -191,7 +207,7 @@ function CartDrawer({
                         onClick={() => onRemove(item.id)}
                         className="text-fg-muted hover:text-error-text"
                       >
-                        <TrashIcon weight="duotone" />
+                        <Trash2Icon />
                       </Button>
                     </div>
                   </div>
@@ -199,7 +215,7 @@ function CartDrawer({
               ))}
             </ul>
 
-            <SheetFooter className="gap-stack-md border-t border-line-subtle">
+            <SheetFooter className="gap-stack-md bg-surface-default">
               <dl className="flex flex-col gap-2">
                 <div className="flex justify-between gap-stack-sm">
                   <dt className="type-body-sm text-fg-muted">Subtotal</dt>
@@ -212,12 +228,26 @@ function CartDrawer({
                   </dd>
                 </div>
               </dl>
-              <Button size="lg" onClick={onCheckout}>
-                Checkout
-                <span className="tabular-nums">{money.format(subtotal)}</span>
+              {checkout.error && (
+                <p role="alert" className="type-body-sm text-error-text">
+                  Checkout didn&apos;t start. {checkout.error} Your cart is kept and nothing was charged.
+                </p>
+              )}
+              <Button size="lg" onClick={startCheckout} disabled={checkout.pending} aria-live="polite">
+                {checkout.pending ? (
+                  <>
+                    <RefreshIcon aria-hidden className="size-icon-sm animate-spin" />
+                    Starting checkout
+                  </>
+                ) : (
+                  <>
+                    {checkout.error ? "Try again" : "Checkout"}
+                    <span className="tabular-nums">{money.format(subtotal)}</span>
+                  </>
+                )}
               </Button>
               <p className="flex items-start gap-2 type-caption text-fg-muted">
-                <ShieldCheckIcon weight="duotone" aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
+                <ShieldCheckIcon aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
                 Your payment is held until you confirm each order arrived as described.
               </p>
             </SheetFooter>

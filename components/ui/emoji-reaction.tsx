@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { XIcon } from "@phosphor-icons/react/ssr";
+import { X as XIcon } from "reicon-react";
 import { Emoji, EmojiProvider, type EmojiData } from "react-apple-emojis";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ const DEFAULT_EMOJI_DATA: EmojiData = {
 
 const DEFAULT_EMOJIS = Object.keys(DEFAULT_EMOJI_DATA.emojis);
 
-const SURFACE = "bg-[#F4F4F9] dark:bg-[#262626]";
+const SURFACE = "bg-surface-hover";
 
 const BURST_COUNT = 5;
 const HOLD_INTERVAL = 550;
@@ -589,7 +589,7 @@ export function EmojiReaction({
           {asChild ? (
             children
           ) : open ? (
-            <XIcon weight="regular" className={s.icon} />
+            <XIcon className={s.icon} />
           ) : last ? (
             <Emoji
               name={last}

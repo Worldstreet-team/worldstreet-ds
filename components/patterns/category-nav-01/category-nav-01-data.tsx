@@ -1,17 +1,17 @@
 import {
-  BabyIcon,
-  BarbellIcon,
-  BasketIcon,
-  CookingPotIcon,
-  DesktopTowerIcon,
-  DeviceMobileIcon,
-  GameControllerIcon,
-  HouseLineIcon,
-  SealCheckIcon,
-  SparkleIcon,
-  TShirtIcon,
-  TelevisionIcon,
-} from "@phosphor-icons/react/ssr";
+  Basket as BasketIcon,
+  Desktop as DesktopIcon,
+  Dumbbell as DumbbellIcon,
+  FaceSmile as FaceSmileIcon,
+  Fridge as FridgeIcon,
+  Gamepad as GamepadIcon,
+  House as HouseIcon,
+  Mobile as MobileIcon,
+  Sparkles as SparklesIcon,
+  Tshirt as TshirtIcon,
+  Tv as TvIcon,
+  Verify as VerifyIcon,
+} from "reicon-react";
 import type { CategoryNavItem } from "@/components/patterns/category-nav-01/category-nav";
 
 const IMAGES = "https://worldstreet-ds.vercel.app/patterns/category-nav-01";
@@ -22,12 +22,12 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Official stores",
     href: "#",
-    icon: <SealCheckIcon weight="duotone" />,
+    icon: <VerifyIcon />,
   },
   {
     label: "Appliances",
     href: "#",
-    icon: <CookingPotIcon weight="duotone" />,
+    icon: <FridgeIcon />,
     groups: [
       { title: "Small appliances", links: links("Blenders", "Kettles", "Microwaves", "Air fryers", "Irons") },
       { title: "Large appliances", links: links("Fridges", "Freezers", "Washing machines", "Cookers") },
@@ -38,7 +38,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Phones & Tablets",
     href: "#",
-    icon: <DeviceMobileIcon weight="duotone" />,
+    icon: <MobileIcon />,
     groups: [
       { title: "Phones", links: links("Smartphones", "Basic phones", "Refurbished phones", "Rugged phones") },
       { title: "Tablets", links: links("iPads", "Android tablets", "Kids' tablets", "E-readers") },
@@ -55,7 +55,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Health & Beauty",
     href: "#",
-    icon: <SparkleIcon weight="duotone" />,
+    icon: <SparklesIcon />,
     groups: [
       { title: "Skin care", links: links("Cleansers", "Moisturisers", "Serums", "Sunscreen") },
       { title: "Make-up", links: links("Lipstick", "Foundation", "Eyes", "Brushes") },
@@ -72,7 +72,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Home & Office",
     href: "#",
-    icon: <HouseLineIcon weight="duotone" />,
+    icon: <HouseIcon />,
     groups: [
       { title: "Furniture", links: links("Sofas", "Beds", "Dining sets", "Office chairs", "Desks") },
       { title: "Kitchen", links: links("Cookware", "Dinnerware", "Storage", "Utensils") },
@@ -89,7 +89,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Electronics",
     href: "#",
-    icon: <TelevisionIcon weight="duotone" />,
+    icon: <TvIcon />,
     groups: [
       { title: "TV and video", links: links("Smart TVs", "Projectors", "Streaming boxes", "TV mounts") },
       { title: "Audio", links: links("Headphones", "Speakers", "Soundbars", "Home theatre") },
@@ -105,7 +105,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Fashion",
     href: "#",
-    icon: <TShirtIcon weight="duotone" />,
+    icon: <TshirtIcon />,
     groups: [
       { title: "Men", links: links("Shirts", "T-shirts", "Trousers", "Shoes", "Watches") },
       { title: "Women", links: links("Dresses", "Tops", "Skirts", "Shoes", "Handbags") },
@@ -122,7 +122,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Supermarket",
     href: "#",
-    icon: <BasketIcon weight="duotone" />,
+    icon: <BasketIcon />,
     groups: [
       { title: "Food cupboard", links: links("Rice", "Pasta", "Oils", "Spices", "Breakfast") },
       { title: "Drinks", links: links("Water", "Juice", "Soft drinks", "Tea and coffee") },
@@ -138,7 +138,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Baby products",
     href: "#",
-    icon: <BabyIcon weight="duotone" />,
+    icon: <FaceSmileIcon />,
     groups: [
       { title: "Feeding", links: links("Bottles", "Formula", "High chairs", "Bibs") },
       { title: "Nappies", links: links("Nappies", "Wipes", "Changing mats") },
@@ -154,7 +154,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Sporting goods",
     href: "#",
-    icon: <BarbellIcon weight="duotone" />,
+    icon: <DumbbellIcon />,
     groups: [
       { title: "Fitness", links: links("Dumbbells", "Treadmills", "Yoga mats", "Resistance bands") },
       { title: "Team sports", links: links("Football", "Basketball", "Jerseys", "Boots") },
@@ -170,7 +170,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Computing",
     href: "#",
-    icon: <DesktopTowerIcon weight="duotone" />,
+    icon: <DesktopIcon />,
     groups: [
       { title: "Computers", links: links("Laptops", "Desktops", "Monitors", "Refurbished") },
       { title: "Storage", links: links("Flash drives", "External drives", "Memory cards") },
@@ -180,7 +180,7 @@ export const CATEGORY_NAV: CategoryNavItem[] = [
   {
     label: "Gaming",
     href: "#",
-    icon: <GameControllerIcon weight="duotone" />,
+    icon: <GamepadIcon />,
     groups: [
       { title: "Consoles", links: links("PlayStation", "Xbox", "Nintendo") },
       { title: "Games", links: links("PlayStation games", "Xbox games", "PC games") },

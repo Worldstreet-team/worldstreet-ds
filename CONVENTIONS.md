@@ -23,11 +23,13 @@ Each section has one job. Never repeat a fact across sections.
 - Shipped components in `components/ui/*` follow shadcn hygiene: `cn()` merged with a `className` prop, remaining props spread onto the root, `data-slot` on the root element.
 - Interactive components honor `prefers-reduced-motion`.
 
+## Design rules
+
+`DESIGN.md` holds the philosophy, principles, surface rules, states and the approval checklist. Every new or changed component, pattern and template meets it. It ships to projects that install the system, so keep it free of repo-only paths.
+
+The notes below add the repo detail.
+
 ## Visual baseline
-
-Every new or redesigned component meets these rules. They come from the WorldStreet token audit; values and reasons are in `tokens/README.md`. ESLint and `npm run tokens:check` enforce most of them.
-
-**Style: airy and cardless.** Generous, intentional whitespace. Space and type group content; boxes and fills don't.
 
 Tokens, not values:
 
@@ -48,10 +50,10 @@ Size:
 
 Icons:
 
-- One library: Phosphor, imported from `@phosphor-icons/react/ssr`. No other icon set, no one-off SVGs for something Phosphor has.
-- Every icon sets `weight`. Objects are `duotone` (the default look); glyphs with no inner area (carets, ×, check, plus, arrows, dots) are `regular`; the selected or on state is `fill`.
-- Glyph sizes are never `duotone`; 12px glyphs are `bold` (Regular would draw a 0.75px stroke). `light` only on the marketing surface at 32px and up (`size-icon-lg` and larger). Never `thin`, never `strokeWidth`.
-- Icons use `currentColor` from text tokens; don't recolor the Duotone layer. `npm run tokens:check` enforces the library, weight and size rules.
+- One library: `reicon-react`. No other icon set, no one-off SVGs for something Reicon has. Import with an `Icon` alias: `import { Wallet as WalletIcon } from "reicon-react"`.
+- Two styles. Outline is the default and is not written; `weight="Filled"` marks a selected or on state.
+- Reicon draws at 24px unless sized, so every icon gets `size-icon-*` or `size-glyph-*` (or sits in a Button, Chip or Badge that sizes it). At 12px add `strokeWidth={2}`; never set it elsewhere.
+- Icons use `currentColor` from text tokens. `npm run tokens:check` enforces the library, alias, style and stroke rules.
 - Every target is at least 24 × 24px; small controls grow to 44px on touch automatically. Only links inside a sentence are exempt.
 - Tooltips have 12px sides and 8px top and bottom (32px for one line), `rounded-panel`, the inverted fill (`bg-fg`, `text-canvas`) and sit 8px from their trigger.
 - Checkboxes and radios are 20px, the line height of the label beside them, with no fill until checked; `Label` puts 12px (`gap-stack-sm`) between them. Nested options indent 32px (`pl-8`) so their text lines up under the parent's.
@@ -62,17 +64,17 @@ Shape:
 - Menus and popovers are `rounded-panel`, cards `rounded-card`, dialogs and sheets `rounded-dialog`.
 - A child in its parent's corner gets the outer radius minus the inset, never under 4px.
 
-Borders and surfaces:
+Surfaces and edges:
 
-- Widths are 1px (`border`) or 2px (`border-2`, for selection) only.
-- Pick the lightest border the job allows: `border-line-subtle` (or plain `border`) for cards and dividers; `border-line` for outline buttons and chips; `border-line-control` (3:1) only for inputs, textareas, selects, checkboxes and radios.
-- Cards and panels in the page flow have no fill: outline only. Fields and chips have no fill either.
-- Media cards in a collection (product grids) go further and drop the outline: the rounded image tile gives the card its shape and space groups it (`ProductCard appearance="plain"`, the default). Their grid uses more space between rows than columns: `gap-x-stack-grid gap-y-stack-lg`. Rows (horizontal cards) and lone cards keep the outline.
-- Floating layers (popover, menu, dropdown, dialog, sheet, drawer, toast, tooltip) keep `bg-popover` / `bg-surface-elevated`.
-- Gold (`default`) is the one primary action per view. An action or control that must not be gold uses the neutral accent: the `inverse` Button and Split Button variant, or `bg-inverse-solid` / `text-inverse-on-solid`.
-- A fill marks state or emphasis only: a selected card, a callout, code. The brand tint (`bg-brand-bg-subtle`) is for state (selected, current, checked), never hover.
-- Hover is gray and steps up from its surface: `hover:bg-surface-hover` on the page and cards; `hover:bg-surface-strong` / `data-[highlighted]:bg-surface-strong` inside menus, selects, sheets and popovers (`surface-hover` equals the elevated surface in dark). Hover text goes to `text-fg`, not gold. `npm run tokens` checks this.
-- Don't put a bordered card inside another; inside a card, group with spacing and subtle dividers.
+- Default to no container: content sits on the canvas. Use `bg-surface-default` (borderless) only when the object moves or is dismissed as one thing, floats, would run into a different kind of content, protects against a mistake, or the experience expects it.
+- Don't outline cards, panels, headers, footers or rows, and don't divide lists with lines: use space.
+- Fields are filled and borderless (`rounded-control bg-surface-hover`), always with a visible or accessible label; an invalid field tints `bg-error-bg-subtle`, gains a 2px red bottom line (the only line a field ever has) and says why in text. Tonal buttons and chips use `bg-surface-hover`.
+- Allowed edges: the focus ring, unchecked checkboxes and radios, dense data-table rows, a 2px selection or unread ring, and forced or increased contrast.
+- Floating layers keep `bg-popover` / `bg-surface-elevated` and a shadow, with no border.
+- Media in a collection has no box: the rounded image is the shape. Grid rows sit further apart than columns.
+- Gold (`default`) is the one primary action per view. An action that must not be gold uses `inverse`.
+- The brand tint (`bg-brand-bg-subtle`) is for state, never hover. Hover is gray: `surface-hover` on the page, `surface-strong` on surfaces and in floating layers. Hover text goes to `text-fg`.
+- Don't put a surface inside another surface of the same tone.
 
 Shadows:
 
@@ -112,6 +114,8 @@ Before calling a component done, check it against this list, then run the workfl
 
 ## Workflow
 
+- A new registry item lists the foundation in `registryDependencies` and every other dependency as a full URL. Name block data files `<slug>-data.ts`. `npm run tokens` checks this.
+- A new generated stylesheet goes in `app/worldstreet.css`, `foundation/index.css` and the `foundation` item.
 - After changing anything in `components/ui/*` or `registry.json`, run `npm run registry:build` so `public/r/*.json` stays in sync. The registry description must match the one in `lib/components.ts`.
 - Verify with `npx tsc --noEmit` and `npx eslint` on the touched files before calling work done.
 - Do not start dev servers or install packages unprompted; the user tests in their own browser.

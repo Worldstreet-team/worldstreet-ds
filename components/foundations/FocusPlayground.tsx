@@ -54,7 +54,7 @@ export function FocusPlayground() {
           { label: "focus-ring-inset: drawn inside, fully visible", inset: true },
         ].map((demo) => (
           <figure key={demo.label} className="flex flex-col gap-stack-sm">
-            <ul className="flex flex-col overflow-hidden rounded-panel bg-surface-elevated inset-ring inset-ring-line-subtle">
+            <ul className="flex flex-col overflow-hidden rounded-panel bg-surface-elevated">
               {["Schedule transfer", "Split with a friend", "Request money"].map((item, i) => (
                 <li key={item}>
                   <button

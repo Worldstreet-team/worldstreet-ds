@@ -17,15 +17,15 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
-const SURFACE = "bg-[#F4F4F9] dark:bg-[#262626]";
-const GLYPH = "text-[#868593] dark:text-[#9B9AA7]";
+const SURFACE = "bg-surface-hover";
+const GLYPH = "text-fg-muted";
 
 const COLORS = {
-  red: "bg-[#FF3B30] dark:bg-[#FF453A]",
-  orange: "bg-[#FF9500] dark:bg-[#FF9F0A]",
-  green: "bg-[#34C759] dark:bg-[#30D158]",
-  blue: "bg-[#007AFF] dark:bg-[#0A84FF]",
-  violet: "bg-[#AF52DE] dark:bg-[#BF5AF2]",
+  red: "bg-error-solid",
+  orange: "bg-dispute-solid",
+  green: "bg-success-solid",
+  blue: "bg-info-solid",
+  violet: "bg-processing-solid",
 } as const;
 
 // all sizes are a fraction of the size prop

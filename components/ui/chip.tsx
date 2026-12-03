@@ -1,9 +1,9 @@
 import * as React from "react";
-import { CheckIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, X as XIcon } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 const chipBase =
-  "inline-flex h-control-sm shrink-0 items-center gap-icon-gap whitespace-nowrap rounded-pill border border-line px-control-x-sm type-label text-fg-secondary transition-colors motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-glyph-sm";
+  "inline-flex h-control-sm shrink-0 items-center gap-icon-gap whitespace-nowrap press rounded-pill bg-surface-hover px-control-x-sm type-label text-fg-secondary transition-[color,background-color,scale] motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-glyph-sm";
 
 type ToggleChipProps = React.ComponentProps<"button"> & {
   selected?: boolean;
@@ -41,9 +41,9 @@ function Chip(props: ChipProps) {
           data-slot="chip-remove"
           aria-label={removeLabel}
           onClick={onRemove}
-          className="inline-flex size-control-xs cursor-pointer items-center justify-center rounded-pill text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg motion-reduce:transition-none"
+          className="inline-flex size-control-xs cursor-pointer items-center justify-center rounded-pill text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg motion-reduce:transition-none"
         >
-          <XIcon weight="regular" />
+          <XIcon />
         </button>
       </span>
     );
@@ -60,14 +60,14 @@ function Chip(props: ChipProps) {
       aria-pressed={selected}
       className={cn(
         chipBase,
-        "cursor-pointer bg-transparent hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-disabled",
+        "cursor-pointer hover:bg-surface-strong disabled:pointer-events-none disabled:opacity-disabled",
         selected &&
-          "border-brand-border text-brand-text hover:bg-surface-hover",
+          "bg-inverse-solid text-inverse-on-solid hover:bg-inverse-solid-hover",
         className,
       )}
       {...rest}
     >
-      {selected && <CheckIcon weight="regular" data-slot="chip-check" />}
+      {selected && <CheckIcon data-slot="chip-check" />}
       {children}
     </button>
   );

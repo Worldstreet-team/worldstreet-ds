@@ -1,7 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRightIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowRight as ArrowRightIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -44,7 +48,7 @@ function CategoryPanel({ item }: { item: CategoryNavItem }) {
       <div className="flex min-w-0 flex-1 flex-col gap-stack-md">
         <NavigationMenuLink href={item.href} className="self-start text-brand-text">
           All {item.label}
-          <ArrowRightIcon weight="regular" aria-hidden />
+          <ArrowRightIcon aria-hidden className="size-icon-sm" />
         </NavigationMenuLink>
         <div className="grid grid-cols-2 gap-x-stack-md gap-y-stack-lg sm:grid-cols-3 lg:grid-cols-4">
           {item.groups?.map((group, index) => (
@@ -133,8 +137,8 @@ function CategoryNav({
         value={openPanel}
         onValueChange={setOpenPanel}
         aria-label={label}
-        className="block w-full max-w-none border-b border-line-subtle"
-        viewportClassName="mt-0 w-full rounded-none border-0 border-b bg-canvas starting:scale-100 md:w-full"
+        className="block w-full max-w-none"
+        viewportClassName="mt-0 w-full rounded-none bg-popover starting:scale-100 md:w-full"
       >
         {/* radix wraps the list in a div, which has to shrink for the list to scroll */}
         <div className="mx-auto flex max-w-page items-center gap-4 px-gutter [&>div]:min-w-0 [&>div]:flex-1">
@@ -145,7 +149,7 @@ function CategoryNav({
                 onOpenChange={(open) => open && setOpenPanel("")}
                 className={cn(STRIP_ITEM, "shrink-0")}
               />
-              <span aria-hidden className="h-6 shrink-0 border-l border-line-subtle" />
+              <span aria-hidden className="w-stack-sm shrink-0" />
             </>
           )}
           <NavigationMenuList
@@ -186,7 +190,7 @@ function CategoryNav({
               onClick={page}
               className="shrink-0"
             >
-              {scroll.atEnd ? <CaretLeftIcon weight="regular" /> : <CaretRightIcon weight="regular" />}
+              {scroll.atEnd ? <ChevronLeftIcon /> : <ChevronRightIcon />}
             </Button>
           )}
         </div>

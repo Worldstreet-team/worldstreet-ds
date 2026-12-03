@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { HeadphonesIcon, WatchIcon, CameraIcon, DeviceTabletIcon } from "@phosphor-icons/react/ssr";
+import {
+  Camera as CameraIcon,
+  Headphones as HeadphonesIcon,
+  Tablet as TabletIcon,
+  Watch as WatchIcon,
+} from "reicon-react";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
-import { Card } from "@/components/ui/card";
 import { Stack } from "@/components/ui/stack";
 import spacing from "@/tokens/spacing.tokens.json";
 import { cn } from "@/lib/utils";
@@ -29,7 +33,7 @@ const ITEMS = [
   { name: "Over-ear headphones", price: "₦89,000", Icon: HeadphonesIcon },
   { name: "Steel wristwatch", price: "₦56,500", Icon: WatchIcon },
   { name: "Mirrorless camera", price: "₦412,000", Icon: CameraIcon },
-  { name: "10-inch tablet", price: "₦198,000", Icon: DeviceTabletIcon },
+  { name: "10-inch tablet", price: "₦198,000", Icon: TabletIcon },
 ];
 
 export default function StackDemo() {
@@ -59,17 +63,17 @@ export default function StackDemo() {
           </h3>
           <Stack gap={even ? "md" : "grid"} className="grid grid-cols-2 lg:grid-cols-4">
             {ITEMS.map(({ name, price, Icon }) => (
-              <Card key={name} className="gap-0 py-0">
-                <Stack gap="sm" className="p-card-sm">
-                  <div className="flex aspect-square items-center justify-center rounded-md bg-surface-hover text-fg-muted">
-                    <Icon weight="duotone" aria-hidden className="size-icon-xl" />
+              <div key={name}>
+                <Stack gap="sm">
+                  <div className="flex aspect-square items-center justify-center rounded-card bg-surface-default text-fg-muted">
+                    <Icon aria-hidden className="size-icon-xl" />
                   </div>
                   <Stack gap="xs">
                     <span className="type-label text-fg">{name}</span>
                     <span className="type-body-sm text-fg-muted">{price}</span>
                   </Stack>
                 </Stack>
-              </Card>
+              </div>
             ))}
           </Stack>
         </section>

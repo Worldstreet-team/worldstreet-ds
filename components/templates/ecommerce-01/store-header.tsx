@@ -1,12 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { BellIcon, CaretDownIcon, HeartIcon, MagnifyingGlassIcon, MapPinIcon, ShoppingCartIcon } from "@phosphor-icons/react/ssr";
+import {
+  Bell as BellIcon,
+  ChevronDown as ChevronDownIcon,
+  Heart as HeartIcon,
+  Location as LocationIcon,
+  Search as SearchIcon,
+  ShoppingCart as ShoppingCartIcon,
+} from "reicon-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { STORE } from "@/components/templates/ecommerce-01/data";
+import { STORE } from "@/components/templates/ecommerce-01/ecommerce-01-data";
 import { cn } from "@/lib/utils";
 
 function StoreLogo({ className }: { className?: string }) {
@@ -32,6 +39,8 @@ function CountButton({
   count: number;
   children: React.ReactNode;
 }) {
+  const [loadedWith] = React.useState(count);
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -44,8 +53,10 @@ function CountButton({
           {children}
           {count > 0 && (
             <Badge
+              key={count}
+              data-changed={count !== loadedWith || undefined}
               aria-hidden
-              className="absolute -top-1 -right-1 h-5 min-w-5 justify-center px-1 tabular-nums"
+              className="data-changed:animate-pop absolute -top-1 -right-1 h-5 min-w-5 justify-center px-1 tabular-nums"
             >
               {count}
             </Badge>
@@ -68,8 +79,8 @@ function StoreHeader({
   cart?: React.ReactNode;
 }) {
   return (
-    <header data-slot="store-header" className="border-b border-line-subtle">
-      <div className="hidden border-b border-line-subtle md:block">
+    <header data-slot="store-header">
+      <div className="hidden bg-surface-default md:block">
         <nav
           aria-label="Account"
           className="mx-auto flex h-control-md max-w-page items-center gap-stack-md px-gutter type-body-sm text-fg-muted"
@@ -82,10 +93,10 @@ function StoreHeader({
           <a href="#" className="hover:text-fg">Saved</a>
           <a href="#" className="flex items-center gap-1 hover:text-fg">
             My {STORE.name}
-            <CaretDownIcon weight="regular" aria-hidden className="size-glyph-sm" />
+            <ChevronDownIcon aria-hidden className="size-glyph-sm" />
           </a>
           <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="rounded-pill">
-            <BellIcon weight="duotone" />
+            <BellIcon />
           </Button>
         </nav>
       </div>
@@ -98,7 +109,7 @@ function StoreHeader({
           onSubmit={(event) => event.preventDefault()}
           className="relative order-last basis-full md:order-none md:flex-1 md:basis-auto"
         >
-          <MagnifyingGlassIcon weight="duotone"
+          <SearchIcon
             aria-hidden
             className="pointer-events-none absolute top-1/2 left-4 size-icon-sm -translate-y-1/2 text-fg-muted"
           />
@@ -120,17 +131,17 @@ function StoreHeader({
         <span className="flex-1 md:hidden" />
 
         <Button variant="ghost" className="hidden rounded-pill xl:inline-flex">
-          <MapPinIcon weight="duotone" />
+          <LocationIcon />
           {STORE.location}, {STORE.radius}
         </Button>
 
         <div className="flex items-center gap-1">
           <CountButton label="Saved" count={savedCount}>
-            <HeartIcon weight="duotone" />
+            <HeartIcon />
           </CountButton>
           {cart ?? (
             <CountButton label="Cart" count={cartCount}>
-              <ShoppingCartIcon weight="duotone" />
+              <ShoppingCartIcon />
             </CountButton>
           )}
         </div>

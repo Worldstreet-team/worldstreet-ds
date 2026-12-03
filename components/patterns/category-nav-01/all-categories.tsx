@@ -1,7 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon, ListIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowLeft as ArrowLeftIcon,
+  ArrowRight as ArrowRightIcon,
+  ChevronRight as ChevronRightIcon,
+  Menu as MenuIcon,
+} from "reicon-react";
 import {
   Accordion,
   AccordionContent,
@@ -71,7 +76,7 @@ function AllCategories({
           onPointerLeave={cancelHover}
           className={cn(navigationMenuTriggerStyle({ variant: "line" }), className)}
         >
-          <ListIcon weight="regular" aria-hidden />
+          <MenuIcon aria-hidden />
           {label}
         </button>
       </SheetTrigger>
@@ -81,7 +86,7 @@ function AllCategories({
         aria-describedby={undefined}
         className="rounded-none bg-canvas"
       >
-        <SheetHeader className="border-b border-line-subtle">
+        <SheetHeader>
           <SheetTitle>{label}</SheetTitle>
         </SheetHeader>
 
@@ -95,9 +100,9 @@ function AllCategories({
                 ref={backButton}
                 type="button"
                 onClick={() => setActive(null)}
-                className="flex h-control-md cursor-pointer items-center gap-icon-gap self-start rounded-sm type-label text-fg-muted transition-colors hover:text-fg motion-reduce:transition-none"
+                className="press flex h-control-md cursor-pointer items-center gap-icon-gap self-start rounded-sm type-label text-fg-muted transition-[color,background-color,scale] hover:text-fg motion-reduce:transition-none"
               >
-                <ArrowLeftIcon weight="regular" aria-hidden className="size-icon-sm" />
+                <ArrowLeftIcon aria-hidden className="size-icon-sm" />
                 Main menu
               </button>
 
@@ -111,7 +116,7 @@ function AllCategories({
                 className="flex h-control-md items-center gap-icon-gap self-start rounded-sm type-label text-brand-text"
               >
                 All {active.label}
-                <ArrowRightIcon weight="regular" aria-hidden className="size-icon-sm" />
+                <ArrowRightIcon aria-hidden className="size-icon-sm" />
               </a>
 
               <Accordion
@@ -154,8 +159,8 @@ function AllCategories({
                       className={cn(ROW, "cursor-pointer")}
                     >
                       {item.icon}
-                      <span className="flex-1">{item.label}</span>
-                      <CaretRightIcon weight="regular" aria-hidden className="size-glyph-sm text-fg-muted" />
+                      <span className="press flex-1">{item.label}</span>
+                      <ChevronRightIcon aria-hidden className="size-glyph-sm text-fg-muted" />
                     </button>
                   ) : (
                     <a href={item.href} className={ROW}>

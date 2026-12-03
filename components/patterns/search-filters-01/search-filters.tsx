@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { FadersHorizontalIcon } from "@phosphor-icons/react/ssr";
+import { Sliders as SlidersIcon } from "reicon-react";
 import {
   Accordion,
   AccordionContent,
@@ -272,7 +272,7 @@ function SearchFilters({
               <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
                 <SheetTrigger asChild>
                   <Button variant="outline" size="sm" className="lg:hidden">
-                    <FadersHorizontalIcon weight="duotone" />
+                    <SlidersIcon />
                     Filters
                     {active.length > 0 && (
                       <Badge className="h-5 min-w-5 justify-center px-1 tabular-nums">{active.length}</Badge>
@@ -280,12 +280,12 @@ function SearchFilters({
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
-                  <SheetHeader className="border-b border-line-subtle">
+                  <SheetHeader>
                     <SheetTitle>Filters</SheetTitle>
                     <SheetDescription className="sr-only">Narrow the results.</SheetDescription>
                   </SheetHeader>
                   <div className="flex-1 overflow-y-auto px-card-sm">{fields}</div>
-                  <SheetFooter className="flex-row border-t border-line-subtle">
+                  <SheetFooter className="flex-row">
                     <Button
                       variant="outline"
                       onClick={() => onValuesChange(emptyFilters(options))}

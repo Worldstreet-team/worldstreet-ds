@@ -12,7 +12,7 @@ import {
   LISTING_OPTIONS,
   LISTING_SORTS,
   findListings,
-} from "@/components/patterns/search-filters-01/data";
+} from "@/components/patterns/search-filters-01/search-filters-01-data";
 import { localizeAssets } from "@/lib/demo-assets";
 
 const ITEMS = localizeAssets(LISTINGS);
@@ -38,7 +38,7 @@ export default function SearchFiltersDemo() {
           locale="en-NG"
         >
           {results.length === 0 && (
-            <div className="flex flex-col items-start gap-stack-md rounded-card border border-dashed border-line p-card">
+            <div className="flex flex-col items-start gap-stack-md rounded-card bg-surface-default p-card">
               <div className="flex flex-col gap-1">
                 <p className="type-heading-4 text-fg">No matches</p>
                 <p className="type-body-sm text-fg-muted">

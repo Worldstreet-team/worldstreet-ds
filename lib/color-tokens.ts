@@ -4,11 +4,11 @@ type Primitive = {
   $type: "color";
   $value: { colorSpace: string; components: number[]; hex: string };
 };
-type Semantic = { $type: "color"; $value: string };
+type Semantic = { $type: "color"; $value: string; $extensions?: { "ws.mix"?: { into: string; amount: number } } };
 type Theme = "dark" | "light";
 
 const ramps = tokens.ws.color as Record<string, Record<string, Primitive>>;
-const themes = tokens.theme as Record<Theme, Record<string, Semantic>>;
+const themes = tokens.theme as unknown as Record<Theme, Record<string, Semantic>>;
 
 export const STEPS = tokens.$extensions["ws.ramps"].steps;
 
@@ -68,10 +68,19 @@ export function primitiveOf(theme: Theme, token: string) {
   return match ? `${match[1]}-${match[2]}` : "white";
 }
 
-export function hexOf(theme: Theme, token: string) {
-  const value = themes[theme][token]?.$value ?? "";
+const resolve = (value: string) => {
   const match = value.match(/^\{ws\.color\.([a-z]+)\.(\d+)\}$/);
   return match ? ramps[match[1]][match[2]].$value.hex : value.toUpperCase();
+};
+
+export function hexOf(theme: Theme, token: string) {
+  const entry = themes[theme][token];
+  const base = resolve(entry?.$value ?? "");
+  const mix = entry?.$extensions?.["ws.mix"];
+  if (!mix) return base;
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const [a, b] = [rgb(base), rgb(resolve(mix.into))];
+  return `#${a.map((c, i) => Math.round(c * mix.amount + b[i] * (1 - mix.amount)).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
 const toLinear = (c: number) =>

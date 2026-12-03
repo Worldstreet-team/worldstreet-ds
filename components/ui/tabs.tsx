@@ -30,7 +30,7 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         default: "gap-1 rounded-pill bg-surface-hover p-1 group-data-[orientation=horizontal]/tabs:h-control-xl",
-        line: "gap-6 border-line-subtle group-data-[orientation=horizontal]/tabs:h-control-md group-data-[orientation=horizontal]/tabs:border-b group-data-[orientation=vertical]/tabs:gap-1 group-data-[orientation=vertical]/tabs:border-l",
+        line: "gap-6 group-data-[orientation=horizontal]/tabs:h-control-md group-data-[orientation=vertical]/tabs:gap-1",
       },
     },
     defaultVariants: {
@@ -63,7 +63,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-1 cursor-pointer items-center justify-center gap-icon-gap whitespace-nowrap type-label text-fg-muted transition-colors hover:text-fg disabled:pointer-events-none disabled:opacity-disabled data-[state=active]:text-fg motion-reduce:transition-none group-data-[orientation=vertical]/tabs:h-control-sm group-data-[orientation=vertical]/tabs:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+        "relative inline-flex h-full flex-1 cursor-pointer items-center justify-center gap-icon-gap whitespace-nowrap press type-label text-fg-muted transition-[color,background-color,scale] hover:text-fg disabled:pointer-events-none disabled:opacity-disabled data-[state=active]:text-fg motion-reduce:transition-none group-data-[orientation=vertical]/tabs:h-control-sm group-data-[orientation=vertical]/tabs:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
         "group-data-[variant=default]/tabs-list:rounded-pill group-data-[variant=default]/tabs-list:px-control-x-lg group-data-[variant=default]/tabs-list:data-[state=active]:bg-canvas group-data-[variant=default]/tabs-list:data-[state=active]:shadow-raised",
         "group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:px-1 group-data-[orientation=vertical]/tabs:group-data-[variant=line]/tabs-list:px-4",
         "after:absolute after:bg-brand-solid after:opacity-0 after:transition-opacity motion-reduce:after:transition-none group-data-[variant=line]/tabs-list:data-[state=active]:after:opacity-100",

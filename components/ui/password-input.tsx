@@ -218,7 +218,7 @@ export function PasswordInput({
     >
       <div
         data-slot="password-input-field"
-        className="relative flex h-12 items-center rounded-sm bg-[#F4F4F9] text-black inset-ring inset-ring-line-control dark:bg-[#262626] dark:text-white"
+        className="relative flex h-12 items-center rounded-sm bg-[#F4F4F9] text-black dark:bg-[#262626] dark:text-white"
       >
         <div className="relative h-full min-w-0 flex-1">
           <input

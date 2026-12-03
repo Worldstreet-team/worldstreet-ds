@@ -1088,7 +1088,13 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.900}"
+        "$value": "{ws.color.zinc.800}",
+        "$extensions": {
+          "ws.mix": {
+            "into": "{ws.color.zinc.950}",
+            "amount": 0.6
+          }
+        }
       },
       "surface-hover": {
         "$type": "color",
@@ -1381,7 +1387,13 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.50}"
+        "$value": "{ws.color.zinc.100}",
+        "$extensions": {
+          "ws.mix": {
+            "into": "#FFFFFF",
+            "amount": 0.55
+          }
+        }
       },
       "surface-hover": {
         "$type": "color",

@@ -9,6 +9,13 @@ export const MCP_COMPONENTS_JSON = `{
   }
 }`;
 
+// install first: tokens, base styles, fonts, the cn helper, the design rules and an agent skill
+export const FOUNDATION_INSTALL = `npx shadcn@latest add @worldstreet/foundation --overwrite
+node worldstreet/setup.mjs`;
+
+export const MCP_AGENT_PROMPT =
+  "Add the WorldStreet foundation, run node worldstreet/setup.mjs, read worldstreet/DESIGN.md, then redesign this app with it.";
+
 export const MCP_CODEX = `[mcp_servers.shadcn]
 command = "npx"
 args = ["shadcn@latest", "mcp"]`;
