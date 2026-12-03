@@ -76,7 +76,7 @@ export default function CopyButton({
       aria-label={copied ? "Copied" : label}
       title={title === undefined ? label : title || undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-foreground/60 transition-colors hover:text-white",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-fg-muted transition-colors hover:text-white",
         children ? "h-control-sm gap-2 px-2" : "size-control-sm",
         className,
       )}

@@ -53,7 +53,7 @@ export default function HeroIntro({
         initial={reduceMotion ? false : rise.hidden}
         animate={rise.shown}
         transition={step(badge ? 2 : 1)}
-        className="max-w-xl font-medium text-black/60 dark:text-white/60 sm:text-20"
+        className="max-w-xl font-medium text-fg-muted sm:text-20"
       >
         {sub}
       </motion.p>

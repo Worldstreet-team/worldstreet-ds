@@ -47,7 +47,7 @@ export default function LegalPage({
           {title}
         </h1>
         <p className="font-medium text-muted-foreground">{intro}</p>
-        <p className="text-14 text-muted-foreground/70">
+        <p className="text-14 text-fg-secondary">
           Last updated {updated}
         </p>
       </header>

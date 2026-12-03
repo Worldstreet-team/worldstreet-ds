@@ -17,7 +17,7 @@ export default function Footer() {
         {LINKS.map((link, index) => (
           <Fragment key={link.href}>
             {index > 0 && (
-              <span aria-hidden="true" className="text-foreground/25">
+              <span aria-hidden="true" className="text-fg-muted">
                 &middot;
               </span>
             )}

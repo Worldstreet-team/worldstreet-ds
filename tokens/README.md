@@ -11,6 +11,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Radius](#radius) | `tokens/radius.tokens.json` | `app/radius.css`, `tokens/figma/radius.tokens.json` |
 | [Border width and focus](#border-width-and-focus) | `tokens/border.tokens.json` | `app/border.css`, `tokens/figma/border.tokens.json` |
 | [Shadow](#shadow) | `tokens/shadow.tokens.json` | `app/shadow.css`, `tokens/figma/shadow.dark.tokens.json`, `tokens/figma/shadow.light.tokens.json` |
+| [Opacity](#opacity) | `tokens/opacity.tokens.json` (scrim in `color.tokens.json`) | `app/opacity.css`, `tokens/figma/opacity.tokens.json` |
 | [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
@@ -739,6 +740,41 @@ Import `tokens/figma/shadow.dark.tokens.json` and `tokens/figma/shadow.light.tok
 - Floating layers moved to the roles; family drawer, mobile sidebar and emoji reaction menu gained a shadow and an edge.
 - In-flow shadows were removed from task list, prompt box, password input, FAQ, web search, delete button and demo specimens, with an outline where the shadow was the only edge.
 - Not checked in a browser; the alpha values are a first pass.
+
+## Opacity
+
+Opacity marks a state. Text hierarchy comes from color tokens.
+
+| Class | Value | Use for |
+| --- | --- | --- |
+| `opacity-disabled` | 50% | Disabled controls and their labels |
+| `opacity-dim` | 60% | Busy or unavailable media and icons, never text |
+| `bg-scrim` | black 60% (dark), zinc-950 40% (light) | Behind dialogs, sheets, drawers, command menu |
+
+Besides these, only `opacity-0` and `opacity-100`.
+
+### Rules
+
+- Disable once, on the control; nested opacity multiplies.
+- Show a state another way too: the `disabled` attribute, or words.
+- Never fade text with `opacity-*` or `text-…/40`; use `text-fg`, `text-fg-secondary` or `text-fg-muted`.
+- Hover is a gray fill or text stepping to `text-fg`, not a fade.
+- Artwork and animation keep their own values; write them as `opacity-[n]`.
+
+### Checks
+
+`npm run tokens` fails if: the file doesn't define exactly the two roles, a value is outside 0 to 1, `dim` isn't above `disabled`, a theme has no translucent scrim, or `lib/utils.ts` doesn't list the roles. ESLint warns on other numeric opacity, color alpha on text and a hand-made black overlay.
+
+### Figma
+
+Import `tokens/figma/opacity.tokens.json`. The scrim is in the color files.
+
+### Migration status
+
+- Disabled styles moved to `opacity-disabled`; four overlays to `bg-scrim`.
+- Faded text moved by strength: 85% and up to `text-fg`, 65 to 80% to `text-fg-secondary`, 60% and lower to `text-fg-muted`; faded hover states to `text-fg`.
+- Color alpha on fills, borders and gradients is not migrated.
+- Not checked in a browser.
 
 ## Icons
 

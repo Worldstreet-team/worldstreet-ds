@@ -60,7 +60,7 @@ function Chip(props: ChipProps) {
       aria-pressed={selected}
       className={cn(
         chipBase,
-        "cursor-pointer bg-transparent hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-50",
+        "cursor-pointer bg-transparent hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-disabled",
         selected &&
           "border-brand-border text-brand-text hover:bg-surface-hover",
         className,

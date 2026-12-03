@@ -1163,6 +1163,19 @@
         "$type": "color",
         "$value": "#FFFFFF"
       },
+      "scrim": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.155,
+            0.006,
+            285.94
+          ],
+          "hex": "#0C0C0F",
+          "alpha": 0.4
+        }
+      },
       "focus-ring": {
         "$type": "color",
         "$value": "{ws.color.gold.700}"

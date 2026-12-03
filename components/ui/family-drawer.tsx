@@ -62,7 +62,7 @@ export default function FamilyDrawer() {
             <Drawer.Root open={isOpen} onOpenChange={setIsOpen}>
                 <Drawer.Portal>
                     <Drawer.Overlay
-                        className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-xs"
+                        className="fixed inset-0 z-[60] bg-scrim backdrop-blur-xs"
                         onClick={() => setIsOpen(false)}
                     />
                     <Drawer.Content

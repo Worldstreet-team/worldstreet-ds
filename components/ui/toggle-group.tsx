@@ -6,7 +6,7 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const toggleGroupItemVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-icon-gap border whitespace-nowrap type-label transition-colors disabled:pointer-events-none disabled:opacity-50 data-[state=on]:text-brand-text motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-icon-gap border whitespace-nowrap type-label transition-colors disabled:pointer-events-none disabled:opacity-disabled data-[state=on]:text-brand-text motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
   {
     variants: {
       variant: {

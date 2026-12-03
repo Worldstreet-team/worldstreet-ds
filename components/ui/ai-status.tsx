@@ -200,7 +200,7 @@ function AiStatus({
                                 animate="center"
                                 exit="exit"
                                 transition={swap}
-                                className="flex min-w-0 items-center gap-2 font-medium text-[#868593]/70"
+                                className="flex min-w-0 items-center gap-2 font-medium text-fg-secondary"
                             >
                                 {typeof favicon === 'string' ? (
                                     // eslint-disable-next-line @next/next/no-img-element
@@ -221,7 +221,7 @@ function AiStatus({
                         )}
                     </AnimatePresence>
                     {time && active && (
-                        <span data-slot="ai-status-timer" aria-hidden className="font-medium tabular-nums text-[#868593]/70">
+                        <span data-slot="ai-status-timer" aria-hidden className="font-medium tabular-nums text-fg-secondary">
                             {time}
                         </span>
                     )}

@@ -362,7 +362,7 @@ function PromptBox({
             data-disabled={disabled || undefined}
             className={cn(
                 'relative flex w-144 max-w-full flex-col rounded-2xl border border-black/[0.08] bg-white font-sans text-black dark:border-white/10 dark:bg-[#0f0f0f] dark:text-white',
-                disabled && 'opacity-60',
+                disabled && 'opacity-disabled',
                 className,
             )}
             {...props}
@@ -480,7 +480,7 @@ function PromptBox({
                                 exit="exit"
                                 transition={reduced ? INSTANT : SWAP}
                                 data-slot="prompt-box-effort"
-                                className="flex items-center gap-2 text-black/75 dark:text-white/80"
+                                className="flex items-center gap-2 text-fg-secondary"
                             >
                                 <span
                                     aria-hidden
@@ -524,7 +524,7 @@ function PromptBox({
                                     animate="center"
                                     exit="exit"
                                     transition={reduced ? INSTANT : SWAP}
-                                    className="text-[#868593]/70"
+                                    className="text-fg-secondary"
                                 >
                                     {hint}
                                 </motion.span>

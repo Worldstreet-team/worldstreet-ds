@@ -1163,6 +1163,19 @@
         "$type": "color",
         "$value": "{ws.color.zinc.950}"
       },
+      "scrim": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "hex": "#000000",
+          "alpha": 0.6
+        }
+      },
       "focus-ring": {
         "$type": "color",
         "$value": "{ws.color.gold.200}"

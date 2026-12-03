@@ -153,6 +153,7 @@
   --ws-inverse-solid: var(--color-zinc-50);
   --ws-inverse-solid-hover: var(--color-zinc-200);
   --ws-inverse-on-solid: var(--color-zinc-950);
+  --ws-scrim: color-mix(in srgb, var(--color-black) 60%, transparent);
   --ws-focus-ring: var(--color-gold-200);
   --ws-success-default: var(--color-emerald-400);
   --ws-success-text: var(--color-emerald-300);
@@ -228,6 +229,7 @@
   --ws-inverse-solid: var(--color-zinc-950);
   --ws-inverse-solid-hover: var(--color-zinc-800);
   --ws-inverse-on-solid: var(--color-white);
+  --ws-scrim: color-mix(in srgb, var(--color-zinc-950) 40%, transparent);
   --ws-focus-ring: var(--color-gold-700);
   --ws-success-default: var(--color-emerald-600);
   --ws-success-text: var(--color-emerald-700);
@@ -354,6 +356,7 @@
   --color-inverse-solid: var(--ws-inverse-solid);
   --color-inverse-solid-hover: var(--ws-inverse-solid-hover);
   --color-inverse-on-solid: var(--ws-inverse-on-solid);
+  --color-scrim: var(--ws-scrim);
   --color-focus: var(--ws-focus-ring);
   --color-success-default: var(--ws-success-default);
   --color-success-text: var(--ws-success-text);

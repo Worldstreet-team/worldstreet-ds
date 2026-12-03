@@ -252,16 +252,16 @@ function DurationPicker({
             data-slot="duration-picker"
             data-editing={isEditing || undefined}
             data-disabled={disabled || undefined}
-            className={cn('flex flex-row items-center justify-center text-card-foreground', disabled && 'opacity-50', className)}
+            className={cn('flex flex-row items-center justify-center text-card-foreground', disabled && 'opacity-disabled', className)}
             {...props}
         >
             <SquircleSegment leftRadius={CORNER_RADIUS} rightRadius={innerRadius} style={{ paddingRight: innerPadRight }} className="bg-[#F4F4F9] dark:bg-[#262626] h-12 flex items-center gap-1 pl-2">
                 <DurationField value={hoursText} onValueChange={handleHoursChange} max={maxHours} isEditing={isEditing} shouldReduceMotion={!!shouldReduceMotion} disabled={disabled} swayX={swayX} inputRef={hoursInputRef} />
-                <motion.span style={{ x: swayX }} className='text-[#868593]/70 font-semibold font-sans'>{hoursLabel}</motion.span>
+                <motion.span style={{ x: swayX }} className='text-fg-secondary font-semibold font-sans'>{hoursLabel}</motion.span>
             </SquircleSegment>
             <SquircleSegment leftRadius={innerRadius} rightRadius={innerRadius} style={{ marginLeft: segmentSpacing, paddingLeft: innerPadLeft, paddingRight: innerPadRight }} className="bg-[#F4F4F9] dark:bg-[#262626] h-12 flex items-center gap-1">
                 <DurationField value={minutesText} onValueChange={handleMinutesChange} max={maxMinutes} isEditing={isEditing} shouldReduceMotion={!!shouldReduceMotion} disabled={disabled} swayX={swayX} />
-                <motion.span style={{ x: swayX }} className='text-[#868593]/70 font-medium font-sans'>{minutesLabel}</motion.span>
+                <motion.span style={{ x: swayX }} className='text-fg-secondary font-medium font-sans'>{minutesLabel}</motion.span>
             </SquircleSegment>
             <SquircleSegment asChild leftRadius={innerRadius} rightRadius={CORNER_RADIUS} style={{ marginLeft: segmentSpacing }}>
                 <button

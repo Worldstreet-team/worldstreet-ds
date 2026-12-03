@@ -150,7 +150,7 @@ const SidebarGroup = ({
 
   return (
     <div className="flex flex-col">
-      <span className="pb-2 pl-1 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/40">
+      <span className="pb-2 pl-1 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
         {label}
       </span>
 
@@ -163,7 +163,7 @@ const SidebarGroup = ({
           from={hoverFrom}
           y={hoverY}
           visible={hovering && hoverIndex !== activeIndex}
-          className="text-foreground/30"
+          className="text-fg-muted"
         />
         <Rail y={activeY} visible={activeY !== null} color={ACTIVE_COLOR} />
 
@@ -194,7 +194,7 @@ const SidebarGroup = ({
                 "flex h-control-sm items-center rounded-control pl-5 pr-2 text-14 transition-colors duration-200",
                 isActive
                   ? "text-foreground"
-                  : "text-foreground/50 hover:text-foreground/80",
+                  : "text-fg-muted hover:text-fg",
               )}
             >
               {item.name}

@@ -37,7 +37,7 @@ export default function PaginationDemo() {
               href="#"
               onClick={go(page - 1)}
               aria-disabled={page === 1}
-              className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
+              className="aria-disabled:pointer-events-none aria-disabled:opacity-disabled"
             />
           </PaginationItem>
           {visible.map((number, index) => (
@@ -53,7 +53,7 @@ export default function PaginationDemo() {
               href="#"
               onClick={go(page + 1)}
               aria-disabled={page === TOTAL}
-              className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
+              className="aria-disabled:pointer-events-none aria-disabled:opacity-disabled"
             />
           </PaginationItem>
         </PaginationContent>

@@ -146,7 +146,7 @@ export default function HookSidebarPage() {
           <motion.p
             variants={fadeUp}
             custom={order++}
-            className="mt-2 text-20 text-foreground/40"
+            className="mt-2 text-20 text-fg-muted"
           >
             From WorldStreet, the free component encyclopedia
           </motion.p>
@@ -162,7 +162,7 @@ export default function HookSidebarPage() {
               <motion.h2
                 variants={fadeUp}
                 custom={order++}
-                className="border-b pb-2 font-display text-32 font-medium tracking-wide text-foreground/90"
+                className="border-b pb-2 font-display text-32 font-medium tracking-wide text-fg"
               >
                 {section.title}
               </motion.h2>
@@ -175,11 +175,11 @@ export default function HookSidebarPage() {
                   className="mt-6"
                 >
                   {"heading" in block && block.heading && (
-                    <h3 className="font-display text-20 font-normal tracking-wide text-foreground/80">
+                    <h3 className="font-display text-20 font-normal tracking-wide text-fg-secondary">
                       {block.heading}
                     </h3>
                   )}
-                  <p className="mt-3 font-sans text-14 leading-6 text-foreground/40">
+                  <p className="mt-3 font-sans text-14 leading-6 text-fg-muted">
                     {block.text}
                   </p>
                 </motion.div>

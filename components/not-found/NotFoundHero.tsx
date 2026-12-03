@@ -34,7 +34,7 @@ export default function NotFoundHero() {
           </Rise>
 
           <Rise index={2}>
-            <p className="max-w-md font-medium text-black/60 dark:text-white/60 sm:text-20">
+            <p className="max-w-md font-medium text-fg-muted sm:text-20">
               The link is broken or the page moved. Every component is still
               right where you left it.
             </p>

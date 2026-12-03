@@ -92,7 +92,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group relative inline-flex h-control-md w-max shrink-0 cursor-pointer items-center justify-center gap-icon-gap type-label whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+  "group relative inline-flex h-control-md w-max shrink-0 cursor-pointer items-center justify-center gap-icon-gap type-label whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
   {
     variants: {
       variant: {

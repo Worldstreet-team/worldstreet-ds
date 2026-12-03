@@ -150,7 +150,7 @@ export function BounceSidebar({
         const isActive = index === activeIndex;
         const itemClassName = cn(
           "flex w-full cursor-pointer items-center rounded-sm p-1 text-left text-14 transition-colors duration-200",
-          isActive ? "text-foreground" : "text-foreground/50",
+          isActive ? "text-foreground" : "text-fg-muted",
         );
 
         return (

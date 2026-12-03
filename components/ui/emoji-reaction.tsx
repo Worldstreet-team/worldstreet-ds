@@ -580,7 +580,7 @@ export function EmojiReaction({
             asChild
               ? undefined
               : cn(
-                  "relative z-10 grid place-items-center rounded-full text-foreground/60 transition-colors hover:text-foreground",
+                  "relative z-10 grid place-items-center rounded-full text-fg-muted transition-colors hover:text-foreground",
                   SURFACE,
                   s.trigger,
                 )

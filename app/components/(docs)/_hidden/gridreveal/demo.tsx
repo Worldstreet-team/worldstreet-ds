@@ -8,7 +8,7 @@ const GENERATE_MS = 3600;
 const SETTLE_MS = 900;
 
 const BUTTON =
-  "grid rounded-full bg-[#F4F4F9] px-4 py-2 text-14 font-medium text-[#4A4959] transition-transform active:scale-95 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100 dark:bg-[#262626] dark:text-[#B4B3BF]";
+  "grid rounded-full bg-[#F4F4F9] px-4 py-2 text-14 font-medium text-[#4A4959] transition-transform active:scale-95 aria-disabled:cursor-not-allowed aria-disabled:opacity-disabled aria-disabled:active:scale-100 dark:bg-[#262626] dark:text-[#B4B3BF]";
 
 const LABEL = "col-start-1 row-start-1 transition-opacity duration-200";
 

@@ -79,6 +79,11 @@ Shadows:
 - Only floating layers cast one: `shadow-raised` (thumbs, selected segment or tab), `shadow-overlay` (menus, popovers, toasts, floating bars), `shadow-modal` (dialogs, sheets, drawers). Squircles use `drop-shadow-overlay` / `drop-shadow-modal`.
 - A floating layer keeps its surface and a `line-subtle` edge. Tooltips have no shadow. No glows, hover lift or borders drawn as shadows.
 
+Opacity:
+
+- `opacity-disabled` and `opacity-dim` (media and icons only), besides 0 and 100. Overlays use `bg-scrim`.
+- Never fade text: use `text-fg`, `text-fg-secondary` or `text-fg-muted`.
+
 Focus and type:
 
 - Don't add or remove focus styles. Base CSS draws a 2px gold ring on every `:focus-visible` element; use `focus-ring-inset` only inside an `overflow-hidden` parent. No `outline-none`.

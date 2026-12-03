@@ -33,7 +33,7 @@ export default function SourceSection({ registry }: { registry: string }) {
           initial={false}
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="text-foreground/60"
+          className="text-fg-muted"
         >
           <CaretDownIcon weight="regular" className="size-icon-sm" />
         </motion.span>

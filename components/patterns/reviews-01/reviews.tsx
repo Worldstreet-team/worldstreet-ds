@@ -156,7 +156,7 @@ function Reviews({
                       setShown(PAGE);
                     }}
                     className={cn(
-                      "group flex h-control-sm w-full cursor-pointer items-center gap-stack-sm rounded-sm px-2 transition-colors hover:bg-surface-hover disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none",
+                      "group flex h-control-sm w-full cursor-pointer items-center gap-stack-sm rounded-sm px-2 transition-colors hover:bg-surface-hover disabled:cursor-default disabled:opacity-disabled disabled:hover:bg-transparent motion-reduce:transition-none",
                       active && "bg-brand-bg-subtle",
                     )}
                   >

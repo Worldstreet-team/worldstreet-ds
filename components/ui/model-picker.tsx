@@ -86,7 +86,7 @@ function Meter({ label, value }: { label: string; value: number }) {
                         key={i}
                         className={cn(
                             'h-2 w-1 rounded-full bg-current transition-opacity duration-300',
-                            i < value ? 'opacity-80' : 'opacity-15',
+                            i < value ? 'opacity-[0.8]' : 'opacity-[0.15]',
                         )}
                         style={{ transitionDelay: `${i * 30}ms` }}
                     />
@@ -431,7 +431,7 @@ function ModelPicker({
                 onClick={() => (open ? close(selectedId, 'pointer') : show())}
                 onKeyDown={onTriggerKey}
                 className={cn(
-                    'flex h-control-sm cursor-pointer items-center gap-2 rounded-full pr-2 pl-2 text-[13px] font-medium text-black/90 transition-colors hover:bg-black/[0.05] dark:text-white/90 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
+                    'flex h-control-sm cursor-pointer items-center gap-2 rounded-full pr-2 pl-2 text-[13px] font-medium text-fg transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
                     phase !== 'closed' && 'opacity-0',
                 )}
             >
@@ -478,7 +478,7 @@ function ModelPicker({
                         style={{ width: PANEL_WIDTH }}
                     >
                         {searchable && (
-                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-black/40 dark:border-white/[0.06] dark:text-white/40">
+                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-fg-muted dark:border-white/[0.06]">
                                 <MagnifyingGlassIcon weight="duotone" className="size-4 shrink-0" />
                                 <input
                                     ref={inputRef}
@@ -493,7 +493,7 @@ function ModelPicker({
                                     aria-controls={listId}
                                     aria-activedescendant={current ? `${id}-option-${active}` : undefined}
                                     aria-label="Search models"
-                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black placeholder:text-black/35 dark:text-white dark:placeholder:text-white/35"
+                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black placeholder:text-fg-muted dark:text-white"
                                 />
                             </div>
                         )}
@@ -516,7 +516,7 @@ function ModelPicker({
                             {groups.map((group, g) => (
                                 <div key={`${group.provider ?? ''}-${g}`} role="group" aria-label={group.provider}>
                                     {group.provider && (
-                                        <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-black/35 dark:text-white/35">
+                                        <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-fg-muted">
                                             {group.provider}
                                         </div>
                                     )}
@@ -536,8 +536,8 @@ function ModelPicker({
                                                 className={cn(
                                                     'relative flex h-control-md cursor-pointer items-center gap-2 rounded-control px-2 text-[13px] font-medium transition-colors',
                                                     i === active || model.id === foldTo
-                                                        ? 'text-black/90 dark:text-white/90'
-                                                        : 'text-black/65 dark:text-white/65',
+                                                        ? 'text-fg'
+                                                        : 'text-fg-secondary',
                                                 )}
                                             >
                                                 <span
@@ -550,7 +550,7 @@ function ModelPicker({
                                                 {isSelected && (
                                                     <CheckIcon weight="regular"
                                                         className={cn(
-                                                            'relative size-4 shrink-0 opacity-60 transition-opacity duration-150',
+                                                            'relative size-4 shrink-0 opacity-dim transition-opacity duration-150',
                                                             phase === 'closing' && 'opacity-0',
                                                         )}
                                                     />
@@ -561,14 +561,14 @@ function ModelPicker({
                                 </div>
                             ))}
                             {!filtered.length && (
-                                <div className="px-2 py-6 text-center text-[13px] text-black/40 dark:text-white/40">
+                                <div className="px-2 py-6 text-center text-[13px] text-fg-muted">
                                     No models match
                                 </div>
                             )}
                         </div>
 
                         {detailed && current && (
-                            <div className="flex flex-col gap-2 border-t border-black/[0.06] px-4 py-3 text-[12px] text-black/45 dark:border-white/[0.06] dark:text-white/45">
+                            <div className="flex flex-col gap-2 border-t border-black/[0.06] px-4 py-3 text-[12px] text-fg-muted dark:border-white/[0.06]">
                                 <span className="relative grid">
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         <motion.span
@@ -577,7 +577,7 @@ function ModelPicker({
                                             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                                             exit={{ opacity: 0, y: -4, filter: 'blur(3px)' }}
                                             transition={reduced ? INSTANT : SLIDE}
-                                            className="col-start-1 row-start-1 truncate text-black/70 dark:text-white/70"
+                                            className="col-start-1 row-start-1 truncate text-fg-secondary"
                                         >
                                             {current.description ?? current.name}
                                         </motion.span>

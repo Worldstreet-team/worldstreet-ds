@@ -35,7 +35,7 @@ export default function ColorSwatches({
 
   const handle = draggable && (
     <span
-      className="-ml-1 cursor-grab text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+      className="-ml-1 cursor-grab text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
       aria-hidden
     >
       <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
@@ -46,7 +46,7 @@ export default function ColorSwatches({
     <>
       {handle}
       {showLabel && (
-        <span className="mr-1 text-12 font-medium text-foreground/55">
+        <span className="mr-1 text-12 font-medium text-fg-muted">
           {prop.name}
         </span>
       )}

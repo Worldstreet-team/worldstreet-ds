@@ -7,7 +7,7 @@ export default function McpText({ children }: { children: string }) {
         index % 2 ? (
           <code
             key={index}
-            className="rounded-xs bg-muted px-2 py-1 font-mono text-[13px] text-foreground/80"
+            className="rounded-xs bg-muted px-2 py-1 font-mono text-[13px] text-fg-secondary"
           >
             {part}
           </code>

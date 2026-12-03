@@ -390,7 +390,7 @@ function SourceCard({
         !linked && "cursor-default",
       )}
     >
-      <span className="line-clamp-2 text-[12.5px] font-semibold leading-[17px] text-black/85 transition-colors group-hover:text-black dark:text-white/85 dark:group-hover:text-white">
+      <span className="line-clamp-2 text-[12.5px] font-semibold leading-[17px] text-fg transition-colors group-hover:text-black dark:group-hover:text-white">
         {source.title}
       </span>
       <span className="flex items-center gap-2">
@@ -398,7 +398,7 @@ function SourceCard({
         <span className="min-w-0 flex-1 truncate text-[11.5px] font-medium text-[#868593]">
           {siteName(source.url)}
         </span>
-        <span className="text-[11px] font-semibold tabular-nums text-[#868593]/70">
+        <span className="text-[11px] font-semibold tabular-nums text-fg-secondary">
           {index}
         </span>
       </span>
@@ -423,7 +423,7 @@ function MoreCard({
       className={cn(CARD_SHELL, "group justify-between")}
     >
       <FaviconStack sources={sources} reduced={reduced} />
-      <span className="flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold leading-[17px] text-black/85 transition-colors group-hover:text-black dark:text-white/85 dark:group-hover:text-white">
+      <span className="flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold leading-[17px] text-fg transition-colors group-hover:text-black dark:group-hover:text-white">
         <span className="relative inline-grid overflow-hidden tabular-nums">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
@@ -725,7 +725,7 @@ function WebSearchCitation({
         <Favicon source={source} size={14} />
         {siteName(source.url)}
         {index !== undefined && (
-          <span className="tabular-nums opacity-60">{index}</span>
+          <span className="tabular-nums text-fg-muted">{index}</span>
         )}
       </a>
 
@@ -902,7 +902,7 @@ function WebSearchAnswer({
       data-writing={writing || undefined}
       aria-busy={writing}
       className={cn(
-        "font-sans text-[15px] font-medium leading-7 text-black/80 dark:text-white/80",
+        "font-sans text-[15px] font-medium leading-7 text-fg-secondary",
         "[&_li]:pl-1 [&_li+li]:mt-2 [&_li::marker]:text-[#868593] [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-black [&_ul]:list-disc [&_ul]:pl-5 [&>*+*]:mt-3 dark:[&_strong]:text-white",
         className,
       )}

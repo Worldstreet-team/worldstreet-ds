@@ -59,6 +59,14 @@ const shadowMessage =
   "Use a WorldStreet shadow role (shadow-raised, shadow-overlay, shadow-modal, shadow-none; drop-shadow-overlay or drop-shadow-modal when clipped), only on floating layers. See tokens/shadow.tokens.json.";
 const filledShadowCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)shadow-(raised|overlay|modal)(\\s|$))/`;
 
+// opacity is for states (tokens/opacity.tokens.json); text hierarchy uses color tokens.
+// arbitrary opacity-[n] is the escape hatch for artwork
+const rawOpacity = `/(^|[\\s"'\`:])opacity-(?!(0|100)(?![0-9]))[0-9]+(?=[\\s"'\`]|$)/`;
+const fadedText = `/(^|[\\s"'\`:])text-(fg[a-z-]*|foreground|muted-foreground|black|white|current|zinc-[0-9]+|\\[#[0-9a-fA-F]+\\])\\/[0-9]+(?=[\\s"'\`]|$)/`;
+const rawScrim = `/^(?=.*(^|\\s)fixed(\\s|$))(?=.*(^|\\s)inset-0(\\s|$))(?=.*(^|\\s|:)bg-black\\/)/`;
+const opacityMessage =
+  "Use a WorldStreet opacity: opacity-disabled, opacity-dim, opacity-0 or opacity-100. Quieter text uses text-fg-secondary or text-fg-muted; overlays use bg-scrim. See tokens/opacity.tokens.json.";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -90,6 +98,11 @@ const eslintConfig = defineConfig([
         { selector: `Literal[value=${rawShadow}]`, message: shadowMessage },
         { selector: `TemplateElement[value.raw=${rawShadow}]`, message: shadowMessage },
         { selector: `Literal[value=${filledShadowCard}]`, message: shadowMessage },
+        { selector: `Literal[value=${rawOpacity}]`, message: opacityMessage },
+        { selector: `TemplateElement[value.raw=${rawOpacity}]`, message: opacityMessage },
+        { selector: `Literal[value=${fadedText}]`, message: opacityMessage },
+        { selector: `TemplateElement[value.raw=${fadedText}]`, message: opacityMessage },
+        { selector: `Literal[value=${rawScrim}]`, message: opacityMessage },
       ],
     },
   },

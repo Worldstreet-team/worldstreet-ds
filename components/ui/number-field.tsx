@@ -92,7 +92,7 @@ function NumberField({
         aria-label={decrementLabel}
         disabled={disabled || current <= min}
         onClick={() => commit(current - step)}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
+        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
       >
         <MinusIcon weight="regular" className="size-glyph-sm" />
       </button>
@@ -120,7 +120,7 @@ function NumberField({
         aria-label={incrementLabel}
         disabled={disabled || current >= max}
         onClick={() => commit(current + step)}
-        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
+        className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none"
       >
         <PlusIcon weight="regular" className="size-glyph-sm" />
       </button>

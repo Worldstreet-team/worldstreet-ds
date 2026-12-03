@@ -41,7 +41,7 @@ export default function InstallCommand({ item }: { item: ComponentItem }) {
                 "flex cursor-pointer items-center gap-2 rounded-xs px-2 py-1 text-12 font-medium transition-colors",
                 active
                   ? "bg-muted"
-                  : "text-foreground/40 hover:text-foreground/70",
+                  : "text-fg-muted hover:text-fg",
               )}
             >
               <Logo className="size-4" />
@@ -52,7 +52,7 @@ export default function InstallCommand({ item }: { item: ComponentItem }) {
       </div>
 
       <div className="flex items-center gap-2 rounded-sm bg-muted p-2 pl-3">
-        <code className="flex-1 truncate text-12 text-foreground/80">
+        <code className="flex-1 truncate text-12 text-fg-secondary">
           {command}
         </code>
         <Tooltip label="Copy command" align="end">

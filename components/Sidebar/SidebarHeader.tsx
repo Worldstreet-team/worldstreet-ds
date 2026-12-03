@@ -16,12 +16,12 @@ export default function SidebarHeader({
       <Link
         href="/"
         onClick={onNavigate}
-        className="flex items-center gap-2 text-foreground/50 transition-colors duration-200 hover:text-foreground"
+        className="flex items-center gap-2 text-fg-muted transition-colors duration-200 hover:text-foreground"
       >
         <img src="/logos/worldstreet.svg" alt="" className="h-3 w-auto" />
         WorldStreet
       </Link>
-      <span aria-hidden className="text-foreground/25">
+      <span aria-hidden className="text-fg-muted">
         /
       </span>
       <Link

@@ -92,7 +92,7 @@ export default function GooeyNavbar() {
                   "px-4 text-14",
                   pathname === link.href
                     ? "text-neutral-900 dark:text-white"
-                    : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-white/60 dark:hover:text-white",
+                    : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-fg-muted dark:hover:text-white",
                 )}
               >
                 {link.label}
@@ -109,7 +109,7 @@ export default function GooeyNavbar() {
           <ThemeToggle
             className={cn(
               pill,
-              "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-white/80 dark:hover:bg-neutral-800 dark:hover:text-white [&_svg]:h-6 [&_svg]:w-6",
+              "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-fg-secondary dark:hover:bg-neutral-800 dark:hover:text-white [&_svg]:h-6 [&_svg]:w-6",
             )}
           />
         </motion.div>
@@ -173,7 +173,7 @@ export default function GooeyNavbar() {
                       "font-sans text-32 font-semibold transition-colors duration-150 ease-out",
                       pathname === link.href
                         ? "text-neutral-900 dark:text-white"
-                        : "text-neutral-400 dark:text-white/50",
+                        : "text-neutral-400 dark:text-fg-muted",
                     )}
                   >
                     {link.label}
@@ -195,7 +195,7 @@ export default function GooeyNavbar() {
                 <ThemeToggle
                   className={cn(
                     pill,
-                    "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 dark:text-white/80 [&_svg]:h-6 [&_svg]:w-6",
+                    "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 dark:text-fg-secondary [&_svg]:h-6 [&_svg]:w-6",
                   )}
                 />
               </motion.div>

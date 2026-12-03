@@ -238,7 +238,7 @@ const ScrollProgress = ({
                           squircle,
                           isActive
                             ? "text-foreground"
-                            : "text-foreground/55 hover:text-foreground/80"
+                            : "text-fg-muted hover:text-fg"
                         )}
                       >
                         {isActive && (

@@ -8,6 +8,7 @@ import { sizing } from "./sizing.mjs";
 import { radius } from "./radius.mjs";
 import { border } from "./border.mjs";
 import { shadow } from "./shadow.mjs";
+import { opacity } from "./opacity.mjs";
 import { icons } from "./icons.mjs";
 import { hover } from "./hover.mjs";
 
@@ -31,6 +32,11 @@ const cssOf = (v) => {
   const m = refPath(v);
   if (!m) throw new Error(`semantic tokens must reference a primitive, got ${v}`);
   return `var(--color-${m[1]}-${m[2]})`;
+};
+// a semantic color may carry an alpha (the scrim); the reference still names a primitive
+const withAlpha = (t) => {
+  const alpha = t.$extensions?.["ws.alpha"];
+  return alpha === undefined ? cssOf(t.$value) : `color-mix(in srgb, ${cssOf(t.$value)} ${Math.round(alpha * 100)}%, transparent)`;
 };
 const oklch = ({ components: [L, C, H] }) => `oklch(${L.toFixed(4)} ${C.toFixed(4)} ${H.toFixed(2)})`;
 
@@ -104,7 +110,7 @@ function css() {
   const block = (sel, scheme, t) => [
     `${sel} {`,
     `  color-scheme: ${scheme};`,
-    ...Object.entries(t).map(([k, v]) => `  --ws-${k}: ${cssOf(v.$value)};`),
+    ...Object.entries(t).map(([k, v]) => `  --ws-${k}: ${withAlpha(v)};`),
     "}",
     "",
   ];
@@ -125,7 +131,13 @@ function css() {
 
 function figma(theme) {
   const semantic = Object.fromEntries(
-    Object.entries(themes[theme]).map(([k, v]) => [k, { $type: "color", $value: v.$value }]),
+    Object.entries(themes[theme]).map(([k, v]) => {
+      const alpha = v.$extensions?.["ws.alpha"];
+      if (alpha === undefined) return [k, { $type: "color", $value: v.$value }];
+      const m = refPath(v.$value);
+      const base = m ? ramps[m[1]][m[2]].$value : { colorSpace: "srgb", components: [0, 0, 0], hex: v.$value };
+      return [k, { $type: "color", $value: { ...base, alpha } }];
+    }),
   );
   return JSON.stringify({ ws: { color: ramps, semantic } }, null, 2) + "\n";
 }
@@ -169,6 +181,7 @@ const size = sizing(root);
 const rad = radius(root);
 const bord = border(root);
 const shad = shadow(root);
+const opac = opacity(root);
 const outputs = {
   "app/tokens.css": css(),
   "tokens/figma/dark.tokens.json": figma("dark"),
@@ -179,6 +192,7 @@ const outputs = {
   ...rad.outputs,
   ...bord.outputs,
   ...shad.outputs,
+  ...opac.outputs,
 };
 
 let failed = false;
@@ -226,6 +240,10 @@ const shadResults = shad.checks();
 const shadFails = shadResults.filter((r) => !r.pass);
 for (const f of shadFails) console.error(`shadow: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`shadow: ${shadResults.length - shadFails.length}/${shadResults.length} checks pass`);
+const opacResults = opac.checks();
+const opacFails = opacResults.filter((r) => !r.pass);
+for (const f of opacFails) console.error(`opacity: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`opacity: ${opacResults.length - opacFails.length}/${opacResults.length} checks pass`);
 const iconResults = icons(root).checks();
 const iconFails = iconResults.filter((r) => !r.pass);
 for (const f of iconFails) console.error(`icons: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
@@ -234,4 +252,4 @@ const hoverResults = hover(root).checks();
 const hoverFails = hoverResults.filter((r) => !r.pass);
 for (const f of hoverFails) console.error(`hover: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`hover: ${hoverResults.length - hoverFails.length}/${hoverResults.length} checks pass`);
-if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);

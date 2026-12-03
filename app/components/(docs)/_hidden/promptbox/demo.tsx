@@ -210,7 +210,7 @@ export default function PromptBoxDemo() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             transition={SPRING}
-                            className="font-sans text-[15px] leading-6 text-foreground/90"
+                            className="font-sans text-[15px] leading-6 text-fg"
                           >
                             {message.answer}
                           </motion.p>

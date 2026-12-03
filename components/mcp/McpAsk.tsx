@@ -1,7 +1,7 @@
 import McpCode from "@/components/mcp/McpCode";
 import { MCP_ASK, MCP_PROMPT, MCP_PROMPT_DIRECT } from "@/lib/mcp";
 
-const LABEL = "text-12 font-medium text-foreground/40";
+const LABEL = "text-12 font-medium text-fg-muted";
 
 export default function McpAsk() {
   return (
@@ -15,10 +15,10 @@ export default function McpAsk() {
       <div className="flex flex-col gap-2">
         <span className={LABEL}>Won&apos;t find it</span>
         <div className="flex items-center gap-3 rounded-sm border border-dashed border-foreground/10 px-3 py-2">
-          <code className="font-mono text-12 text-foreground/40 line-through decoration-foreground/30">
+          <code className="font-mono text-12 text-fg-muted line-through decoration-foreground/30">
             {MCP_PROMPT_DIRECT}
           </code>
-          <span className="ml-auto text-12 text-foreground/40">
+          <span className="ml-auto text-12 text-fg-muted">
             searches the default shadcn registry
           </span>
         </div>

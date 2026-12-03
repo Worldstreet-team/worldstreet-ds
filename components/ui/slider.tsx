@@ -34,7 +34,7 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
+        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-disabled data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={Array.isArray(thumbLabel) ? thumbLabel[index] : thumbLabel}
-          className="relative block size-5 shrink-0 cursor-grab rounded-pill border-2 border-brand-solid bg-white shadow-raised transition-transform after:absolute after:-inset-1 hover:scale-110 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:scale-100"
+          className="relative block size-5 shrink-0 cursor-grab rounded-pill border-2 border-brand-solid bg-white shadow-raised transition-transform after:absolute after:-inset-1 hover:scale-110 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none motion-reduce:hover:scale-100"
         />
       ))}
     </SliderPrimitive.Root>

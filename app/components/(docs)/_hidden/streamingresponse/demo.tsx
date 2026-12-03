@@ -114,7 +114,7 @@ export default function StreamingResponseDemo() {
                 text={ANSWER.slice(0, received)}
                 status={phase}
                 onRetry={replay}
-                className="text-black/90 dark:text-white/90"
+                className="text-fg"
               />
             )}
           </div>
@@ -131,7 +131,7 @@ export default function StreamingResponseDemo() {
           className="inset-ring inset-ring-line-subtle absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-overlay backdrop-blur"
         >
           <span
-            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
             aria-hidden
           >
             <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />

@@ -64,7 +64,7 @@ function CopyField({
         aria-label={copied ? "Copied" : copyLabel}
         onClick={copy}
         disabled={props.disabled}
-        className="absolute inset-y-1 right-1 inline-flex aspect-square cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-50 data-copied:text-success-text motion-reduce:transition-none [&_svg]:size-icon-sm"
+        className="absolute inset-y-1 right-1 inline-flex aspect-square cursor-pointer items-center justify-center rounded-sm text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg disabled:pointer-events-none disabled:opacity-disabled data-copied:text-success-text motion-reduce:transition-none [&_svg]:size-icon-sm"
       >
         {copied ? <CheckIcon weight="regular" aria-hidden /> : <CopyIcon weight="duotone" aria-hidden />}
       </button>

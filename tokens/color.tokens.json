@@ -1166,6 +1166,13 @@
         "$type": "color",
         "$value": "{ws.color.zinc.950}"
       },
+      "scrim": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "ws.alpha": 0.6
+        }
+      },
       "focus-ring": {
         "$type": "color",
         "$value": "{ws.color.gold.200}"
@@ -1451,6 +1458,13 @@
       "inverse-on-solid": {
         "$type": "color",
         "$value": "#FFFFFF"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{ws.color.zinc.950}",
+        "$extensions": {
+          "ws.alpha": 0.4
+        }
       },
       "focus-ring": {
         "$type": "color",

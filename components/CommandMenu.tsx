@@ -261,7 +261,7 @@ export default function CommandMenu({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
             onClick={close}
-            className="absolute inset-0 bg-black/30 backdrop-blur-[2px] dark:bg-black/60"
+            className="absolute inset-0 bg-scrim backdrop-blur-[2px]"
           />
 
           <motion.div

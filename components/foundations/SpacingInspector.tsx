@@ -159,7 +159,7 @@ export function SpacingInspector() {
             {grid && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 z-20 rounded-sm opacity-60"
+                className="pointer-events-none absolute inset-0 z-20 rounded-sm opacity-dim"
                 style={GRID}
               />
             )}

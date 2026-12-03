@@ -173,7 +173,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <CaretUpDownIcon weight="bold" className="size-glyph-xs opacity-45" />
+                  <CaretUpDownIcon weight="bold" className="size-glyph-xs text-fg-muted" />
                 </button>
 
                 <AnimatePresence>
@@ -197,7 +197,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                               "w-full cursor-pointer rounded-xs px-2 py-1 text-left text-12 font-medium transition-colors",
                               pm === manager
                                 ? "text-foreground"
-                                : "text-foreground/40 hover:text-foreground/70",
+                                : "text-fg-muted hover:text-fg",
                             )}
                           >
                             {manager}
@@ -211,7 +211,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
 
               <span aria-hidden className="h-4 w-px bg-foreground/12" />
 
-              <code className="max-w-[34vw] truncate font-mono text-12 tracking-tight text-foreground/45">
+              <code className="max-w-[34vw] truncate font-mono text-12 tracking-tight text-fg-muted">
                 {prefix}
                 <span className="font-semibold text-foreground">{suffix}</span>
               </code>

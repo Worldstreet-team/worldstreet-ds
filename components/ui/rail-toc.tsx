@@ -285,7 +285,7 @@ const RailToc = ({
     >
       <p
         data-slot="rail-toc-title"
-        className="mb-3 flex items-center gap-2 font-medium text-foreground/70"
+        className="mb-3 flex items-center gap-2 font-medium text-fg-secondary"
       >
         <svg
           viewBox="0 0 16 16"
@@ -448,7 +448,7 @@ const RailToc = ({
                   "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-200",
                   isActive
                     ? "font-medium text-foreground"
-                    : "text-foreground/50 hover:text-foreground/80",
+                    : "text-fg-muted hover:text-fg",
                 )}
                 style={{
                   paddingLeft: RAIL_X + (item.depth ?? 0) * indent + LABEL_GAP,

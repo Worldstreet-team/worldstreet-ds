@@ -188,7 +188,7 @@ export function ThemeSelector({
       {...props}
       className={cn(
         "flex min-w-0 gap-5",
-        disabled && "pointer-events-none opacity-50",
+        disabled && "pointer-events-none opacity-disabled",
         className,
       )}
     >
