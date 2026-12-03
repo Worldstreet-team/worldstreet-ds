@@ -30,7 +30,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-scrim data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in motion-reduce:animate-none",
+        "fixed inset-0 z-overlay bg-scrim data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in motion-reduce:animate-none",
         className,
       )}
       {...props}
@@ -64,7 +64,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col border-line-subtle bg-surface-elevated text-fg shadow-modal motion-reduce:animate-none",
+          "fixed z-overlay flex flex-col border-line-subtle bg-surface-elevated text-fg shadow-modal motion-reduce:animate-none",
           SIDES[side],
           className,
         )}

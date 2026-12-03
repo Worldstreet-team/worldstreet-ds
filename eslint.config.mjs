@@ -72,6 +72,11 @@ const rawMotion = `/(^|[\\s"'\`:])(duration-([1-9][0-9]*|\\[[^\\s]+\\])|ease-(ou
 const motionMessage =
   "Use a WorldStreet motion role: duration-fast, -standard, -slow or -considered; ease-standard, ease-exit, ease-in-out or ease-linear; name the properties instead of transition-all. See tokens/motion.tokens.json.";
 
+// page layers are roles from tokens/z-index.tokens.json; numbers are for order inside a component
+const rawZ = `/(^|[\\s"'\`:])-?z-(([4-9]|[1-9][0-9]+)|\\[[^\\s]+\\])(?=[\\s"'\`]|$)/`;
+const zMessage =
+  "Use a WorldStreet layer (z-header, z-floating, z-overlay, z-popover, z-toast, z-tooltip, z-skip) on page layers, or -1 to 3 inside a component. See tokens/z-index.tokens.json.";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -110,6 +115,8 @@ const eslintConfig = defineConfig([
         { selector: `Literal[value=${rawScrim}]`, message: opacityMessage },
         { selector: `Literal[value=${rawMotion}]`, message: motionMessage },
         { selector: `TemplateElement[value.raw=${rawMotion}]`, message: motionMessage },
+        { selector: `Literal[value=${rawZ}]`, message: zMessage },
+        { selector: `TemplateElement[value.raw=${rawZ}]`, message: zMessage },
       ],
     },
   },

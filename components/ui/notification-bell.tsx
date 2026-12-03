@@ -224,7 +224,7 @@ function CountBadge({
           layout={!reduced}
           aria-hidden
           className={cn(
-            "pointer-events-none absolute z-10 grid place-items-center rounded-full",
+            "pointer-events-none absolute z-1 grid place-items-center rounded-full",
             COLORS[color],
           )}
           style={{

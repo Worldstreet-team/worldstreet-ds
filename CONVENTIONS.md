@@ -89,6 +89,10 @@ Motion:
 - `duration-fast / standard / slow / considered` and `ease-standard / exit / in-out`; plain transitions already use `fast` and `standard`. Leave faster than you arrive. Springs come from `lib/motion-tokens.ts`.
 - Animate transform, opacity and color. Handle reduced motion in JavaScript animation.
 
+Layers:
+
+- Page layers use `z-header / floating / overlay / popover / toast / tooltip / skip`; inside a component only `-z-1` to `z-3`.
+
 Focus and type:
 
 - Don't add or remove focus styles. Base CSS draws a 2px gold ring on every `:focus-visible` element; use `focus-ring-inset` only inside an `overflow-hidden` parent. No `outline-none`.

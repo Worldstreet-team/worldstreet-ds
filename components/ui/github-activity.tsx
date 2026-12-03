@@ -274,7 +274,7 @@ const Tooltip = ({
 
   return createPortal(
     <div
-      className="pointer-events-none fixed z-50"
+      className="pointer-events-none fixed z-tooltip"
       style={{
         left,
         top: hovered.y,

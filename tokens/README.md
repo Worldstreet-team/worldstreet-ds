@@ -13,6 +13,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Shadow](#shadow) | `tokens/shadow.tokens.json` | `app/shadow.css`, `tokens/figma/shadow.dark.tokens.json`, `tokens/figma/shadow.light.tokens.json` |
 | [Opacity](#opacity) | `tokens/opacity.tokens.json` (scrim in `color.tokens.json`) | `app/opacity.css`, `tokens/figma/opacity.tokens.json` |
 | [Motion](#motion) | `tokens/motion.tokens.json` | `app/motion.css`, `lib/motion-tokens.ts`, `tokens/figma/motion.tokens.json` |
+| [Z-index](#z-index) | `tokens/z-index.tokens.json` | `app/z-index.css`, `tokens/figma/z-index.tokens.json` |
 | [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
@@ -825,6 +826,42 @@ Import `tokens/figma/motion.tokens.json`.
 - `duration-150 / 200 / 300 / 500` classes moved to roles; `ease-out` to `ease-standard`; named animations are built from the tokens.
 - Site chrome imports `lib/motion-tokens.ts`. Showcase JavaScript motion is unchanged.
 - Three older layout transitions remain.
+- Not checked in a browser.
+
+## Z-index
+
+Seven page layers. Inside a component, order with -1 to 3.
+
+| Class | Value | Use for |
+| --- | --- | --- |
+| `z-header` | 10 | Sticky and fixed navigation, site chrome |
+| `z-floating` | 20 | Floating bars and prompts that don't block the page |
+| `z-overlay` | 30 | Scrim, sheet, drawer, dialog, command menu |
+| `z-popover` | 40 | Menus, select, popovers (above overlays, so a select in a sheet shows) |
+| `z-toast` | 50 | Toasts |
+| `z-tooltip` | 60 | Tooltips |
+| `z-skip` | 70 | The skip link |
+
+### Rules
+
+- Fixed, sticky and portaled elements use a layer class.
+- Inside one layer, later in the document wins.
+- Local order uses `-z-1` to `z-3`, under `isolate` if it could leak.
+- Never raise a number to win a fight; move the element to the right layer or a portal.
+- One exception: the mobile sidebar toggle is `z-popover` so it stays above its own drawer.
+
+### Checks
+
+`npm run tokens` fails if the roles or their order change, layers aren't 10 apart, `skip` isn't highest, or `lib/utils.ts` doesn't list them. ESLint warns on `z-4` and above and on `z-[…]`.
+
+### Figma
+
+Import `tokens/figma/z-index.tokens.json`.
+
+### Migration status
+
+- 53 uses moved to a layer or the local range; the toaster takes `z-toast` instead of its library default.
+- The site gained a skip link on its navbar and sidebar pages.
 - Not checked in a browser.
 
 ## Icons

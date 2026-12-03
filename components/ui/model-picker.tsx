@@ -465,14 +465,14 @@ function ModelPicker({
                     <div
                         ref={surfaceRef}
                         aria-hidden
-                        className="pointer-events-none absolute top-0 left-0 z-50 border border-black/[0.08] bg-white opacity-0 shadow-overlay dark:border-white/[0.08] dark:bg-[#1c1c1c]"
+                        className="pointer-events-none absolute top-0 left-0 z-popover border border-black/[0.08] bg-white opacity-0 shadow-overlay dark:border-white/[0.08] dark:bg-[#1c1c1c]"
                     />
                     <div
                         ref={contentRef}
                         data-slot="model-picker-panel"
                         onKeyDown={onPanelKey}
                         className={cn(
-                            'absolute top-0 left-0 z-50 flex flex-col [clip-path:inset(50%)]',
+                            'absolute top-0 left-0 z-popover flex flex-col [clip-path:inset(50%)]',
                             phase === 'closing' && 'pointer-events-none',
                         )}
                         style={{ width: PANEL_WIDTH }}

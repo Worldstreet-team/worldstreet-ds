@@ -63,18 +63,18 @@ export default function FamilyDrawer() {
               <Drawer.Root open={isOpen} onOpenChange={setIsOpen}>
                   <Drawer.Portal>
                       <Drawer.Overlay
-                          className="fixed inset-0 z-[60] bg-scrim backdrop-blur-xs"
+                          className="fixed inset-0 z-overlay bg-scrim backdrop-blur-xs"
                           onClick={() => setIsOpen(false)}
                       />
                       <Drawer.Content
                           asChild
-                          className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-88 overflow-hidden rounded-3xl border border-line-subtle shadow-modal bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
+                          className="fixed inset-x-4 bottom-4 z-overlay mx-auto max-w-88 overflow-hidden rounded-3xl border border-line-subtle shadow-modal bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
                       >
                           <motion.div animate={{ height: bounds.height }}>
                               <Drawer.Close asChild>
                                   <button
                                       data-vaul-no-drag=""
-                                      className="absolute top-8 right-8 z-10 flex h-control-sm w-8 items-center justify-center rounded-full bg-[#F7F8F9] text-[#949595] transition-transform focus:scale-95 active:scale-75 dark:bg-secondary dark:text-muted-foreground"
+                                      className="absolute top-8 right-8 z-1 flex h-control-sm w-8 items-center justify-center rounded-full bg-[#F7F8F9] text-[#949595] transition-transform focus:scale-95 active:scale-75 dark:bg-secondary dark:text-muted-foreground"
                                   >
                                       <CloseIcon />
                                   </button>

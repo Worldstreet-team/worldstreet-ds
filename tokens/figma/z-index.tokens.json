@@ -1,0 +1,39 @@
+{
+  "z": {
+    "header": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Sticky and fixed navigation, site chrome."
+    },
+    "floating": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Floating bars and prompts that don't block the page."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 30,
+      "$description": "Scrim, sheet, drawer, dialog, command menu."
+    },
+    "popover": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Menus, select, popovers."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 50,
+      "$description": "Toasts."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "Tooltips."
+    },
+    "skip": {
+      "$type": "number",
+      "$value": 70,
+      "$description": "The skip link."
+    }
+  }
+}

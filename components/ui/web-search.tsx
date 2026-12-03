@@ -543,7 +543,7 @@ function FaviconStack({
             key={source.id}
             // the separator is a plate in the surface color, so the icon's soft edge blends into it instead of leaving a seam
             className="relative rounded-full bg-[#F4F4F9] p-1 transition-colors group-hover:bg-white dark:bg-[#1C1C1C] dark:group-hover:bg-[#232323]"
-            style={{ zIndex: STACK - i, marginLeft: i === 0 ? 0 : -overlap }}
+            style={{ zIndex: STACK - 1 - i, marginLeft: i === 0 ? 0 : -overlap }}
             initial={{ scale: 0, opacity: 0, x: shift * i }}
             animate={{ scale: 1, opacity: 1, x: shift * i }}
             exit={{ scale: 0, opacity: 0 }}
@@ -734,7 +734,7 @@ function WebSearchCitation({
           // the padding bridges the gap to the chip, and wrapping resets because the chip sits in a nowrap span
           <motion.span
             role="tooltip"
-            className="absolute bottom-full left-1/2 z-50 block w-72 whitespace-normal pb-2"
+            className="absolute bottom-full left-1/2 z-popover block w-72 whitespace-normal pb-2"
             style={{ x: "-50%", originY: 1 }}
             initial={{ opacity: 0, y: 4, scale: 0.96, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}

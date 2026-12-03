@@ -432,7 +432,7 @@ function PromptBox({
                         key={ghost.id}
                         ref={ghostRef}
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-4 z-10 overflow-hidden"
+                        className="pointer-events-none absolute inset-x-4 z-1 overflow-hidden"
                         style={{
                             top: 16 - (flyWords ? RISE : 0),
                             height: ghost.height + (flyWords ? RISE : 0),

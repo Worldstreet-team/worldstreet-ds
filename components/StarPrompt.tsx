@@ -74,7 +74,7 @@ export function StarPrompt() {
           exit={reduceMotion ? { opacity: 0 } : { x: "120%" }}
           transition={reduceMotion ? { duration: duration.fast } : SPRING}
           // drop-shadow, since a box-shadow would be cut off by the squircle clip
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] font-sans drop-shadow-overlay sm:bottom-6 sm:right-6 sm:w-72"
+          className="fixed bottom-4 right-4 z-floating w-[calc(100vw-2rem)] font-sans drop-shadow-overlay sm:bottom-6 sm:right-6 sm:w-72"
         >
           {/* the outer squircle shows through the 1px gap as a hairline, which a border can't do on a clipped shape */}
           <Squircle asChild cornerRadius={CARD_RADIUS + 1} cornerSmoothing={1}>

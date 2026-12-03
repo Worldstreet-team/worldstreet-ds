@@ -8,6 +8,7 @@
 @import "./shadow.css";
 @import "./opacity.css";
 @import "./motion.css";
+@import "./z-index.css";
 
 @custom-variant dark (&:is(.dark *));
 

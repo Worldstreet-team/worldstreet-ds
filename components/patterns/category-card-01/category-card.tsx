@@ -48,7 +48,7 @@ function CategoryCard({
       )}
       {...props}
     >
-      <div className="absolute inset-0 -z-10 overflow-hidden rounded-card bg-canvas">
+      <div className="absolute inset-0 -z-1 overflow-hidden rounded-card bg-canvas">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image.src}

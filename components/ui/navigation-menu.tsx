@@ -169,7 +169,7 @@ function NavigationMenuViewport({
   return (
     <div
       data-slot="navigation-menu-viewport-position"
-      className="absolute inset-x-0 top-full isolate z-50 flex justify-center"
+      className="absolute inset-x-0 top-full isolate z-popover flex justify-center"
     >
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
@@ -226,7 +226,7 @@ function NavigationMenuIndicator({
   return (
     <NavigationMenuPrimitive.Indicator
       data-slot="navigation-menu-indicator"
-      className={cn("top-full z-10 flex h-2 items-end justify-center overflow-hidden", className)}
+      className={cn("top-full z-1 flex h-2 items-end justify-center overflow-hidden", className)}
       {...props}
     >
       <div className="relative top-1/2 size-2 rotate-45 rounded-tl-xs border-t border-l border-line-subtle bg-popover" />

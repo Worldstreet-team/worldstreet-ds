@@ -39,10 +39,10 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
   };
 
   return (
-    <div className="pointer-events-none absolute right-0 top-0 z-40 h-full">
+    <div className="pointer-events-none absolute right-0 top-0 z-floating h-full">
       <div
         data-chrome
-        className="pointer-events-auto absolute right-4 top-4 z-50 flex items-stretch"
+        className="pointer-events-auto absolute right-4 top-4 z-1 flex items-stretch"
       >
         {item?.registry && <InstallBar key={item.href} item={item} />}
 
@@ -96,8 +96,8 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
         transition={spring.smooth}
         className="pointer-events-auto relative flex h-full w-144 flex-col overflow-hidden rounded-lg bg-card"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-card to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-1 h-12 bg-gradient-to-b from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-12 bg-gradient-to-t from-card to-transparent" />
 
         <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
           <DescriptionContent item={item} className="p-8 pt-64" />

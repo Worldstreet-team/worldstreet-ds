@@ -257,7 +257,7 @@ function ProductCard({
             aria-label="Save to wishlist"
             aria-pressed={saved}
             onClick={toggleWishlist}
-            className="absolute top-3 right-3 z-10 rounded-pill bg-canvas/85 text-fg-muted backdrop-blur-sm hover:bg-canvas hover:text-fg aria-pressed:text-error-solid"
+            className="absolute top-3 right-3 z-1 rounded-pill bg-canvas/85 text-fg-muted backdrop-blur-sm hover:bg-canvas hover:text-fg aria-pressed:text-error-solid"
           >
             <HeartIcon weight={saved ? "fill" : "duotone"} className="size-icon-sm" />
           </Button>
@@ -346,7 +346,7 @@ function ProductCard({
             )}
           </div>
 
-          <SplitButton variant="inverse" className="relative z-10 w-full">
+          <SplitButton variant="inverse" className="relative z-1 w-full">
             <SplitButtonAction type="button" onClick={onAddToCart}>
               <ShoppingCartIcon weight="duotone" />
               Add to cart

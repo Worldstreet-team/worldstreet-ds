@@ -189,7 +189,7 @@ export function DeleteButton({
         whileTap={reduced ? undefined : { scale: 0.94 }}
         transition={TAP}
         className={cn(
-          "relative z-10 grid h-12 w-12 place-items-center rounded-lg",
+          "relative z-1 grid h-12 w-12 place-items-center rounded-lg",
           FOCUS,
         )}
       >
@@ -264,7 +264,7 @@ export function DeleteButton({
             <span
               aria-hidden
               className={cn(
-                "absolute -left-1 top-1/2 z-20 h-2 w-2 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
+                "absolute -left-1 top-1/2 z-2 h-2 w-2 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
                 RECESS,
               )}
             />

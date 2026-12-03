@@ -13,7 +13,9 @@ export default function NotFound() {
     <>
       <GooeyNavbar />
 
-      <NotFoundHero />
+      <main id="content" tabIndex={-1}>
+        <NotFoundHero />
+      </main>
 
       <Footer />
     </>

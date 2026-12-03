@@ -13,5 +13,6 @@ export const foundations: FoundationItem[] = [
   { name: "Shadow", href: "/foundations/shadow" },
   { name: "Opacity", href: "/foundations/opacity" },
   { name: "Motion", href: "/foundations/motion" },
+  { name: "Z-index", href: "/foundations/z-index" },
   { name: "Icons", href: "/foundations/icons" },
 ];

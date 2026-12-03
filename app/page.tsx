@@ -23,7 +23,7 @@ export default function Home() {
       />
       <GooeyNavbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-16 pt-32 sm:px-6 md:pt-40">
+      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-5 pb-16 pt-32 sm:px-6 md:pt-40">
         <header className="flex flex-col items-center gap-3 text-center">
           <h1 className="max-w-2xl text-balance font-sans text-24 font-semibold tracking-tight sm:text-32 md:text-40">
             WorldStreet components

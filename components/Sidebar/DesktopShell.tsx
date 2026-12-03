@@ -41,6 +41,8 @@ export default function DesktopShell({
         className="h-full"
       >
         <div
+          id="content"
+          tabIndex={-1}
           className="relative z-0 h-full rounded-3xl bg-background p-4"
           style={{ cornerShape: "squircle" } as React.CSSProperties}
         >

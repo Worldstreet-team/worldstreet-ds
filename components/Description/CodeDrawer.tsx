@@ -44,7 +44,7 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
       initial={false}
       animate={{ y: open ? "0%" : "110%" }}
       transition={spring.smooth}
-      className="absolute inset-x-0 bottom-0 z-10 flex h-full flex-col rounded-lg border border-line-subtle bg-background shadow-modal"
+      className="absolute inset-x-0 bottom-0 z-1 flex h-full flex-col rounded-lg border border-line-subtle bg-background shadow-modal"
     >
       <div
         onPointerDown={(event) => dragControls.start(event)}

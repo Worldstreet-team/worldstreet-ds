@@ -425,7 +425,7 @@ export default function TypographyPage() {
           </div>
         </Section>
 
-        <div className="sticky top-0 z-10 flex flex-wrap items-center gap-stack-md bg-canvas/90 py-stack-sm backdrop-blur">
+        <div className="sticky top-0 z-header flex flex-wrap items-center gap-stack-md bg-canvas/90 py-stack-sm backdrop-blur">
           <SurfaceToggle />
           <span className="type-caption text-fg-muted">
             Switches the type styles below.

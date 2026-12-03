@@ -184,7 +184,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: duration.fast, ease: ease.standard }}
-                      className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-overlay inset-ring inset-ring-line-subtle"
+                      className="absolute left-0 top-full z-popover mt-2 rounded-sm bg-popover p-1 shadow-overlay inset-ring inset-ring-line-subtle"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (
                         <li key={manager}>

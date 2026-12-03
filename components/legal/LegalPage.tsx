@@ -41,7 +41,7 @@ export default function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
+    <main id="content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
       <header className="flex flex-col gap-3">
         <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
           {title}

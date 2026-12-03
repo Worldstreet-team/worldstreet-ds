@@ -395,7 +395,7 @@ function VoiceNote({
       }}
       {...props}
     >
-      <div className="absolute inset-0 -z-10 rounded-full bg-[#F4F4F9] dark:bg-[#1C1C1C]" />
+      <div className="absolute inset-0 -z-1 rounded-full bg-[#F4F4F9] dark:bg-[#1C1C1C]" />
       <Aurora
         accent={accent}
         height={metrics.height}
@@ -413,7 +413,7 @@ function VoiceNote({
         whileTap={shouldReduceMotion || blocked ? undefined : { scale: 0.9 }}
         transition={shouldReduceMotion ? INSTANT : TAP}
         style={{ width: control, height: control }}
-        className="z-10 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black disabled:cursor-default disabled:opacity-disabled dark:bg-[#0E0E0E] dark:text-white"
+        className="z-1 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black disabled:cursor-default disabled:opacity-disabled dark:bg-[#0E0E0E] dark:text-white"
       >
         <TransportIcon
           playing={isPlaying}
@@ -567,7 +567,7 @@ function Aurora({
   return (
     <div
       data-slot="voice-note-glow"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-full mix-blend-multiply dark:mix-blend-screen"
+      className="pointer-events-none absolute inset-0 -z-1 overflow-hidden rounded-full mix-blend-multiply dark:mix-blend-screen"
     >
       <motion.div
         ref={fieldRef}

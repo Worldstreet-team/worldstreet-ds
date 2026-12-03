@@ -39,7 +39,7 @@ export default function Demo() {
         className="h-[min(100cqh,calc(100cqw*9/16))] w-[min(100cqw,calc(100cqh*16/9))] overflow-auto [container-type:size] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="grid">
-          <div className="sticky top-0 z-10 flex h-[100cqh] items-center justify-center self-start [grid-area:1/1]">
+          <div className="sticky top-0 z-1 flex h-[100cqh] items-center justify-center self-start [grid-area:1/1]">
             <div style={{ scale }}>
               <RailToc items={items} containerRef={scrollRef} />
             </div>

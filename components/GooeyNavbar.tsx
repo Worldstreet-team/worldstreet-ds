@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { duration, ease } from "@/lib/motion-tokens";
+import { SkipLink } from "@/components/SkipLink";
 
 const LINKS = [{ label: "Components", href: "/" }];
 
@@ -47,12 +48,14 @@ export default function GooeyNavbar() {
   const animateLayout = !reduceMotion;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-50 flex justify-center px-5  sm:px-6 md:top-8">
+    <>
+    <SkipLink />
+    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-header flex justify-center px-5  sm:px-6 md:top-8">
       <motion.nav
         layout={animateLayout}
         transition={spring}
         className={cn(
-          "relative z-10 flex items-center",
+          "relative z-1 flex items-center",
           scrolled
             ? "w-full max-w-3xl justify-between md:w-auto md:gap-2"
             : "w-full max-w-3xl justify-between",
@@ -205,5 +208,6 @@ export default function GooeyNavbar() {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 }

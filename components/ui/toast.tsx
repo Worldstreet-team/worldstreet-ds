@@ -433,6 +433,8 @@ export function Toaster({
       position={position}
       gap={gap}
       {...props}
+      // sonner defaults to 999999999
+      style={{ zIndex: "var(--ws-z-toast, 50)", ...props.style }}
       toastOptions={{
         unstyled: true,
         ...toastOptions,

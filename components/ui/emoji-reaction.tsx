@@ -453,7 +453,7 @@ export function EmojiReaction({
           {open && (
             <motion.div
               className={cn(
-                "absolute z-30",
+                "absolute z-popover",
                 anchor,
                 top ? "bottom-full mb-4" : "top-full mt-4",
               )}
@@ -512,7 +512,7 @@ export function EmojiReaction({
                       event.detail === 0 &&
                       react(name, event.currentTarget.getBoundingClientRect())
                     }
-                    className="relative z-10 rounded-full p-1"
+                    className="relative z-1 rounded-full p-1"
                     initial={reduced ? false : { scale: 0.4, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{
@@ -580,7 +580,7 @@ export function EmojiReaction({
             asChild
               ? undefined
               : cn(
-                  "relative z-10 grid place-items-center rounded-full text-fg-muted transition-colors hover:text-foreground",
+                  "relative z-1 grid place-items-center rounded-full text-fg-muted transition-colors hover:text-foreground",
                   SURFACE,
                   s.trigger,
                 )

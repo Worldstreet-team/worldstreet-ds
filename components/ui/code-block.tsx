@@ -229,7 +229,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                 copied &&
                     'bg-(--cb-accent)/12 text-(--cb-accent) hover:bg-(--cb-accent)/12 hover:text-(--cb-accent)',
                 floating &&
-                    'absolute top-2 right-2 z-10 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
+                    'absolute top-2 right-2 z-1 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
             )}
         >
             <AnimatePresence initial={false}>

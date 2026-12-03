@@ -19,13 +19,13 @@ const Sidebar = ({
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   return (
-    <div className="pointer-events-none absolute left-0 top-0 z-40 h-full">
+    <div className="pointer-events-none absolute left-0 top-0 z-header h-full">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close sidebar" : "Open sidebar"}
         data-chrome
-        className="pointer-events-auto absolute top-4 left-4 z-50 cursor-pointer rounded-sm bg-[#F4F4F9] p-2 dark:bg-popover"
+        className="pointer-events-auto absolute top-4 left-4 z-1 cursor-pointer rounded-sm bg-[#F4F4F9] p-2 dark:bg-popover"
       >
         {open ? <OpenIcon /> : <ClosedIcon />}
       </button>
