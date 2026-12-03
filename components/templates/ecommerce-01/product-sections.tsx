@@ -121,10 +121,12 @@ function DealsSection(actions: ProductActions) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-x-stack-grid gap-y-stack-lg min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {products.map((product) => (
-          <StoreProductCard key={product.id} product={product} {...actions} />
-        ))}
+      <div className="@container">
+        <div className="grid grid-cols-1 gap-x-stack-grid gap-y-stack-lg @sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {products.map((product) => (
+            <StoreProductCard key={product.id} product={product} {...actions} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -137,7 +139,7 @@ function CategoryCarousel() {
     <Carousel
       opts={{ align: "start", slidesToScroll: "auto" }}
       aria-labelledby="categories-heading"
-      className="mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
+      className="@container mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
     >
       <div className="flex items-end justify-between gap-stack-md">
         <h2 id="categories-heading" className="type-heading-2 text-fg">
@@ -153,7 +155,7 @@ function CategoryCarousel() {
           <CarouselItem
             key={category.name}
             aria-label={`${index + 1} of ${CATEGORIES.length}`}
-            className="basis-4/5 min-[400px]:basis-1/2 md:basis-1/3 lg:basis-1/4"
+            className="basis-4/5 @sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
           >
             <CategoryCard
               href="#"

@@ -93,6 +93,10 @@ Layers:
 
 - Page layers use `z-header / floating / overlay / popover / toast / tooltip / skip`; inside a component only `-z-1` to `z-3`.
 
+Breakpoints:
+
+- `sm / md / lg / xl / 2xl`, mobile-first, for page layout; components use container queries. No arbitrary widths.
+
 Focus and type:
 
 - Don't add or remove focus styles. Base CSS draws a 2px gold ring on every `:focus-visible` element; use `focus-ring-inset` only inside an `overflow-hidden` parent. No `outline-none`.

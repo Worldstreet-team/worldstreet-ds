@@ -77,6 +77,11 @@ const rawZ = `/(^|[\\s"'\`:])-?z-(([4-9]|[1-9][0-9]+)|\\[[^\\s]+\\])(?=[\\s"'\`]
 const zMessage =
   "Use a WorldStreet layer (z-header, z-floating, z-overlay, z-popover, z-toast, z-tooltip, z-skip) on page layers, or -1 to 3 inside a component. See tokens/z-index.tokens.json.";
 
+// screen widths are the prefixes from tokens/breakpoint.tokens.json, written mobile-first
+const rawBreakpoint = `/(^|[\\s"'\`:])((min|max)-\\[[^\\s]+\\]|max-(sm|md|lg|xl|2xl)):/`;
+const breakpointMessage =
+  "Use a WorldStreet breakpoint prefix (sm, md, lg, xl, 2xl), written upward, or a container query (@sm:) inside a component. See tokens/breakpoint.tokens.json.";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -117,6 +122,8 @@ const eslintConfig = defineConfig([
         { selector: `TemplateElement[value.raw=${rawMotion}]`, message: motionMessage },
         { selector: `Literal[value=${rawZ}]`, message: zMessage },
         { selector: `TemplateElement[value.raw=${rawZ}]`, message: zMessage },
+        { selector: `Literal[value=${rawBreakpoint}]`, message: breakpointMessage },
+        { selector: `TemplateElement[value.raw=${rawBreakpoint}]`, message: breakpointMessage },
       ],
     },
   },

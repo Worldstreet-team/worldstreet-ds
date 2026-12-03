@@ -9,6 +9,7 @@
 @import "./opacity.css";
 @import "./motion.css";
 @import "./z-index.css";
+@import "./breakpoint.css";
 
 @custom-variant dark (&:is(.dark *));
 

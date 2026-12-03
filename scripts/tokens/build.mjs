@@ -11,6 +11,7 @@ import { shadow } from "./shadow.mjs";
 import { opacity } from "./opacity.mjs";
 import { motion } from "./motion.mjs";
 import { zIndex } from "./z-index.mjs";
+import { breakpoint } from "./breakpoint.mjs";
 import { icons } from "./icons.mjs";
 import { hover } from "./hover.mjs";
 
@@ -186,6 +187,7 @@ const shad = shadow(root);
 const opac = opacity(root);
 const moti = motion(root);
 const zidx = zIndex(root);
+const brkp = breakpoint(root);
 const outputs = {
   "app/tokens.css": css(),
   "tokens/figma/dark.tokens.json": figma("dark"),
@@ -199,6 +201,7 @@ const outputs = {
   ...opac.outputs,
   ...moti.outputs,
   ...zidx.outputs,
+  ...brkp.outputs,
 };
 
 let failed = false;
@@ -258,6 +261,10 @@ const zidxResults = zidx.checks();
 const zidxFails = zidxResults.filter((r) => !r.pass);
 for (const f of zidxFails) console.error(`z-index: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`z-index: ${zidxResults.length - zidxFails.length}/${zidxResults.length} checks pass`);
+const brkpResults = brkp.checks();
+const brkpFails = brkpResults.filter((r) => !r.pass);
+for (const f of brkpFails) console.error(`breakpoint: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`breakpoint: ${brkpResults.length - brkpFails.length}/${brkpResults.length} checks pass`);
 const iconResults = icons(root).checks();
 const iconFails = iconResults.filter((r) => !r.pass);
 for (const f of iconFails) console.error(`icons: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
@@ -266,4 +273,4 @@ const hoverResults = hover(root).checks();
 const hoverFails = hoverResults.filter((r) => !r.pass);
 for (const f of hoverFails) console.error(`hover: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`hover: ${hoverResults.length - hoverFails.length}/${hoverResults.length} checks pass`);
-if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || motiFails.length || zidxFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || motiFails.length || zidxFails.length || brkpFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);

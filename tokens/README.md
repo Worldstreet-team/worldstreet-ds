@@ -14,6 +14,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Opacity](#opacity) | `tokens/opacity.tokens.json` (scrim in `color.tokens.json`) | `app/opacity.css`, `tokens/figma/opacity.tokens.json` |
 | [Motion](#motion) | `tokens/motion.tokens.json` | `app/motion.css`, `lib/motion-tokens.ts`, `tokens/figma/motion.tokens.json` |
 | [Z-index](#z-index) | `tokens/z-index.tokens.json` | `app/z-index.css`, `tokens/figma/z-index.tokens.json` |
+| [Breakpoint](#breakpoint) | `tokens/breakpoint.tokens.json` | `app/breakpoint.css`, `lib/breakpoints.ts`, `tokens/figma/breakpoint.tokens.json` |
 | [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
@@ -863,6 +864,39 @@ Import `tokens/figma/z-index.tokens.json`.
 - 53 uses moved to a layer or the local range; the toaster takes `z-toast` instead of its library default.
 - The site gained a skip link on its navbar and sidebar pages.
 - Not checked in a browser.
+
+## Breakpoint
+
+Screen widths arrange the page; components respond to their container.
+
+| Prefix | From | Use for |
+| --- | --- | --- |
+| `sm:` | 640px | Large phone: two columns |
+| `md:` | 768px | Tablet: sidebar appears, headings grow |
+| `lg:` | 1024px | Laptop: full navigation, wider gutters |
+| `xl:` | 1280px | Desktop |
+| `2xl:` | 1536px | Wide desktop |
+
+### Rules
+
+- Mobile-first: base styles are the phone, prefixes add upward. No `max-*` prefixes.
+- No `min-[…]` or `max-[…]`.
+- A component that can sit in a column uses `@container` with Tailwind's container steps (`@3xs` 256px to `@3xl` 768px).
+- JavaScript imports widths from `lib/breakpoints.ts`.
+- Layouts must work from 320px.
+
+### Checks
+
+`npm run tokens` fails if a step isn't a `rem` multiple of 8px or they don't ascend, or if the breakpoints in the spacing, typography or sizing tokens differ. ESLint warns on arbitrary and `max-*` width prefixes.
+
+### Figma
+
+Import `tokens/figma/breakpoint.tokens.json`.
+
+### Migration status
+
+- The mobile hook builds its query from `md`; two `min-[400px]` classes in the ecommerce template became container queries.
+- Reflow at 320px has not been checked.
 
 ## Icons
 

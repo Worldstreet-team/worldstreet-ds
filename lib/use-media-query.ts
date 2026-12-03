@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { breakpoints } from "./breakpoints";
 
-const MOBILE_QUERY = "(max-width: 767px)";
+const MOBILE_QUERY = `(width < ${breakpoints.md})`;
 
 const lists = new Map<string, MediaQueryList>();
 
