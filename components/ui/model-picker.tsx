@@ -465,7 +465,7 @@ function ModelPicker({
                     <div
                         ref={surfaceRef}
                         aria-hidden
-                        className="pointer-events-none absolute top-0 left-0 z-50 border border-black/[0.08] bg-white opacity-0 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] dark:border-white/[0.08] dark:bg-[#1c1c1c] dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)]"
+                        className="pointer-events-none absolute top-0 left-0 z-50 border border-black/[0.08] bg-white opacity-0 shadow-overlay dark:border-white/[0.08] dark:bg-[#1c1c1c]"
                     />
                     <div
                         ref={contentRef}

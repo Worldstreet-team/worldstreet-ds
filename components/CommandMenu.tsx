@@ -278,7 +278,7 @@ export default function CommandMenu({
             }
             transition={reduceMotion ? { duration: 0.15 } : spring}
             // drop-shadow, since a box-shadow would be cut off by the squircle clip
-            className="relative w-full max-w-192 [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_12px_32px_rgba(0,0,0,0.12))] dark:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_16px_40px_rgba(0,0,0,0.5))]"
+            className="relative w-full max-w-192 drop-shadow-modal"
           >
             {/* the outer squircle shows through the 1px gap as a hairline, which a border can't do on a clipped shape */}
             <Squircle

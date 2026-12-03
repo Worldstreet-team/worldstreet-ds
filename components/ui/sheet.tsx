@@ -64,7 +64,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col border-line-subtle bg-surface-elevated text-fg shadow-lg motion-reduce:animate-none",
+          "fixed z-50 flex flex-col border-line-subtle bg-surface-elevated text-fg shadow-modal motion-reduce:animate-none",
           SIDES[side],
           className,
         )}

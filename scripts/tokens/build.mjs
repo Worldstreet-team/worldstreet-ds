@@ -7,6 +7,7 @@ import { spacing } from "./spacing.mjs";
 import { sizing } from "./sizing.mjs";
 import { radius } from "./radius.mjs";
 import { border } from "./border.mjs";
+import { shadow } from "./shadow.mjs";
 import { icons } from "./icons.mjs";
 import { hover } from "./hover.mjs";
 
@@ -167,6 +168,7 @@ const space = spacing(root);
 const size = sizing(root);
 const rad = radius(root);
 const bord = border(root);
+const shad = shadow(root);
 const outputs = {
   "app/tokens.css": css(),
   "tokens/figma/dark.tokens.json": figma("dark"),
@@ -176,6 +178,7 @@ const outputs = {
   ...size.outputs,
   ...rad.outputs,
   ...bord.outputs,
+  ...shad.outputs,
 };
 
 let failed = false;
@@ -219,6 +222,10 @@ const bordResults = bord.checks();
 const bordFails = bordResults.filter((r) => !r.pass);
 for (const f of bordFails) console.error(`border: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`border: ${bordResults.length - bordFails.length}/${bordResults.length} checks pass`);
+const shadResults = shad.checks();
+const shadFails = shadResults.filter((r) => !r.pass);
+for (const f of shadFails) console.error(`shadow: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`shadow: ${shadResults.length - shadFails.length}/${shadResults.length} checks pass`);
 const iconResults = icons(root).checks();
 const iconFails = iconResults.filter((r) => !r.pass);
 for (const f of iconFails) console.error(`icons: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
@@ -227,4 +234,4 @@ const hoverResults = hover(root).checks();
 const hoverFails = hoverResults.filter((r) => !r.pass);
 for (const f of hoverFails) console.error(`hover: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`hover: ${hoverResults.length - hoverFails.length}/${hoverResults.length} checks pass`);
-if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);

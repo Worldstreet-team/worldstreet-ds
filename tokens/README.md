@@ -10,6 +10,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Sizing](#sizing) | `tokens/sizing.tokens.json` | `app/sizing.css`, `tokens/figma/sizing.app.tokens.json`, `tokens/figma/sizing.marketing.tokens.json` |
 | [Radius](#radius) | `tokens/radius.tokens.json` | `app/radius.css`, `tokens/figma/radius.tokens.json` |
 | [Border width and focus](#border-width-and-focus) | `tokens/border.tokens.json` | `app/border.css`, `tokens/figma/border.tokens.json` |
+| [Shadow](#shadow) | `tokens/shadow.tokens.json` | `app/shadow.css`, `tokens/figma/shadow.dark.tokens.json`, `tokens/figma/shadow.light.tokens.json` |
 | [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
@@ -694,6 +695,50 @@ Import `tokens/figma/border.tokens.json` as one collection with no modes. Re-imp
 - 2 components that drew their ring inside (`ring-inset`) now use `focus-ring-inset`.
 - The base style's `outline-ring/50` (a 50% translucent outline color on every element) was removed from `app/globals.css`.
 - 2 `border-[1.5px]` became `border` (1px).
+
+## Shadow
+
+Three shadows, for things that float. The layer's surface and 1px edge separate it; the shadow adds depth.
+
+```tsx
+<div className="rounded-panel border border-line-subtle bg-popover p-1 shadow-overlay">…</div>
+```
+
+### Roles
+
+| Class | x / y / blur / spread (px) | Dark (black) | Light (zinc-950) | Use for |
+| --- | --- | --- | --- | --- |
+| `shadow-raised` | 0 / 4 / 8 / -4 | 40% | 16% | Switch and slider thumbs, selected segment and default tab |
+| `shadow-overlay` | 0 / 8 / 24 / -8 | 60% | 12% | Menus, select, popovers, navigation menu, toasts, floating bars |
+| `shadow-modal` | 0 / 24 / 64 / -16 | 80% | 16% | Dialogs, sheets, drawers, command menu |
+
+`shadow-none` removes one. Tailwind's size names (`shadow-sm` to `shadow-2xl`) no longer exist.
+
+Squircle shapes clip a box-shadow, so use `drop-shadow-overlay` or `drop-shadow-modal` on their wrapper. They are generated from the same tokens, with half the blur and no spread.
+
+### Rules
+
+- Shadow only what floats. Cards, fields, chips, buttons, rows and media tiles have none.
+- A floating layer also has `bg-popover` or `bg-surface-elevated` and a `line-subtle` edge. In dark, a shadow alone barely shows, and forced-colors mode removes it.
+- Tooltips have no shadow: the inverted fill separates them.
+- Never draw a border with a shadow; use `border`, `ring` or `inset-ring`.
+- No glows, no colored shadows, no lift on hover.
+- Exceptions: the autofill inset fill in `password-input`, and artwork (`folder-component`, orbs).
+
+### Checks
+
+`npm run tokens` fails if any of these break: both themes define exactly the three roles; every offset, blur and spread is on the 4px grid; shadows cast down and never spread out; dark uses black and light uses zinc-950; offset and blur ascend; `lib/utils.ts` lists the roles. ESLint warns on size names, arbitrary shadows, shadow colors and a shadow on `rounded-card`.
+
+### Figma
+
+Import `tokens/figma/shadow.dark.tokens.json` and `tokens/figma/shadow.light.tokens.json` as two modes of one collection. Re-import after every token change.
+
+### Migration status
+
+- The eight `--shadow-*` values in `app/globals.css` and the `border-apple` utility were removed.
+- Floating layers moved to the roles; family drawer, mobile sidebar and emoji reaction menu gained a shadow and an edge.
+- In-flow shadows were removed from task list, prompt box, password input, FAQ, web search, delete button and demo specimens, with an outline where the shadow was the only edge.
+- Not checked in a browser; the alpha values are a first pass.
 
 ## Icons
 

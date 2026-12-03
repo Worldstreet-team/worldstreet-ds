@@ -283,7 +283,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background shadow-md"
+        className="whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}

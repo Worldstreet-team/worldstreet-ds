@@ -249,9 +249,9 @@ export function ToastCard({
       data-slot="toast"
       data-type={type}
       {...props}
-      // drop-shadow, since a box-shadow would be cut off by the squircle clip; its blur reads about twice a box-shadow's
+      // drop-shadow, since a box-shadow would be cut off by the squircle clip
       className={cn(
-        "relative h-full w-full [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.05))_drop-shadow(0_2px_5px_rgba(0,0,0,0.06))] dark:[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))_drop-shadow(0_2px_5px_rgba(0,0,0,0.3))]",
+        "relative h-full w-full drop-shadow-overlay",
         className,
       )}
     >
@@ -327,7 +327,7 @@ export function ToastCard({
           data-slot="toast-close"
           onClick={() => sonner.dismiss(toastId)}
           // sits on the corner, outside the clipped card, so it never pushes the content around
-          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] transition-[opacity,color] hover:text-black focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)] dark:hover:text-white [@media(hover:none)]:hidden"
+          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 ring ring-line-subtle transition-[opacity,color] hover:text-black focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:hover:text-white [@media(hover:none)]:hidden"
         >
           <svg
             viewBox="0 0 24 24"

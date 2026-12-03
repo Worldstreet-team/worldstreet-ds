@@ -42,7 +42,7 @@ const Tag = ({ children }: { children: ReactNode }) => <span className="type-cap
 const Roles = () => (
   <div className="grid gap-stack-lg lg:grid-cols-[1fr_18rem]">
     <Card className="items-center justify-center px-card py-card sm:p-12">
-      <div role="presentation" className="flex w-full max-w-md flex-col gap-stack-md rounded-dialog bg-surface-elevated p-card shadow-lg inset-ring inset-ring-line-subtle">
+      <div role="presentation" className="flex w-full max-w-md flex-col gap-stack-md rounded-dialog bg-surface-elevated p-card shadow-modal inset-ring inset-ring-line-subtle">
         <div className="flex items-center justify-between gap-2">
           <span className="type-heading-4 text-fg">Send money</span>
           <Tag>rounded-dialog {role("dialog").px}</Tag>
@@ -67,7 +67,7 @@ const Roles = () => (
           </div>
           <Tag>field rounded-control {role("control").px} · buttons rounded-pill</Tag>
         </div>
-        <div className="flex flex-col gap-1 self-end rounded-panel bg-surface-elevated p-1 shadow-md inset-ring inset-ring-line-subtle">
+        <div className="flex flex-col gap-1 self-end rounded-panel bg-surface-elevated p-1 shadow-overlay inset-ring inset-ring-line-subtle">
           {["Schedule", "Split"].map((item) => (
             <span key={item} className="type-body-sm flex h-control-sm items-center rounded-md px-control-x-sm text-fg hover:bg-surface-strong">
               {item}

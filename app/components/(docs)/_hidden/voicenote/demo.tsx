@@ -19,7 +19,7 @@ export default function VoiceNotePage() {
       <ColorSwatches
         draggable
         constraintsRef={previewRef}
-        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-xl backdrop-blur"
+        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-overlay inset-ring inset-ring-line-subtle backdrop-blur"
       />
     </div>
   );

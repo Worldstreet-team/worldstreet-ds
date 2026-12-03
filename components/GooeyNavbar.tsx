@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [{ label: "Components", href: "/" }];
 
 const pill =
-  "rounded-full border border-black/[0.06] bg-white shadow-sm dark:border-transparent dark:border-apple dark:bg-neutral-900";
+  "rounded-full border border-line-subtle bg-white shadow-overlay dark:bg-neutral-900";
 
 export default function GooeyNavbar() {
   const pathname = usePathname();

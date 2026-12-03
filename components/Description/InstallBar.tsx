@@ -108,7 +108,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   return (
     <div
       ref={ref}
-      className="flex items-center rounded-l-lg border border-r-0 border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple"
+      className="flex items-center rounded-l-lg border border-r-0 border-line-subtle bg-muted p-2 shadow-overlay"
     >
       <motion.button
         layout={reduceMotion ? false : "size"}
@@ -183,7 +183,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.12, ease: "easeOut" }}
-                      className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-lg"
+                      className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-overlay inset-ring inset-ring-line-subtle"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (
                         <li key={manager}>

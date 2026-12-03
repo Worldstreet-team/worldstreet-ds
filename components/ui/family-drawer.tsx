@@ -53,7 +53,7 @@ export default function FamilyDrawer() {
     return (
         <>
             <button
-                className="absolute top-1/2 left-1/2 h-control-lg -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white px-control-x-lg py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] md:font-medium dark:border-none dark:bg-muted dark:shadow-sm dark:text-foreground dark:hover:bg-muted"
+                className="absolute top-1/2 left-1/2 h-control-lg -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white px-control-x-lg py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] md:font-medium dark:border-none dark:bg-muted dark:text-foreground dark:hover:bg-muted"
                 onClick={() => setIsOpen(true)}
                 style={{ fontFamily: "var(--ws-font-body)" }}
             >
@@ -67,7 +67,7 @@ export default function FamilyDrawer() {
                     />
                     <Drawer.Content
                         asChild
-                        className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-88 overflow-hidden rounded-3xl bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
+                        className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-88 overflow-hidden rounded-3xl border border-line-subtle shadow-modal bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
                     >
                         <motion.div animate={{ height: bounds.height }}>
                             <Drawer.Close asChild>

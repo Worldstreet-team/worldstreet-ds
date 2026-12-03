@@ -78,7 +78,7 @@ function Question({
       className={cn(
         "max-w-[85%] cursor-pointer self-start rounded-lg rounded-bl-sm px-4 py-2 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-black transition-colors duration-200 dark:text-white",
         open
-          ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-[#333333] dark:shadow-none"
+          ? "bg-white shadow-raised dark:bg-[#333333]"
           : "bg-[#F4F4F9] dark:bg-[#262626]",
       )}
     >
@@ -125,7 +125,7 @@ function Answer({
           {avatar != null && (
             <span
               aria-hidden
-              className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/60 text-[var(--faq-accent)] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.15)] backdrop-blur-2xl backdrop-saturate-150 dark:bg-white/[0.07] dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.5)] [&>img]:size-full [&>img]:object-cover"
+              className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/60 text-[var(--faq-accent)] inset-ring inset-ring-line-subtle backdrop-blur-2xl backdrop-saturate-150 dark:bg-white/[0.07] [&>img]:size-full [&>img]:object-cover"
             >
               {avatar}
             </span>

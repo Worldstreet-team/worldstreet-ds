@@ -74,6 +74,11 @@ Borders and surfaces:
 - Hover is gray and steps up from its surface: `hover:bg-surface-hover` on the page and cards; `hover:bg-surface-strong` / `data-[highlighted]:bg-surface-strong` inside menus, selects, sheets and popovers (`surface-hover` equals the elevated surface in dark). Hover text goes to `text-fg`, not gold. `npm run tokens` checks this.
 - Don't put a bordered card inside another; inside a card, group with spacing and subtle dividers.
 
+Shadows:
+
+- Only floating layers cast one: `shadow-raised` (thumbs, selected segment or tab), `shadow-overlay` (menus, popovers, toasts, floating bars), `shadow-modal` (dialogs, sheets, drawers). Squircles use `drop-shadow-overlay` / `drop-shadow-modal`.
+- A floating layer keeps its surface and a `line-subtle` edge. Tooltips have no shadow. No glows, hover lift or borders drawn as shadows.
+
 Focus and type:
 
 - Don't add or remove focus styles. Base CSS draws a 2px gold ring on every `:focus-visible` element; use `focus-ring-inset` only inside an `overflow-hidden` parent. No `outline-none`.

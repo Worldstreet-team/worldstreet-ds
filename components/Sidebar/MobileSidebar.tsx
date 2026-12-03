@@ -48,7 +48,7 @@ export default function MobileSidebar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col rounded-r-2xl bg-popover p-4 pl-6"
+              className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col rounded-r-2xl border-r border-line-subtle bg-popover shadow-modal p-4 pl-6"
             >
               <div className="mt-20 flex items-center justify-between gap-3">
                 <SidebarHeader onNavigate={() => setOpen(false)} />

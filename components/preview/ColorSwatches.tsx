@@ -60,7 +60,7 @@ export default function ColorSwatches({
             aria-label={`Set ${prop.name} to ${option}`}
             aria-pressed={selected}
             title={option}
-            className={`size-control-sm cursor-pointer rounded-sm shadow-xl transition-transform duration-150  ${
+            className={`size-control-sm cursor-pointer rounded-sm transition-transform duration-150  ${
               selected
                 ? "ring-2 ring-neutral-700 ring-offset-1 ring-offset-background"
                 : ""
@@ -81,7 +81,7 @@ export default function ColorSwatches({
           dragMomentum={false}
           dragElastic={0}
           whileDrag={{ scale: 1.03 }}
-          className={`border-apple flex items-center gap-2 ${className}`}
+          className={`inset-ring inset-ring-line-subtle flex items-center gap-2 ${className}`}
         >
           {swatches}
         </motion.div>
@@ -92,7 +92,7 @@ export default function ColorSwatches({
   return (
     <Squircle
       {...SQUIRCLE}
-      className={`border-apple flex items-center gap-2 ${className}`}
+      className={`inset-ring inset-ring-line-subtle flex items-center gap-2 ${className}`}
     >
       {swatches}
     </Squircle>

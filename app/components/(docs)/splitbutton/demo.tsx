@@ -8,7 +8,7 @@ import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components
 const SIZES = ["Small", "Medium", "Large"];
 
 // a floating layer: elevated surface, panel radius, menu rows with a fixed height and the brand-tint hover
-const MENU = "z-50 min-w-48 rounded-panel bg-popover p-1 text-fg shadow-lg inset-ring inset-ring-line-subtle";
+const MENU = "z-50 min-w-48 rounded-panel bg-popover p-1 text-fg shadow-overlay inset-ring inset-ring-line-subtle";
 const ITEM =
   "type-body-sm flex h-control-sm cursor-pointer items-center justify-between gap-stack-sm rounded-md px-control-x-sm focus-ring-inset data-[highlighted]:bg-surface-strong";
 

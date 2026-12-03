@@ -479,7 +479,7 @@ export function EmojiReaction({
                 aria-orientation="horizontal"
                 onKeyDown={onMenuKeyDown}
                 className={cn(
-                  "relative flex items-center rounded-full",
+                  "relative flex items-center rounded-full shadow-overlay inset-ring inset-ring-line-subtle",
                   SURFACE,
                   s.pill,
                 )}

@@ -207,7 +207,7 @@ function WebSearch({
         data-slot="web-search-trigger"
         onClick={toggle}
         aria-expanded={isOpen}
-        className="group flex h-control-md w-fit max-w-full cursor-pointer items-center gap-2 rounded-full bg-[#F4F4F9] pl-2 pr-4 text-left transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_1px_1px_rgba(0,0,0,0.04),0_2px_4px_-1px_rgba(0,0,0,0.08)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#232323]"
+        className="group flex h-control-md w-fit max-w-full cursor-pointer items-center gap-2 rounded-full bg-[#F4F4F9] pl-2 pr-4 text-left transition-colors hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]"
       >
         <GlobeTile searching={searching} progress={ring} reduced={reduced} />
 
@@ -305,7 +305,7 @@ function WebSearch({
                       onClick={() => setExpanded(false)}
                       className={cn(
                         CARD_SHELL,
-                        "group flex-row items-center justify-center gap-2 bg-transparent text-[12.5px] font-semibold text-[#868593] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.07)] group-hover/card:translate-y-0 hover:bg-[#F4F4F9] hover:text-black hover:shadow-none dark:bg-transparent dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] dark:hover:bg-[#1C1C1C] dark:hover:text-white",
+                        "group flex-row items-center justify-center gap-2 bg-transparent text-[12.5px] font-semibold text-[#868593] inset-ring inset-ring-line-subtle hover:bg-[#F4F4F9] hover:text-black dark:bg-transparent dark:hover:bg-[#1C1C1C] dark:hover:text-white",
                       )}
                     >
                       <Chevron className="-ml-1 rotate-180 transition-transform duration-200 group-hover:-translate-y-px" />
@@ -368,7 +368,7 @@ function Collapse({
 // the li takes the hover and the card inside lifts, so the lift can't slide the card out from under the pointer
 // the hover shadow stays inside the 4px the collapse leaves around the cards, or its clip shows as a hard edge
 const CARD_SHELL =
-  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-[background-color,box-shadow,translate] duration-200 group-hover/card:-translate-y-0.5 hover:bg-white hover:shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_1px_1px_rgba(0,0,0,0.04),0_2px_4px_-1px_rgba(0,0,0,0.08)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
+  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-colors duration-200 hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
 
 function SourceCard({
   source,
@@ -627,7 +627,7 @@ function GlobeTile({
   }, [searching, progress, reduced, fill]);
 
   return (
-    <span className="relative flex size-avatar-sm shrink-0 items-center justify-center rounded-full bg-white text-[#868593] shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors group-hover:text-black dark:bg-[#2A2A2A] dark:group-hover:text-white">
+    <span className="relative flex size-avatar-sm shrink-0 items-center justify-center rounded-full bg-white text-[#868593] inset-ring inset-ring-line-subtle transition-colors group-hover:text-black dark:bg-[#2A2A2A] dark:group-hover:text-white">
       <svg
         aria-hidden
         viewBox="0 0 24 24"
@@ -717,9 +717,9 @@ function WebSearchCitation({
         aria-label={`${source.title}, ${hostOf(source.url)}`}
         className={cn(
           !linked && "cursor-default",
-          "inline-flex h-5 -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-1 pr-2 font-sans text-[11px] font-semibold leading-none text-[#868593] no-underline transition-colors hover:bg-white hover:text-black hover:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
+          "inline-flex h-5 -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-1 pr-2 font-sans text-[11px] font-semibold leading-none text-[#868593] no-underline transition-colors hover:bg-surface-hover hover:text-black dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
           open &&
-            "bg-white text-black shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:bg-[#2A2A2A] dark:text-white dark:shadow-none",
+            "bg-white text-black inset-ring inset-ring-line-subtle dark:bg-[#2A2A2A] dark:text-white",
         )}
       >
         <Favicon source={source} size={14} />
@@ -748,7 +748,7 @@ function WebSearchCitation({
             <a
               {...linkTo(source.url, linked)}
               tabIndex={-1}
-              className="block rounded-lg bg-white p-3 text-left font-sans no-underline shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-[#1C1C1C] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.07)]"
+              className="block rounded-lg bg-white p-3 text-left font-sans no-underline border border-line-subtle shadow-overlay dark:bg-[#1C1C1C]"
             >
               <span className="flex items-center gap-2">
                 <Favicon source={source} size={18} />

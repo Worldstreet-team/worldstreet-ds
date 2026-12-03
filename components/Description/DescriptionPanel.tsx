@@ -47,7 +47,7 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
 
         <div
           className={cn(
-            "flex items-center gap-2 border border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple",
+            "flex items-center gap-2 border border-line-subtle bg-muted p-2 shadow-overlay",
             item?.registry ? "rounded-r-lg border-l-0" : "rounded-lg",
           )}
         >

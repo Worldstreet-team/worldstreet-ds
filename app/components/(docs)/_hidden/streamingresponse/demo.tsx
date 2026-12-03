@@ -128,7 +128,7 @@ export default function StreamingResponseDemo() {
           dragMomentum={false}
           dragElastic={0}
           whileDrag={{ scale: 1.03 }}
-          className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
+          className="inset-ring inset-ring-line-subtle absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-overlay backdrop-blur"
         >
           <span
             className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
@@ -139,7 +139,7 @@ export default function StreamingResponseDemo() {
           <button
             type="button"
             onClick={busy ? stop : replay}
-            className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground shadow-sm transition-transform active:scale-95"
+            className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground transition-transform active:scale-95"
           >
             {busy ? (
               <SquareIcon weight="fill" className="size-glyph-xs" />

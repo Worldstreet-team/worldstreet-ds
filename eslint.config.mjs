@@ -53,6 +53,12 @@ const filledCardMessage =
 const pillBorderMessage =
   "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for fields, checkboxes and radios. See tokens/README.md.";
 
+// shadows are roles from tokens/shadow.tokens.json; autofill needs its inset fill
+const rawShadow = `/(^|[\\s"'\`])(?!autofill:|dark:autofill:)([^\\s"'\`]*:)?(shadow-(2xs|xs|sm|md|lg|xl|2xl|black|white|\\[[^\\s]*)|\\[filter:drop-shadow[^\\s]*|drop-shadow-(xs|sm|md|lg|xl|2xl|\\[[^\\s]*))(?=[\\s"'\`]|$)/`;
+const shadowMessage =
+  "Use a WorldStreet shadow role (shadow-raised, shadow-overlay, shadow-modal, shadow-none; drop-shadow-overlay or drop-shadow-modal when clipped), only on floating layers. See tokens/shadow.tokens.json.";
+const filledShadowCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)shadow-(raised|overlay|modal)(\\s|$))/`;
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -81,6 +87,9 @@ const eslintConfig = defineConfig([
         { selector: `TemplateElement[value.raw=${handFocus}]`, message: focusMessage },
         { selector: `Literal[value=${pillControlBorder}]`, message: pillBorderMessage },
         { selector: `Literal[value=${filledCard}]`, message: filledCardMessage },
+        { selector: `Literal[value=${rawShadow}]`, message: shadowMessage },
+        { selector: `TemplateElement[value.raw=${rawShadow}]`, message: shadowMessage },
+        { selector: `Literal[value=${filledShadowCard}]`, message: shadowMessage },
       ],
     },
   },
