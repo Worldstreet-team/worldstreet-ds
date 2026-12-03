@@ -400,7 +400,7 @@ const RailToc = ({
                     r={covered ? 3 : 3.25}
                     strokeWidth="1.25"
                     className={cn(
-                      "transition-[fill,stroke] duration-200",
+                      "transition-[fill,stroke] duration-standard",
                       covered
                         ? "fill-[var(--rail)] stroke-[var(--rail)]"
                         : "fill-transparent stroke-foreground/30",
@@ -445,7 +445,7 @@ const RailToc = ({
                 onClick={() => select(i)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-200",
+                  "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-standard",
                   isActive
                     ? "font-medium text-foreground"
                     : "text-fg-muted hover:text-fg",

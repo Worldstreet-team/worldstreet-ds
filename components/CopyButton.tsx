@@ -3,6 +3,7 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { duration, ease } from "@/lib/motion-tokens";
 
 const CopyGlyph = () => (
   <svg
@@ -89,7 +90,7 @@ export default function CopyButton({
             opacity: copied ? 0 : 1,
             filter: copied ? "blur(3px)" : "blur(0px)",
           }}
-          transition={{ duration: 0.14, ease: "easeIn" }}
+          transition={{ duration: duration.fast, ease: ease.exit }}
         >
           {idleIcon ?? <CopyGlyph />}
         </motion.span>
@@ -102,8 +103,8 @@ export default function CopyButton({
             filter: copied ? "blur(0px)" : "blur(3px)",
           }}
           transition={{
-            duration: 0.16,
-            ease: "easeOut",
+            duration: duration.fast,
+            ease: ease.standard,
             delay: copied ? 0.07 : 0,
           }}
         >

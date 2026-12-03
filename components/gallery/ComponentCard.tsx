@@ -45,7 +45,7 @@ export default function ComponentCard({
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
       className={cn(
-        "group flex flex-col rounded-3xl border border-line-subtle bg-[#F5F5F7] p-2 transition-colors duration-200 ease-out dark:bg-[#121212] dark:hover:bg-muted",
+        "group flex flex-col rounded-3xl border border-line-subtle bg-[#F5F5F7] p-2 transition-colors duration-standard ease-standard dark:bg-[#121212] dark:hover:bg-muted",
         large && "lg:h-full",
         className,
       )}

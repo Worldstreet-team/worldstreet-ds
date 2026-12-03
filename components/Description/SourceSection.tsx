@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CaretDownIcon } from "@phosphor-icons/react/ssr";
 import PanelCode from "./PanelCode";
 import { fetchSource, SOURCE_LOADING } from "./fetchSource";
+import { duration, ease, spring } from "@/lib/motion-tokens";
 
 export default function SourceSection({ registry }: { registry: string }) {
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export default function SourceSection({ registry }: { registry: string }) {
         <motion.span
           initial={false}
           animate={{ rotate: open ? 180 : 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          transition={spring.smooth}
           className="text-fg-muted"
         >
           <CaretDownIcon weight="regular" className="size-icon-sm" />
@@ -45,7 +46,7 @@ export default function SourceSection({ registry }: { registry: string }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            transition={{ duration: duration.standard, ease: ease.standard }}
             className="overflow-hidden"
           >
             <PanelCode

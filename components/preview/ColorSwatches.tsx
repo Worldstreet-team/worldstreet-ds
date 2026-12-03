@@ -60,7 +60,7 @@ export default function ColorSwatches({
             aria-label={`Set ${prop.name} to ${option}`}
             aria-pressed={selected}
             title={option}
-            className={`size-control-sm cursor-pointer rounded-sm transition-transform duration-150  ${
+            className={`size-control-sm cursor-pointer rounded-sm transition-transform duration-fast  ${
               selected
                 ? "ring-2 ring-neutral-700 ring-offset-1 ring-offset-background"
                 : ""

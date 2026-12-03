@@ -12,6 +12,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 | [Border width and focus](#border-width-and-focus) | `tokens/border.tokens.json` | `app/border.css`, `tokens/figma/border.tokens.json` |
 | [Shadow](#shadow) | `tokens/shadow.tokens.json` | `app/shadow.css`, `tokens/figma/shadow.dark.tokens.json`, `tokens/figma/shadow.light.tokens.json` |
 | [Opacity](#opacity) | `tokens/opacity.tokens.json` (scrim in `color.tokens.json`) | `app/opacity.css`, `tokens/figma/opacity.tokens.json` |
+| [Motion](#motion) | `tokens/motion.tokens.json` | `app/motion.css`, `lib/motion-tokens.ts`, `tokens/figma/motion.tokens.json` |
 | [Icons](#icons) | `size-icon-*` in `tokens/sizing.tokens.json`; weights in `lib/icon-tokens.ts` | nothing (rules checked by `scripts/tokens/icons.mjs`) |
 
 `npm run tokens:check` verifies every generated file and every check, and runs in CI.
@@ -774,6 +775,56 @@ Import `tokens/figma/opacity.tokens.json`. The scrim is in the color files.
 - Disabled styles moved to `opacity-disabled`; four overlays to `bg-scrim`.
 - Faded text moved by strength: 85% and up to `text-fg`, 65 to 80% to `text-fg-secondary`, 60% and lower to `text-fg-muted`; faded hover states to `text-fg`.
 - Color alpha on fills, borders and gradients is not migrated.
+- Not checked in a browser.
+
+## Motion
+
+Duration and easing, one system. Motion explains a change and gets out of the way.
+
+| Duration | ms | Use for |
+| --- | --- | --- |
+| `duration-fast` | 150 | Hover, press, color change, exits. The default |
+| `duration-standard` | 200 | Menus, popovers, accordion, toggles |
+| `duration-slow` | 300 | Sheets, drawers, dialogs |
+| `duration-considered` | 500 | Large reveals and progress |
+| `duration-spin` | 1000 | One turn of a spinner (`animate-spin`) |
+| `duration-pulse` | 2000 | Skeletons and live indicators (`animate-pulse`) |
+
+| Easing | Curve | Use for |
+| --- | --- | --- |
+| `ease-standard` | `0.22, 1, 0.36, 1` | Entering and most changes. The default |
+| `ease-exit` | `0.7, 0, 0.84, 0` | Leaving |
+| `ease-in-out` | `0.65, 0, 0.35, 1` | Moving while staying on screen |
+| `ease-linear` | | Loops only |
+
+Springs, for `motion/react`, in `lib/motion-tokens.ts`: `snappy` (0.25s, bounce 0.1), `smooth` (0.4s, 0), `bouncy` (0.4s, 0.3).
+
+### Rules
+
+- A transition with no duration or easing class already uses `fast` and `standard`.
+- Leave faster than you arrive: `ease-exit` at `fast`.
+- Animate transform, opacity and color, not width, height or position.
+- Delays are multiples of 50ms.
+- Reduced motion: a generated global rule shortens all CSS motion; spinners keep turning at half speed. JavaScript motion needs `MotionConfig reducedMotion="user"` or `useReducedMotion`.
+- Components shipped through the registry write the token values in place, so they don't depend on `lib/motion-tokens.ts` (`toast`, `otp-input`).
+
+### Signature motion
+
+Where the animation is the product, components keep their own tuned values: the orbs, folder component, gravity letters, gooey nav, emoji reaction, delete button, the animated sidebars and other showcase components, the gooey navbar's morph and pop, and the not-found digits.
+
+### Checks
+
+`npm run tokens` fails if a duration isn't a multiple of 50ms or the UI durations don't ascend, an easing isn't a valid cubic bezier or repeats another, a spring lacks a duration or bounce, or `lib/utils.ts` doesn't list the roles. ESLint warns on numeric or arbitrary `duration-*`, `ease-out`, `ease-in`, arbitrary easing and `transition-all`.
+
+### Figma
+
+Import `tokens/figma/motion.tokens.json`.
+
+### Migration status
+
+- `duration-150 / 200 / 300 / 500` classes moved to roles; `ease-out` to `ease-standard`; named animations are built from the tokens.
+- Site chrome imports `lib/motion-tokens.ts`. Showcase JavaScript motion is unchanged.
+- Three older layout transitions remain.
 - Not checked in a browser.
 
 ## Icons

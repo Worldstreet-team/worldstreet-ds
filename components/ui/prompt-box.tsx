@@ -484,7 +484,7 @@ function PromptBox({
                             >
                                 <span
                                     aria-hidden
-                                    className="flex h-3 items-end gap-1 transition-colors duration-300"
+                                    className="flex h-3 items-end gap-1 transition-colors duration-slow"
                                     style={{ color: effort.color ?? rgba(NEUTRAL, 1) }}
                                 >
                                     {efforts.map((item, i) => (
@@ -642,7 +642,7 @@ function PromptBox({
                         <motion.span
                             ref={iconRef}
                             // stays dark until the fill reaches it, or it vanishes on the white dark-mode button
-                            className={cn('relative grid size-4 place-items-center transition-colors duration-200', charging && level > 0 && 'text-white')}
+                            className={cn('relative grid size-4 place-items-center transition-colors duration-standard', charging && level > 0 && 'text-white')}
                         >
                             {/* both icons share one cell; popLayout mismeasures svgs and drops the square low */}
                             <AnimatePresence initial={false}>

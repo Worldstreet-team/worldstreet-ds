@@ -7,6 +7,7 @@ import SidebarScroll from "./SidebarScroll";
 import { ClosedIcon, OpenIcon } from "./icons";
 import { Squircle } from "@squircle-js/react";
 import { CommandMenuTrigger } from "../CommandMenuTrigger";
+import { spring } from "@/lib/motion-tokens";
 
 const PANEL_SHIFT = 400;
 
@@ -33,7 +34,7 @@ const Sidebar = ({
         <motion.div
           initial={false}
           animate={{ x: open ? 0 : -PANEL_SHIFT }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          transition={spring.smooth}
           className="pointer-events-auto flex h-full w-88 flex-col bg-card p-4 pl-6"
         >
           <div className="mt-20 flex items-center justify-between gap-3">

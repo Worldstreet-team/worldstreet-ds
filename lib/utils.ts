@@ -8,6 +8,8 @@ const TEXT_SIZES = ["12", "14", "16", "20", "24", "32", "40", "48", "60", "76"];
 const RADIUS_ROLES = ["control", "panel", "card", "dialog", "pill"];
 const SHADOW_ROLES = ["raised", "overlay", "modal"];
 const OPACITY_ROLES = ["disabled", "dim"];
+const DURATION_ROLES = ["fast", "standard", "slow", "considered", "spin", "pulse"];
+const EASE_ROLES = ["standard", "exit", "in-out"];
 const SIZE_NAMES = {"size":["control-xs","control-sm","control-md","control-lg","control-xl","icon-sm","icon-md","icon-lg","icon-xl","icon-2xl","glyph-xs","glyph-sm","avatar-xs","avatar-sm","avatar-md","avatar-lg","avatar-xl","avatar-2xl","indicator-xs","indicator-sm"],"h":["control-xs","control-sm","control-md","control-lg","control-xl","target","header"],"w":["sidebar","rail"],"min-w":["target"],"max-w":["sheet"]};
 
 const twMerge = extendTailwindMerge({
@@ -18,8 +20,10 @@ const twMerge = extendTailwindMerge({
       container: ["shell", "page", "reading", ...SIZE_NAMES["max-w"]],
       radius: RADIUS_ROLES,
       shadow: SHADOW_ROLES,
+      ease: EASE_ROLES,
     },
     classGroups: {
+      duration: [{ duration: DURATION_ROLES }],
       opacity: [{ opacity: OPACITY_ROLES }],
       size: [{ size: SIZE_NAMES.size }],
       h: [{ h: SIZE_NAMES.h }],

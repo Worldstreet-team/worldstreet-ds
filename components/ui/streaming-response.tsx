@@ -244,7 +244,7 @@ function Word({ animate, ink, children }: { animate: boolean; ink?: string; chil
         })
         if (ink) {
             const settled = getComputedStyle(el).color
-            el.animate([{ color: ink }, { color: settled }], { duration: DEVELOP_MS, delay, easing: 'ease-out', fill: 'backwards' })
+            el.animate([{ color: ink }, { color: settled }], { duration: DEVELOP_MS, delay, easing: 'ease-standard', fill: 'backwards' })
         }
     }, [animate, ink])
 

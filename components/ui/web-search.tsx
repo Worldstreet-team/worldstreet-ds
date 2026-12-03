@@ -308,7 +308,7 @@ function WebSearch({
                         "group flex-row items-center justify-center gap-2 bg-transparent text-[12.5px] font-semibold text-[#868593] inset-ring inset-ring-line-subtle hover:bg-[#F4F4F9] hover:text-black dark:bg-transparent dark:hover:bg-[#1C1C1C] dark:hover:text-white",
                       )}
                     >
-                      <Chevron className="-ml-1 rotate-180 transition-transform duration-200 group-hover:-translate-y-px" />
+                      <Chevron className="-ml-1 rotate-180 transition-transform duration-standard group-hover:-translate-y-px" />
                       Show less
                     </button>,
                   )}
@@ -368,7 +368,7 @@ function Collapse({
 // the li takes the hover and the card inside lifts, so the lift can't slide the card out from under the pointer
 // the hover shadow stays inside the 4px the collapse leaves around the cards, or its clip shows as a hard edge
 const CARD_SHELL =
-  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-colors duration-200 hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
+  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-colors duration-standard hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
 
 function SourceCard({
   source,

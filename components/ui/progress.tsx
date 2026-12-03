@@ -19,7 +19,7 @@ const progressVariants = cva("relative w-full overflow-hidden rounded-pill bg-su
 });
 
 const indicatorVariants = cva(
-  "size-full rounded-pill transition-transform duration-300 ease-out motion-reduce:transition-none",
+  "size-full rounded-pill transition-transform duration-slow ease-standard motion-reduce:transition-none",
   {
     variants: {
       tone: {

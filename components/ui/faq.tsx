@@ -76,7 +76,7 @@ function Question({
       transition={reduced ? INSTANT : SHIFT}
       whileTap={reduced ? undefined : { scale: 0.97 }}
       className={cn(
-        "max-w-[85%] cursor-pointer self-start rounded-lg rounded-bl-sm px-4 py-2 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-black transition-colors duration-200 dark:text-white",
+        "max-w-[85%] cursor-pointer self-start rounded-lg rounded-bl-sm px-4 py-2 text-left text-[15px] leading-[1.4] tracking-[-0.01em] text-black transition-colors duration-standard dark:text-white",
         open
           ? "bg-white shadow-raised dark:bg-[#333333]"
           : "bg-[#F4F4F9] dark:bg-[#262626]",

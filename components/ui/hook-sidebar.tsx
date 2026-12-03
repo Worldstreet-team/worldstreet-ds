@@ -198,7 +198,7 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "flex h-control-sm items-center rounded-control pl-5 pr-2 text-left text-14 transition-colors duration-200 motion-reduce:transition-none",
+              "flex h-control-sm items-center rounded-control pl-5 pr-2 text-left text-14 transition-colors duration-standard motion-reduce:transition-none",
               isActive
                 ? "text-foreground"
                 : "text-fg-muted hover:text-fg",

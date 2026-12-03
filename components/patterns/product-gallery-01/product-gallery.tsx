@@ -38,7 +38,7 @@ function ProductGallery({
               key={image.src}
               src={image.src}
               alt={image.alt}
-              className="transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"
+              className="transition-opacity duration-slow starting:opacity-0 motion-reduce:transition-none"
             />
           </AspectRatio>
 

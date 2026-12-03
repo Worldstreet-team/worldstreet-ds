@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { spring } from "@/lib/motion-tokens";
 
-const SPRING = { type: "spring", stiffness: 300, damping: 22 } as const;
+const SPRING = spring.bouncy;
 const STEP = 0.09;
 
 export default function Rise({

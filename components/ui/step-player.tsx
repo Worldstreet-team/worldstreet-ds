@@ -306,7 +306,7 @@ function StepPlayer({
                             transition={transition}
                             style={{ height: metrics.dot, borderRadius: "var(--radius-pill)" }}
                             className={cn(
-                                'relative shrink-0 transition-colors duration-300 motion-reduce:transition-none',
+                                'relative shrink-0 transition-colors duration-slow motion-reduce:transition-none',
                                 state === 'past' ? 'bg-[#3C3C43] dark:bg-[#EBEBF5]' : 'bg-[#868593]',
                                 seekable &&
                                     'has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#868593]',

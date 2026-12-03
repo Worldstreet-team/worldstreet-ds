@@ -668,7 +668,7 @@ const GravityLetters = ({
           <span
             key={glyph.id}
             ref={glyphRef(glyph)}
-            className="absolute top-0 left-0 font-semibold transition-opacity duration-300 will-change-transform"
+            className="absolute top-0 left-0 font-semibold transition-opacity duration-slow will-change-transform"
             style={{
               fontSize: glyph.fontSize,
               lineHeight: 1,

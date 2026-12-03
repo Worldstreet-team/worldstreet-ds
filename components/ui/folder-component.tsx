@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const themes = {
@@ -75,188 +75,190 @@ const FolderComponent = ({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div
-      data-slot="folder"
-      className={cn(
-        "relative w-full h-full flex items-center justify-center",
-        className,
-      )}
-      {...props}
-    >
+    <MotionConfig reducedMotion="user">
       <div
-        className="relative cursor-pointer select-none"
-        style={{
-          width: BASE_WIDTH * scale,
-          height: BASE_HEIGHT * scale,
-          touchAction: "manipulation",
-          WebkitTapHighlightColor: "transparent",
-        }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => {
-          setIsHovered(false);
-          setIsOpen(false);
-        }}
-        onClick={() => setIsOpen((o) => !o)}
+        data-slot="folder"
+        className={cn(
+          "relative w-full h-full flex items-center justify-center",
+          className,
+        )}
+        {...props}
       >
         <div
-          className="absolute top-1/2 left-1/2"
+          className="relative cursor-pointer select-none"
           style={{
-            width: BASE_WIDTH,
-            height: BASE_HEIGHT,
-            transform: `translate(-50%, -50%) scale(${scale})`,
-            perspective: 800 * scale,
+            width: BASE_WIDTH * scale,
+            height: BASE_HEIGHT * scale,
+            touchAction: "manipulation",
+            WebkitTapHighlightColor: "transparent",
           }}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            setIsOpen(false);
+          }}
+          onClick={() => setIsOpen((o) => !o)}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div
-              style={{
-                width: BASE_WIDTH,
-                height: BASE_HEIGHT,
-                borderRadius: 24,
-                backgroundColor: theme.backFill,
-                boxShadow: theme.backInsetShadow,
-              }}
-            />
-          </div>
-
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-            <motion.div
-              className="absolute"
-              animate={{
-                y: isOpen ? -160 : isHovered ? -30 : -10,
-                x: isOpen ? 70 : 40,
-                rotate: isOpen ? 18 : isHovered ? 14 : 10,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 120,
-                damping: 13,
-                delay: isOpen ? 0.1 : isHovered ? 0.12 : 0,
-              }}
-            >
-              <Card id={1} theme={theme} />
-            </motion.div>
-            <motion.div
-              className="absolute"
-              animate={{
-                y: isOpen ? -180 : isHovered ? -35 : -20,
-                x: isOpen ? 0 : 3,
-                rotate: isOpen ? -3 : isHovered ? -1 : 2,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 120,
-                damping: 13,
-                delay: isOpen ? 0.05 : isHovered ? 0.06 : 0,
-              }}
-            >
-              <Card id={2} theme={theme} />
-            </motion.div>
-            <motion.div
-              className="absolute"
-              animate={{
-                y: isOpen ? -170 : isHovered ? -44 : -22,
-                x: isOpen ? -65 : -40,
-                rotate: isOpen ? -14 : isHovered ? -9 : -5,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 120,
-                damping: 13,
-                delay: isOpen ? 0 : 0,
-              }}
-            >
-              <Card id={3} theme={theme} />
-            </motion.div>
-          </div>
-
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-4"
+          <div
+            className="absolute top-1/2 left-1/2"
             style={{
-              transformOrigin: "bottom center",
-              transformStyle: "preserve-3d",
-              width: 321,
-              height: 241,
+              width: BASE_WIDTH,
+              height: BASE_HEIGHT,
+              transform: `translate(-50%, -50%) scale(${scale})`,
+              perspective: 800 * scale,
             }}
-            animate={{ rotateX: isOpen ? -55 : isHovered ? -45 : -15 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14 }}
           >
-            <div
-              className="absolute inset-0"
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div
+                style={{
+                  width: BASE_WIDTH,
+                  height: BASE_HEIGHT,
+                  borderRadius: 24,
+                  backgroundColor: theme.backFill,
+                  boxShadow: theme.backInsetShadow,
+                }}
+              />
+            </div>
+
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+              <motion.div
+                className="absolute"
+                animate={{
+                  y: isOpen ? -160 : isHovered ? -30 : -10,
+                  x: isOpen ? 70 : 40,
+                  rotate: isOpen ? 18 : isHovered ? 14 : 10,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 120,
+                  damping: 13,
+                  delay: isOpen ? 0.1 : isHovered ? 0.12 : 0,
+                }}
+              >
+                <Card id={1} theme={theme} />
+              </motion.div>
+              <motion.div
+                className="absolute"
+                animate={{
+                  y: isOpen ? -180 : isHovered ? -35 : -20,
+                  x: isOpen ? 0 : 3,
+                  rotate: isOpen ? -3 : isHovered ? -1 : 2,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 120,
+                  damping: 13,
+                  delay: isOpen ? 0.05 : isHovered ? 0.06 : 0,
+                }}
+              >
+                <Card id={2} theme={theme} />
+              </motion.div>
+              <motion.div
+                className="absolute"
+                animate={{
+                  y: isOpen ? -170 : isHovered ? -44 : -22,
+                  x: isOpen ? -65 : -40,
+                  rotate: isOpen ? -14 : isHovered ? -9 : -5,
+                }}
+                transition={{
+                  type: "spring",
+                  stiffness: 120,
+                  damping: 13,
+                  delay: isOpen ? 0 : 0,
+                }}
+              >
+                <Card id={3} theme={theme} />
+              </motion.div>
+            </div>
+
+            <motion.div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-4"
               style={{
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-                clipPath: `path('${FLAP_PATH}')`,
-                WebkitClipPath: `path('${FLAP_PATH}')`,
-                transform: "translateZ(0)",
-                backfaceVisibility: "hidden",
-                WebkitBackfaceVisibility: "hidden",
-                willChange: "transform",
+                transformOrigin: "bottom center",
+                transformStyle: "preserve-3d",
+                width: 321,
+                height: 241,
               }}
-            />
-            <svg
-              className="absolute inset-0"
-              width="321"
-              height="241"
-              viewBox="0 0 321 241"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+              animate={{ rotateX: isOpen ? -55 : isHovered ? -45 : -15 }}
+              transition={{ type: "spring", stiffness: 120, damping: 14 }}
             >
-              <g filter="url(#filter0_i_171_13)">
-                <path
-                  d={FLAP_PATH}
-                  fill={theme.flapFill}
-                  fillOpacity={theme.flapFillOpacity}
-                />
-                <path
-                  d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z"
-                  stroke={theme.flapStroke}
-                />
-              </g>
-              <defs>
-                <filter
-                  id="filter0_i_171_13"
-                  x="-25.4"
-                  y="-25.4"
-                  width="371.8"
-                  height="291.8"
-                  filterUnits="userSpaceOnUse"
-                  colorInterpolationFilters="sRGB"
-                >
-                  <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                  <feBlend
-                    mode="normal"
-                    in="SourceGraphic"
-                    in2="BackgroundImageFix"
-                    result="shape"
+              <div
+                className="absolute inset-0"
+                style={{
+                  backdropFilter: "blur(6px)",
+                  WebkitBackdropFilter: "blur(6px)",
+                  clipPath: `path('${FLAP_PATH}')`,
+                  WebkitClipPath: `path('${FLAP_PATH}')`,
+                  transform: "translateZ(0)",
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                  willChange: "transform",
+                }}
+              />
+              <svg
+                className="absolute inset-0"
+                width="321"
+                height="241"
+                viewBox="0 0 321 241"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g filter="url(#filter0_i_171_13)">
+                  <path
+                    d={FLAP_PATH}
+                    fill={theme.flapFill}
+                    fillOpacity={theme.flapFillOpacity}
                   />
-                  <feColorMatrix
-                    in="SourceAlpha"
-                    type="matrix"
-                    values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                    result="hardAlpha"
+                  <path
+                    d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z"
+                    stroke={theme.flapStroke}
                   />
-                  <feOffset />
-                  <feGaussianBlur stdDeviation="2.65" />
-                  <feComposite
-                    in2="hardAlpha"
-                    operator="arithmetic"
-                    k2="-1"
-                    k3="1"
-                  />
-                  <feColorMatrix type="matrix" values={theme.flapInsetColor} />
-                  <feBlend
-                    mode="normal"
-                    in2="shape"
-                    result="effect1_innerShadow_171_13"
-                  />
-                </filter>
-              </defs>
-            </svg>
-          </motion.div>
+                </g>
+                <defs>
+                  <filter
+                    id="filter0_i_171_13"
+                    x="-25.4"
+                    y="-25.4"
+                    width="371.8"
+                    height="291.8"
+                    filterUnits="userSpaceOnUse"
+                    colorInterpolationFilters="sRGB"
+                  >
+                    <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                    <feBlend
+                      mode="normal"
+                      in="SourceGraphic"
+                      in2="BackgroundImageFix"
+                      result="shape"
+                    />
+                    <feColorMatrix
+                      in="SourceAlpha"
+                      type="matrix"
+                      values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                      result="hardAlpha"
+                    />
+                    <feOffset />
+                    <feGaussianBlur stdDeviation="2.65" />
+                    <feComposite
+                      in2="hardAlpha"
+                      operator="arithmetic"
+                      k2="-1"
+                      k3="1"
+                    />
+                    <feColorMatrix type="matrix" values={theme.flapInsetColor} />
+                    <feBlend
+                      mode="normal"
+                      in2="shape"
+                      result="effect1_innerShadow_171_13"
+                    />
+                  </filter>
+                </defs>
+              </svg>
+            </motion.div>
+          </div>
         </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 };
 

@@ -166,7 +166,7 @@ function TaskLabel({
       <motion.span
         style={STRIKE_STYLE}
         className={cn(
-          "font-medium tracking-[-0.01em] transition-colors duration-300",
+          "font-medium tracking-[-0.01em] transition-colors duration-slow",
           text,
           struck
             ? "text-neutral-400 dark:text-neutral-500"
@@ -260,7 +260,7 @@ export function TaskItem({
       transition={stage === STAGE.nudge ? timing(NUDGE) : INSTANT}
       onAnimationComplete={onFlicked}
       className={cn(
-        "flex w-fit max-w-full cursor-pointer items-start text-left transition-[filter,background-color] duration-300",
+        "flex w-fit max-w-full cursor-pointer items-start text-left transition-[filter,background-color] duration-slow",
         SIZES[size].row,
         CARD,
         FOCUS,

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { duration, ease } from "@/lib/motion-tokens";
 
 const LINKS = [{ label: "Components", href: "/" }];
 
@@ -92,7 +93,7 @@ export default function GooeyNavbar() {
                   "px-4 text-14",
                   pathname === link.href
                     ? "text-neutral-900 dark:text-white"
-                    : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-fg-muted dark:hover:text-white",
+                    : "text-neutral-500 transition-colors duration-fast ease-standard hover:text-neutral-900 dark:text-fg-muted dark:hover:text-white",
                 )}
               >
                 {link.label}
@@ -150,7 +151,7 @@ export default function GooeyNavbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+            transition={{ duration: reduceMotion ? 0 : duration.standard, ease: ease.standard }}
             className="pointer-events-auto fixed inset-0 z-0 bg-[#F5F5F7]/85 backdrop-blur-2xl md:hidden dark:bg-neutral-950/85"
           >
             <div className="flex h-full flex-col items-center justify-center gap-8 px-6">
@@ -170,7 +171,7 @@ export default function GooeyNavbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "font-sans text-32 font-semibold transition-colors duration-150 ease-out",
+                      "font-sans text-32 font-semibold transition-colors duration-fast ease-standard",
                       pathname === link.href
                         ? "text-neutral-900 dark:text-white"
                         : "text-neutral-400 dark:text-fg-muted",

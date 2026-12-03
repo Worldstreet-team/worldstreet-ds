@@ -89,7 +89,7 @@ function AllCategories({
           {active ? (
             <div
               key={active.label}
-              className="flex flex-col gap-stack-sm p-card-sm transition-[opacity,translate] duration-200 ease-out starting:translate-x-4 starting:opacity-0 motion-reduce:transition-none"
+              className="flex flex-col gap-stack-sm p-card-sm transition-[opacity,translate] duration-standard ease-standard starting:translate-x-4 starting:opacity-0 motion-reduce:transition-none"
             >
               <button
                 ref={backButton}
@@ -140,7 +140,7 @@ function AllCategories({
               </Accordion>
             </div>
           ) : (
-            <ul className="flex flex-col p-stack-xs transition-[opacity,translate] duration-200 ease-out starting:-translate-x-4 starting:opacity-0 motion-reduce:transition-none">
+            <ul className="flex flex-col p-stack-xs transition-[opacity,translate] duration-standard ease-standard starting:-translate-x-4 starting:opacity-0 motion-reduce:transition-none">
               {items.map((item) => (
                 <li key={item.label}>
                   {item.groups?.length ? (

@@ -67,6 +67,11 @@ const rawScrim = `/^(?=.*(^|\\s)fixed(\\s|$))(?=.*(^|\\s)inset-0(\\s|$))(?=.*(^|
 const opacityMessage =
   "Use a WorldStreet opacity: opacity-disabled, opacity-dim, opacity-0 or opacity-100. Quieter text uses text-fg-secondary or text-fg-muted; overlays use bg-scrim. See tokens/opacity.tokens.json.";
 
+// motion is roles from tokens/motion.tokens.json
+const rawMotion = `/(^|[\\s"'\`:])(duration-([1-9][0-9]*|\\[[^\\s]+\\])|ease-(out|in|\\[[^\\s]+\\])|transition-all)(?=[\\s"'\`]|$)/`;
+const motionMessage =
+  "Use a WorldStreet motion role: duration-fast, -standard, -slow or -considered; ease-standard, ease-exit, ease-in-out or ease-linear; name the properties instead of transition-all. See tokens/motion.tokens.json.";
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -103,6 +108,8 @@ const eslintConfig = defineConfig([
         { selector: `Literal[value=${fadedText}]`, message: opacityMessage },
         { selector: `TemplateElement[value.raw=${fadedText}]`, message: opacityMessage },
         { selector: `Literal[value=${rawScrim}]`, message: opacityMessage },
+        { selector: `Literal[value=${rawMotion}]`, message: motionMessage },
+        { selector: `TemplateElement[value.raw=${rawMotion}]`, message: motionMessage },
       ],
     },
   },

@@ -78,19 +78,19 @@ const TONES: Record<Exclude<ToastType, "default">, string> = {
   loading: "bg-[#F4F4F9] text-[#868593] dark:bg-[#2C2C2E] dark:text-[#9B9AA7]",
 };
 
-const POP = { type: "spring", stiffness: 520, damping: 30 } as const;
+const POP = { type: "spring", visualDuration: 0.25, bounce: 0.1 } as const;
 // critically damped, so the tile eases in without the glyph's bounce
-const SETTLE = { type: "spring", stiffness: 320, damping: 36 } as const;
-const DRAW = { duration: 0.3, delay: 0.1, ease: "easeOut" } as const;
+const SETTLE = { type: "spring", visualDuration: 0.4, bounce: 0 } as const;
+const DRAW = { duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const } as const;
 // sonner's enter slide is 400ms, so the icon waits for most of it before popping in
 const ARRIVAL = 0.32;
 const INSTANT = { duration: 0 } as const;
 // a promise result waits for the spinner to leave, then the tile gives one small bump
-const LEAVE = { duration: 0.14, ease: "easeIn" } as const;
+const LEAVE = { duration: 0.15, ease: [0.7, 0, 0.84, 0] as const } as const;
 const BUMP = {
-  duration: 0.4,
+  duration: 0.3,
   delay: LEAVE.duration,
-  ease: "easeOut" as const,
+  ease: [0.22, 1, 0.36, 1] as const,
   times: [0, 0.4, 1],
 };
 
@@ -180,7 +180,7 @@ function ToastIcon({ type }: { type: Exclude<ToastType, "default"> }) {
       }
       style={{ width: TILE, height: TILE, clipPath: TILE_CLIP }}
       className={cn(
-        "relative shrink-0 transition-colors duration-200 motion-reduce:transition-none",
+        "relative shrink-0 transition-colors duration-standard motion-reduce:transition-none",
         TONES[type],
       )}
     >
@@ -281,7 +281,7 @@ export function ToastCard({
           </svg>
         )}
         {/* sonner squeezes back toasts to the front one's height, so their content hides */}
-        <div className="flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-300 group-data-[expanded=false]/toast:group-data-[front=false]/toast:opacity-0 motion-reduce:transition-none">
+        <div className="flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-slow group-data-[expanded=false]/toast:group-data-[front=false]/toast:opacity-0 motion-reduce:transition-none">
           {type !== "default" && <ToastIcon type={type} />}
           <div
             className={cn(

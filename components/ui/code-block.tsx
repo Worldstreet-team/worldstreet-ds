@@ -225,7 +225,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
             whileTap={reduceMotion ? undefined : { scale: 0.9 }}
             transition={TAP_SPRING}
             className={cn(
-                'relative grid size-control-sm place-items-center rounded-control text-(--cb-gutter) transition-[background-color,color] duration-150 ease-out hover:bg-(--cb-hover-wash) hover:text-(--cb-plain)',
+                'relative grid size-control-sm place-items-center rounded-control text-(--cb-gutter) transition-[background-color,color] duration-fast ease-standard hover:bg-(--cb-hover-wash) hover:text-(--cb-plain)',
                 copied &&
                     'bg-(--cb-accent)/12 text-(--cb-accent) hover:bg-(--cb-accent)/12 hover:text-(--cb-accent)',
                 floating &&

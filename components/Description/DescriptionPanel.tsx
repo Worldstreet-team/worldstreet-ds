@@ -11,6 +11,7 @@ import DescriptionContent from "./DescriptionContent";
 import InstallBar from "./InstallBar";
 import ThemeToggle from "../ThemeToggle";
 import Tooltip from "../Tooltip";
+import { spring } from "@/lib/motion-tokens";
 
 const PANEL_SHIFT = 600;
 
@@ -92,7 +93,7 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
       <motion.div
         initial={false}
         animate={{ x: open ? 0 : PANEL_SHIFT }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        transition={spring.smooth}
         className="pointer-events-auto relative flex h-full w-144 flex-col overflow-hidden rounded-lg bg-card"
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-card to-transparent" />

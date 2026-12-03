@@ -248,7 +248,7 @@ function ProductCard({
             src={image.src}
             alt={image.alt}
             loading="lazy"
-            className="transition-transform duration-500 group-hover/product:scale-105 motion-reduce:transition-none motion-reduce:group-hover/product:scale-100"
+            className="transition-transform duration-considered group-hover/product:scale-105 motion-reduce:transition-none motion-reduce:group-hover/product:scale-100"
           />
           <Button
             type="button"

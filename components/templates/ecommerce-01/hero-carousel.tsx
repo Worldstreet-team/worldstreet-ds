@@ -52,7 +52,7 @@ function HeroCarousel() {
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${SLIDES.length}`}
           aria-live={playing ? "off" : "polite"}
-          className="flex flex-col justify-center gap-stack-md p-card transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none lg:py-section"
+          className="flex flex-col justify-center gap-stack-md p-card transition-opacity duration-considered starting:opacity-0 motion-reduce:transition-none lg:py-section"
         >
           <span className="type-label text-brand-text">{slide.eyebrow}</span>
           <h1 className="max-w-md text-balance type-heading-1 text-fg">
@@ -74,7 +74,7 @@ function HeroCarousel() {
               key={slide.image}
               src={slide.image}
               alt={slide.alt}
-              className="transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none"
+              className="transition-opacity duration-considered starting:opacity-0 motion-reduce:transition-none"
             />
           </AspectRatio>
 

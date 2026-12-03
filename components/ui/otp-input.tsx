@@ -47,10 +47,10 @@ const SIZES = {
 } as const;
 
 const SLOT_CLASS =
-  "bg-[#F4F4F9] dark:bg-[#262626] text-center font-medium text-transparent caret-transparent transition-shadow duration-200 selection:bg-transparent disabled:cursor-not-allowed disabled:opacity-disabled";
+  "bg-[#F4F4F9] dark:bg-[#262626] text-center font-medium text-transparent caret-transparent transition-shadow duration-standard selection:bg-transparent disabled:cursor-not-allowed disabled:opacity-disabled";
 
-const ROLL_SPRING = { type: "spring", stiffness: 500, damping: 34 } as const;
-const CARET_SPRING = { type: "spring", stiffness: 500, damping: 40 } as const;
+const ROLL_SPRING = { type: "spring", visualDuration: 0.25, bounce: 0.1 } as const;
+const CARET_SPRING = { type: "spring", visualDuration: 0.25, bounce: 0.1 } as const;
 const BLINK = {
   duration: 1.1,
   times: [0, 0.5, 0.5, 1],
@@ -258,7 +258,7 @@ export function OtpInput({
         animate={{
           x: status === "error" && !reduceMotion ? SHAKE : 0,
         }}
-        transition={{ duration: 0.32, ease: "easeOut" }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
         data-slot="otp-input-row"
         className={cn("relative flex items-center", scale.gap)}
       >
@@ -325,8 +325,8 @@ export function OtpInput({
                       reduceMotion
                         ? { duration: 0 }
                         : {
-                            duration: 0.45,
-                            ease: "easeOut",
+                            duration: 0.5,
+                            ease: [0.22, 1, 0.36, 1] as const,
                             delay: 0.15 + index * 0.05,
                           }
                     }

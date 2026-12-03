@@ -19,7 +19,7 @@ function linkify(text: string) {
           href={href}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel={href.startsWith("http") ? "noreferrer" : undefined}
-          className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
+          className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-fast ease-standard hover:decoration-foreground"
         >
           {target}
         </a>

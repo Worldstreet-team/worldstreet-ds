@@ -12,6 +12,8 @@ const IMMUTABLE_CACHE = [
 ];
 
 const nextConfig: NextConfig = {
+  // a lockfile in the home folder would otherwise be picked as the workspace root
+  turbopack: { root: __dirname },
   // lets the dev server answer when it's opened through an ngrok tunnel
   allowedDevOrigins: ["clique-prenatal-dizziness.ngrok-free.dev"],
   async redirects() {

@@ -14,6 +14,7 @@ import {
 } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import { OPEN_EVENT, SearchIcon } from "./CommandMenuTrigger";
+import { duration, ease, spring } from "@/lib/motion-tokens";
 
 
 // card radius = field radius + padding, so the corners stay concentric
@@ -24,7 +25,7 @@ const CARD_RADIUS = FIELD_RADIUS + PADDING;
 const FADE = 28;
 const VIDEO_DELAY = 150;
 
-const spring = { type: "spring", stiffness: 420, damping: 32 } as const;
+const SPRING = spring.snappy;
 
 
 const rankCategory = (item: ComponentItem) => {
@@ -110,7 +111,7 @@ const Preview = ({ item }: { item: ComponentItem }) => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      transition={{ duration: duration.fast, ease: ease.standard }}
       className="flex h-full flex-col"
     >
       <div
@@ -259,7 +260,7 @@ export default function CommandMenu({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            transition={{ duration: duration.fast, ease: ease.standard }}
             onClick={close}
             className="absolute inset-0 bg-scrim backdrop-blur-[2px]"
           />
@@ -276,7 +277,7 @@ export default function CommandMenu({
             exit={
               reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }
             }
-            transition={reduceMotion ? { duration: 0.15 } : spring}
+            transition={reduceMotion ? { duration: duration.fast } : SPRING}
             // drop-shadow, since a box-shadow would be cut off by the squircle clip
             className="relative w-full max-w-192 drop-shadow-modal"
           >
@@ -326,9 +327,9 @@ export default function CommandMenu({
                           type="button"
                           aria-label="Close"
                           onClick={close}
-                          className="group grid size-control-sm shrink-0 cursor-pointer place-items-center rounded-control bg-white text-[12px] font-semibold text-[#868593] transition-colors duration-150 hover:text-black motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
+                          className="group grid size-control-sm shrink-0 cursor-pointer place-items-center rounded-control bg-white text-[12px] font-semibold text-[#868593] transition-colors duration-fast hover:text-black motion-reduce:transition-none sm:w-10 dark:bg-[#2C2C2E] dark:hover:text-white"
                         >
-                          <span className="col-start-1 row-start-1 hidden transition-[opacity,filter,scale] duration-200 ease-out group-hover:scale-75 group-hover:opacity-0 group-hover:blur-[2px] group-focus-visible:scale-75 group-focus-visible:opacity-0 group-focus-visible:blur-[2px] motion-reduce:transition-none sm:inline">
+                          <span className="col-start-1 row-start-1 hidden transition-[opacity,filter,scale] duration-standard ease-standard group-hover:scale-75 group-hover:opacity-0 group-hover:blur-[2px] group-focus-visible:scale-75 group-focus-visible:opacity-0 group-focus-visible:blur-[2px] motion-reduce:transition-none sm:inline">
                             esc
                           </span>
                           <svg
@@ -338,7 +339,7 @@ export default function CommandMenu({
                             strokeWidth={2.5}
                             strokeLinecap="round"
                             aria-hidden
-                            className="col-start-1 row-start-1 size-glyph-sm transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
+                            className="col-start-1 row-start-1 size-glyph-sm transition-[opacity,filter,scale] duration-standard ease-standard motion-reduce:transition-none sm:scale-75 sm:opacity-0 sm:blur-[2px] sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-hover:blur-none sm:group-focus-visible:scale-100 sm:group-focus-visible:opacity-100 sm:group-focus-visible:blur-none"
                           >
                             <path d="M7 7l10 10M17 7L7 17" />
                           </svg>

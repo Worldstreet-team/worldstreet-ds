@@ -34,7 +34,7 @@ const BlurEdge = ({
     aria-hidden
     style={{ height: SCROLL_FADE, opacity: visible ? 1 : 0 }}
     className={cn(
-      "pointer-events-none absolute inset-x-0 transition-opacity duration-200 motion-reduce:transition-none",
+      "pointer-events-none absolute inset-x-0 transition-opacity duration-standard motion-reduce:transition-none",
       side === "top" ? "top-0" : "bottom-0",
     )}
   >

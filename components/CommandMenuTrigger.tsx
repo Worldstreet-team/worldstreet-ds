@@ -45,7 +45,7 @@ export function CommandMenuTrigger({
           openCommandMenu();
         }}
         className={cn(
-          "flex h-control-sm min-w-8 shrink-0 cursor-pointer items-center justify-center bg-[#F4F4F9] px-2 font-sans text-[12px] font-semibold text-[#868593] transition-[color,transform] duration-200 hover:text-black active:scale-95 motion-reduce:transition-none dark:bg-popover dark:hover:text-white focus-ring-inset",
+          "flex h-control-sm min-w-8 shrink-0 cursor-pointer items-center justify-center bg-[#F4F4F9] px-2 font-sans text-[12px] font-semibold text-[#868593] transition-[color,transform] duration-standard hover:text-black active:scale-95 motion-reduce:transition-none dark:bg-popover dark:hover:text-white focus-ring-inset",
           className,
         )}
       >

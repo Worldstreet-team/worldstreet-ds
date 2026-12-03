@@ -85,7 +85,7 @@ function Meter({ label, value }: { label: string; value: number }) {
                     <span
                         key={i}
                         className={cn(
-                            'h-2 w-1 rounded-full bg-current transition-opacity duration-300',
+                            'h-2 w-1 rounded-full bg-current transition-opacity duration-slow',
                             i < value ? 'opacity-[0.8]' : 'opacity-[0.15]',
                         )}
                         style={{ transitionDelay: `${i * 30}ms` }}
@@ -550,7 +550,7 @@ function ModelPicker({
                                                 {isSelected && (
                                                     <CheckIcon weight="regular"
                                                         className={cn(
-                                                            'relative size-4 shrink-0 opacity-dim transition-opacity duration-150',
+                                                            'relative size-4 shrink-0 opacity-dim transition-opacity duration-fast',
                                                             phase === 'closing' && 'opacity-0',
                                                         )}
                                                     />

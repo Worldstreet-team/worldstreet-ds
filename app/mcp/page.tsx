@@ -109,7 +109,7 @@ export default function McpPage() {
             The shadcn CLI installs the same files. Browse everything on the{" "}
             <Link
               href="/"
-              className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
+              className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-fast ease-standard hover:decoration-foreground"
             >
               components
             </Link>{" "}

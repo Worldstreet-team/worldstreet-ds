@@ -16,18 +16,19 @@ import {
 } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CopyButton from "../CopyButton";
+import { duration, ease } from "@/lib/motion-tokens";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = ease.standard;
 
 // closing reads as one gesture: the text blurs away first, then the bar folds shut behind it
 const barVariants: Variants = {
   hidden: {
     width: 0,
-    transition: { width: { duration: 0.26, ease: EASE, delay: 0.11 } },
+    transition: { width: { duration: duration.standard, ease: EASE, delay: 0.11 } },
   },
   shown: {
     width: "auto",
-    transition: { width: { duration: 0.3, ease: EASE }, delayChildren: 0.06 },
+    transition: { width: { duration: duration.slow, ease: EASE }, delayChildren: 0.06 },
   },
 };
 
@@ -35,12 +36,12 @@ const contentVariants: Variants = {
   hidden: {
     opacity: 0,
     filter: "blur(4px)",
-    transition: { duration: 0.13, ease: "easeIn" },
+    transition: { duration: duration.fast, ease: ease.exit },
   },
   shown: {
     opacity: 1,
     filter: "blur(0px)",
-    transition: { duration: 0.24, ease: "easeOut" },
+    transition: { duration: duration.standard, ease: ease.standard },
   },
 };
 
@@ -91,14 +92,14 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   const installTransition = reduceMotion
     ? instant
     : open
-      ? { duration: 0.12, ease: "easeIn" as const }
-      : { duration: 0.16, delay: 0.14, ease: "easeOut" as const };
+      ? { duration: duration.fast, ease: ease.exit }
+      : { duration: duration.fast, delay: 0.14, ease: ease.standard };
 
   const crossTransition = reduceMotion
     ? instant
     : open
-      ? { duration: 0.16, delay: 0.06, ease: "easeOut" as const }
-      : { duration: 0.1, ease: "easeIn" as const };
+      ? { duration: duration.fast, delay: 0.06, ease: ease.standard }
+      : { duration: duration.fast, ease: ease.exit };
 
   const toggle = () => {
     setMenuOpen(false);
@@ -117,7 +118,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         aria-expanded={open}
         aria-label={open ? "Close install command" : "Show install command"}
         transition={{
-          layout: { duration: 0.24, ease: EASE, delay: open ? 0 : 0.1 },
+          layout: { duration: duration.standard, ease: EASE, delay: open ? 0 : 0.1 },
         }}
         className="flex h-control-sm shrink-0 cursor-pointer items-center justify-center rounded-pill bg-popover px-control-x-sm text-12 font-medium"
       >
@@ -182,7 +183,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.12, ease: "easeOut" }}
+                      transition={{ duration: duration.fast, ease: ease.standard }}
                       className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-overlay inset-ring inset-ring-line-subtle"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (

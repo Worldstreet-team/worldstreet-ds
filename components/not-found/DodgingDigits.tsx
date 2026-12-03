@@ -74,7 +74,7 @@ function DodgingDigit({
         WebkitTextFillColor: outlined ? "transparent" : "currentColor",
         WebkitTextStrokeColor: "currentColor",
         WebkitTextStrokeWidth: outlined ? STROKE : 0,
-        transition: `-webkit-text-fill-color ${HOLLOW_MS}ms ease-out`,
+        transition: `-webkit-text-fill-color ${HOLLOW_MS}ms var(--ws-ease-standard)`,
       }}
       className={cn(
         "inline-block will-change-transform",

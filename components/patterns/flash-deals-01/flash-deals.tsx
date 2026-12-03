@@ -90,7 +90,7 @@ function DealCard({ deal, money }: { deal: FlashDeal; money: Intl.NumberFormat }
           src={deal.image.src}
           alt={deal.image.alt}
           loading="lazy"
-          className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="transition-transform duration-considered group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <Badge variant="success" className="absolute top-3 left-3">
           {discount}% off

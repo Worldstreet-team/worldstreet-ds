@@ -60,7 +60,7 @@ export default function MatrixOrbPage() {
                   />
                 )}
                 <span
-                  className={`relative transition-colors duration-200 ${
+                  className={`relative transition-colors duration-standard ${
                     selected ? "text-foreground" : "text-fg-muted"
                   }`}
                 >

@@ -41,7 +41,7 @@ function AccordionTrigger({
         <CaretDownIcon
           weight="regular"
           aria-hidden
-          className="pointer-events-none size-glyph-sm shrink-0 text-fg-muted transition-transform duration-200 group-hover:text-fg group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          className="pointer-events-none size-glyph-sm shrink-0 text-fg-muted transition-transform duration-standard group-hover:text-fg group-data-[state=open]:rotate-180 motion-reduce:transition-none"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

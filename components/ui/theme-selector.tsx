@@ -123,7 +123,7 @@ const STEPS = new Map([
 ]);
 
 const ring =
-  "pointer-events-none absolute -inset-1 rounded-lg border sm:rounded-xl transition-opacity duration-150 motion-reduce:transition-none";
+  "pointer-events-none absolute -inset-1 rounded-lg border sm:rounded-xl transition-opacity duration-fast motion-reduce:transition-none";
 
 export type ThemeSelectorProps = Omit<
   ComponentProps<"div">,
@@ -221,7 +221,7 @@ export function ThemeSelector({
                 itemClassName,
               )}
             >
-              <span className="@container absolute inset-0 overflow-hidden rounded-sm sm:rounded-lg bg-[#F4F4F9] transition-colors duration-150 group-hover:bg-[#EDEDF3] motion-reduce:transition-none dark:bg-[#262626] dark:group-hover:bg-[#2C2C2C]">
+              <span className="@container absolute inset-0 overflow-hidden rounded-sm sm:rounded-lg bg-[#F4F4F9] transition-colors duration-fast group-hover:bg-[#EDEDF3] motion-reduce:transition-none dark:bg-[#262626] dark:group-hover:bg-[#2C2C2C]">
                 <Preview colors={theme.colors} />
               </span>
               <span
@@ -246,7 +246,7 @@ export function ThemeSelector({
                 aria-hidden
                 data-slot="theme-selector-label"
                 className={cn(
-                  "text-12 font-medium transition-colors duration-150 motion-reduce:transition-none",
+                  "text-12 font-medium transition-colors duration-fast motion-reduce:transition-none",
                   active ? "text-black dark:text-white" : "text-[#868593]",
                 )}
               >

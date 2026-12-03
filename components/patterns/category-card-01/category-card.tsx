@@ -54,7 +54,7 @@ function CategoryCard({
           src={image.src}
           alt={image.alt}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="size-full object-cover transition-transform duration-considered group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <div
           aria-hidden

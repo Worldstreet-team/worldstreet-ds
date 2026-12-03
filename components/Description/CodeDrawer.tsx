@@ -5,6 +5,7 @@ import { motion, useDragControls } from "motion/react";
 import type { ComponentItem } from "@/lib/components";
 import PanelCode from "./PanelCode";
 import { fetchSource, SOURCE_LOADING } from "./fetchSource";
+import { spring } from "@/lib/motion-tokens";
 
 type CodeDrawerProps = {
   open: boolean;
@@ -42,7 +43,7 @@ export default function CodeDrawer({ open, onClose, item }: CodeDrawerProps) {
       }}
       initial={false}
       animate={{ y: open ? "0%" : "110%" }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      transition={spring.smooth}
       className="absolute inset-x-0 bottom-0 z-10 flex h-full flex-col rounded-lg border border-line-subtle bg-background shadow-modal"
     >
       <div

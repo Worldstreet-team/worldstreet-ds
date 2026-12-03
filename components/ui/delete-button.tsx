@@ -51,7 +51,7 @@ const ACCENT = "#FF5F2E";
 
 const EDGE = "inset-ring inset-ring-line-subtle";
 
-const CIRCLE = `grid size-control-sm place-items-center rounded-full transition-colors duration-200 hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${EDGE}`;
+const CIRCLE = `grid size-control-sm place-items-center rounded-full transition-colors duration-standard hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${EDGE}`;
 
 const ICON = {
   viewBox: "0 0 24 24",

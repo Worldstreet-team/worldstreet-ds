@@ -23,7 +23,7 @@ export default function Footer() {
             )}
             <a
               href={link.href}
-              className="transition-colors duration-150 ease-out hover:text-foreground"
+              className="transition-colors duration-fast ease-standard hover:text-foreground"
             >
               {link.label}
             </a>

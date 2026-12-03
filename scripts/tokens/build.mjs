@@ -9,6 +9,7 @@ import { radius } from "./radius.mjs";
 import { border } from "./border.mjs";
 import { shadow } from "./shadow.mjs";
 import { opacity } from "./opacity.mjs";
+import { motion } from "./motion.mjs";
 import { icons } from "./icons.mjs";
 import { hover } from "./hover.mjs";
 
@@ -182,6 +183,7 @@ const rad = radius(root);
 const bord = border(root);
 const shad = shadow(root);
 const opac = opacity(root);
+const moti = motion(root);
 const outputs = {
   "app/tokens.css": css(),
   "tokens/figma/dark.tokens.json": figma("dark"),
@@ -193,6 +195,7 @@ const outputs = {
   ...bord.outputs,
   ...shad.outputs,
   ...opac.outputs,
+  ...moti.outputs,
 };
 
 let failed = false;
@@ -244,6 +247,10 @@ const opacResults = opac.checks();
 const opacFails = opacResults.filter((r) => !r.pass);
 for (const f of opacFails) console.error(`opacity: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`opacity: ${opacResults.length - opacFails.length}/${opacResults.length} checks pass`);
+const motiResults = moti.checks();
+const motiFails = motiResults.filter((r) => !r.pass);
+for (const f of motiFails) console.error(`motion: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
+console.log(`motion: ${motiResults.length - motiFails.length}/${motiResults.length} checks pass`);
 const iconResults = icons(root).checks();
 const iconFails = iconResults.filter((r) => !r.pass);
 for (const f of iconFails) console.error(`icons: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
@@ -252,4 +259,4 @@ const hoverResults = hover(root).checks();
 const hoverFails = hoverResults.filter((r) => !r.pass);
 for (const f of hoverFails) console.error(`hover: ${f.label} failed${f.detail ? ` (${f.detail})` : ""}`);
 console.log(`hover: ${hoverResults.length - hoverFails.length}/${hoverResults.length} checks pass`);
-if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
+if (fails.length || typeFails.length || spaceFails.length || sizeFails.length || radFails.length || bordFails.length || shadFails.length || opacFails.length || motiFails.length || iconFails.length || hoverFails.length || failed) process.exit(1);
