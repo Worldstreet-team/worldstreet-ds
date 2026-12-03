@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Flat UI"
+  short_description: "Design and audit adaptable flat, content-first UI systems."
+  default_prompt: "Use universal-flat-ui to generate, transform, or evaluate a flat, borderless, content-first interface or design system."

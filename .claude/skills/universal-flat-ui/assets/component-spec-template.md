@@ -1,0 +1,21 @@
+# Component: [Name]
+
+- Purpose:
+- Do not use for:
+- Platforms and inputs:
+- Anatomy:
+- Semantic structure:
+- Properties, slots, and variants:
+- Content rules:
+- Layout and responsive behavior:
+- Platform substitutions:
+- Default, hover, focus, pressed, selected, expanded states:
+- Disabled, read-only, loading, empty, error, offline, permission states:
+- Keyboard and focus behavior:
+- Touch, pointer, remote, rotary, voice, gaze, switch, and stylus behavior:
+- Accessibility names, roles, values, states, and announcements:
+- Tokens:
+- Border, surface, divider, container, or elevation rationale:
+- Failure modes and edge cases:
+- Usage examples and anti-examples:
+- Acceptance tests:
