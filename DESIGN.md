@@ -96,8 +96,8 @@ Never outline cards, panels, rows or fields. Never divide a list with lines. Nev
 
 ## Type, space and size
 
-- Type uses the `type-*` styles. Geist for product UI, Manrope on `data-surface="marketing"`. Nothing above semibold.
-- Big headings are the exception: `type-hero` (one per page) and `type-section` (a heading that opens a band of the page, such as "Deals near you") are Manrope everywhere. Manrope never goes below 24px in product UI, so panel, card, dialog and list titles stay on `type-heading-3` and `4`. Dense screens, such as trading or settings, usually need neither.
+- Type uses the `type-*` styles. In product UI, Manrope sets the headings and Geist sets everything else: body, labels and buttons. `data-surface="marketing"` is Manrope throughout. Nothing above semibold.
+- The Manrope headings are `type-display`, `type-hero` (one per page), `type-section` (a heading that opens a band of the page, such as "Deals near you"), `type-heading-1` and `type-heading-2`. Panel, card, dialog and list titles use `type-heading-3` and `4`, which stay Geist: at 20px and below the two fonts look too alike to mix. Dense screens, such as trading or settings, usually need neither.
 - Search is a pill: use `SearchInput`, not `Input type="search"`. No other field is a pill.
 - Use `ScrollArea` for a region that scrolls inside the page.
 - Spacing sits on the 8px grid with 4px half steps. Use the roles: `px-gutter`, `py-section`, `gap-stack-xs / sm / grid / md / lg / xl`, `p-card`, `p-card-sm`, `px-control-x`, `gap-icon-gap`.
