@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check as CheckIcon } from "reicon-react";
+import { CheckIcon } from "@worldstreet/icons";
 import { cn } from "@/lib/utils";
 
 type TimelineOrientation = "vertical" | "horizontal";

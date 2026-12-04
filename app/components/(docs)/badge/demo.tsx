@@ -1,4 +1,4 @@
-import { Check as CheckIcon, Clock as ClockIcon } from "reicon-react";
+import { CheckIcon, ClockIcon } from "@worldstreet/icons";
 import { Badge } from "@/components/ui/badge";
 
 export default function BadgeDemo() {
@@ -12,11 +12,11 @@ export default function BadgeDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-stack-sm">
         <Badge variant="success">
-          <CheckIcon strokeWidth={2} className="size-glyph-xs" />
+          <CheckIcon className="size-glyph-xs" />
           Paid
         </Badge>
         <Badge variant="warning">
-          <ClockIcon strokeWidth={2} className="size-glyph-xs" />
+          <ClockIcon className="size-glyph-xs" />
           Pending
         </Badge>
         <Badge variant="info">Processing</Badge>

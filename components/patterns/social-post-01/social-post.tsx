@@ -1,15 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Bookmark as BookmarkIcon,
-  Comment as CommentIcon,
-  Heart as HeartIcon,
-  Repeat as RepeatIcon,
-  Share as ShareIcon,
-  Verify as VerifyIcon,
-  type IconComponent,
-} from "reicon-react";
+import { BadgeCheckIcon, BookmarkIcon, CommentIcon, HeartIcon, RepeatIcon, ShareIcon, type WorldStreetIcon } from "@worldstreet/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +26,7 @@ function Action({
   tone,
   onClick,
 }: {
-  icon: IconComponent;
+  icon: WorldStreetIcon;
   label: string;
   count?: number;
   pressed?: boolean;
@@ -55,7 +47,7 @@ function Action({
         pressed && tone,
       )}
     >
-      <Icon aria-hidden weight={pressed ? "Filled" : "Outline"} className={cn("size-icon-sm", pressed && changed && "animate-pop")} />
+      <Icon aria-hidden data-filled={pressed} className={cn("size-icon-sm", pressed && changed && "animate-pop")} />
       {count !== undefined && (
         // keyed on the number, so a changed count rolls into place
         <span aria-hidden key={count} className={cn(changed && "transition-[opacity,translate] starting:translate-y-2 starting:opacity-0")}>
@@ -99,7 +91,7 @@ function SocialPost({ post, onReply, onShare, onReact, className, ...props }: So
       <div className="flex min-w-0 flex-1 flex-col gap-stack-xs">
         <p className="flex min-w-0 items-center gap-1 type-body-sm">
           <span className="truncate font-semibold text-fg">{author.name}</span>
-          {author.verified && <VerifyIcon weight="Filled" role="img" aria-label="Verified" className="size-glyph-sm shrink-0 text-brand-text" />}
+          {author.verified && <BadgeCheckIcon label="Verified" className="size-glyph-sm shrink-0 text-brand-text" />}
           <span className="truncate text-fg-muted">@{author.handle}</span>
           <span className="shrink-0 text-fg-muted">· {post.time}</span>
         </p>

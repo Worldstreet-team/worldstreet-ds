@@ -1,9 +1,5 @@
 import * as React from "react";
-import {
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  MoreH as MoreHIcon,
-} from "reicon-react";
+import { ChevronLeftIcon, ChevronRightIcon, MoreIcon } from "@worldstreet/icons";
 import { buttonVariants, type Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -114,7 +110,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <MoreHIcon className="size-glyph-sm" />
+      <MoreIcon className="size-glyph-sm" />
       <span className="sr-only">More pages</span>
     </span>
   );

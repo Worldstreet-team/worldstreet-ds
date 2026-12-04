@@ -1,9 +1,4 @@
-import {
-  RotateLeft as RotateLeftIcon,
-  ShieldCheck as ShieldCheckIcon,
-  Store as StoreIcon,
-  Truck as TruckIcon,
-} from "reicon-react";
+import { RotateCcwIcon, ShieldCheckIcon, StoreIcon, TruckIcon } from "@worldstreet/icons";
 import type { BuyBoxOption, BuyBoxPerk } from "@/components/patterns/buy-box-01/buy-box";
 
 export const BACKPACK = {
@@ -30,5 +25,5 @@ export const BACKPACK_PERKS: BuyBoxPerk[] = [
   { icon: <TruckIcon />, title: "Delivery to Lekki by Thu 4 Dec", detail: "₦2,500, or free on orders over ₦50,000" },
   { icon: <StoreIcon />, title: "Pick up in Yaba today", detail: "Free, from the seller's shop" },
   { icon: <ShieldCheckIcon />, title: "Buyer protection", detail: "The seller is paid only after you confirm it arrived as described" },
-  { icon: <RotateLeftIcon />, title: "7-day returns", detail: "If the item is not as described" },
+  { icon: <RotateCcwIcon />, title: "7-day returns", detail: "If the item is not as described" },
 ];

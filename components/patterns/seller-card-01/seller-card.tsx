@@ -1,13 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Check as CheckIcon,
-  Comment as CommentIcon,
-  Plus as PlusIcon,
-  Store as StoreIcon,
-  Verify as VerifyIcon,
-} from "reicon-react";
+import { BadgeCheckIcon, CheckIcon, CommentIcon, PlusIcon, StoreIcon } from "@worldstreet/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -86,7 +80,7 @@ function SellerCard({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <span tabIndex={0} className="inline-flex shrink-0 rounded-pill text-brand-text">
-                    <VerifyIcon weight="Filled" aria-label="Verified seller" className="size-icon-sm" />
+                    <BadgeCheckIcon label="Verified seller" className="size-icon-sm" />
                   </span>
                 </TooltipTrigger>
                 <TooltipContent>ID and address checked by us</TooltipContent>

@@ -1,4 +1,4 @@
-import { ArrowUpRight as ArrowUpRightIcon, Plus as PlusIcon, Trash2 as Trash2Icon } from "reicon-react";
+import { ArrowUpRightIcon, PlusIcon, Trash2Icon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 
 export default function ButtonDemo() {

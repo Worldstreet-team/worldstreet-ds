@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDown as ArrowDownIcon, ArrowUp as ArrowUpIcon } from "reicon-react";
+import { ArrowDownIcon, ArrowUpIcon } from "@worldstreet/icons";
 import { Chip } from "@/components/ui/chip";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ function MarketList({ markets, onSelect, className, ...props }: MarketListProps)
                 <span className="flex flex-col items-end tabular-nums">
                   <span className="type-label text-fg">{format(market.price, market.decimals)}</span>
                   <span className={cn("flex items-center gap-1 type-caption", up ? "text-gain-text" : "text-loss-text")}>
-                    <Direction aria-hidden strokeWidth={2} className="size-glyph-xs" />
+                    <Direction aria-hidden className="size-glyph-xs" />
                     {up ? "+" : "−"}
                     {format(Math.abs(market.change))}%
                   </span>

@@ -1,11 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Heart as HeartIcon,
-  ShoppingCart as ShoppingCartIcon,
-  User as UserIcon,
-} from "reicon-react";
+import { HeartIcon, ShoppingCartIcon, UserIcon } from "@worldstreet/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";

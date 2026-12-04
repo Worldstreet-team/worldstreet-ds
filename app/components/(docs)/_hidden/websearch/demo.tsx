@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Reorder as ReorderIcon, RotateLeft as RotateLeftIcon } from "reicon-react";
+import { MenuIcon, RotateCcwIcon } from "@worldstreet/icons";
 import { Squircle } from "@squircle-js/react";
 import {
   WebSearch,
@@ -160,14 +160,14 @@ export default function WebSearchPage() {
             className="cursor-grab pr-1 pl-1 text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
             aria-hidden
           >
-            <ReorderIcon className="size-icon-sm" />
+            <MenuIcon className="size-icon-sm" />
           </span>
           <button
             type="button"
             onClick={replay}
             className="flex h-control-sm cursor-pointer items-center gap-2 rounded-pill bg-background px-4 text-12 font-medium text-foreground transition-transform active:scale-95"
           >
-            <RotateLeftIcon className="size-glyph-sm" />
+            <RotateCcwIcon className="size-glyph-sm" />
             Replay
           </button>
         </motion.div>

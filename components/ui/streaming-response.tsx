@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  Check as CheckIcon,
-  Copy as CopyIcon,
-  RotateLeft as RotateLeftIcon,
-  ThumbsDown as ThumbsDownIcon,
-  ThumbsUp as ThumbsUpIcon,
-} from "reicon-react";
+import { CheckIcon, CopyIcon, RotateCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "@worldstreet/icons";
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
@@ -590,7 +584,7 @@ function StreamingResponse({
                                         animate={{ rotate: -360 }}
                                         transition={{ type: 'spring', duration: 0.7, bounce: 0.2 }}
                                     >
-                                        <RotateLeftIcon className="size-4" />
+                                        <RotateCcwIcon className="size-4" />
                                     </motion.span>
                                 </IconButton>
                             </motion.span>
@@ -614,7 +608,7 @@ function StreamingResponse({
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={POP}
                                         >
-                                            <Icon className="size-icon-sm" weight={active ? 'Filled' : 'Outline'} />
+                                            <Icon className="size-icon-sm" data-filled={active} />
                                         </motion.span>
                                     </IconButton>
                                 </motion.span>

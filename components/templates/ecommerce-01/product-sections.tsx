@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight as ArrowRightIcon } from "reicon-react";
+import { ArrowRightIcon } from "@worldstreet/icons";
 import {
   Carousel,
   CarouselContent,

@@ -39,7 +39,7 @@ export function GET() {
   const body = [
     "# WorldStreet",
     "",
-    "> WorldStreet is a design system as a shadcn registry: content first, borderless, app-like by default. Tailwind CSS v4, Radix and Reicon.",
+    "> WorldStreet is a design system as a shadcn registry: content first, borderless, app-like by default. Tailwind CSS v4, Radix and WorldStreet icons.",
     "",
     "## AI agents: do this first",
     "",

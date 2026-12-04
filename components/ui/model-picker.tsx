@@ -1,6 +1,6 @@
 'use client'
 
-import { Check as CheckIcon, ChevronExpandY as ChevronExpandYIcon, Search as SearchIcon } from "reicon-react";
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon } from "@worldstreet/icons";
 import {
     AnimatePresence,
     animate,
@@ -456,7 +456,7 @@ function ModelPicker({
                     animate={{ opacity: phase === 'closed' ? 0.45 : 0 }}
                     transition={reduced || phase !== 'closed' ? INSTANT : { duration: 0.25 }}
                 >
-                    <ChevronExpandYIcon className="size-4" />
+                    <ChevronsUpDownIcon className="size-4" />
                 </motion.span>
             </button>
 

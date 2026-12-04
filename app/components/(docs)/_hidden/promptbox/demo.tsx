@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Globe as GlobeIcon, Paperclip as PaperclipIcon } from "reicon-react";
+import { GlobeIcon, PaperclipIcon } from "@worldstreet/icons";
 import { AiStatus } from "@/components/ui/ai-status";
 import {
   PromptBox,

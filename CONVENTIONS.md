@@ -50,10 +50,10 @@ Size:
 
 Icons:
 
-- One library: `reicon-react`. No other icon set, no one-off SVGs for something Reicon has. Import with an `Icon` alias: `import { Wallet as WalletIcon } from "reicon-react"`.
-- Two styles. Outline is the default and is not written; `weight="Filled"` marks a selected or on state.
-- Reicon draws at 24px unless sized, so every icon gets `size-icon-*` or `size-glyph-*` (or sits in a Button, Chip or Badge that sizes it). At 12px add `strokeWidth={2}`; never set it elsewhere.
-- Icons use `currentColor` from text tokens. `npm run tokens:check` enforces the library, alias, style and stroke rules.
+- One library: `@worldstreet/icons`. No other icon set, no one-off SVGs for something it has. Import by name, with no alias: `import { WalletIcon } from "@worldstreet/icons"`.
+- Two styles. Duotone is the default and is not written; `data-filled` marks a selected or on state.
+- An icon draws at 24px unless sized, so every icon gets `size-icon-*` or `size-glyph-*` (or sits in a Button, Chip or Badge that sizes it). Never set `strokeWidth` or `weight`.
+- Icons take the color of their text; `icon-gold` paints the brand gradient on a feature icon. `npm run tokens:check` enforces the library, the import names and the two banned props.
 - Every target is at least 24 × 24px; small controls grow to 44px on touch automatically. Only links inside a sentence are exempt.
 - Tooltips have 12px sides and 8px top and bottom (32px for one line), `rounded-panel`, the inverted fill (`bg-fg`, `text-canvas`) and sit 8px from their trigger.
 - Checkboxes and radios are 20px, the line height of the label beside them, with no fill until checked; `Label` puts 12px (`gap-stack-sm`) between them. Nested options indent 32px (`pl-8`) so their text lines up under the parent's.

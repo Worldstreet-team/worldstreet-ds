@@ -1,6 +1,6 @@
 'use client'
 
-import { Copy as CopyIcon } from "reicon-react";
+import { CopyIcon } from "@worldstreet/icons";
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Highlight, type PrismTheme } from 'prism-react-renderer'
 import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
