@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { Plus as PlusIcon } from "reicon-react";
+import { PlusIcon } from "@worldstreet/icons";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

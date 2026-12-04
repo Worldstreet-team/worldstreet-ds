@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Heart as HeartIcon, ShoppingCart as ShoppingCartIcon } from "reicon-react";
+import { HeartIcon, ShoppingCartIcon } from "@worldstreet/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NumberField } from "@/components/ui/number-field";
@@ -208,7 +208,7 @@ function BuyBox({
             }}
             className="aria-pressed:text-error-solid"
           >
-            <HeartIcon weight={saved ? "Filled" : "Outline"} />
+            <HeartIcon data-filled={saved} />
           </Button>
         </div>
         <Button

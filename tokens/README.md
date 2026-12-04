@@ -912,45 +912,58 @@ Import `tokens/figma/breakpoint.tokens.json`.
 
 ## Icons
 
-WorldStreet uses one icon library, [Reicon](https://reicon.dev) (`reicon-react`), in two styles: Outline and Filled. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The page at `/foundations/icons` previews the essential set.
+WorldStreet uses one icon library, `@worldstreet/icons`, in two styles: Duotone and Filled. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The page at `/foundations/icons` previews the essential set, and https://worldstreet-design-system.vercel.app/icons/preview.html has every icon.
 
-Never use a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `ChatDots`. `npm run tokens:check` fails on a sparkle or magic import.
+The package is not on npm. Its file lives in this repo at `public/icons`, and registry items install it from there. For a new icons release, replace that file and the version in `registry.json` and `package.json`:
 
-```tsx
-import { Wallet as WalletIcon, ChevronDown as ChevronDownIcon } from "reicon-react";
-
-<WalletIcon aria-hidden className="size-icon-md" />
-<Button>Accounts <ChevronDownIcon /></Button>
-<HeartIcon weight="Filled" aria-hidden className="size-icon-sm" />
+```bash
+npm i https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz
 ```
 
-Reicon components are client components, and server components can render them.
+Never use a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `MessageDotsIcon`. `npm run tokens:check` fails on a sparkle or magic import.
+
+```tsx
+import { WalletIcon, ChevronDownIcon, HeartIcon } from "@worldstreet/icons";
+
+<WalletIcon className="size-icon-md" />
+<Button>Accounts <ChevronDownIcon /></Button>
+<HeartIcon data-filled={saved} className="size-icon-sm" />
+<WalletIcon className="icon-gold size-icon-xl" />
+```
+
+Server and client components can both render an icon. To pass an icon component as a prop, pass it from a client component, or pass the element (`<WalletIcon />`).
 
 ### Styles
 
 | Style | Use for |
 | --- | --- |
-| Outline (default, not written) | Every icon at rest |
-| `weight="Filled"` | Selected or on: active nav item, saved heart, rated star, stop |
+| Duotone (default, not written) | Every icon at rest: a line over a soft shape at 35% |
+| `data-filled` | Selected or on: active nav item, saved heart, rated star, stop. The soft shape goes solid |
+
+`data-filled` takes a boolean, so `data-filled={saved}` works. An icon with no soft shape, such as a check or an arrow, looks the same in both styles. An icon with a mark inside its shape, such as `BadgeCheckIcon`, stays Duotone: filling it hides the mark.
+
+### Color
+
+The package paints a gold gradient by default. `worldstreet-base.css` sets `--ws-icon-from` and `--ws-icon-to` to `currentColor`, so here an icon takes the color of its text and follows text tokens. `icon-gold` brings the gradient back for a feature icon; never use it on a gold surface. Don't set `tone`.
 
 ### Sizes
 
 An **icon** shows a thing and is 20px or larger. A **glyph** is a mark inside a control (chevron, ×, check, minus, dots) and may be 12 or 16px.
 
-Reicon draws on a 24-unit grid with a 1.5-unit line: 1px at 16, 1.25px at 20, 1.5px at 24, 2px at 32. At 12px that would be 0.75px, so 12px glyphs set `strokeWidth={2}` (a 1px line). Reicon draws at 24px unless sized, so size every icon, or let a Button, Chip, Badge or Breadcrumb do it.
+Icons draw on a 24-unit grid with a 2-unit line: 1px at 12, 1.33px at 16, 1.67px at 20, 2px at 24. The line is never set by hand. An icon draws at 24px unless sized, so size every icon, or let a Button, Chip, Badge or Breadcrumb do it.
 
-Icons use `currentColor` from text tokens. Gold icons go only with the one gold action. Decorative icons get `aria-hidden`; an icon-only button needs `aria-label`.
+Decorative icons are hidden from assistive technology already. Give a meaningful icon `label="Verified"`; an icon-only button needs `aria-label`.
 
 ### Naming
 
-Import with an `Icon` alias (`Card as CardIcon`), because Reicon names such as `Card`, `Link` and `Search` clash with components. A few names differ from what you might guess: `X` (close), `Reorder` (drag handle), `MoreH` (more), `Verify` (verified), `Setting2` (settings), `Trash2` (trash), `Comment` (reply), `MoneyRecive` (receive, spelled that way in the package).
+Every export is PascalCase with an `Icon` suffix, so nothing clashes with a component: `CardIcon`, `LinkIcon`, `SearchIcon`. Import it under that name, with no alias. Some names to know: `XIcon` (close), `MenuIcon` (drag handle), `MoreIcon` (more), `BadgeCheckIcon` (verified), `SettingsIcon`, `TrashIcon`, `CommentIcon` (reply), `RequestMoneyIcon` (receive).
 
 ### Checks
 
-`npm run tokens:check` runs `scripts/tokens/icons.mjs`: no other icon library is imported; every import is aliased as `<Name>Icon`; styles are only Outline or Filled; 12px outline glyphs set `strokeWidth={2}`; `strokeWidth` appears nowhere else. It does not check that every icon is sized.
+`npm run tokens:check` runs `scripts/tokens/icons.mjs`: no other icon library is imported; icons are imported under their own name; no icon sets `weight` or `strokeWidth`; a named icon uses `label`, not `aria-label`; no sparkle or magic icon. It does not check that every icon is sized.
 
 ### Migration status
 
-- Phosphor was replaced by Reicon, and `@phosphor-icons/react` removed. Registry items depend on `reicon-react`.
-- No Reicon match for a piggy bank, cooking pot or baby; they use `MoneyBag`, `Fridge` and `FaceSmile`.
+- Reicon was replaced by `@worldstreet/icons`, and `reicon-react` removed. Registry items depend on the package by its file URL.
+- 25 Reicon names had no icon of the same name and took the closest one, for example `Verify` to `BadgeCheckIcon`, `Reorder` to `MenuIcon`, `MoneyBag` to `CoinsIcon` and `BranchUp` to `MergeIcon`.
 - Hand-drawn inline SVG icons in site chrome and animated icons in `delete-button` and `family-drawer` are not migrated.

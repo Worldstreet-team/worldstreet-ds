@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Bell as BellIcon, Home as HomeIcon, Search as SearchIcon, User as UserIcon } from "reicon-react";
+import { BellIcon, HomeIcon, SearchIcon, UserIcon } from "@worldstreet/icons";
 import { AppShell } from "@/components/patterns/app-shell-01/app-shell";
 
 const ITEMS = [

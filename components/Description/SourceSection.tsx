@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown as ChevronDownIcon } from "reicon-react";
+import { ChevronDownIcon } from "@worldstreet/icons";
 import PanelCode from "./PanelCode";
 import { fetchSource, SOURCE_LOADING } from "./fetchSource";
 import { duration, ease, spring } from "@/lib/motion-tokens";

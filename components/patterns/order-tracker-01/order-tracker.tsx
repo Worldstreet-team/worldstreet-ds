@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Comment as CommentIcon, ShieldCheck as ShieldCheckIcon } from "reicon-react";
+import { CommentIcon, ShieldCheckIcon } from "@worldstreet/icons";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

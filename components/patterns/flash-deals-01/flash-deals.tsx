@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight as ArrowRightIcon, Flash as FlashIcon } from "reicon-react";
+import { ArrowRightIcon, BoltIcon } from "@worldstreet/icons";
 import {
   Carousel,
   CarouselContent,
@@ -166,7 +166,7 @@ function FlashDeals({
       <Carousel opts={{ align: "start", slidesToScroll: "auto" }} aria-labelledby={`${id}-title`} className="@container flex flex-col gap-stack-md">
         <div className="flex flex-wrap items-center justify-between gap-stack-sm">
           <h2 id={`${id}-title`} className="order-1 flex items-center gap-2 type-section text-fg">
-            <FlashIcon aria-hidden className="size-icon-md text-brand-text" />
+            <BoltIcon aria-hidden className="size-icon-md text-brand-text" />
             {title}
           </h2>
           <div className="order-3 @2xl:order-2 @2xl:mr-auto">

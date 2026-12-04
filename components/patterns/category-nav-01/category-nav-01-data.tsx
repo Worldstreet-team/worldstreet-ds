@@ -1,10 +1,4 @@
-import {
-  Box as BoxIcon,
-  Gift as GiftIcon,
-  Heart as HeartIcon,
-  Tag as TagIcon,
-  User as UserIcon,
-} from "reicon-react";
+import { GiftIcon, HeartIcon, PackageIcon, TagIcon, UserIcon } from "@worldstreet/icons";
 import type { CategoryNavItem, CategoryNavLink } from "@/components/patterns/category-nav-01/category-nav";
 
 // swap these for your own photos; the demo set is served from worldstreet-ds.vercel.app/templates/ecommerce-01
@@ -113,6 +107,6 @@ export const CATEGORY_LINKS: CategoryNavLink[] = links("Sell", "Gift cards", "Or
 
 export const CATEGORY_ACCOUNT_LINKS: CategoryNavLink[] = [
   { label: "My account", href: "#", icon: <UserIcon /> },
-  { label: "Orders", href: "#", icon: <BoxIcon /> },
+  { label: "Orders", href: "#", icon: <PackageIcon /> },
   { label: "Saved", href: "#", icon: <HeartIcon /> },
 ];

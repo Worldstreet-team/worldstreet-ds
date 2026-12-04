@@ -1438,7 +1438,7 @@ export function Demo() {
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
       { name: "react-apple-emojis" },
-      { name: "reicon-react" },
+      { name: "@worldstreet/icons" },
       { name: "@radix-ui/react-slot" },
     ],
     interaction:
@@ -2883,7 +2883,7 @@ export function Chat() {
         name: "motion",
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
-      { name: "reicon-react" },
+      { name: "@worldstreet/icons" },
     ],
     interaction:
       "Press Replay to watch the answer arrive. Words arrive in small uneven bursts like a real model, pausing briefly at commas and full stops, and each burst sharpens out of a soft blur behind a small dot that glides along the line. Bold, code, lists, and links are formatted the moment they appear, never as raw symbols. Press Stop to cut it off. Once it finishes, copy it, retry it, or rate it.",
@@ -2983,7 +2983,7 @@ export function Reply({ text, done, onRetry }: { text: string; done: boolean; on
         name: "motion",
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
-      { name: "reicon-react" },
+      { name: "@worldstreet/icons" },
     ],
     interaction:
       "Click the pill and the list unfolds around it, with the current model staying exactly where the pill was. Hover or use the arrow keys and a soft highlight slides along, while the footer shows what that model is good at. Type to filter. Pick one and the list folds away around it, carrying that row down into the pill. Escape or a click outside folds it back onto the current model.",
@@ -3135,12 +3135,7 @@ export function Demo() {
       },
     ],
     usage: `import { DropdownMenu } from "radix-ui"
-import {
-  Mobile as MobileIcon,
-  Plus as PlusIcon,
-  ShoppingCart as ShoppingCartIcon,
-  Verify as VerifyIcon,
-} from "reicon-react";
+import { BadgeCheckIcon, PlusIcon, ShoppingCartIcon, SmartphoneIcon } from "@worldstreet/icons";
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button"
 
 export function Demo() {
@@ -3291,7 +3286,7 @@ export function Demo() {
     description:
       "A compact pill for a filter you toggle on and off, or a tag you can remove.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/chip.tsx`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Click a filter chip to select it; it turns gold and shows a check. Click again to clear it. A removable chip has its own close button that takes it away.",
     props: [
@@ -3534,7 +3529,7 @@ export function Demo() {
     registry: "search-input",
     description: "A pill-shaped search box with a clear button and an optional submit.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/search-input.tsx`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Type to show a clear button, which empties the field and keeps focus in it. Put it in a form with role=search when it submits; leave the submit off when results filter as you type. The pill shape belongs to search only, so people can tell it from other fields.",
     props: [
@@ -3664,7 +3659,7 @@ export function Demo() {
     registry: "copy-field",
     description: "A read-only field with a button that copies its value.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/copy-field.tsx`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Click the copy button and the value goes to your clipboard; the icon turns to a green check for 2 seconds and screen readers hear Copied. Focusing the field selects the whole value.",
     props: [
@@ -3717,7 +3712,7 @@ export function Demo() {
     registry: "checkbox",
     description: "A checkbox with checked, unchecked and mixed states.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/checkbox.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "Click the box or its label, or press Space, to toggle it. It fills gold with a check. A mixed checkbox shows a dash, for a parent whose children are only partly checked.",
     props: [
@@ -3958,7 +3953,7 @@ export function Demo() {
     registry: "breadcrumb",
     description: "A trail of links that shows where a page sits in the hierarchy.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/breadcrumb.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "Click a parent link to go back up. The current page is plain text, and long trails wrap onto a second line.",
     props: [
@@ -4004,7 +3999,7 @@ export function Demo() {
     registry: "pagination",
     description: "Page links for moving through long lists of results.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/pagination.tsx`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Click a number to jump to that page, or Previous and Next to step. The current page is filled. On narrow screens Previous and Next shrink to arrows.",
     props: [
@@ -4106,7 +4101,7 @@ export function Demo() {
     registry: "rating",
     description: "A row of stars that shows a score, or lets someone give one.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/rating.tsx`,
-    dependencies: [{ name: "reicon-react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "class-variance-authority" }],
     interaction:
       "Stars fill in gold up to the score, including part of a star for a score like 4.6. When editable, hovering previews a score and clicking sets it. From the keyboard it is one tab stop: the arrow keys, Home and End move between stars and select them.",
     props: [
@@ -4217,7 +4212,7 @@ export function Demo() {
     registry: "carousel",
     description: "A row of slides that people swipe, drag or step through with arrow buttons.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/carousel.tsx`,
-    dependencies: [{ name: "embla-carousel-react" }, { name: "reicon-react" }],
+    dependencies: [{ name: "embla-carousel-react" }, { name: "@worldstreet/icons" }],
     interaction:
       "Swipe or drag the slides, or use the previous and next buttons, which turn off at either end. With focus inside, the arrow keys move one step. Slides jump instead of sliding for people who prefer reduced motion.",
     props: [
@@ -4284,7 +4279,7 @@ export function Demo() {
     registry: "navigation-menu",
     description: "A row of site links whose items can open a panel of more links.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/navigation-menu.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }, { name: "class-variance-authority" }],
     interaction:
       "Point at an item, or click it, to open its panel; moving to the next item swaps the panel in place. Arrow keys move between items, Enter or Space opens one, and Escape or a click outside closes it. Panels fade in, and stay still for people who prefer reduced motion.",
     props: [
@@ -4362,7 +4357,7 @@ export function Demo() {
     registry: "platform-switcher",
     description: "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/platform-switcher.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "Press the dot button to see your favorite platforms and the rest below them; choosing one opens it in the same tab. The pencil turns on editing, where selecting a platform adds it to or removes it from your favorites. The platform you are on is highlighted and each count shows what is new. App experiences use a bottom sheet below 768px.",
     props: [
@@ -4442,7 +4437,7 @@ export function Demo() {
     registry: "sheet",
     description: "A panel that slides in from an edge of the screen over the page.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/sheet.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "The panel slides in over a dimmed page and keeps focus inside until it closes. Close it with the × button, Escape, or a click on the dimmed page. It appears and disappears without sliding for people who prefer reduced motion.",
     props: [
@@ -4504,7 +4499,7 @@ export function Demo() {
     registry: "accordion",
     description: "A stack of headings that each show or hide the content under them.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/accordion.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "Click a heading, or press Enter or Space on it, to open or close its section; the caret flips to match. Arrow keys move between headings. Sections open without sliding for people who prefer reduced motion.",
     props: [
@@ -4583,7 +4578,7 @@ export function Demo() {
     registry: "select",
     description: "A button that opens a list to pick one option from.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/select.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }, { name: "class-variance-authority" }],
     interaction:
       "Click the field, or press Enter, Space or an arrow key, to open the list under it. Arrow keys move through options and typing jumps to a match; Enter picks one and a check marks it. Escape or a click outside closes the list without a change.",
     props: [
@@ -4655,7 +4650,7 @@ export function Demo() {
     registry: "number-field",
     description: "A whole-number field with minus and plus buttons.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/number-field.tsx`,
-    dependencies: [{ name: "reicon-react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "class-variance-authority" }],
     interaction:
       "Press minus or plus, or type a number and leave the field or press Enter. Up and down arrows step by one, Page Up and Page Down by ten, Home and End jump to the limits. A number outside the limits snaps back inside them, and the button at a limit turns off.",
     props: [
@@ -4681,7 +4676,7 @@ export function Demo() {
     registry: "timeline",
     description: "A list of steps that shows which are done, which is current and which are next.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/timeline.tsx`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Finished steps show a gold disc with a check and a gold line to the next step. The current step has a gold ring and screen readers hear it as the current step. Steps still to come are muted.",
     props: [
@@ -4723,7 +4718,7 @@ export function Demo() {
     registry: "send-money-01",
     description: "A transfer form for sending money to a bank account.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/send-money-01`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "Type a 10-digit account number and an amount, or tap a quick amount to fill it. Going over the balance shows an error straight away; missing fields are flagged when you press Send. The button shows the amount you are about to send.",
     props: [
@@ -4783,7 +4778,7 @@ export function Demo() {
     registry: "product-card-01",
     description: "A storefront product card that adapts to the space it is given.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/product-card-01`,
-    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "radix-ui" }],
     interaction:
       "The square photo carries the discount, a heart to save the product and a plus to add it to the cart. Under it are the title, the price with the original struck through beside it, then one line for condition, rating and distance. When there is a size or colour to pick, the plus asks first, in a sheet on a phone or a popover from 768px, and adds once everything is chosen. Sold-out choices are struck through. When the card links to a product, clicking anywhere outside the buttons opens it. From 512px wide the card turns into a row with the photo on the left.",
     props: [
@@ -4929,7 +4924,7 @@ export function Demo() {
     registry: "category-card-01",
     description: "A full-bleed photo card that promotes a product or collection.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/category-card-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "The photo fills the card, with a label at the top and the title (up to two lines), a short line, an optional starting price and one button at the bottom. Clicking anywhere on the card follows its link, and the photo zooms in slightly on hover unless you prefer reduced motion. Text and padding grow with the card: larger from 288px, 320px and 384px wide. The card stays dark in both themes so its text reads on the photo.",
     props: [
@@ -5023,7 +5018,7 @@ export function Demo() {
     registry: "category-nav-01",
     description: "A store navigation bar with a two-part category menu, and a picture menu on phones.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/category-nav-01`,
-    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
       "From 768px a bar holds Categories and your other menus on the left, with service links and an end control on the right. Open Categories, marked by a menu icon: every category is on the left, and everything inside the first one is on the right, five links to a subcategory with More for the rest. Rest the mouse on another category to see inside it, and click to go there. On touch, a tap shows what is inside and See all goes there. With a keyboard, the right arrow moves into the panel and the left arrow back; Escape closes it. A long list scrolls, with All categories pinned under it. Below 768px one button opens a side panel of categories with pictures; a category opens its own screen with a banner and its groups, five links each until you ask for more.",
     props: [
@@ -5067,7 +5062,7 @@ export function Demo() {
     registry: "product-gallery-01",
     description: "A product's photos, one large with thumbnails to switch between them.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/product-gallery-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Pick a thumbnail, or use the arrows on the large photo, to change it; the arrows wrap from the last photo to the first. A counter shows which photo you are on and screen readers hear each change. Thumbnails sit in a row under the photo, and move to a column on its left once the gallery is 576px wide.",
     props: [
@@ -5096,7 +5091,7 @@ export function Demo() {
     registry: "buy-box-01",
     description: "The purchase panel on a product page: price, options, quantity and the buttons to buy.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/buy-box-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Pick each option, such as colour and size; the choice shows beside the option's name, and sold-out choices are struck through and can't be picked. Set the quantity, up to what is in stock. Add to cart is the main action, with Buy now and a heart to save the item beside it. Stock turns amber at 10 or fewer, and the buttons turn off when it runs out. Delivery, pickup, protection and returns are listed at the end.",
     props: [
@@ -5135,7 +5130,7 @@ export function Demo() {
     registry: "seller-card-01",
     description: "A summary of who sells a product, with ways to contact and follow them.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/seller-card-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Shows the seller's name, where they are and how long they have sold, with a gold seal when they are verified; point at or focus the seal to see what it means. Three numbers sum up their record. Message opens a conversation, Follow switches to Following, and Visit shop opens their store.",
     props: [
@@ -5169,7 +5164,7 @@ export function Demo() {
     registry: "reviews-01",
     description: "A product's rating summary and the reviews behind it.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/reviews-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "The average score sits over a bar for each star level; click a bar to show only those reviews, and click it again or remove its chip to undo. Show only verified purchases, sort by date, helpfulness or rating, and mark a review helpful. Three reviews show at first, with more on request. The summary moves beside the list once the section is 768px wide.",
     props: [
@@ -5197,7 +5192,7 @@ export function Demo() {
     registry: "cart-drawer-01",
     description: "A side panel that lists what is in the cart and leads to checkout.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/cart-drawer-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "The cart button shows how many items are in it and opens the panel from the right. Change each item's quantity or remove it; line prices, the subtotal and the checkout button update as you go. A bar shows how close you are to free delivery and turns green once you reach it. An empty cart says so and offers a way back to shopping.",
     props: [
@@ -5236,7 +5231,7 @@ export function Demo({ initial }: { initial: CartItem[] }) {
     registry: "search-filters-01",
     description: "Filters, sorting and a result count around a grid of search results.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/search-filters-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "Narrow results by price range, condition, seller rating, distance and buyer protection; each section folds away. Every filter you set shows as a chip above the results, with its own remove button and a Clear all. Sort from the menu beside the count. On wide screens the filters sit in a column on the left; on smaller screens a Filters button, with the number set, opens them in a side panel.",
     props: [
@@ -5281,7 +5276,7 @@ export function Demo() {
     registry: "order-tracker-01",
     description: "An order's progress from payment to delivery, with what to do next.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/order-tracker-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "A badge names the order's status and a timeline shows each step with its time, the finished ones in gold. Once the order arrives, a highlighted box gives the date to check it by, with buttons to confirm and release the payment or report a problem. The item sits beside the timeline once the tracker is 768px wide.",
     props: [
@@ -5315,7 +5310,7 @@ export function Demo() {
     registry: "flash-deals-01",
     description: "A row of time-limited deals under a live countdown.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/flash-deals-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction:
       "A countdown ticks down every second to the end of the sale. Swipe the deals or step through them with the arrows. Each deal is a product card: discount, save and quick add on the photo, then title, price, rating and distance, with a bar of how much stock is claimed. At five or fewer the text reads Only left and turns red. Quick add switches off when a deal is all claimed or the sale ends. Clicking a deal opens it.",
     props: [
@@ -5358,7 +5353,7 @@ export function Demo() {
     registry: "ecommerce-01",
     description: "A marketplace front page with search, category navigation, flash deals and a cart.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/ecommerce-01`,
-    dependencies: [{ name: "reicon-react" }, { name: "embla-carousel-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "embla-carousel-react" }, { name: "radix-ui" }, { name: "sonner" }],
     interaction:
       "Switch between desktop, tablet and mobile widths to see the page reflow, or open it in its own tab. Filter deals by department, save products and add them to the cart: a notice shows each action running, then done or not done, and a failed save goes back. Checkout shows progress and keeps the cart if it fails. The hero rotates through three offers until you pause it, and stays still for anyone who prefers reduced motion. Open Categories under the header and rest on a category to see inside it, or type in the search box for category suggestions; on a phone use the menu button. The store is light only, so it ignores a dark theme. Flash deals count down under the hero. Items you add go into a cart panel that opens from the header, where you can change quantities and see how close you are to free delivery. Browse categories in a carousel with its arrow buttons or by swiping. Product cards change layout with the space their grid gives them.",
     usage: `// installing adds app/shop/page.tsx, which renders the whole page
@@ -5379,7 +5374,7 @@ export default function Page() {
     registry: "app-shell-01",
     description: "An app-style frame: bottom tabs on a phone, an icon rail on larger screens.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/app-shell-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction: "Tap a tab to switch screens: the selected icon fills in and pops. On a narrow screen the tabs sit at the bottom; wider screens show an icon rail, and labels join it at 1280px. A back button appears when the screen provides one.",
     usage: `import { AppShell } from "@/components/patterns/app-shell-01/app-shell"`,
   },
@@ -5391,7 +5386,7 @@ export default function Page() {
     registry: "social-post-01",
     description: "A feed post with reply, repost, like, bookmark and share.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/social-post-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction: "Like, repost or bookmark a post: the icon fills in, pops and the count rolls. Reply and share hand the post to your own handlers. Posts are separated by space, with no card or divider.",
     usage: `import { SocialPost } from "@/components/patterns/social-post-01/social-post"`,
   },
@@ -5403,7 +5398,7 @@ export default function Page() {
     registry: "market-list-01",
     description: "A price list with filters and 24-hour change.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/market-list-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "@worldstreet/icons" }],
     interaction: "Filter by market type and tap a row to open it. Rows press in when tapped. Change is shown with an arrow and a sign as well as color.",
     usage: `import { MarketList } from "@/components/patterns/market-list-01/market-list"`,
   },
@@ -5415,7 +5410,7 @@ export default function Page() {
     registry: "social-01",
     description: "A social feed with stories, composer, search and an app shell.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/social-01`,
-    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "radix-ui" }, { name: "sonner" }],
     interaction: "Switch screens with the tabs, post an update and watch it show as posting, then posted or not posted with your text kept, like and bookmark posts, search the feed and follow suggested accounts. Open it at phone width to see it as an app, or wider to see the rail and side panel.",
     usage: `import { SocialApp } from "@/components/templates/social-01/social-app"`,
   },
@@ -5427,7 +5422,7 @@ export default function Page() {
     registry: "forex-01",
     description: "A trading home with balance, quick actions, markets and a trade sheet.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/forex-01`,
-    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    dependencies: [{ name: "@worldstreet/icons" }, { name: "radix-ui" }, { name: "sonner" }],
     interaction: "Hide or show the balance, filter the markets and tap one to open the trade sheet. Choose Buy or Sell: the sheet shows where the money comes from and goes, the price, the fee and what you pay or receive, and stops a buy larger than the balance or a sell larger than your holding. An order shows as processing, then filled or not placed, with a way to try again. The Profile tab has a switch that makes the next order fail. Open it at phone width to see it as an app.",
     usage: `import { ForexApp } from "@/components/templates/forex-01/forex-app"`,
   },

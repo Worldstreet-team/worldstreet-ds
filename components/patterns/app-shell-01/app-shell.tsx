@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft as ArrowLeftIcon, type IconComponent } from "reicon-react";
+import { ArrowLeftIcon, type WorldStreetIcon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 type AppNavItem = {
   id: string;
   label: string;
-  icon: IconComponent;
+  icon: WorldStreetIcon;
   badge?: number;
 };
 
@@ -40,7 +40,7 @@ function NavButton({
     >
       <span className="relative flex">
         {/* the selected tab fills in, so state never rests on color alone */}
-        <Icon aria-hidden weight={active ? "Filled" : "Outline"} className={cn("size-icon-md", active && "animate-pop")} />
+        <Icon aria-hidden data-filled={active} className={cn("size-icon-md", active && "animate-pop")} />
         {!!item.badge && (
           <span className="absolute -top-1 -right-2 flex h-4 min-w-4 items-center justify-center rounded-pill bg-brand-solid px-1 type-label-sm text-brand-on-solid tabular-nums">
             {item.badge}

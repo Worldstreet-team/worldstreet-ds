@@ -11,7 +11,7 @@
       "dependencies": [
         "clsx",
         "tailwind-merge",
-        "reicon-react",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
         "@fontsource-variable/geist",
         "@fontsource-variable/geist-mono",
         "@fontsource-variable/manrope"
@@ -261,7 +261,7 @@
       "type": "registry:ui",
       "title": "Code Block",
       "description": "A clean code block that builds its entire theme from a single accent color. Pass code and a hex, it does the rest.",
-      "dependencies": ["motion", "prism-react-renderer", "reicon-react"],
+      "dependencies": ["motion", "prism-react-renderer", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -360,7 +360,7 @@
       "dependencies": [
         "motion",
         "react-apple-emojis",
-        "reicon-react",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
         "@radix-ui/react-slot"
       ],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
@@ -557,7 +557,7 @@
       "type": "registry:ui",
       "title": "Streaming Response",
       "description": "An AI reply that develops into focus word by word, with markdown, a quiet caret, and a reply bar.",
-      "dependencies": ["motion", "reicon-react"],
+      "dependencies": ["motion", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -571,7 +571,7 @@
       "type": "registry:ui",
       "title": "Model Picker",
       "description": "A model switcher for AI chat inputs that unfolds out of its own pill into a searchable list.",
-      "dependencies": ["motion", "reicon-react"],
+      "dependencies": ["motion", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -641,7 +641,7 @@
       "type": "registry:ui",
       "title": "Chip",
       "description": "A compact pill for a filter you toggle on and off, or a tag you can remove.",
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -736,7 +736,7 @@
       "type": "registry:ui",
       "title": "Search Field",
       "description": "A pill-shaped search box with a clear button and an optional submit.",
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
@@ -776,7 +776,7 @@
       "type": "registry:ui",
       "title": "Copy Field",
       "description": "A read-only field with a button that copies its value.",
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -790,7 +790,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A checkbox with checked, unchecked and mixed states.",
-      "dependencies": ["radix-ui", "reicon-react"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -860,7 +860,7 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "A trail of links that shows where a page sits in the hierarchy.",
-      "dependencies": ["radix-ui", "reicon-react"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -874,7 +874,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Page links for moving through long lists of results.",
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
@@ -902,7 +902,7 @@
       "type": "registry:ui",
       "title": "Rating",
       "description": "A row of stars that shows a score, or lets someone give one.",
-      "dependencies": ["reicon-react", "class-variance-authority"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -916,7 +916,7 @@
       "type": "registry:ui",
       "title": "Carousel",
       "description": "A row of slides that people swipe, drag or step through with arrow buttons.",
-      "dependencies": ["embla-carousel-react", "reicon-react"],
+      "dependencies": ["embla-carousel-react", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
@@ -930,7 +930,7 @@
       "type": "registry:ui",
       "title": "Navigation Menu",
       "description": "A row of site links whose items can open a panel of more links.",
-      "dependencies": ["radix-ui", "reicon-react", "class-variance-authority"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -946,7 +946,7 @@
       "description": "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
       "dependencies": [
         "radix-ui",
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
@@ -973,7 +973,7 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen over the page.",
-      "dependencies": ["radix-ui", "reicon-react"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "cssVars": {
         "theme": {
@@ -1053,7 +1053,7 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "A stack of headings that each show or hide the content under them.",
-      "dependencies": ["radix-ui", "reicon-react"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "cssVars": {
         "theme": {
@@ -1105,7 +1105,7 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "A button that opens a list to pick one option from.",
-      "dependencies": ["radix-ui", "reicon-react", "class-variance-authority"],
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -1133,7 +1133,7 @@
       "type": "registry:ui",
       "title": "Number Field",
       "description": "A whole-number field with minus and plus buttons.",
-      "dependencies": ["reicon-react", "class-variance-authority"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -1147,7 +1147,7 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "A list of steps that shows which are done, which is current and which are next.",
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
@@ -1203,7 +1203,7 @@
       "title": "Product card",
       "description": "A storefront product card that adapts to the space it is given.",
       "categories": ["patterns", "ecommerce", "cards"],
-      "dependencies": ["reicon-react", "radix-ui"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "radix-ui"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1231,7 +1231,7 @@
       "title": "Category card",
       "description": "A full-bleed photo card that promotes a product or collection.",
       "categories": ["patterns", "ecommerce", "cards"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
@@ -1252,7 +1252,7 @@
       "title": "Category navigation",
       "description": "A store navigation bar with a two-part category menu, and a picture menu on phones.",
       "categories": ["patterns", "ecommerce", "navigation"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/navigation-menu.json",
@@ -1289,7 +1289,7 @@
       "title": "Product gallery",
       "description": "A product's photos, one large with thumbnails to switch between them.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1321,7 +1321,7 @@
       "title": "Buy box",
       "description": "The purchase panel on a product page: price, options, quantity and the buttons to buy.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
@@ -1354,7 +1354,7 @@
       "title": "Seller card",
       "description": "A summary of who sells a product, with ways to contact and follow them.",
       "categories": ["patterns", "ecommerce", "marketplace"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/avatar.json",
@@ -1380,7 +1380,7 @@
       "title": "Reviews",
       "description": "A product's rating summary and the reviews behind it.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/avatar.json",
@@ -1414,7 +1414,7 @@
       "title": "Cart drawer",
       "description": "A side panel that lists what is in the cart and leads to checkout.",
       "categories": ["patterns", "ecommerce", "checkout"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1449,7 +1449,7 @@
       "title": "Search filters",
       "description": "Filters, sorting and a result count around a grid of search results.",
       "categories": ["patterns", "ecommerce", "search"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/accordion.json",
@@ -1491,7 +1491,7 @@
       "title": "Order tracker",
       "description": "An order's progress from payment to delivery, with what to do next.",
       "categories": ["patterns", "ecommerce", "orders"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1523,7 +1523,7 @@
       "title": "Flash deals",
       "description": "A row of time-limited deals under a live countdown.",
       "categories": ["patterns", "ecommerce", "promotion"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/carousel.json",
@@ -1554,7 +1554,7 @@
       "title": "E-commerce storefront",
       "description": "A marketplace front page with search, category navigation, flash deals and a cart.",
       "categories": ["templates", "ecommerce", "marketplace"],
-      "dependencies": ["reicon-react", "radix-ui"],
+      "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "radix-ui"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1629,7 +1629,7 @@
         "navigation"
       ],
       "dependencies": [
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
@@ -1659,7 +1659,7 @@
         "social"
       ],
       "dependencies": [
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
@@ -1688,7 +1688,7 @@
         "finance"
       ],
       "dependencies": [
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
@@ -1718,7 +1718,7 @@
         "social"
       ],
       "dependencies": [
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
@@ -1763,7 +1763,7 @@
         "finance"
       ],
       "dependencies": [
-        "reicon-react"
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",

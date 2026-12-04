@@ -1,12 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  ArrowLeft as ArrowLeftIcon,
-  ArrowRight as ArrowRightIcon,
-  Pause as PauseIcon,
-  Play as PlayIcon,
-} from "reicon-react";
+import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "@worldstreet/icons";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { SLIDES } from "@/components/templates/ecommerce-01/ecommerce-01-data";

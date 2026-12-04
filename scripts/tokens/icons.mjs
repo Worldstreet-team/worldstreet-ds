@@ -1,10 +1,12 @@
 // checks the icon rules in tokens/README.md (Icons) across components/, app/ and lib/
 import { readFileSync, readdirSync, statSync } from "node:fs";
 
-const OTHER_LIBRARIES = ["@phosphor-icons/react", "lucide-react", "react-icons", "@heroicons/react", "@tabler/icons-react", "@radix-ui/react-icons"];
-const WEIGHTS = ["Outline", "Filled"];
+const LIBRARY = "@worldstreet/icons";
+const OTHER_LIBRARIES = ["reicon-react", "@phosphor-icons/react", "lucide-react", "react-icons", "@heroicons/react", "@tabler/icons-react", "@radix-ui/react-icons"];
+// reicon and phosphor props; this set fills with data-filled and never changes its line
+const FOREIGN_PROPS = /\b(weight|strokeWidth)=/;
 // a plain Star is fine for ratings; these are the sparkle and magic family
-const SPARKLE = /Sparkle|Magic|Wand|^Stars\d*$/;
+const SPARKLE = /Sparkle|Magic|Wand|^Stars\d*Icon$/;
 
 function files(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -20,42 +22,33 @@ export function icons(root) {
     const results = [];
     const test = (label, pass, detail) => results.push({ label, pass, detail });
     const all = ["components", "app", "lib"].flatMap((d) => files(`${root}${d}`));
-    const other = [], unaliased = [], badWeight = [], thinXs = [], strokeElsewhere = [], sparkles = [];
+    const other = [], renamed = [], foreign = [], sparkles = [], unlabelled = [];
     let tags = 0;
     for (const file of all) {
       const src = readFileSync(file, "utf8");
       const rel = file.slice(root.length);
       // only real import statements, not the import shown inside a docs string
       for (const lib of OTHER_LIBRARIES) if (new RegExp(`^(import|\\} from)[^\\n]*["']${lib}(/[^"']*)?["']`, "m").test(src)) other.push(`${rel} (${lib})`);
-      const names = [...src.matchAll(/^import\s*\{([^}]*)\}\s*from\s*["']reicon-react["']/gm)]
+      const names = [...src.matchAll(new RegExp(`^import\\s*\\{([^}]*)\\}\\s*from\\s*["']${LIBRARY}["']`, "gm"))]
         .flatMap((m) => m[1].split(",").map((s) => s.trim()).filter((s) => s && !s.startsWith("type ")));
-      // the gallery passes icons around as values, so it imports them by their own names
-      const gallery = rel.endsWith("IconGallery.tsx");
       for (const spec of names) {
         const [, name, local] = spec.match(/^(\w+)(?: as (\w+))?$/) ?? [];
         if (SPARKLE.test(name ?? "")) sparkles.push(`${rel}: ${name}`);
-        // reicon names like Card, Link and Search collide with components, so every import is aliased
-        if (!gallery && local !== `${name}Icon`) unaliased.push(`${rel}: ${spec}`);
+        // every export already ends in Icon, so a second name only hides which icon it is
+        if (local) renamed.push(`${rel}: ${spec}`);
         for (const m of src.matchAll(new RegExp(`<${local ?? name}\\b((?:[^>"'{}]|"[^"]*"|'[^']*'|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)/?>`, "g"))) {
           tags++;
-          const attrs = m[1];
-          const at = `${rel}: <${local ?? name}>`;
-          const weight = attrs.match(/weight=(?:"(\w+)"|\{([^}]*)\})/);
-          const used = !weight ? [] : weight[1] ? [weight[1]] : [...weight[2].matchAll(/["'](\w+)["']/g)].map((q) => q[1]);
-          if (used.some((w) => !WEIGHTS.includes(w))) badWeight.push(at);
-          const xs = /size-glyph-xs\b/.test(attrs);
-          const stroke = /strokeWidth=\{2\}/.test(attrs);
-          if (xs && !stroke && !used.includes("Filled")) thinXs.push(at);
-          if (/strokeWidth/.test(attrs) && !(xs && stroke)) strokeElsewhere.push(at);
+          if (FOREIGN_PROPS.test(m[1])) foreign.push(`${rel}: <${local ?? name}>`);
+          // the icon sets aria-hidden unless it gets label, so aria-label alone is never read
+          if (/\baria-label=/.test(m[1])) unlabelled.push(`${rel}: <${local ?? name}>`);
         }
       }
     }
-    test("no other icon library is imported (reicon only)", other.length === 0, other.join(", "));
+    test(`no other icon library is imported (${LIBRARY} only)`, other.length === 0, other.join(", "));
     test("no sparkle or magic icons, AI features included", sparkles.length === 0, sparkles.join(", "));
-    test("every reicon import is aliased as <Name>Icon", unaliased.length === 0, unaliased.join(", "));
-    test(`weights are only ${WEIGHTS.join(" or ")} (${tags} tags)`, badWeight.length === 0, badWeight.join(", "));
-    test("12px outline glyphs set strokeWidth={2} (1.5 would draw 0.75px)", thinXs.length === 0, thinXs.join(", "));
-    test("strokeWidth is only used for 12px glyphs", strokeElsewhere.length === 0, strokeElsewhere.join(", "));
+    test("icons are imported under their own <Name>Icon name", renamed.length === 0, renamed.join(", "));
+    test(`no weight or strokeWidth on an icon; selected is data-filled (${tags} tags)`, foreign.length === 0, foreign.join(", "));
+    test("a named icon uses label, not aria-label", unlabelled.length === 0, unlabelled.join(", "));
     return results;
   }
   return { outputs: {}, checks };

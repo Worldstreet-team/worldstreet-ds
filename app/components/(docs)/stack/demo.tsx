@@ -1,12 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Camera as CameraIcon,
-  Headphones as HeadphonesIcon,
-  Tablet as TabletIcon,
-  Watch as WatchIcon,
-} from "reicon-react";
+import { CameraIcon, HeadphonesIcon, TabletIcon, WatchIcon } from "@worldstreet/icons";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 import { Stack } from "@/components/ui/stack";
 import spacing from "@/tokens/spacing.tokens.json";

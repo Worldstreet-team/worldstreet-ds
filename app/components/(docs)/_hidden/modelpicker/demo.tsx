@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { ArrowUp as ArrowUpIcon, Paperclip as PaperclipIcon } from "reicon-react";
+import { ArrowUpIcon, PaperclipIcon } from "@worldstreet/icons";
 import { ModelPicker, type PickerModel } from "@/components/ui/model-picker";
 
 function Claude() {

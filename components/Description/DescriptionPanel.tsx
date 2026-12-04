@@ -3,12 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import {
-  Code as CodeIcon,
-  Maximize as MaximizeIcon,
-  Minimize as MinimizeIcon,
-  X as XIcon,
-} from "reicon-react";
+import { CodeIcon, MaximizeIcon, MinimizeIcon, XIcon } from "@worldstreet/icons";
 import { activeComponent } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CodeDrawer from "./CodeDrawer";

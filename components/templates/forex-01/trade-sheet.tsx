@@ -1,11 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  AlertCircle as AlertCircleIcon,
-  Check as CheckIcon,
-  Refresh as RefreshIcon,
-} from "reicon-react";
+import { AlertCircleIcon, CheckIcon, RefreshIcon } from "@worldstreet/icons";
 import type { Market } from "@/components/patterns/market-list-01/market-list";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Button } from "@/components/ui/button";

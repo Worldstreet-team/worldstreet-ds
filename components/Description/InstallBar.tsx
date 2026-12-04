@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { ChevronExpandY as ChevronExpandYIcon, X as XIcon } from "reicon-react";
+import { ChevronsUpDownIcon, XIcon } from "@worldstreet/icons";
 import {
   installCommand,
   PACKAGE_MANAGERS,
@@ -174,7 +174,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <ChevronExpandYIcon strokeWidth={2} className="size-glyph-xs text-fg-muted" />
+                  <ChevronsUpDownIcon className="size-glyph-xs text-fg-muted" />
                 </button>
 
                 <AnimatePresence>
