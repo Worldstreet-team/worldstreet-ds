@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { XIcon } from "@phosphor-icons/react/ssr";
+import { X as XIcon } from "reicon-react";
 import { Emoji, EmojiProvider, type EmojiData } from "react-apple-emojis";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ const DEFAULT_EMOJI_DATA: EmojiData = {
 
 const DEFAULT_EMOJIS = Object.keys(DEFAULT_EMOJI_DATA.emojis);
 
-const SURFACE = "bg-[#F4F4F9] dark:bg-[#262626]";
+const SURFACE = "bg-surface-hover";
 
 const BURST_COUNT = 5;
 const HOLD_INTERVAL = 550;
@@ -453,7 +453,7 @@ export function EmojiReaction({
           {open && (
             <motion.div
               className={cn(
-                "absolute z-30",
+                "absolute z-popover",
                 anchor,
                 top ? "bottom-full mb-4" : "top-full mt-4",
               )}
@@ -479,7 +479,7 @@ export function EmojiReaction({
                 aria-orientation="horizontal"
                 onKeyDown={onMenuKeyDown}
                 className={cn(
-                  "relative flex items-center rounded-full",
+                  "relative flex items-center rounded-full shadow-overlay inset-ring inset-ring-line-subtle",
                   SURFACE,
                   s.pill,
                 )}
@@ -512,7 +512,7 @@ export function EmojiReaction({
                       event.detail === 0 &&
                       react(name, event.currentTarget.getBoundingClientRect())
                     }
-                    className="relative z-10 rounded-full p-1"
+                    className="relative z-1 rounded-full p-1"
                     initial={reduced ? false : { scale: 0.4, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{
@@ -580,7 +580,7 @@ export function EmojiReaction({
             asChild
               ? undefined
               : cn(
-                  "relative z-10 grid place-items-center rounded-full text-foreground/60 transition-colors hover:text-foreground",
+                  "relative z-1 grid place-items-center rounded-full text-fg-muted transition-colors hover:text-foreground",
                   SURFACE,
                   s.trigger,
                 )
@@ -589,7 +589,7 @@ export function EmojiReaction({
           {asChild ? (
             children
           ) : open ? (
-            <XIcon weight="regular" className={s.icon} />
+            <XIcon className={s.icon} />
           ) : last ? (
             <Emoji
               name={last}

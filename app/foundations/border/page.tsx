@@ -92,7 +92,7 @@ const Contrast = () => (
           {FOCUS_CONTRAST.filter((c) => c.theme === theme).map((c) => (
             <figure key={c.surface} className="flex flex-col gap-stack-sm">
               {/* the swatch is the surface being tested, so it keeps that surface color */}
-              <div className="flex h-24 items-center justify-center rounded-card inset-ring inset-ring-line-subtle" style={{ background: c.bg }}>
+              <div className="flex h-24 items-center justify-center rounded-card" style={{ background: c.bg }}>
                 <span className="h-control-sm w-16 rounded-pill" style={{ outline: `${FOCUS.widthPx}px solid ${c.ring}`, outlineOffset: FOCUS.offsetPx }} />
               </div>
               <figcaption className="flex flex-col">

@@ -274,7 +274,7 @@ const Tooltip = ({
 
   return createPortal(
     <div
-      className="pointer-events-none fixed z-50"
+      className="pointer-events-none fixed z-tooltip"
       style={{
         left,
         top: hovered.y,
@@ -283,7 +283,7 @@ const Tooltip = ({
     >
       <motion.div
         ref={ref}
-        className="whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background shadow-md"
+        className="whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -357,7 +357,7 @@ const ContributionGrid = ({
               style={{ width: cellSize }}
             >
               {month && (
-                <span className="absolute left-0 top-0 text-[10px] leading-none text-foreground/40">
+                <span className="absolute left-0 top-0 text-[10px] leading-none text-fg-muted">
                   {month}
                 </span>
               )}
@@ -424,7 +424,7 @@ const Avatar = ({
     layoutId={layoutId}
     transition={transition}
     className={cn(
-      "grid size-avatar-sm shrink-0 place-items-center overflow-hidden rounded-full bg-neutral-200 text-[11px] font-medium uppercase text-foreground/70 ring-2 ring-background dark:bg-neutral-800",
+      "grid size-avatar-sm shrink-0 place-items-center overflow-hidden rounded-full bg-neutral-200 text-[11px] font-medium uppercase text-fg-secondary ring-2 ring-background dark:bg-neutral-800",
       "[&_img]:size-full [&_img]:object-cover [&_svg]:size-full",
       className,
     )}
@@ -451,7 +451,7 @@ const RepoRow = ({
       <span className="flex-1 truncate text-14 text-foreground">
         {repo.name}
       </span>
-      <span className="text-14 tabular-nums text-foreground/70">
+      <span className="text-14 tabular-nums text-fg-secondary">
         {repo.count}
       </span>
     </>

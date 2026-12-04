@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowsInIcon, ArrowsOutIcon, CodeIcon, XIcon } from "@phosphor-icons/react/ssr";
+import {
+  Code as CodeIcon,
+  Maximize as MaximizeIcon,
+  Minimize as MinimizeIcon,
+  X as XIcon,
+} from "reicon-react";
 import { activeComponent } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CodeDrawer from "./CodeDrawer";
@@ -11,6 +16,7 @@ import DescriptionContent from "./DescriptionContent";
 import InstallBar from "./InstallBar";
 import ThemeToggle from "../ThemeToggle";
 import Tooltip from "../Tooltip";
+import { spring } from "@/lib/motion-tokens";
 
 const PANEL_SHIFT = 600;
 
@@ -38,17 +44,17 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
   };
 
   return (
-    <div className="pointer-events-none absolute right-0 top-0 z-40 h-full">
+    <div className="pointer-events-none absolute right-0 top-0 z-floating h-full">
       <div
         data-chrome
-        className="pointer-events-auto absolute right-4 top-4 z-50 flex items-stretch"
+        className="pointer-events-auto absolute right-4 top-4 z-1 flex items-stretch"
       >
         {item?.registry && <InstallBar key={item.href} item={item} />}
 
         <div
           className={cn(
-            "flex items-center gap-2 border border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple",
-            item?.registry ? "rounded-r-lg border-l-0" : "rounded-lg",
+            "flex items-center gap-2 bg-popover p-2 shadow-overlay",
+            item?.registry ? "rounded-r-lg" : "rounded-lg",
           )}
         >
           <Tooltip label={open ? "Close description" : "Open description"}>
@@ -59,9 +65,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
               className="cursor-pointer rounded-full bg-popover p-1"
             >
               {open ? (
-                <ArrowsOutIcon weight="regular" className="size-icon-sm" />
+                <MaximizeIcon className="size-icon-sm" />
               ) : (
-                <ArrowsInIcon weight="regular" className="size-icon-sm" />
+                <MinimizeIcon className="size-icon-sm" />
               )}
             </button>
           </Tooltip>
@@ -75,9 +81,9 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
                 className="cursor-pointer rounded-full bg-popover p-1"
               >
                 {codeOpen ? (
-                  <XIcon weight="regular" className="size-icon-sm" />
+                  <XIcon className="size-icon-sm" />
                 ) : (
-                  <CodeIcon weight="duotone" className="size-icon-sm" />
+                  <CodeIcon className="size-icon-sm" />
                 )}
               </button>
             </Tooltip>
@@ -92,11 +98,11 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
       <motion.div
         initial={false}
         animate={{ x: open ? 0 : PANEL_SHIFT }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        transition={spring.smooth}
         className="pointer-events-auto relative flex h-full w-144 flex-col overflow-hidden rounded-lg bg-card"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-card to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-t from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-1 h-12 bg-gradient-to-b from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-1 h-12 bg-gradient-to-t from-card to-transparent" />
 
         <div className="no-scrollbar flex flex-1 flex-col overflow-y-auto">
           <DescriptionContent item={item} className="p-8 pt-64" />

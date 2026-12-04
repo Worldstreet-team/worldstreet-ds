@@ -13,7 +13,7 @@ const ALIGN = {
 } as const;
 
 const PILL =
-  "pointer-events-none absolute top-full z-50 mt-2 block whitespace-nowrap rounded-panel bg-fg px-3 py-2 type-label-sm text-canvas";
+  "pointer-events-none absolute top-full z-tooltip mt-2 block whitespace-nowrap rounded-panel bg-fg px-3 py-2 type-label-sm text-canvas";
 
 let lastClosedAt = 0;
 

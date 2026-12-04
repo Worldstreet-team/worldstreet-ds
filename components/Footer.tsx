@@ -17,13 +17,13 @@ export default function Footer() {
         {LINKS.map((link, index) => (
           <Fragment key={link.href}>
             {index > 0 && (
-              <span aria-hidden="true" className="text-foreground/25">
+              <span aria-hidden="true" className="text-fg-muted">
                 &middot;
               </span>
             )}
             <a
               href={link.href}
-              className="transition-colors duration-150 ease-out hover:text-foreground"
+              className="transition-colors duration-fast ease-standard hover:text-foreground"
             >
               {link.label}
             </a>

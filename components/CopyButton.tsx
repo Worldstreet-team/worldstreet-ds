@@ -3,6 +3,7 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { duration, ease } from "@/lib/motion-tokens";
 
 const CopyGlyph = () => (
   <svg
@@ -76,7 +77,7 @@ export default function CopyButton({
       aria-label={copied ? "Copied" : label}
       title={title === undefined ? label : title || undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-foreground/60 transition-colors hover:text-white",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-fg-muted transition-colors hover:text-white",
         children ? "h-control-sm gap-2 px-2" : "size-control-sm",
         className,
       )}
@@ -89,7 +90,7 @@ export default function CopyButton({
             opacity: copied ? 0 : 1,
             filter: copied ? "blur(3px)" : "blur(0px)",
           }}
-          transition={{ duration: 0.14, ease: "easeIn" }}
+          transition={{ duration: duration.fast, ease: ease.exit }}
         >
           {idleIcon ?? <CopyGlyph />}
         </motion.span>
@@ -102,8 +103,8 @@ export default function CopyButton({
             filter: copied ? "blur(0px)" : "blur(3px)",
           }}
           transition={{
-            duration: 0.16,
-            ease: "easeOut",
+            duration: duration.fast,
+            ease: ease.standard,
             delay: copied ? 0.07 : 0,
           }}
         >

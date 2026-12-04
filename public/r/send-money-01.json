@@ -4,7 +4,7 @@
   "title": "Send money",
   "description": "A transfer form for sending money to a bank account.",
   "registryDependencies": [
-    "utils",
+    "https://worldstreet-ds.vercel.app/r/foundation.json",
     "https://worldstreet-ds.vercel.app/r/button.json",
     "https://worldstreet-ds.vercel.app/r/card.json",
     "https://worldstreet-ds.vercel.app/r/chip.json",

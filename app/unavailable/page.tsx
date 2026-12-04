@@ -11,7 +11,7 @@ export default function Unavailable() {
   return (
     <section className="relative w-full p-2 md:p-2">
       <div
-        className="relative flex min-h-[calc(100svh_-_0.75rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-black/4 bg-[#F5F5F7] dark:border-transparent dark:border-apple dark:bg-[#121212] md:min-h-[calc(100svh_-_1.25rem)]"
+        className="relative flex min-h-[calc(100svh_-_0.75rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-line-subtle bg-[#F5F5F7] dark:bg-[#121212] md:min-h-[calc(100svh_-_1.25rem)]"
         style={{ cornerShape: "squircle" } as React.CSSProperties}
       >
         <img

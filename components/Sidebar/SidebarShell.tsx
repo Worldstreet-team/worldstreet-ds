@@ -4,6 +4,7 @@ import { useIsMobile } from "@/lib/use-media-query";
 import DesktopShell from "./DesktopShell";
 import MobileShell from "./MobileShell";
 import { PreviewControlsProvider } from "../preview/PreviewControls";
+import { SkipLink } from "@/components/SkipLink";
 
 export default function SidebarShell({
   children,
@@ -14,6 +15,7 @@ export default function SidebarShell({
 
   return (
     <PreviewControlsProvider>
+      <SkipLink />
       {isMobile ? (
         <MobileShell>{children}</MobileShell>
       ) : (

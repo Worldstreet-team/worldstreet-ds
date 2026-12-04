@@ -1,6 +1,6 @@
 'use client'
 
-import { CopyIcon } from "@phosphor-icons/react/ssr";
+import { Copy as CopyIcon } from "reicon-react";
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Highlight, type PrismTheme } from 'prism-react-renderer'
 import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
@@ -41,9 +41,8 @@ function resolvePageMode(): 'dark' | 'light' {
     const attr = root.getAttribute('data-theme')
     if (attr === 'dark') return 'dark'
     if (attr === 'light') return 'light'
-    // jsdom has no matchMedia
-    if (typeof window.matchMedia !== 'function') return 'dark'
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    // with no class or attribute the page shows the default light tokens
+    return 'light'
 }
 
 function subscribeToPageMode(onChange: () => void) {
@@ -52,20 +51,13 @@ function subscribeToPageMode(onChange: () => void) {
         attributes: true,
         attributeFilter: ['class', 'data-theme'],
     })
-    const media =
-        typeof window.matchMedia === 'function'
-            ? window.matchMedia('(prefers-color-scheme: dark)')
-            : null
-    // old Safari doesn't have addEventListener here
-    media?.addEventListener?.('change', onChange)
     return () => {
         observer.disconnect()
-        media?.removeEventListener?.('change', onChange)
     }
 }
 
-// the server can't know the theme, so assume dark
-const serverMode = () => 'dark' as const
+// the server can't know the theme, so assume the default
+const serverMode = () => 'light' as const
 
 const FALLBACK_HSL: [number, number, number] = [211, 100, 52]
 
@@ -225,11 +217,11 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
             whileTap={reduceMotion ? undefined : { scale: 0.9 }}
             transition={TAP_SPRING}
             className={cn(
-                'relative grid size-control-sm place-items-center rounded-control text-(--cb-gutter) transition-[background-color,color] duration-150 ease-out hover:bg-(--cb-hover-wash) hover:text-(--cb-plain)',
+                'relative grid size-control-sm place-items-center rounded-control text-(--cb-gutter) transition-[background-color,color] duration-fast ease-standard hover:bg-(--cb-hover-wash) hover:text-(--cb-plain)',
                 copied &&
                     'bg-(--cb-accent)/12 text-(--cb-accent) hover:bg-(--cb-accent)/12 hover:text-(--cb-accent)',
                 floating &&
-                    'absolute top-2 right-2 z-10 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
+                    'absolute top-2 right-2 z-1 border border-(--cb-border) bg-(--cb-float-bg) backdrop-blur-md',
             )}
         >
             <AnimatePresence initial={false}>
@@ -265,7 +257,7 @@ function CopyButton({ code, floating }: { code: string; floating?: boolean }) {
                         {...swap}
                         transition={reduceMotion ? { duration: 0.15 } : SWAP_SPRING}
                     >
-                        <CopyIcon weight="duotone" className='size-4' />
+                        <CopyIcon className='size-4' />
                     </motion.span>
                 )}
             </AnimatePresence>

@@ -165,17 +165,17 @@ export default function Page() {
               id={group.id}
               className="mt-10 scroll-mt-12 first:mt-0"
             >
-              <p className="mb-2 text-14 text-foreground/40">{group.eyebrow}</p>
+              <p className="mb-2 text-14 text-fg-muted">{group.eyebrow}</p>
               {groupIndex === 0 ? (
                 <h1 className="font-display text-48 font-medium tracking-wider text-foreground">
                   {group.title}
                 </h1>
               ) : (
-                <h2 className="border-b pb-2 font-display text-32 font-medium tracking-wide text-foreground/90">
+                <h2 className="border-b pb-2 font-display text-32 font-medium tracking-wide text-fg">
                   {group.title}
                 </h2>
               )}
-              <p className="mt-2 text-20 text-foreground/40">
+              <p className="mt-2 text-20 text-fg-muted">
                 {group.description}
               </p>
 
@@ -186,13 +186,13 @@ export default function Page() {
                     id={item.id}
                     className="scroll-mt-12"
                   >
-                    <p className="mb-1 text-14 text-foreground/40">
+                    <p className="mb-1 text-14 text-fg-muted">
                       {item.eyebrow}
                     </p>
-                    <h3 className="font-display text-20 font-medium text-foreground/90">
+                    <h3 className="font-display text-20 font-medium text-fg">
                       {item.title}
                     </h3>
-                    <p className="mt-1 font-sans text-14 leading-6 text-foreground/40">
+                    <p className="mt-1 font-sans text-14 leading-6 text-fg-muted">
                       {item.description}
                     </p>
                   </section>

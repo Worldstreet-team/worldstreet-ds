@@ -4,6 +4,115 @@
   "homepage": "https://github.com/millercreator/worldstreet-ds",
   "items": [
     {
+      "name": "foundation",
+      "type": "registry:item",
+      "title": "Foundation",
+      "description": "Install first. Tokens, base styles, the cn helper, the design rules and an agent skill. Then run: node worldstreet/setup.mjs",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "reicon-react",
+        "@fontsource-variable/geist",
+        "@fontsource-variable/geist-mono",
+        "@fontsource-variable/manrope"
+      ],
+      "files": [
+        {
+          "path": "foundation/index.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/index.css"
+        },
+        {
+          "path": "app/tokens.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/tokens.css"
+        },
+        {
+          "path": "app/typography.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/typography.css"
+        },
+        {
+          "path": "app/spacing.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/spacing.css"
+        },
+        {
+          "path": "app/sizing.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/sizing.css"
+        },
+        {
+          "path": "app/radius.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/radius.css"
+        },
+        {
+          "path": "app/border.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/border.css"
+        },
+        {
+          "path": "app/shadow.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/shadow.css"
+        },
+        {
+          "path": "app/opacity.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/opacity.css"
+        },
+        {
+          "path": "app/motion.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/motion.css"
+        },
+        {
+          "path": "app/z-index.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/z-index.css"
+        },
+        {
+          "path": "app/breakpoint.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/breakpoint.css"
+        },
+        {
+          "path": "app/worldstreet-base.css",
+          "type": "registry:file",
+          "target": "~/worldstreet/styles/worldstreet-base.css"
+        },
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion-tokens.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/breakpoints.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "DESIGN.md",
+          "type": "registry:file",
+          "target": "~/worldstreet/DESIGN.md"
+        },
+        {
+          "path": "foundation/setup.mjs",
+          "type": "registry:file",
+          "target": "~/worldstreet/setup.mjs"
+        },
+        {
+          "path": "foundation/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/worldstreet-design-system/SKILL.md"
+        }
+      ],
+      "docs": "Run `node worldstreet/setup.mjs` to wire the styles into your global stylesheet, then read worldstreet/DESIGN.md."
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -22,7 +131,7 @@
       "title": "Folder Component",
       "description": "An animated folder whose cards fan out on hover and lift open on click, with a 3D-tilted flap. Supports color and size (sm/md/lg) props.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/folder-component.tsx",
@@ -36,7 +145,7 @@
       "title": "Bounce Sidebar",
       "description": "A vertical navigation list with a bouncy, spring-animated active indicator.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/bounce-sidebar.tsx",
@@ -50,7 +159,7 @@
       "title": "Hook Sidebar",
       "description": "A vertical navigation list with a dashed rail that marks the active item.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/hook-sidebar.tsx",
@@ -64,7 +173,7 @@
       "title": "Family Drawer",
       "description": "A bottom drawer with smooth, morphing transitions between stacked views, inspired by the Family app. Built on Vaul.",
       "dependencies": ["motion", "vaul"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/family-drawer.tsx",
@@ -78,7 +187,7 @@
       "title": "Proximity Sidebar",
       "description": "A dash-style scroll sidebar whose items expand as the pointer approaches.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/proximity-sidebar.tsx",
@@ -98,7 +207,7 @@
         "react-use-measure",
         "@radix-ui/react-slot"
       ],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/duration-picker.tsx",
@@ -111,7 +220,7 @@
       "type": "registry:ui",
       "title": "Fluid Orb",
       "description": "An animated WebGL orb with drifting fluid shading. Supports size and color props.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/fluid-orb.tsx",
@@ -125,7 +234,7 @@
       "title": "Scroll Progress",
       "description": "A scroll progress pill that tracks reading position and expands into a squircle menu of sections you can jump to.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/scroll-progress.tsx",
@@ -139,7 +248,7 @@
       "title": "Rail TOC",
       "description": "A table of contents with a paper plane that flies to the section you're reading.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/rail-toc.tsx",
@@ -152,8 +261,8 @@
       "type": "registry:ui",
       "title": "Code Block",
       "description": "A clean code block that builds its entire theme from a single accent color. Pass code and a hex, it does the rest.",
-      "dependencies": ["motion", "prism-react-renderer", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["motion", "prism-react-renderer", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/code-block.tsx",
@@ -167,7 +276,7 @@
       "title": "OTP Input",
       "description": "A one-time-code input whose characters roll into place behind a caret that slides from slot to slot.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/otp-input.tsx",
@@ -181,7 +290,7 @@
       "title": "Password Input",
       "description": "A password field with an eye toggle to show or hide what you type, and a strength meter that shows the password level as you type.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/password-input.tsx",
@@ -195,7 +304,7 @@
       "title": "Toast",
       "description": "A toast notification with animated status icons, built on Sonner.",
       "dependencies": ["sonner", "motion", "figma-squircle"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/toast.tsx",
@@ -208,7 +317,7 @@
       "type": "registry:ui",
       "title": "Theme Selector",
       "description": "A row of miniature app previews, one per theme, with a ring that marks the one you pick.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/theme-selector.tsx",
@@ -221,7 +330,7 @@
       "type": "registry:ui",
       "title": "Gravity Letters",
       "description": "A playful gravity field where letters, numbers, emoji, or any components you pass fall and pile up like real objects.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/gravity-letters.tsx",
@@ -235,7 +344,7 @@
       "title": "GitHub Activity",
       "description": "A contribution heatmap with a footer panel that expands over the grid to rank your top repositories.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/github-activity.tsx",
@@ -251,10 +360,10 @@
       "dependencies": [
         "motion",
         "react-apple-emojis",
-        "@phosphor-icons/react",
+        "reicon-react",
         "@radix-ui/react-slot"
       ],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/emoji-reaction.tsx",
@@ -268,7 +377,7 @@
       "title": "Notification Bell",
       "description": "An iOS-style notification bell with an unread count badge.",
       "dependencies": ["motion", "@radix-ui/react-slot"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/notification-bell.tsx",
@@ -282,7 +391,7 @@
       "title": "Step Player",
       "description": "An iOS-style stepped progress track with a play, pause and replay control. The active step stretches into a bar that fills as it plays.",
       "dependencies": ["motion", "flubber"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/step-player.tsx",
@@ -296,7 +405,7 @@
       "title": "Grid Reveal",
       "description": "A loading state for AI images that turns into the real picture when it arrives.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/grid-reveal.tsx",
@@ -310,7 +419,7 @@
       "title": "Gooey Nav",
       "description": "A gooey navigation bar that separates the selected item from the group.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/gooey-nav.tsx",
@@ -324,7 +433,7 @@
       "title": "Delete Button",
       "description": "A delete button that asks for confirmation in place, no dialog needed.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/delete-button.tsx",
@@ -338,7 +447,7 @@
       "title": "Animated Counter",
       "description": "A number that counts to its new value on a wheel of digits, like an odometer.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/animated-counter.tsx",
@@ -351,7 +460,7 @@
       "type": "registry:ui",
       "title": "Matrix Orb",
       "description": "A dot-matrix orb that animates through idle, listening and thinking states.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/matrix-orb.tsx",
@@ -365,7 +474,7 @@
       "title": "Task List",
       "description": "A checklist that strikes out completed tasks and moves them to the bottom of the list.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/task-list.tsx",
@@ -379,7 +488,7 @@
       "title": "Voice Note",
       "description": "A voice message bar with a scrubbable waveform and a play control.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/voice-note.tsx",
@@ -393,7 +502,7 @@
       "title": "FAQ",
       "description": "An FAQ styled as a message thread, with each answer sent as a reply bubble.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/faq.tsx",
@@ -407,7 +516,7 @@
       "title": "Web Search",
       "description": "The sources behind an AI answer, shown as a search pill, source cards, a streaming answer, and inline citations.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/web-search.tsx",
@@ -421,7 +530,7 @@
       "title": "Inline AI Status",
       "description": "An inline status that shows what an AI is doing, from thinking and researching to writing and done.",
       "dependencies": ["motion", "react-use-measure"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/ai-status.tsx",
@@ -435,7 +544,7 @@
       "title": "AI Prompt Box",
       "description": "A chat input where how long you hold send sets how hard the AI thinks.",
       "dependencies": ["motion"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/prompt-box.tsx",
@@ -448,8 +557,8 @@
       "type": "registry:ui",
       "title": "Streaming Response",
       "description": "An AI reply that develops into focus word by word, with markdown, a quiet caret, and a reply bar.",
-      "dependencies": ["motion", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["motion", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/streaming-response.tsx",
@@ -462,8 +571,8 @@
       "type": "registry:ui",
       "title": "Model Picker",
       "description": "A model switcher for AI chat inputs that unfolds out of its own pill into a searchable list.",
-      "dependencies": ["motion", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["motion", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/model-picker.tsx",
@@ -477,7 +586,7 @@
       "title": "Button",
       "description": "A button for actions, in brand, inverse, secondary, outline, ghost, destructive and link styles.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/button.tsx",
@@ -491,7 +600,7 @@
       "title": "Split Button",
       "description": "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
           "path": "components/ui/split-button.tsx",
@@ -505,7 +614,7 @@
       "title": "Stack",
       "description": "Lays out related items with a gap from the proximity ladder, so grouping comes from space, not boxes.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/stack.tsx",
@@ -519,7 +628,7 @@
       "title": "Badge",
       "description": "A small pill label for a status, a count or a tag.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/badge.tsx",
@@ -532,8 +641,8 @@
       "type": "registry:ui",
       "title": "Chip",
       "description": "A compact pill for a filter you toggle on and off, or a tag you can remove.",
-      "dependencies": ["@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/chip.tsx",
@@ -547,7 +656,7 @@
       "title": "Avatar",
       "description": "A round picture of a person or account, with an initials fallback, a status dot and stacked groups.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/avatar.tsx",
@@ -559,8 +668,8 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A bordered surface that groups a title, content and actions.",
-      "registryDependencies": ["utils"],
+      "description": "A borderless surface for an object that needs its own boundary.",
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/card.tsx",
@@ -573,7 +682,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "A data table with muted column headers, row hover and aligned figures.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/table.tsx",
@@ -587,7 +696,7 @@
       "title": "Label",
       "description": "A form label that pairs with a text field, checkbox, radio or switch.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/label.tsx",
@@ -600,10 +709,38 @@
       "type": "registry:ui",
       "title": "Text Field",
       "description": "A single-line text field.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A region that scrolls with a slim, themed scrollbar.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "A pill-shaped search box with a clear button and an optional submit.",
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "files": [
+        {
+          "path": "components/ui/search-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -613,7 +750,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/textarea.tsx",
@@ -626,7 +763,7 @@
       "type": "registry:ui",
       "title": "Amount Input",
       "description": "A money field that shows the currency symbol and groups the digits as you type.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/amount-input.tsx",
@@ -639,8 +776,8 @@
       "type": "registry:ui",
       "title": "Copy Field",
       "description": "A read-only field with a button that copies its value.",
-      "dependencies": ["@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/copy-field.tsx",
@@ -653,8 +790,8 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A checkbox with checked, unchecked and mixed states.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["radix-ui", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/checkbox.tsx",
@@ -668,7 +805,7 @@
       "title": "Radio Group",
       "description": "A set of options where only one can be picked.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/radio-group.tsx",
@@ -682,7 +819,7 @@
       "title": "Switch",
       "description": "A toggle for a setting that takes effect right away.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/switch.tsx",
@@ -696,7 +833,7 @@
       "title": "Slider",
       "description": "A slider for picking a value or a range along a track.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/slider.tsx",
@@ -710,7 +847,7 @@
       "title": "Tabs",
       "description": "Tabs that switch between panels, as a segmented control or an underlined row.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/tabs.tsx",
@@ -723,8 +860,8 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "A trail of links that shows where a page sits in the hierarchy.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["radix-ui", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/breadcrumb.tsx",
@@ -737,8 +874,8 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Page links for moving through long lists of results.",
-      "dependencies": ["@phosphor-icons/react"],
-      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
           "path": "components/ui/pagination.tsx",
@@ -752,7 +889,7 @@
       "title": "Tooltip",
       "description": "A short label that appears when you hover or focus an element.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/tooltip.tsx",
@@ -765,8 +902,8 @@
       "type": "registry:ui",
       "title": "Rating",
       "description": "A row of stars that shows a score, or lets someone give one.",
-      "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["reicon-react", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/rating.tsx",
@@ -779,8 +916,8 @@
       "type": "registry:ui",
       "title": "Carousel",
       "description": "A row of slides that people swipe, drag or step through with arrow buttons.",
-      "dependencies": ["embla-carousel-react", "@phosphor-icons/react"],
-      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "dependencies": ["embla-carousel-react", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
           "path": "components/ui/carousel.tsx",
@@ -793,8 +930,8 @@
       "type": "registry:ui",
       "title": "Navigation Menu",
       "description": "A row of site links whose items can open a panel of more links.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["radix-ui", "reicon-react", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/navigation-menu.tsx",
@@ -807,8 +944,8 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen over the page.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react"],
-      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "dependencies": ["radix-ui", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "cssVars": {
         "theme": {
           "animate-fade-in": "fade-in 200ms ease-out",
@@ -887,8 +1024,8 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "A stack of headings that each show or hide the content under them.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["radix-ui", "reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "cssVars": {
         "theme": {
           "animate-accordion-down": "accordion-down 200ms ease-out",
@@ -926,7 +1063,7 @@
       "title": "Progress",
       "description": "A bar that shows how far along something is.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/progress.tsx",
@@ -939,8 +1076,8 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "A button that opens a list to pick one option from.",
-      "dependencies": ["radix-ui", "@phosphor-icons/react", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["radix-ui", "reicon-react", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/select.tsx",
@@ -954,7 +1091,7 @@
       "title": "Toggle Group",
       "description": "A set of buttons where one, or several, can be switched on.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/toggle-group.tsx",
@@ -967,8 +1104,8 @@
       "type": "registry:ui",
       "title": "Number Field",
       "description": "A whole-number field with minus and plus buttons.",
-      "dependencies": ["@phosphor-icons/react", "class-variance-authority"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["reicon-react", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/number-field.tsx",
@@ -981,8 +1118,8 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "A list of steps that shows which are done, which is current and which are next.",
-      "dependencies": ["@phosphor-icons/react"],
-      "registryDependencies": ["utils"],
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/timeline.tsx",
@@ -995,7 +1132,7 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "A frame that keeps an image or video at a fixed shape as its width changes.",
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/aspect-ratio.tsx",
@@ -1010,7 +1147,7 @@
       "description": "A transfer form for sending money to a bank account.",
       "categories": ["patterns", "payments", "forms"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/card.json",
         "https://worldstreet-ds.vercel.app/r/chip.json",
@@ -1037,14 +1174,14 @@
       "title": "Product card",
       "description": "A storefront product card that adapts to the space it is given.",
       "categories": ["patterns", "ecommerce", "cards"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react", "radix-ui"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/rating.json",
-        "https://worldstreet-ds.vercel.app/r/split-button.json"
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
       ],
       "files": [
         {
@@ -1065,8 +1202,8 @@
       "title": "Category card",
       "description": "A full-bleed photo card that promotes a product or collection.",
       "categories": ["patterns", "ecommerce", "cards"],
-      "dependencies": ["@phosphor-icons/react"],
-      "registryDependencies": ["utils", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
       "files": [
         {
           "path": "components/patterns/category-card-01/category-card.tsx",
@@ -1084,15 +1221,15 @@
       "name": "category-nav-01",
       "type": "registry:block",
       "title": "Category navigation",
-      "description": "A strip of store categories that opens a panel of product types for each one.",
+      "description": "A store navigation bar with a two-part category menu, and a picture menu on phones.",
       "categories": ["patterns", "ecommerce", "navigation"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/navigation-menu.json",
-        "https://worldstreet-ds.vercel.app/r/category-card-01.json",
         "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/accordion.json"
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1101,14 +1238,14 @@
           "target": "@components/patterns/category-nav-01/category-nav.tsx"
         },
         {
-          "path": "components/patterns/category-nav-01/all-categories.tsx",
+          "path": "components/patterns/category-nav-01/category-drawer.tsx",
           "type": "registry:component",
-          "target": "@components/patterns/category-nav-01/all-categories.tsx"
+          "target": "@components/patterns/category-nav-01/category-drawer.tsx"
         },
         {
-          "path": "components/patterns/category-nav-01/data.tsx",
+          "path": "components/patterns/category-nav-01/category-nav-01-data.tsx",
           "type": "registry:lib",
-          "target": "@components/patterns/category-nav-01/data.tsx"
+          "target": "@components/patterns/category-nav-01/category-nav-01-data.tsx"
         },
         {
           "path": "components/patterns/category-nav-01/page.tsx",
@@ -1123,12 +1260,13 @@
       "title": "Product gallery",
       "description": "A product's photos, one large with thumbnails to switch between them.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1137,9 +1275,9 @@
           "target": "@components/patterns/product-gallery-01/product-gallery.tsx"
         },
         {
-          "path": "components/patterns/product-gallery-01/data.ts",
+          "path": "components/patterns/product-gallery-01/product-gallery-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/product-gallery-01/data.ts"
+          "target": "@components/patterns/product-gallery-01/product-gallery-01-data.ts"
         },
         {
           "path": "components/patterns/product-gallery-01/page.tsx",
@@ -1154,9 +1292,9 @@
       "title": "Buy box",
       "description": "The purchase panel on a product page: price, options, quantity and the buttons to buy.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/number-field.json",
@@ -1170,9 +1308,9 @@
           "target": "@components/patterns/buy-box-01/buy-box.tsx"
         },
         {
-          "path": "components/patterns/buy-box-01/data.tsx",
+          "path": "components/patterns/buy-box-01/buy-box-01-data.tsx",
           "type": "registry:lib",
-          "target": "@components/patterns/buy-box-01/data.tsx"
+          "target": "@components/patterns/buy-box-01/buy-box-01-data.tsx"
         },
         {
           "path": "components/patterns/buy-box-01/page.tsx",
@@ -1187,9 +1325,9 @@
       "title": "Seller card",
       "description": "A summary of who sells a product, with ways to contact and follow them.",
       "categories": ["patterns", "ecommerce", "marketplace"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/avatar.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/tooltip.json"
@@ -1213,9 +1351,9 @@
       "title": "Reviews",
       "description": "A product's rating summary and the reviews behind it.",
       "categories": ["patterns", "ecommerce", "product"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/avatar.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/chip.json",
@@ -1230,9 +1368,9 @@
           "target": "@components/patterns/reviews-01/reviews.tsx"
         },
         {
-          "path": "components/patterns/reviews-01/data.ts",
+          "path": "components/patterns/reviews-01/reviews-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/reviews-01/data.ts"
+          "target": "@components/patterns/reviews-01/reviews-01-data.ts"
         },
         {
           "path": "components/patterns/reviews-01/page.tsx",
@@ -1247,15 +1385,16 @@
       "title": "Cart drawer",
       "description": "A side panel that lists what is in the cart and leads to checkout.",
       "categories": ["patterns", "ecommerce", "checkout"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/number-field.json",
         "https://worldstreet-ds.vercel.app/r/progress.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json"
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1264,9 +1403,9 @@
           "target": "@components/patterns/cart-drawer-01/cart-drawer.tsx"
         },
         {
-          "path": "components/patterns/cart-drawer-01/data.ts",
+          "path": "components/patterns/cart-drawer-01/cart-drawer-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/cart-drawer-01/data.ts"
+          "target": "@components/patterns/cart-drawer-01/cart-drawer-01-data.ts"
         },
         {
           "path": "components/patterns/cart-drawer-01/page.tsx",
@@ -1281,9 +1420,9 @@
       "title": "Search filters",
       "description": "Filters, sorting and a result count around a grid of search results.",
       "categories": ["patterns", "ecommerce", "search"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/accordion.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
@@ -1296,7 +1435,8 @@
         "https://worldstreet-ds.vercel.app/r/slider.json",
         "https://worldstreet-ds.vercel.app/r/switch.json",
         "https://worldstreet-ds.vercel.app/r/toggle-group.json",
-        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1305,9 +1445,9 @@
           "target": "@components/patterns/search-filters-01/search-filters.tsx"
         },
         {
-          "path": "components/patterns/search-filters-01/data.ts",
+          "path": "components/patterns/search-filters-01/search-filters-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/search-filters-01/data.ts"
+          "target": "@components/patterns/search-filters-01/search-filters-01-data.ts"
         },
         {
           "path": "components/patterns/search-filters-01/page.tsx",
@@ -1322,9 +1462,9 @@
       "title": "Order tracker",
       "description": "An order's progress from payment to delivery, with what to do next.",
       "categories": ["patterns", "ecommerce", "orders"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
@@ -1337,9 +1477,9 @@
           "target": "@components/patterns/order-tracker-01/order-tracker.tsx"
         },
         {
-          "path": "components/patterns/order-tracker-01/data.ts",
+          "path": "components/patterns/order-tracker-01/order-tracker-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/order-tracker-01/data.ts"
+          "target": "@components/patterns/order-tracker-01/order-tracker-01-data.ts"
         },
         {
           "path": "components/patterns/order-tracker-01/page.tsx",
@@ -1354,13 +1494,12 @@
       "title": "Flash deals",
       "description": "A row of time-limited deals under a live countdown.",
       "categories": ["patterns", "ecommerce", "promotion"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react"],
       "registryDependencies": [
-        "utils",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/carousel.json",
-        "https://worldstreet-ds.vercel.app/r/progress.json"
+        "https://worldstreet-ds.vercel.app/r/progress.json",
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
       ],
       "files": [
         {
@@ -1369,9 +1508,9 @@
           "target": "@components/patterns/flash-deals-01/flash-deals.tsx"
         },
         {
-          "path": "components/patterns/flash-deals-01/data.ts",
+          "path": "components/patterns/flash-deals-01/flash-deals-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/patterns/flash-deals-01/data.ts"
+          "target": "@components/patterns/flash-deals-01/flash-deals-01-data.ts"
         },
         {
           "path": "components/patterns/flash-deals-01/page.tsx",
@@ -1386,9 +1525,9 @@
       "title": "E-commerce storefront",
       "description": "A marketplace front page with search, category navigation, flash deals and a cart.",
       "categories": ["templates", "ecommerce", "marketplace"],
-      "dependencies": ["@phosphor-icons/react"],
+      "dependencies": ["reicon-react", "radix-ui"],
       "registryDependencies": [
-        "utils",
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
@@ -1401,14 +1540,23 @@
         "https://worldstreet-ds.vercel.app/r/carousel.json",
         "https://worldstreet-ds.vercel.app/r/category-nav-01.json",
         "https://worldstreet-ds.vercel.app/r/flash-deals-01.json",
-        "https://worldstreet-ds.vercel.app/r/cart-drawer-01.json"
+        "https://worldstreet-ds.vercel.app/r/cart-drawer-01.json",
+        "https://worldstreet-ds.vercel.app/r/label.json",
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json"
       ],
-      "docs": "Product photos load from /templates/ecommerce-01/ in your public folder. Add your own there, or change the image paths in components/templates/ecommerce-01/data.ts. The demo photos are at https://worldstreet-ds.vercel.app/templates/ecommerce-01/headphones.webp and the same folder.",
+      "docs": "Product photos load from /templates/ecommerce-01/ in your public folder. Add your own there, or change the image paths in components/templates/ecommerce-01/ecommerce-01-data.ts. The demo photos are at https://worldstreet-ds.vercel.app/templates/ecommerce-01/headphones.webp and the same folder.",
       "files": [
         {
-          "path": "components/templates/ecommerce-01/data.ts",
+          "path": "components/templates/ecommerce-01/ecommerce-01-data.ts",
           "type": "registry:lib",
-          "target": "@components/templates/ecommerce-01/data.ts"
+          "target": "@components/templates/ecommerce-01/ecommerce-01-data.ts"
+        },
+        {
+          "path": "components/templates/ecommerce-01/store-search.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/store-search.tsx"
         },
         {
           "path": "components/templates/ecommerce-01/store-header.tsx",
@@ -1439,6 +1587,183 @@
           "path": "components/templates/ecommerce-01/page.tsx",
           "type": "registry:page",
           "target": "app/shop/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell-01",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "An app-style frame: bottom tabs on a phone, an icon rail on larger screens.",
+      "categories": [
+        "patterns",
+        "navigation"
+      ],
+      "dependencies": [
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/app-shell-01/app-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/app-shell-01/app-shell.tsx"
+        },
+        {
+          "path": "components/patterns/app-shell-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/app-shell/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-post-01",
+      "type": "registry:block",
+      "title": "Social post",
+      "description": "A feed post with reply, repost, like, bookmark and share.",
+      "categories": [
+        "patterns",
+        "social"
+      ],
+      "dependencies": [
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/social-post-01/social-post.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/social-post-01/social-post.tsx"
+        },
+        {
+          "path": "components/patterns/social-post-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-post/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "market-list-01",
+      "type": "registry:block",
+      "title": "Market list",
+      "description": "A price list with filters and 24-hour change.",
+      "categories": [
+        "patterns",
+        "finance"
+      ],
+      "dependencies": [
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/market-list-01/market-list.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/market-list-01/market-list.tsx"
+        },
+        {
+          "path": "components/patterns/market-list-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/market-list/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-01",
+      "type": "registry:block",
+      "title": "Social app",
+      "description": "A social feed with stories, composer, search and an app shell.",
+      "categories": [
+        "templates",
+        "social"
+      ],
+      "dependencies": [
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/avatar.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/input.json",
+        "https://worldstreet-ds.vercel.app/r/textarea.json",
+        "https://worldstreet-ds.vercel.app/r/toast.json",
+        "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
+        "https://worldstreet-ds.vercel.app/r/social-post-01.json",
+        "https://worldstreet-ds.vercel.app/r/label.json",
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json"
+      ],
+      "files": [
+        {
+          "path": "components/templates/social-01/social-01-data.ts",
+          "type": "registry:lib",
+          "target": "@components/templates/social-01/social-01-data.ts"
+        },
+        {
+          "path": "components/templates/social-01/social-app.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/social-01/social-app.tsx"
+        },
+        {
+          "path": "components/templates/social-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/social/page.tsx"
+        }
+      ],
+      "docs": "Post photos load from /templates/ecommerce-01/ in your public folder. Add your own, or change the paths in components/templates/social-01/social-01-data.ts."
+    },
+    {
+      "name": "forex-01",
+      "type": "registry:block",
+      "title": "Forex app",
+      "description": "A trading home with balance, quick actions, markets and a trade sheet.",
+      "categories": [
+        "templates",
+        "finance"
+      ],
+      "dependencies": [
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/amount-input.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/label.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/toast.json",
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
+        "https://worldstreet-ds.vercel.app/r/market-list-01.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "components/templates/forex-01/trade-sheet.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/forex-01/trade-sheet.tsx"
+        },
+        {
+          "path": "components/templates/forex-01/forex-app.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/forex-01/forex-app.tsx"
+        },
+        {
+          "path": "components/templates/forex-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/trade/page.tsx"
         }
       ]
     }

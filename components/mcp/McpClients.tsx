@@ -32,7 +32,7 @@ export default function McpClients() {
                 "flex cursor-pointer items-center gap-2 rounded-pill px-2 py-1 text-12 font-medium transition-colors",
                 selected
                   ? "bg-muted text-foreground"
-                  : "text-foreground/40 hover:text-foreground/70",
+                  : "text-fg-muted hover:text-fg",
               )}
             >
               <Logo className="size-4" />

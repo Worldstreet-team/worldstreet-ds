@@ -12,7 +12,7 @@ import {
   LISTING_OPTIONS,
   LISTING_SORTS,
   findListings,
-} from "@/components/patterns/search-filters-01/data";
+} from "@/components/patterns/search-filters-01/search-filters-01-data";
 import { localizeAssets } from "@/lib/demo-assets";
 
 const ITEMS = localizeAssets(LISTINGS);
@@ -38,7 +38,7 @@ export default function SearchFiltersDemo() {
           locale="en-NG"
         >
           {results.length === 0 && (
-            <div className="flex flex-col items-start gap-stack-md rounded-card border border-dashed border-line p-card">
+            <div className="flex flex-col items-start gap-stack-md rounded-card bg-surface-default p-card">
               <div className="flex flex-col gap-1">
                 <p className="type-heading-4 text-fg">No matches</p>
                 <p className="type-body-sm text-fg-muted">
@@ -53,7 +53,7 @@ export default function SearchFiltersDemo() {
               </Button>
             </div>
           )}
-          <div className="grid grid-cols-1 gap-stack-md @lg:grid-cols-2 @3xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-stack-grid gap-y-stack-lg @2xl:grid-cols-3 @4xl:grid-cols-4">
             {results.map((item) => (
               <ProductCard
                 key={item.id}
@@ -65,7 +65,7 @@ export default function SearchFiltersDemo() {
                 rating={item.rating}
                 reviewCount={item.reviewCount}
                 distance={`${item.distanceKm} km away`}
-                options={[item.condition]}
+                condition={item.condition}
                 currency="NGN"
                 locale="en-NG"
               />

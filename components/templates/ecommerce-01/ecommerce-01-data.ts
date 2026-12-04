@@ -1,4 +1,5 @@
-import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/data";
+import type { ProductOption } from "@/components/patterns/product-card-01/product-card";
+import { CATEGORY_NAV } from "@/components/patterns/category-nav-01/category-nav-01-data";
 import type { CategoryNavItem } from "@/components/patterns/category-nav-01/category-nav";
 
 // swap these for your own photos; the demo set is served from worldstreet-ds.vercel.app/templates/ecommerce-01
@@ -11,8 +12,14 @@ export const STORE = {
   currency: "NGN",
   locale: "en-NG",
   location: "Lagos",
-  radius: "25 km",
 };
+
+// the strip above the brand bar: the strong part, then the rest of the sentence
+export const STORE_BENEFITS: [strong: string, rest: string][] = [
+  ["Free", "delivery over ₦150,000"],
+  ["Same-day", "delivery in Lagos"],
+  ["Money held", "until your order arrives"],
+];
 
 export type Department =
   | "Phones & tablets"
@@ -20,6 +27,12 @@ export type Department =
   | "Fashion"
   | "Beauty"
   | "Sports";
+
+// one value is no choice; two or more make the shopper pick before it goes in the cart
+const option = (name: string, ...values: string[]): ProductOption => ({
+  name,
+  values: values.map((value) => ({ value })),
+});
 
 export type Product = {
   id: string;
@@ -32,7 +45,7 @@ export type Product = {
   rating: number;
   reviewCount: number;
   distance: string;
-  options: string[];
+  options: ProductOption[];
 };
 
 export const PRODUCTS: Product[] = [
@@ -47,7 +60,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 623,
     distance: "12 km away",
-    options: ["Black", "Standard"],
+    options: [option("Colour", "Black", "Silver")],
   },
   {
     id: "phone",
@@ -60,7 +73,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.4,
     reviewCount: 1208,
     distance: "6 km away",
-    options: ["Blue", "128 GB"],
+    options: [option("Colour", "Blue", "Black"), option("Storage", "128 GB")],
   },
   {
     id: "sneakers",
@@ -73,7 +86,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 389,
     distance: "3 km away",
-    options: ["White", "EU 43"],
+    options: [option("Colour", "White"), option("Size", "EU 41", "EU 42", "EU 43", "EU 44")],
   },
   {
     id: "speaker",
@@ -86,7 +99,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.3,
     reviewCount: 214,
     distance: "18 km away",
-    options: ["Black"],
+    options: [option("Colour", "Black")],
   },
   {
     id: "handbag",
@@ -99,7 +112,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.5,
     reviewCount: 97,
     distance: "9 km away",
-    options: ["Black", "Medium"],
+    options: [option("Colour", "Black"), option("Size", "Small", "Medium")],
   },
   {
     id: "lipstick",
@@ -111,7 +124,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 532,
     distance: "4 km away",
-    options: ["Set of 4"],
+    options: [option("Pack", "Set of 4")],
   },
   {
     id: "sports-watch",
@@ -124,7 +137,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.6,
     reviewCount: 158,
     distance: "21 km away",
-    options: ["Graphite"],
+    options: [option("Colour", "Graphite")],
   },
   {
     id: "tablet",
@@ -136,7 +149,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.2,
     reviewCount: 76,
     distance: "15 km away",
-    options: ["Space grey", "64 GB"],
+    options: [option("Colour", "Space grey", "Silver"), option("Storage", "64 GB")],
   },
   {
     id: "perfume",
@@ -149,7 +162,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 311,
     distance: "7 km away",
-    options: ["50 ml"],
+    options: [option("Size", "50 ml")],
   },
   {
     id: "camera",
@@ -161,7 +174,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 41,
     distance: "11 km away",
-    options: ["Body only"],
+    options: [option("Kit", "Body only")],
   },
   {
     id: "wristwatch",
@@ -174,7 +187,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.4,
     reviewCount: 129,
     distance: "5 km away",
-    options: ["Black"],
+    options: [option("Colour", "Black")],
   },
   {
     id: "sunglasses",
@@ -186,7 +199,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.1,
     reviewCount: 66,
     distance: "2 km away",
-    options: ["Black"],
+    options: [option("Colour", "Black")],
   },
 ];
 
@@ -260,19 +273,10 @@ export const CATEGORIES: Category[] = [
   { name: "Services", count: 1129, description: "Repairs, cleaning and more.", from: 5000, image: photo("services"), alt: "Old hammers and a screwdriver on a worn workbench" },
 ];
 
-// the menu's featured cards reuse this template's category photos
+// the pattern's sample data points at the deployed photos; the template serves its own copies
 export const STORE_NAV: CategoryNavItem[] = CATEGORY_NAV.map((item) =>
-  item.featured
-    ? {
-        ...item,
-        featured: {
-          ...item.featured,
-          image: {
-            ...item.featured.image,
-            src: item.featured.image.src.replace(/^.*\/(\w+)\.webp$/, `${IMAGE_BASE}/category-$1.webp`),
-          },
-        },
-      }
+  item.image
+    ? { ...item, image: { ...item.image, src: item.image.src.replace("https://worldstreet-ds.vercel.app", "") } }
     : item,
 );
 

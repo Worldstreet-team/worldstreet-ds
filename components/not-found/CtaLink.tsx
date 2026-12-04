@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Squircle } from "@squircle-js/react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { spring } from "@/lib/motion-tokens";
 
-const SPRING = { type: "spring", stiffness: 300, damping: 22 } as const;
+const SPRING = spring.bouncy;
 
 export default function CtaLink({
   href,
@@ -28,7 +29,7 @@ export default function CtaLink({
         <Link
           href={href}
           className={cn(
-            "flex h-12 items-center px-6 font-sans text-14 font-semibold transition-colors duration-150 ease-out",
+            "flex h-12 items-center px-6 font-sans text-14 font-semibold transition-colors duration-fast ease-standard",
             primary
               ? "bg-brand text-brand-foreground hover:bg-[#E5A900]"
               : "bg-neutral-900 text-white hover:bg-neutral-800",

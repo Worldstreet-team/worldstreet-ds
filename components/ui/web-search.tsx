@@ -207,7 +207,7 @@ function WebSearch({
         data-slot="web-search-trigger"
         onClick={toggle}
         aria-expanded={isOpen}
-        className="group flex h-control-md w-fit max-w-full cursor-pointer items-center gap-2 rounded-full bg-[#F4F4F9] pl-2 pr-4 text-left transition-[background-color,box-shadow] hover:bg-white hover:shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_1px_1px_rgba(0,0,0,0.04),0_2px_4px_-1px_rgba(0,0,0,0.08)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#232323]"
+        className="group flex h-control-md w-fit max-w-full cursor-pointer items-center gap-2 rounded-full bg-[#F4F4F9] pl-2 pr-4 text-left transition-colors hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]"
       >
         <GlobeTile searching={searching} progress={ring} reduced={reduced} />
 
@@ -305,10 +305,10 @@ function WebSearch({
                       onClick={() => setExpanded(false)}
                       className={cn(
                         CARD_SHELL,
-                        "group flex-row items-center justify-center gap-2 bg-transparent text-[12.5px] font-semibold text-[#868593] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.07)] group-hover/card:translate-y-0 hover:bg-[#F4F4F9] hover:text-black hover:shadow-none dark:bg-transparent dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] dark:hover:bg-[#1C1C1C] dark:hover:text-white",
+                        "group flex-row items-center justify-center gap-2 bg-transparent text-[12.5px] font-semibold text-[#868593] inset-ring inset-ring-line-subtle hover:bg-[#F4F4F9] hover:text-black dark:bg-transparent dark:hover:bg-[#1C1C1C] dark:hover:text-white",
                       )}
                     >
-                      <Chevron className="-ml-1 rotate-180 transition-transform duration-200 group-hover:-translate-y-px" />
+                      <Chevron className="-ml-1 rotate-180 transition-transform duration-standard group-hover:-translate-y-px" />
                       Show less
                     </button>,
                   )}
@@ -368,7 +368,7 @@ function Collapse({
 // the li takes the hover and the card inside lifts, so the lift can't slide the card out from under the pointer
 // the hover shadow stays inside the 4px the collapse leaves around the cards, or its clip shows as a hard edge
 const CARD_SHELL =
-  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-[background-color,box-shadow,translate] duration-200 group-hover/card:-translate-y-0.5 hover:bg-white hover:shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_1px_1px_rgba(0,0,0,0.04),0_2px_4px_-1px_rgba(0,0,0,0.08)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
+  "flex h-22 w-full cursor-pointer flex-col rounded-lg bg-[#F4F4F9] p-2 text-left transition-colors duration-standard hover:bg-surface-hover dark:bg-[#1C1C1C] dark:hover:bg-[#232323]";
 
 function SourceCard({
   source,
@@ -390,7 +390,7 @@ function SourceCard({
         !linked && "cursor-default",
       )}
     >
-      <span className="line-clamp-2 text-[12.5px] font-semibold leading-[17px] text-black/85 transition-colors group-hover:text-black dark:text-white/85 dark:group-hover:text-white">
+      <span className="line-clamp-2 text-[12.5px] font-semibold leading-[17px] text-fg transition-colors group-hover:text-black dark:group-hover:text-white">
         {source.title}
       </span>
       <span className="flex items-center gap-2">
@@ -398,7 +398,7 @@ function SourceCard({
         <span className="min-w-0 flex-1 truncate text-[11.5px] font-medium text-[#868593]">
           {siteName(source.url)}
         </span>
-        <span className="text-[11px] font-semibold tabular-nums text-[#868593]/70">
+        <span className="text-[11px] font-semibold tabular-nums text-fg-secondary">
           {index}
         </span>
       </span>
@@ -423,7 +423,7 @@ function MoreCard({
       className={cn(CARD_SHELL, "group justify-between")}
     >
       <FaviconStack sources={sources} reduced={reduced} />
-      <span className="flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold leading-[17px] text-black/85 transition-colors group-hover:text-black dark:text-white/85 dark:group-hover:text-white">
+      <span className="flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold leading-[17px] text-fg transition-colors group-hover:text-black dark:group-hover:text-white">
         <span className="relative inline-grid overflow-hidden tabular-nums">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
@@ -543,7 +543,7 @@ function FaviconStack({
             key={source.id}
             // the separator is a plate in the surface color, so the icon's soft edge blends into it instead of leaving a seam
             className="relative rounded-full bg-[#F4F4F9] p-1 transition-colors group-hover:bg-white dark:bg-[#1C1C1C] dark:group-hover:bg-[#232323]"
-            style={{ zIndex: STACK - i, marginLeft: i === 0 ? 0 : -overlap }}
+            style={{ zIndex: STACK - 1 - i, marginLeft: i === 0 ? 0 : -overlap }}
             initial={{ scale: 0, opacity: 0, x: shift * i }}
             animate={{ scale: 1, opacity: 1, x: shift * i }}
             exit={{ scale: 0, opacity: 0 }}
@@ -627,7 +627,7 @@ function GlobeTile({
   }, [searching, progress, reduced, fill]);
 
   return (
-    <span className="relative flex size-avatar-sm shrink-0 items-center justify-center rounded-full bg-white text-[#868593] shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors group-hover:text-black dark:bg-[#2A2A2A] dark:group-hover:text-white">
+    <span className="relative flex size-avatar-sm shrink-0 items-center justify-center rounded-full bg-white text-[#868593] inset-ring inset-ring-line-subtle transition-colors group-hover:text-black dark:bg-[#2A2A2A] dark:group-hover:text-white">
       <svg
         aria-hidden
         viewBox="0 0 24 24"
@@ -717,15 +717,15 @@ function WebSearchCitation({
         aria-label={`${source.title}, ${hostOf(source.url)}`}
         className={cn(
           !linked && "cursor-default",
-          "inline-flex h-5 -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-1 pr-2 font-sans text-[11px] font-semibold leading-none text-[#868593] no-underline transition-colors hover:bg-white hover:text-black hover:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:hover:shadow-none dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
+          "inline-flex h-5 -translate-y-px items-center gap-1 rounded-full bg-[#F4F4F9] pl-1 pr-2 font-sans text-[11px] font-semibold leading-none text-[#868593] no-underline transition-colors hover:bg-surface-hover hover:text-black dark:bg-[#1C1C1C] dark:hover:bg-[#2A2A2A] dark:hover:text-white",
           open &&
-            "bg-white text-black shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:bg-[#2A2A2A] dark:text-white dark:shadow-none",
+            "bg-white text-black inset-ring inset-ring-line-subtle dark:bg-[#2A2A2A] dark:text-white",
         )}
       >
         <Favicon source={source} size={14} />
         {siteName(source.url)}
         {index !== undefined && (
-          <span className="tabular-nums opacity-60">{index}</span>
+          <span className="tabular-nums text-fg-muted">{index}</span>
         )}
       </a>
 
@@ -734,7 +734,7 @@ function WebSearchCitation({
           // the padding bridges the gap to the chip, and wrapping resets because the chip sits in a nowrap span
           <motion.span
             role="tooltip"
-            className="absolute bottom-full left-1/2 z-50 block w-72 whitespace-normal pb-2"
+            className="absolute bottom-full left-1/2 z-popover block w-72 whitespace-normal pb-2"
             style={{ x: "-50%", originY: 1 }}
             initial={{ opacity: 0, y: 4, scale: 0.96, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
@@ -748,7 +748,7 @@ function WebSearchCitation({
             <a
               {...linkTo(source.url, linked)}
               tabIndex={-1}
-              className="block rounded-lg bg-white p-3 text-left font-sans no-underline shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_0_0_1px_rgba(0,0,0,0.05)] dark:bg-[#1C1C1C] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.07)]"
+              className="block rounded-lg bg-white p-3 text-left font-sans no-underline border border-line-subtle shadow-overlay dark:bg-[#1C1C1C]"
             >
               <span className="flex items-center gap-2">
                 <Favicon source={source} size={18} />
@@ -902,7 +902,7 @@ function WebSearchAnswer({
       data-writing={writing || undefined}
       aria-busy={writing}
       className={cn(
-        "font-sans text-[15px] font-medium leading-7 text-black/80 dark:text-white/80",
+        "font-sans text-[15px] font-medium leading-7 text-fg-secondary",
         "[&_li]:pl-1 [&_li+li]:mt-2 [&_li::marker]:text-[#868593] [&_ol]:list-decimal [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-black [&_ul]:list-disc [&_ul]:pl-5 [&>*+*]:mt-3 dark:[&_strong]:text-white",
         className,
       )}

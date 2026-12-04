@@ -19,7 +19,7 @@ function linkify(text: string) {
           href={href}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel={href.startsWith("http") ? "noreferrer" : undefined}
-          className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
+          className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-fast ease-standard hover:decoration-foreground"
         >
           {target}
         </a>
@@ -41,13 +41,13 @@ export default function LegalPage({
   sections: LegalSection[];
 }) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
+    <main id="content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
       <header className="flex flex-col gap-3">
         <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
           {title}
         </h1>
         <p className="font-medium text-muted-foreground">{intro}</p>
-        <p className="text-14 text-muted-foreground/70">
+        <p className="text-14 text-fg-secondary">
           Last updated {updated}
         </p>
       </header>

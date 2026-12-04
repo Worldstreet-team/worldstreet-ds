@@ -5,15 +5,15 @@
   "description": "A checkbox with checked, unchecked and mixed states.",
   "dependencies": [
     "radix-ui",
-    "@phosphor-icons/react"
+    "reicon-react"
   ],
   "registryDependencies": [
-    "utils"
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
   ],
   "files": [
     {
       "path": "components/ui/checkbox.tsx",
-      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { CheckIcon, MinusIcon } from \"@phosphor-icons/react/ssr\";\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Checkbox({\n  className,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"peer group/checkbox relative size-5 shrink-0 cursor-pointer rounded-xs border border-line-control bg-transparent text-brand-on-solid transition-colors after:absolute after:-inset-1 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error-border data-[state=checked]:border-brand-solid data-[state=checked]:bg-brand-solid data-[state=indeterminate]:border-brand-solid data-[state=indeterminate]:bg-brand-solid motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"grid place-content-center text-current [&>svg]:size-glyph-xs\"\n      >\n        <CheckIcon\n          weight=\"bold\"\n          className=\"hidden size-glyph-xs group-data-[state=checked]/checkbox:block\"\n        />\n        <MinusIcon\n          weight=\"bold\"\n          className=\"hidden size-glyph-xs group-data-[state=indeterminate]/checkbox:block\"\n        />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check as CheckIcon, Minus as MinusIcon } from \"reicon-react\";\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Checkbox({\n  className,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"peer group/checkbox relative size-5 shrink-0 cursor-pointer rounded-xs border border-line-control bg-transparent text-brand-on-solid transition-colors after:absolute after:-inset-1 disabled:cursor-not-allowed disabled:opacity-disabled aria-invalid:border-error-border data-[state=checked]:border-brand-solid data-[state=checked]:bg-brand-solid data-[state=indeterminate]:border-brand-solid data-[state=indeterminate]:bg-brand-solid motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"grid place-content-center text-current [&>svg]:size-glyph-xs\"\n      >\n        <CheckIcon\n          strokeWidth={2}\n          className=\"hidden size-glyph-xs group-data-[state=checked]/checkbox:block\"\n        />\n        <MinusIcon\n          strokeWidth={2}\n          className=\"hidden size-glyph-xs group-data-[state=indeterminate]/checkbox:block\"\n        />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
       "type": "registry:ui"
     }
   ],

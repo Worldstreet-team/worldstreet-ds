@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon } from "reicon-react";
 import {
   Carousel,
   CarouselContent,
@@ -10,8 +10,9 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Chip } from "@/components/ui/chip";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { CategoryCard } from "@/components/patterns/category-card-01/category-card";
-import { ProductCard } from "@/components/patterns/product-card-01/product-card";
+import { ProductCard, type ProductSelection } from "@/components/patterns/product-card-01/product-card";
 import {
   CATEGORIES,
   DEPARTMENTS,
@@ -19,38 +20,43 @@ import {
   STORE,
   type Department,
   type Product,
-} from "@/components/templates/ecommerce-01/data";
+} from "@/components/templates/ecommerce-01/ecommerce-01-data";
 
 type ProductActions = {
   saved: Set<string>;
   onToggleSave: (product: Product, saved: boolean) => void;
-  onAddToCart: (product: Product) => void;
-  onChooseOptions: (product: Product) => void;
+  onAddToCart: (product: Product, selection: ProductSelection) => void;
 };
 
 function SectionHeading({
   id,
   title,
   action,
+  children,
 }: {
   id: string;
   title: string;
   action?: string;
+  // controls after the link, such as carousel arrows
+  children?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-end justify-between gap-stack-md">
-      <h2 id={id} className="type-heading-2 text-fg">
+    <div className="flex flex-wrap items-end justify-between gap-stack-md">
+      <h2 id={id} className="type-section text-fg">
         {title}
       </h2>
-      {action && (
-        <a
-          href="#"
-          className="flex shrink-0 items-center gap-1 rounded-xs type-label text-fg-muted hover:text-fg"
-        >
-          {action}
-          <ArrowRightIcon weight="regular" aria-hidden className="size-glyph-sm" />
-        </a>
-      )}
+      <div className="flex shrink-0 items-center gap-stack-sm">
+        {action && (
+          <a
+            href="#"
+            className="flex shrink-0 items-center gap-1 rounded-xs type-label text-fg-muted hover:text-fg"
+          >
+            {action}
+            <ArrowRightIcon aria-hidden className="size-glyph-sm" />
+          </a>
+        )}
+        {children}
+      </div>
     </div>
   );
 }
@@ -61,7 +67,6 @@ function StoreProductCard({
   saved,
   onToggleSave,
   onAddToCart,
-  onChooseOptions,
 }: ProductActions & {
   product: Product;
   layout?: React.ComponentProps<typeof ProductCard>["layout"];
@@ -82,8 +87,7 @@ function StoreProductCard({
       options={product.options}
       wishlisted={saved.has(product.id)}
       onWishlistChange={(next) => onToggleSave(product, next)}
-      onAddToCart={() => onAddToCart(product)}
-      onChooseOptions={() => onChooseOptions(product)}
+      onAddToCart={(selection) => onAddToCart(product, selection)}
     />
   );
 }
@@ -101,30 +105,35 @@ function DealsSection(actions: ProductActions) {
     >
       <SectionHeading id="deals-heading" title="Deals near you" action="See all deals" />
 
-      <div className="-mx-gutter flex gap-stack-xs overflow-x-auto px-gutter py-1">
-        <Chip
-          selected={department === null}
-          onClick={() => setDepartment(null)}
-          className="shrink-0"
-        >
-          All
-        </Chip>
-        {DEPARTMENTS.map((name) => (
+      <ScrollArea orientation="horizontal" className="-mx-gutter">
+        <div className="flex w-max gap-stack-xs px-gutter pt-1 pb-3">
           <Chip
-            key={name}
-            selected={department === name}
-            onClick={() => setDepartment(name)}
+            selected={department === null}
+            onClick={() => setDepartment(null)}
             className="shrink-0"
           >
-            {name}
+            All
           </Chip>
-        ))}
-      </div>
+          {DEPARTMENTS.map((name) => (
+            <Chip
+              key={name}
+              selected={department === name}
+              onClick={() => setDepartment(name)}
+              className="shrink-0"
+            >
+              {name}
+            </Chip>
+          ))}
+        </div>
+      </ScrollArea>
 
-      <div className="grid grid-cols-1 gap-x-stack-grid gap-y-stack-lg min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {products.map((product) => (
-          <StoreProductCard key={product.id} product={product} {...actions} />
-        ))}
+      <div className="@container">
+        {/* container queries only: a viewport variant here would lose to a container one */}
+        <div className="grid grid-cols-2 gap-x-stack-grid gap-y-stack-lg @2xl:grid-cols-3 @4xl:grid-cols-4">
+          {products.map((product) => (
+            <StoreProductCard key={product.id} product={product} {...actions} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -137,10 +146,10 @@ function CategoryCarousel() {
     <Carousel
       opts={{ align: "start", slidesToScroll: "auto" }}
       aria-labelledby="categories-heading"
-      className="mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
+      className="@container mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
     >
       <div className="flex items-end justify-between gap-stack-md">
-        <h2 id="categories-heading" className="type-heading-2 text-fg">
+        <h2 id="categories-heading" className="type-section text-fg">
           Shop by category
         </h2>
         <div className="flex shrink-0 items-center gap-2">
@@ -153,7 +162,7 @@ function CategoryCarousel() {
           <CarouselItem
             key={category.name}
             aria-label={`${index + 1} of ${CATEGORIES.length}`}
-            className="basis-4/5 min-[400px]:basis-1/2 md:basis-1/3 lg:basis-1/4"
+            className="basis-4/5 @sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
           >
             <CategoryCard
               href="#"
@@ -172,23 +181,36 @@ function CategoryCarousel() {
   );
 }
 
-const RECENT = ["camera", "wristwatch", "tablet", "sunglasses"];
+const RECENT = ["camera", "wristwatch", "tablet", "sunglasses", "perfume", "sports-watch", "handbag"];
 
 function RecentlyViewed(actions: ProductActions) {
   const products = PRODUCTS.filter((product) => RECENT.includes(product.id));
 
   return (
-    <section
+    <Carousel
+      opts={{ align: "start", slidesToScroll: "auto" }}
       aria-labelledby="recent-heading"
-      className="mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
+      className="@container mx-auto flex w-full max-w-page flex-col gap-stack-md px-gutter"
     >
-      <SectionHeading id="recent-heading" title="Recently viewed" action="View history" />
-      <div className="grid gap-x-stack-grid gap-y-stack-lg lg:grid-cols-2">
-        {products.map((product) => (
-          <StoreProductCard key={product.id} product={product} {...actions} />
+      <SectionHeading id="recent-heading" title="Recently viewed" action="View history">
+        <div className="flex items-center gap-2">
+          <CarouselPrevious aria-label="Previous products" />
+          <CarouselNext aria-label="Next products" />
+        </div>
+      </SectionHeading>
+      <CarouselContent>
+        {products.map((product, index) => (
+          // a fixed width on wide screens, so the next card peeks in and shows there is more
+          <CarouselItem
+            key={product.id}
+            aria-label={`${index + 1} of ${products.length}`}
+            className="basis-3/5 @sm:basis-2/5 @2xl:basis-72"
+          >
+            <StoreProductCard product={product} {...actions} />
+          </CarouselItem>
         ))}
-      </div>
-    </section>
+      </CarouselContent>
+    </Carousel>
   );
 }
 

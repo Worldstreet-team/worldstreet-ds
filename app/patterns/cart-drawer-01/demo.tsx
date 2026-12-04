@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/patterns/cart-drawer-01/cart-drawer";
-import { FREE_DELIVERY_AT, SAMPLE_CART } from "@/components/patterns/cart-drawer-01/data";
+import { FREE_DELIVERY_AT, SAMPLE_CART } from "@/components/patterns/cart-drawer-01/cart-drawer-01-data";
 import { localizeAssets } from "@/lib/demo-assets";
 
 const CART = localizeAssets(SAMPLE_CART);

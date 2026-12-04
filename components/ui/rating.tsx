@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { StarIcon } from "@phosphor-icons/react/ssr";
+import { Star as StarIcon } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 const ratingVariants = cva("inline-flex shrink-0 items-center", {
@@ -49,14 +49,14 @@ type RatingSize = VariantProps<typeof ratingVariants>["size"];
 function Star({ fill, size }: { fill: number; size: RatingSize }) {
   return (
     <span className="relative inline-flex shrink-0">
-      <StarIcon weight="fill" aria-hidden className={cn(starVariants({ size }), "text-line")} />
+      <StarIcon weight="Filled" aria-hidden className={cn(starVariants({ size }), "text-line")} />
       {fill > 0 && (
         <span
           className="absolute inset-y-0 left-0 overflow-hidden"
           style={{ width: `${fill * 100}%` }}
         >
           <StarIcon
-            weight="fill"
+            weight="Filled"
             aria-hidden
             className={cn(starVariants({ size }), "text-brand-solid")}
           />
@@ -166,7 +166,7 @@ function Rating({
             onKeyDown={(event) => handleKeyDown(event, star)}
             onMouseEnter={() => setHovered(star)}
             className={cn(
-              "relative inline-flex cursor-pointer rounded-xs transition-transform hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100",
+              "press relative inline-flex cursor-pointer rounded-xs transition-transform hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100",
               size === "sm" ? "after:absolute after:-inset-2" : "after:absolute after:-inset-1",
             )}
           >

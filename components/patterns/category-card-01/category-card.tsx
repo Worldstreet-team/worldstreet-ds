@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon } from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -48,13 +48,13 @@ function CategoryCard({
       )}
       {...props}
     >
-      <div className="absolute inset-0 -z-10 overflow-hidden rounded-card bg-canvas">
+      <div className="absolute inset-0 -z-1 overflow-hidden rounded-card bg-canvas">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image.src}
           alt={image.alt}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="size-full object-cover transition-transform duration-considered group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <div
           aria-hidden
@@ -70,7 +70,7 @@ function CategoryCard({
         {eyebrow ? (
           <div className="flex flex-col items-start gap-stack-sm">
             <span className="type-overline text-fg">{eyebrow}</span>
-            <span aria-hidden className="w-6 border-t border-fg" />
+            <span aria-hidden className="h-0.5 w-6 bg-fg" />
           </div>
         ) : (
           <span />
@@ -107,7 +107,7 @@ function CategoryCard({
               <a href={href} className="after:absolute after:inset-0 after:rounded-card">
                 {action}
                 <span className="sr-only">, {title}</span>
-                <ArrowRightIcon weight="regular" />
+                <ArrowRightIcon />
               </a>
             </Button>
           </div>

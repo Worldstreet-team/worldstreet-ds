@@ -166,7 +166,7 @@ const ScrollProgress = ({
     <div
       ref={rootRef}
       data-slot="scroll-progress"
-      className={cn("fixed bottom-6 left-1/2 z-50 -translate-x-1/2", className)}
+      className={cn("fixed bottom-6 left-1/2 z-floating -translate-x-1/2", className)}
       {...props}
     >
       <div className="pointer-events-none invisible absolute" aria-hidden>
@@ -199,7 +199,7 @@ const ScrollProgress = ({
         <motion.div
           data-slot="scroll-progress-surface"
           className={cn(
-            "absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden border border-border/60 bg-background/70 shadow-lg backdrop-blur-md",
+            "absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden border border-border/60 bg-background/70 shadow-overlay backdrop-blur-md",
             squircle
           )}
           initial={false}
@@ -238,7 +238,7 @@ const ScrollProgress = ({
                           squircle,
                           isActive
                             ? "text-foreground"
-                            : "text-foreground/55 hover:text-foreground/80"
+                            : "text-fg-muted hover:text-fg"
                         )}
                       >
                         {isActive && (

@@ -212,13 +212,13 @@ export function PasswordInput({
       data-visible={visible}
       className={cn(
         "relative flex w-full max-w-xs flex-col",
-        disabled && "pointer-events-none opacity-50",
+        disabled && "pointer-events-none opacity-disabled",
         className,
       )}
     >
       <div
         data-slot="password-input-field"
-        className="relative flex h-12 items-center rounded-sm bg-[#F4F4F9] text-black shadow-[0_1px_2px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#262626] dark:text-white dark:shadow-none"
+        className="relative flex h-12 items-center rounded-sm bg-[#F4F4F9] text-black dark:bg-[#262626] dark:text-white"
       >
         <div className="relative h-full min-w-0 flex-1">
           <input
@@ -261,7 +261,7 @@ export function PasswordInput({
             className="pointer-events-none absolute inset-y-0 left-4 right-2 overflow-hidden font-mono text-16"
           >
             {!password && placeholder && (
-              <span className="absolute inset-y-0 left-0 flex items-center font-sans text-black/40 dark:text-white/40">
+              <span className="absolute inset-y-0 left-0 flex items-center font-sans text-fg-muted">
                 {placeholder}
               </span>
             )}
@@ -312,7 +312,7 @@ export function PasswordInput({
           disabled={disabled}
           onPointerDown={(event) => event.preventDefault()}
           onClick={toggle}
-          className="mr-2 grid size-control-md shrink-0 place-items-center rounded-control text-black/50 transition-colors hover:text-black dark:text-white/50 dark:hover:text-white"
+          className="mr-2 grid size-control-md shrink-0 place-items-center rounded-control text-fg-muted transition-colors hover:text-black dark:hover:text-white"
         >
           <Eye open={visible} reduceMotion={reduceMotion} />
         </button>
@@ -350,12 +350,12 @@ export function PasswordInput({
                 ))}
               </div>
               <div className="flex items-center justify-between text-12">
-                <span className="text-black/40 dark:text-white/40">
+                <span className="text-fg-muted">
                   Password strength
                 </span>
                 <span
                   aria-live="polite"
-                  className="relative flex h-4 justify-end overflow-hidden font-medium text-black/70 dark:text-white/70"
+                  className="relative flex h-4 justify-end overflow-hidden font-medium text-fg-secondary"
                 >
                   <AnimatePresence initial={false} mode="popLayout">
                     <motion.span

@@ -1,5 +1,5 @@
 import { ProductGallery } from "@/components/patterns/product-gallery-01/product-gallery";
-import { BACKPACK_PHOTOS } from "@/components/patterns/product-gallery-01/data";
+import { BACKPACK_PHOTOS } from "@/components/patterns/product-gallery-01/product-gallery-01-data";
 
 export default function Page() {
   return (

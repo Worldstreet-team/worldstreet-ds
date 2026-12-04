@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { ArrowUpIcon, PaperclipIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUp as ArrowUpIcon, Paperclip as PaperclipIcon } from "reicon-react";
 import { ModelPicker, type PickerModel } from "@/components/ui/model-picker";
 
 function Claude() {
@@ -70,15 +70,15 @@ const MODELS: PickerModel[] = [
 export default function ModelPickerDemo() {
   return (
     <div className="flex h-full items-center justify-center px-6">
-      <div className="w-144 max-w-full rounded-2xl border border-black/[0.08] bg-white p-2 font-sans shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-[#1a1a1a]">
-        <p className="px-2 pt-2 pb-6 text-[15px] text-black/35 dark:text-white/35">Ask anything</p>
+      <div className="w-144 max-w-full rounded-2xl border border-black/[0.08] bg-white p-2 font-sans dark:border-white/[0.08] dark:bg-[#1a1a1a]">
+        <p className="px-2 pt-2 pb-6 text-[15px] text-fg-muted">Ask anything</p>
         <div className="flex items-center gap-1">
           <button
             type="button"
             aria-label="Attach"
-            className="grid size-control-sm place-items-center rounded-full text-black/45 transition-colors hover:bg-black/[0.05] dark:text-white/45 dark:hover:bg-white/[0.07]"
+            className="grid size-control-sm place-items-center rounded-full text-fg-muted transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.07]"
           >
-            <PaperclipIcon weight="duotone" className="size-icon-sm" />
+            <PaperclipIcon className="size-icon-sm" />
           </button>
           <ModelPicker models={MODELS} defaultValue="claude-opus-5-5" />
           <button
@@ -86,7 +86,7 @@ export default function ModelPickerDemo() {
             aria-label="Send"
             className="ml-auto grid size-control-sm place-items-center rounded-full bg-black text-white dark:bg-white dark:text-black"
           >
-            <ArrowUpIcon weight="regular" className="size-glyph-sm" />
+            <ArrowUpIcon className="size-glyph-sm" />
           </button>
         </div>
       </div>

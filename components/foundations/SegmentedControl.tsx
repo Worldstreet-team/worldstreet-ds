@@ -34,7 +34,7 @@ export function SegmentedControl<T extends string>({
           key={o.value}
           value={o.value}
           className={cn(
-            "type-label inline-flex cursor-pointer items-center gap-icon-gap whitespace-nowrap rounded-pill text-fg-muted transition-colors hover:text-fg data-[state=checked]:bg-canvas data-[state=checked]:text-fg data-[state=checked]:shadow-sm motion-reduce:transition-none",
+            "type-label inline-flex cursor-pointer items-center gap-icon-gap whitespace-nowrap rounded-pill text-fg-muted transition-colors hover:text-fg data-[state=checked]:bg-canvas data-[state=checked]:text-fg data-[state=checked]:shadow-raised motion-reduce:transition-none",
             size === "sm" ? "h-control-sm px-control-x-sm" : "h-control-md px-control-x",
           )}
         >

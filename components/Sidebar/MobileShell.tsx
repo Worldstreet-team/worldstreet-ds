@@ -22,7 +22,9 @@ export default function MobileShell({
       <div className="flex flex-col gap-2 pb-2">
         <div className="relative h-[88svh] shrink-0 rounded-3xl bg-background p-4">
           <MobileSidebar />
-          {children}
+          <div id="content" tabIndex={-1} className="h-full">
+            {children}
+          </div>
         </div>
 
         <div className={cn(CARD, "p-6")}>

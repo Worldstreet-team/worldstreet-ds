@@ -1135,7 +1135,7 @@ export function Demo() {
         type: "ThemeOption[]",
         default: "DEFAULT_THEMES",
         description:
-          "The themes to show, each with a value, a label and a palette of six colors for its preview. Defaults to dark and light.",
+          "The themes to show, each with a value, a label and a palette of six colors for its preview. Defaults to light and dark.",
       },
       {
         name: "value",
@@ -1438,7 +1438,7 @@ export function Demo() {
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
       { name: "react-apple-emojis" },
-      { name: "@phosphor-icons/react" },
+      { name: "reicon-react" },
       { name: "@radix-ui/react-slot" },
     ],
     interaction:
@@ -2883,7 +2883,7 @@ export function Chat() {
         name: "motion",
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
-      { name: "@phosphor-icons/react" },
+      { name: "reicon-react" },
     ],
     interaction:
       "Press Replay to watch the answer arrive. Words arrive in small uneven bursts like a real model, pausing briefly at commas and full stops, and each burst sharpens out of a soft blur behind a small dot that glides along the line. Bold, code, lists, and links are formatted the moment they appear, never as raw symbols. Press Stop to cut it off. Once it finishes, copy it, retry it, or rate it.",
@@ -2983,7 +2983,7 @@ export function Reply({ text, done, onRetry }: { text: string; done: boolean; on
         name: "motion",
         icon: createElement(MotionIcon, { className: "h-4 w-4" }),
       },
-      { name: "@phosphor-icons/react" },
+      { name: "reicon-react" },
     ],
     interaction:
       "Click the pill and the list unfolds around it, with the current model staying exactly where the pill was. Hover or use the arrow keys and a soft highlight slides along, while the footer shows what that model is good at. Type to filter. Pick one and the list folds away around it, carrying that row down into the pill. Escape or a click outside folds it back onto the current model.",
@@ -3135,20 +3135,25 @@ export function Demo() {
       },
     ],
     usage: `import { DropdownMenu } from "radix-ui"
-import { PlusIcon, ShoppingCartIcon } from "@phosphor-icons/react/ssr";
+import {
+  Mobile as MobileIcon,
+  Plus as PlusIcon,
+  ShoppingCart as ShoppingCartIcon,
+  Verify as VerifyIcon,
+} from "reicon-react";
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button"
 
 export function Demo() {
   return (
     <SplitButton aria-label="Add to cart">
       <SplitButtonAction onClick={addToCart}>
-        <ShoppingCartIcon weight="duotone" aria-hidden />
+        <ShoppingCartIcon aria-hidden />
         Add to cart
       </SplitButtonAction>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
           <SplitButtonTrigger aria-label="Choose size">
-            <PlusIcon weight="regular" aria-hidden />
+            <PlusIcon aria-hidden />
           </SplitButtonTrigger>
         </DropdownMenu.Trigger>
         {/* menu content */}
@@ -3286,7 +3291,7 @@ export function Demo() {
     description:
       "A compact pill for a filter you toggle on and off, or a tag you can remove.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/chip.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Click a filter chip to select it; it turns gold and shows a check. Click again to clear it. A removable chip has its own close button that takes it away.",
     props: [
@@ -3486,6 +3491,69 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Scroll area",
+    href: "/components/scrollarea",
+    category: "core",
+    isNew: true,
+    registry: "scroll-area",
+    description: "A region that scrolls with a slim, themed scrollbar.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/scroll-area.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Scroll with a wheel, trackpad, touch or the keyboard. The scrollbar appears while the pointer is over the region and stays out of the way otherwise. Give a vertical area a height or max height; give a horizontal one content wider than itself.",
+    props: [
+      {
+        name: "orientation",
+        type: '"vertical" | "horizontal" | "both"',
+        default: '"vertical"',
+        options: ["vertical", "horizontal", "both"],
+        description: "Which way it scrolls. A horizontal area needs bottom padding on its content so the bar doesn't cover it.",
+      },
+      {
+        name: "viewportClassName",
+        type: "string",
+        description: "Extra classes on the scrolling element itself.",
+      },
+    ],
+    usage: `import { ScrollArea } from "@/components/ui/scroll-area"
+
+export function Demo() {
+  return (
+    <ScrollArea orientation="horizontal">
+      <div className="flex w-max gap-stack-xs pb-3">{chips}</div>
+    </ScrollArea>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Search field",
+    href: "/components/searchfield",
+    category: "core",
+    isNew: true,
+    registry: "search-input",
+    description: "A pill-shaped search box with a clear button and an optional submit.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/search-input.tsx`,
+    dependencies: [{ name: "reicon-react" }],
+    interaction:
+      "Type to show a clear button, which empties the field and keeps focus in it. Put it in a form with role=search when it submits; leave the submit off when results filter as you type. The pill shape belongs to search only, so people can tell it from other fields.",
+    props: [
+      { name: "size", type: '"default" | "lg"', default: '"default"', options: ["default", "lg"], description: "Height of the field. lg for a page's main search." },
+      { name: "submitLabel", type: "string", description: "Adds a submit button with this text." },
+      { name: "iconSubmit", type: "boolean", default: "false", description: "Makes the submit a magnifier at the end of the field, named by submitLabel." },
+      { name: "wrapperClassName", type: "string", description: "Classes on the wrapper. className goes to the input, and every other input prop passes through." },
+    ],
+    usage: `import { SearchInput } from "@/components/ui/search-input"
+
+export function Demo() {
+  return (
+    <form role="search">
+      <SearchInput size="lg" iconSubmit submitLabel="Search" aria-label="Search the store" />
+    </form>
+  )
+}`,
+  },
+  {
     name: "Textarea",
     href: "/components/textarea",
     category: "core",
@@ -3596,7 +3664,7 @@ export function Demo() {
     registry: "copy-field",
     description: "A read-only field with a button that copies its value.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/copy-field.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Click the copy button and the value goes to your clipboard; the icon turns to a green check for 2 seconds and screen readers hear Copied. Focusing the field selects the whole value.",
     props: [
@@ -3649,7 +3717,7 @@ export function Demo() {
     registry: "checkbox",
     description: "A checkbox with checked, unchecked and mixed states.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/checkbox.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
       "Click the box or its label, or press Space, to toggle it. It fills gold with a check. A mixed checkbox shows a dash, for a parent whose children are only partly checked.",
     props: [
@@ -3890,7 +3958,7 @@ export function Demo() {
     registry: "breadcrumb",
     description: "A trail of links that shows where a page sits in the hierarchy.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/breadcrumb.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
       "Click a parent link to go back up. The current page is plain text, and long trails wrap onto a second line.",
     props: [
@@ -3936,15 +4004,15 @@ export function Demo() {
     registry: "pagination",
     description: "Page links for moving through long lists of results.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/pagination.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
-      "Click a number to jump to that page, or Previous and Next to step. The current page is outlined. On narrow screens Previous and Next shrink to arrows.",
+      "Click a number to jump to that page, or Previous and Next to step. The current page is filled. On narrow screens Previous and Next shrink to arrows.",
     props: [
       {
         name: "isActive",
         type: "boolean",
         default: "false",
-        description: "Set on PaginationLink. Marks the current page, outlined and announced as the current page.",
+        description: "Set on PaginationLink. Marks the current page, filled and announced as the current page.",
       },
       {
         name: "size",
@@ -4038,7 +4106,7 @@ export function Demo() {
     registry: "rating",
     description: "A row of stars that shows a score, or lets someone give one.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/rating.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "reicon-react" }, { name: "class-variance-authority" }],
     interaction:
       "Stars fill in gold up to the score, including part of a star for a score like 4.6. When editable, hovering previews a score and clicking sets it. From the keyboard it is one tab stop: the arrow keys, Home and End move between stars and select them.",
     props: [
@@ -4149,7 +4217,7 @@ export function Demo() {
     registry: "carousel",
     description: "A row of slides that people swipe, drag or step through with arrow buttons.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/carousel.tsx`,
-    dependencies: [{ name: "embla-carousel-react" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "embla-carousel-react" }, { name: "reicon-react" }],
     interaction:
       "Swipe or drag the slides, or use the previous and next buttons, which turn off at either end. With focus inside, the arrow keys move one step. Slides jump instead of sliding for people who prefer reduced motion.",
     props: [
@@ -4216,7 +4284,7 @@ export function Demo() {
     registry: "navigation-menu",
     description: "A row of site links whose items can open a panel of more links.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/navigation-menu.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }, { name: "class-variance-authority" }],
     interaction:
       "Point at an item, or click it, to open its panel; moving to the next item swaps the panel in place. Arrow keys move between items, Enter or Space opens one, and Escape or a click outside closes it. Panels fade in, and stay still for people who prefer reduced motion.",
     props: [
@@ -4294,7 +4362,7 @@ export function Demo() {
     registry: "sheet",
     description: "A panel that slides in from an edge of the screen over the page.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/sheet.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
       "The panel slides in over a dimmed page and keeps focus inside until it closes. Close it with the × button, Escape, or a click on the dimmed page. It appears and disappears without sliding for people who prefer reduced motion.",
     props: [
@@ -4356,7 +4424,7 @@ export function Demo() {
     registry: "accordion",
     description: "A stack of headings that each show or hide the content under them.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/accordion.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
       "Click a heading, or press Enter or Space on it, to open or close its section; the caret flips to match. Arrow keys move between headings. Sections open without sliding for people who prefer reduced motion.",
     props: [
@@ -4435,7 +4503,7 @@ export function Demo() {
     registry: "select",
     description: "A button that opens a list to pick one option from.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/select.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }, { name: "class-variance-authority" }],
     interaction:
       "Click the field, or press Enter, Space or an arrow key, to open the list under it. Arrow keys move through options and typing jumps to a match; Enter picks one and a check marks it. Escape or a click outside closes the list without a change.",
     props: [
@@ -4507,7 +4575,7 @@ export function Demo() {
     registry: "number-field",
     description: "A whole-number field with minus and plus buttons.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/number-field.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }, { name: "class-variance-authority" }],
+    dependencies: [{ name: "reicon-react" }, { name: "class-variance-authority" }],
     interaction:
       "Press minus or plus, or type a number and leave the field or press Enter. Up and down arrows step by one, Page Up and Page Down by ten, Home and End jump to the limits. A number outside the limits snaps back inside them, and the button at a limit turns off.",
     props: [
@@ -4533,7 +4601,7 @@ export function Demo() {
     registry: "timeline",
     description: "A list of steps that shows which are done, which is current and which are next.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/timeline.tsx`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Finished steps show a gold disc with a check and a gold line to the next step. The current step has a gold ring and screen readers hear it as the current step. Steps still to come are muted.",
     props: [
@@ -4575,7 +4643,7 @@ export function Demo() {
     registry: "send-money-01",
     description: "A transfer form for sending money to a bank account.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/send-money-01`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
       "Type a 10-digit account number and an amount, or tap a quick amount to fill it. Going over the balance shows an error straight away; missing fields are flagged when you press Send. The button shows the amount you are about to send.",
     props: [
@@ -4635,9 +4703,9 @@ export function Demo() {
     registry: "product-card-01",
     description: "A storefront product card that adapts to the space it is given.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/product-card-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }],
     interaction:
-      "The card shows the product photo, title, rating, price and discount, with a split button to add it to the cart or pick its options. The heart saves it to a wishlist. When the card links to a product, clicking anywhere outside the buttons opens it. Narrow cards drop the review count, original price and options first; from 512px wide the card turns into a row with the photo on the left.",
+      "The square photo carries the discount, a heart to save the product and a plus to add it to the cart. Under it are the title, the price with the original struck through beside it, then one line for condition, rating and distance. When there is a size or colour to pick, the plus asks first, in a sheet on a phone or a popover from 768px, and adds once everything is chosen. Sold-out choices are struck through. When the card links to a product, clicking anywhere outside the buttons opens it. From 512px wide the card turns into a row with the photo on the left.",
     props: [
       {
         name: "layout",
@@ -4645,15 +4713,15 @@ export function Demo() {
         default: '"auto"',
         options: ["auto", "small", "medium", "large", "compact-row", "wide-row"],
         description:
-          "auto picks a layout from the card's width: small under 256px, medium under 288px, large under 512px, compact row under 576px, then wide row. The other values fix one layout.",
+          "auto stacks the photo over the text and turns into a row from 512px, with a larger photo from 576px. The other values fix one layout; small leaves out the original price and review count.",
       },
       {
         name: "appearance",
-        type: '"plain" | "outline"',
+        type: '"plain" | "surface"',
         default: '"plain"',
-        options: ["plain", "outline"],
+        options: ["plain", "surface"],
         description:
-          "plain has no box: the rounded photo tile gives the card its shape and the text sits 12px under it. outline draws a subtle border around the whole card. Row layouts are always outline. In a grid of plain cards, put more space between rows than between columns (gap-x-stack-grid gap-y-stack-lg).",
+          "plain has no box: the rounded square photo gives the card its shape and the text sits 12px under it. surface fills the whole card, with no border; use it only when a product has to read as one object. Rows are plain too: the tile sits beside the text. In a grid of plain cards, put more space between rows than between columns (gap-x-stack-grid gap-y-stack-lg).",
       },
       {
         name: "title",
@@ -4665,7 +4733,7 @@ export function Demo() {
         name: "image",
         type: "{ src: string; alt: string }",
         required: true,
-        description: "Product photo, cropped to fill its frame.",
+        description: "Product photo, cropped to a square.",
       },
       {
         name: "price",
@@ -4676,7 +4744,7 @@ export function Demo() {
       {
         name: "originalPrice",
         type: "number",
-        description: "Price before the discount. When it is higher than price, a percent-off badge and the struck-through original appear.",
+        description: "Price before the discount. When it is higher than price, a percent-off badge appears on the photo and the original is struck through beside the price.",
       },
       {
         name: "href",
@@ -4698,12 +4766,12 @@ export function Demo() {
       {
         name: "rating",
         type: "number",
-        description: "Average rating out of 5, shown as stars rounded to the nearest whole star.",
+        description: "Average rating out of 5, shown as one star and the figure to one decimal place.",
       },
       {
         name: "reviewCount",
         type: "number",
-        description: "Number of reviews shown beside the stars.",
+        description: "Number of reviews shown beside the rating.",
       },
       {
         name: "distance",
@@ -4711,20 +4779,14 @@ export function Demo() {
         description: "Seller distance, for example \"448km away\".",
       },
       {
-        name: "quantity",
-        type: "number",
-        default: "1",
-        description: "Quantity shown first in the selection row.",
+        name: "condition",
+        type: "string",
+        description: "State of the item, such as \"Used\", shown before the rating.",
       },
       {
         name: "options",
-        type: "string[]",
-        description: "Selected variant values, such as color and style, shown after the quantity.",
-      },
-      {
-        name: "optionsHint",
-        type: "string",
-        description: "Short note at the end of the selection row, such as \"Default\" before the shopper picks options.",
+        type: "{ name: string; values: { value: string; label?: string; disabled?: boolean }[] }[]",
+        description: "Choices such as colour and size. One value is filled in for the shopper; two or more make the plus ask before adding.",
       },
       {
         name: "wishlisted",
@@ -4738,13 +4800,18 @@ export function Demo() {
       },
       {
         name: "onAddToCart",
-        type: "() => void",
-        description: "Called by the Add to cart button.",
+        type: "(selection: Record<string, string>) => void",
+        description: "Called with the value picked for each option.",
       },
       {
-        name: "onChooseOptions",
-        type: "() => void",
-        description: "Called by the plus button, to open a variant and quantity picker.",
+        name: "unavailable",
+        type: "string",
+        description: "Turns quick add off and names the reason, such as \"Sale ended\".",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Extra lines under the details, such as a stock bar.",
       },
       {
         name: "className",
@@ -4767,7 +4834,8 @@ export function Demo() {
         originalPrice={799.99}
         rating={4.6}
         reviewCount={623}
-        onAddToCart={() => console.log("added")}
+        options={[{ name: "Colour", values: [{ value: "Black" }, { value: "Silver" }] }]}
+        onAddToCart={(selection) => console.log(selection)}
       />
     </div>
   )
@@ -4781,7 +4849,7 @@ export function Demo() {
     registry: "category-card-01",
     description: "A full-bleed photo card that promotes a product or collection.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/category-card-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "The photo fills the card, with a label at the top and the title (up to two lines), a short line, an optional starting price and one button at the bottom. Clicking anywhere on the card follows its link, and the photo zooms in slightly on hover unless you prefer reduced motion. Text and padding grow with the card: larger from 288px, 320px and 384px wide. The card stays dark in both themes so its text reads on the photo.",
     props: [
@@ -4873,58 +4941,43 @@ export function Demo() {
     category: "patterns",
     isNew: true,
     registry: "category-nav-01",
-    description: "A strip of store categories that opens a panel of product types for each one.",
+    description: "A store navigation bar with a two-part category menu, and a picture menu on phones.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/category-nav-01`,
-    dependencies: [{ name: "radix-ui" }, { name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
-      "Point at a category, or tap it, to open a full-width panel under the strip with its product types in groups, a link to the whole category and, on wide screens, a featured card. Moving to another category swaps the panel; moving away or pressing Escape closes it. All categories, at the start of the strip, opens a side panel listing every category: pick one to see its product types in the same panel, grouped in sections that open and close, and go back with Main menu. When the categories don't fit, the strip scrolls sideways under a fixed All categories item, and a caret button at the end pages to the hidden ones, then back.",
+      "From 768px a bar holds Categories and your other menus on the left, with service links and an end control on the right. Open Categories, marked by a menu icon: every category is on the left, and everything inside the first one is on the right, five links to a subcategory with More for the rest. Rest the mouse on another category to see inside it, and click to go there. On touch, a tap shows what is inside and See all goes there. With a keyboard, the right arrow moves into the panel and the left arrow back; Escape closes it. A long list scrolls, with All categories pinned under it. Below 768px one button opens a side panel of categories with pictures; a category opens its own screen with a banner and its groups, five links each until you ask for more.",
     props: [
-      {
-        name: "items",
-        type: "CategoryNavItem[]",
-        required: true,
-        description: "Categories in order. Each has a label, href and icon; add groups of links to give it a panel, and featured for the card beside them. An item without groups is a plain link.",
-      },
-      {
-        name: "allCategories",
-        type: "boolean",
-        default: "true",
-        description: "Starts the strip with an All categories item that opens every category in a side panel.",
-      },
-      {
-        name: "label",
-        type: "string",
-        default: '"Categories"',
-        description: "Name of the navigation for screen readers.",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Extra classes merged onto the strip.",
-      },
+      { name: "items", type: "CategoryNavItem[]", required: true, description: "The categories. Each has a label and href; add an image for its thumbnail and phone banner, and groups of links for the panel beside the list." },
+      { name: "menus", type: "CategoryNavItem[]", description: "Other menus after Categories, such as offers. Their groups all show at once." },
+      { name: "links", type: "CategoryNavLink[]", description: "Service links on the right, shown from 1024px." },
+      { name: "accountLinks", type: "CategoryNavLink[]", description: "Account rows at the end of the phone menu, each with an optional icon." },
+      { name: "end", type: "React.ReactNode", description: "A control after the links, such as location or language." },
+      { name: "label", type: "string", default: '"Categories"', description: "Name of the first menu and of the navigation." },
+      { name: "allHref", type: "string", description: "Page listing every category. Adds a link pinned under the list." },
+      { name: "data-tone", type: '"band"', description: "Gives the bar its own tone. Use it when it sits under a primary header, so navigation reads apart from content." },
     ],
-    usage: `import { DeviceMobileIcon, SealCheckIcon } from "@phosphor-icons/react/ssr"
-import { CategoryNav } from "@/components/patterns/category-nav-01/category-nav"
+    usage: `import { CategoryNav } from "@/components/patterns/category-nav-01/category-nav"
 
 export function Demo() {
   return (
     <CategoryNav
-      label="Categories"
+      data-tone="band"
       items={[
-        { label: "Official stores", href: "/stores", icon: <SealCheckIcon weight="duotone" /> },
         {
           label: "Phones & Tablets",
           href: "/phones",
-          icon: <DeviceMobileIcon weight="duotone" />,
-          groups: [
-            { title: "Phones", links: [{ label: "Smartphones", href: "/phones/smart" }] },
-            { title: "Accessories", links: [{ label: "Chargers", href: "/phones/chargers" }] },
-          ],
+          image: { src: "/phones.webp", alt: "" },
+          groups: [{ title: "Phones", links: [{ label: "Smartphones", href: "/phones/smart" }] }],
         },
       ]}
+      menus={[{ label: "Offers", href: "/offers", groups: [] }]}
+      links={[{ label: "Order status", href: "/orders" }]}
     />
   )
-}`,
+}
+
+// for a phone menu button elsewhere, for example in your header:
+// import { CategoryDrawer } from "@/components/patterns/category-nav-01/category-drawer"`,
   },
   {
     name: "Product gallery",
@@ -4934,7 +4987,7 @@ export function Demo() {
     registry: "product-gallery-01",
     description: "A product's photos, one large with thumbnails to switch between them.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/product-gallery-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Pick a thumbnail, or use the arrows on the large photo, to change it; the arrows wrap from the last photo to the first. A counter shows which photo you are on and screen readers hear each change. Thumbnails sit in a row under the photo, and move to a column on its left once the gallery is 576px wide.",
     props: [
@@ -4963,7 +5016,7 @@ export function Demo() {
     registry: "buy-box-01",
     description: "The purchase panel on a product page: price, options, quantity and the buttons to buy.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/buy-box-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Pick each option, such as colour and size; the choice shows beside the option's name, and sold-out choices are struck through and can't be picked. Set the quantity, up to what is in stock. Add to cart is the main action, with Buy now and a heart to save the item beside it. Stock turns amber at 10 or fewer, and the buttons turn off when it runs out. Delivery, pickup, protection and returns are listed at the end.",
     props: [
@@ -5002,7 +5055,7 @@ export function Demo() {
     registry: "seller-card-01",
     description: "A summary of who sells a product, with ways to contact and follow them.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/seller-card-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Shows the seller's name, where they are and how long they have sold, with a gold seal when they are verified; point at or focus the seal to see what it means. Three numbers sum up their record. Message opens a conversation, Follow switches to Following, and Visit shop opens their store.",
     props: [
@@ -5036,7 +5089,7 @@ export function Demo() {
     registry: "reviews-01",
     description: "A product's rating summary and the reviews behind it.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/reviews-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "The average score sits over a bar for each star level; click a bar to show only those reviews, and click it again or remove its chip to undo. Show only verified purchases, sort by date, helpfulness or rating, and mark a review helpful. Three reviews show at first, with more on request. The summary moves beside the list once the section is 768px wide.",
     props: [
@@ -5064,7 +5117,7 @@ export function Demo() {
     registry: "cart-drawer-01",
     description: "A side panel that lists what is in the cart and leads to checkout.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/cart-drawer-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "The cart button shows how many items are in it and opens the panel from the right. Change each item's quantity or remove it; line prices, the subtotal and the checkout button update as you go. A bar shows how close you are to free delivery and turns green once you reach it. An empty cart says so and offers a way back to shopping.",
     props: [
@@ -5103,7 +5156,7 @@ export function Demo({ initial }: { initial: CartItem[] }) {
     registry: "search-filters-01",
     description: "Filters, sorting and a result count around a grid of search results.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/search-filters-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "Narrow results by price range, condition, seller rating, distance and buyer protection; each section folds away. Every filter you set shows as a chip above the results, with its own remove button and a Clear all. Sort from the menu beside the count. On wide screens the filters sit in a column on the left; on smaller screens a Filters button, with the number set, opens them in a side panel.",
     props: [
@@ -5148,7 +5201,7 @@ export function Demo() {
     registry: "order-tracker-01",
     description: "An order's progress from payment to delivery, with what to do next.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/order-tracker-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
       "A badge names the order's status and a timeline shows each step with its time, the finished ones in gold. Once the order arrives, a highlighted box gives the date to check it by, with buttons to confirm and release the payment or report a problem. The item sits beside the timeline once the tracker is 768px wide.",
     props: [
@@ -5182,14 +5235,17 @@ export function Demo() {
     registry: "flash-deals-01",
     description: "A row of time-limited deals under a live countdown.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/flash-deals-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }],
+    dependencies: [{ name: "reicon-react" }],
     interaction:
-      "A countdown beside the heading ticks down every second to the end of the sale. Swipe the deals or step through them with the arrows; each shows its discount, price, the old price and a bar of how much stock is claimed, with the count left turning red at five or fewer. Clicking a deal opens it.",
+      "A countdown ticks down every second to the end of the sale. Swipe the deals or step through them with the arrows. Each deal is a product card: discount, save and quick add on the photo, then title, price, rating and distance, with a bar of how much stock is claimed. At five or fewer the text reads Only left and turns red. Quick add switches off when a deal is all claimed or the sale ends. Clicking a deal opens it.",
     props: [
-      { name: "deals", type: "FlashDeal[]", required: true, description: "Each has id, title, href, image, price, originalPrice, claimed and stock." },
+      { name: "deals", type: "FlashDeal[]", required: true, description: "Each has id, title, href, image, price, originalPrice, claimed and stock, and optionally rating, reviewCount, distance and options." },
       { name: "endsAt", type: "string", required: true, description: "ISO date and time the sale ends." },
       { name: "title", type: "string", default: '"Flash deals"', description: "Section heading." },
       { name: "href", type: "string", description: "Page with every deal. Adds a See all link." },
+      { name: "onAddToCart", type: "(deal: FlashDeal, selection: Record<string, string>) => void", description: "Called by a card's plus, after any options are picked. Charge deal.price." },
+      { name: "saved", type: "ReadonlySet<string>", description: "Ids of saved deals. Leave it out to let each card manage its heart." },
+      { name: "onWishlistChange", type: "(deal: FlashDeal, saved: boolean) => void", description: "Called when a heart is pressed." },
       { name: "currency", type: "string", default: '"USD"', description: "ISO 4217 code for the prices. locale sets how they are written." },
     ],
     usage: `import { FlashDeals } from "@/components/patterns/flash-deals-01/flash-deals"
@@ -5222,9 +5278,9 @@ export function Demo() {
     registry: "ecommerce-01",
     description: "A marketplace front page with search, category navigation, flash deals and a cart.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/ecommerce-01`,
-    dependencies: [{ name: "@phosphor-icons/react" }, { name: "embla-carousel-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    dependencies: [{ name: "reicon-react" }, { name: "embla-carousel-react" }, { name: "radix-ui" }, { name: "sonner" }],
     interaction:
-      "Switch between desktop, tablet and mobile widths to see the page reflow, or open it in its own tab. Filter deals by department, save products and add them to the cart: the header counts update and a toast confirms each action. The hero rotates through three offers until you pause it, and stays still for anyone who prefers reduced motion. Open a category from the strip under the header to see its product types. Flash deals count down under the hero. Items you add go into a cart panel that opens from the header, where you can change quantities and see how close you are to free delivery. Browse categories in a carousel with its arrow buttons or by swiping. Product cards change layout with the space their grid gives them.",
+      "Switch between desktop, tablet and mobile widths to see the page reflow, or open it in its own tab. Filter deals by department, save products and add them to the cart: a notice shows each action running, then done or not done, and a failed save goes back. Checkout shows progress and keeps the cart if it fails. The hero rotates through three offers until you pause it, and stays still for anyone who prefers reduced motion. Open Categories under the header and rest on a category to see inside it, or type in the search box for category suggestions; on a phone use the menu button. The store is light only, so it ignores a dark theme. Flash deals count down under the hero. Items you add go into a cart panel that opens from the header, where you can change quantities and see how close you are to free delivery. Browse categories in a carousel with its arrow buttons or by swiping. Product cards change layout with the space their grid gives them.",
     usage: `// installing adds app/shop/page.tsx, which renders the whole page
 import { Storefront } from "@/components/templates/ecommerce-01/storefront"
 
@@ -5233,7 +5289,67 @@ export default function Page() {
 }
 
 // products, categories, slides and footer links live in
-// components/templates/ecommerce-01/data.ts`,
+// components/templates/ecommerce-01/ecommerce-01-data.ts`,
+  },
+  {
+    name: "App shell",
+    href: "/patterns/app-shell-01",
+    category: "patterns",
+    isNew: true,
+    registry: "app-shell-01",
+    description: "An app-style frame: bottom tabs on a phone, an icon rail on larger screens.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/app-shell-01`,
+    dependencies: [{ name: "reicon-react" }],
+    interaction: "Tap a tab to switch screens: the selected icon fills in and pops. On a narrow screen the tabs sit at the bottom; wider screens show an icon rail, and labels join it at 1280px. A back button appears when the screen provides one.",
+    usage: `import { AppShell } from "@/components/patterns/app-shell-01/app-shell"`,
+  },
+  {
+    name: "Social post",
+    href: "/patterns/social-post-01",
+    category: "patterns",
+    isNew: true,
+    registry: "social-post-01",
+    description: "A feed post with reply, repost, like, bookmark and share.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/social-post-01`,
+    dependencies: [{ name: "reicon-react" }],
+    interaction: "Like, repost or bookmark a post: the icon fills in, pops and the count rolls. Reply and share hand the post to your own handlers. Posts are separated by space, with no card or divider.",
+    usage: `import { SocialPost } from "@/components/patterns/social-post-01/social-post"`,
+  },
+  {
+    name: "Market list",
+    href: "/patterns/market-list-01",
+    category: "patterns",
+    isNew: true,
+    registry: "market-list-01",
+    description: "A price list with filters and 24-hour change.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/market-list-01`,
+    dependencies: [{ name: "reicon-react" }],
+    interaction: "Filter by market type and tap a row to open it. Rows press in when tapped. Change is shown with an arrow and a sign as well as color.",
+    usage: `import { MarketList } from "@/components/patterns/market-list-01/market-list"`,
+  },
+  {
+    name: "Social app",
+    href: "/templates/social-01",
+    category: "templates",
+    isNew: true,
+    registry: "social-01",
+    description: "A social feed with stories, composer, search and an app shell.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/social-01`,
+    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    interaction: "Switch screens with the tabs, post an update and watch it show as posting, then posted or not posted with your text kept, like and bookmark posts, search the feed and follow suggested accounts. Open it at phone width to see it as an app, or wider to see the rail and side panel.",
+    usage: `import { SocialApp } from "@/components/templates/social-01/social-app"`,
+  },
+  {
+    name: "Forex app",
+    href: "/templates/forex-01",
+    category: "templates",
+    isNew: true,
+    registry: "forex-01",
+    description: "A trading home with balance, quick actions, markets and a trade sheet.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/forex-01`,
+    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }, { name: "sonner" }],
+    interaction: "Hide or show the balance, filter the markets and tap one to open the trade sheet. Choose Buy or Sell: the sheet shows where the money comes from and goes, the price, the fee and what you pay or receive, and stops a buy larger than the balance or a sell larger than your holding. An order shows as processing, then filled or not placed, with a way to try again. The Profile tab has a switch that makes the next order fail. Open it at phone width to see it as an app.",
+    usage: `import { ForexApp } from "@/components/templates/forex-01/forex-app"`,
   },
 ];
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BellIcon, MagnifyingGlassIcon, PlusIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { Bell as BellIcon, Plus as PlusIcon, Search as SearchIcon, Star as StarIcon } from "reicon-react";
 import { CheckList, DoDont, FoundationPage, FoundationSection, InlineCode as Code, Workflow } from "@/components/foundations/FoundationLayout";
 import { SizingControls } from "@/components/foundations/SizingControls";
 import { Avatar, AvatarFallback, type AvatarSize } from "@/components/ui/avatar";
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 // the values a section covers, shown beside its title
 const Meta = ({ children }: { children: string }) => <span className="font-mono text-12 text-fg-muted">{children}</span>;
 
-const ICON_GLYPH = { sm: StarIcon, md: MagnifyingGlassIcon, lg: BellIcon, xl: BellIcon, "2xl": BellIcon } as const;
-// icons are 20px and up, so every specimen is Duotone
+const ICON_GLYPH = { sm: StarIcon, md: SearchIcon, lg: BellIcon, xl: BellIcon, "2xl": BellIcon } as const;
+// icons are 20px and up
 const SAMPLE: Record<string, string> = {
   caption: "Updated 2 minutes ago",
   label: "Add money",
@@ -49,12 +49,12 @@ const Icons = () => (
           <code className="font-mono text-12 text-fg">{i.utility}</code>
           {i.style ? (
             <span className={cn("flex items-center gap-icon-gap text-fg", `type-${i.style}`)}>
-              <Glyph weight="duotone" aria-hidden className={cn("shrink-0", i.utility)} />
+              <Glyph aria-hidden className={cn("shrink-0", i.utility)} />
               {SAMPLE[i.style]}
             </span>
           ) : (
             <span className="flex size-avatar-2xl items-center justify-center rounded-sm bg-surface-hover text-fg-secondary">
-              <Glyph weight="duotone" aria-hidden className={i.utility} />
+              <Glyph aria-hidden className={i.utility} />
             </span>
           )}
           <span className="type-caption text-fg-muted">
@@ -135,7 +135,7 @@ const Targets = () => (
     <Card className="gap-stack-md px-card py-card">
       <div className="flex h-24 items-center justify-center">
         <span className="relative flex min-h-target min-w-target items-center justify-center rounded-xs bg-info-bg-subtle inset-ring inset-ring-info-border">
-          <PlusIcon weight="regular" aria-hidden className="size-icon-sm text-fg" />
+          <PlusIcon aria-hidden className="size-icon-sm text-fg" />
         </span>
       </div>
       <p className="type-caption text-fg-muted">
@@ -147,7 +147,7 @@ const Targets = () => (
       <div className="flex h-24 items-center justify-center gap-stack-sm">
         {CONTROLS.slice(0, 3).map((c) => (
           <span key={c.name} className={buttonVariants({ variant: "outline", size: ICON_BUTTON[c.name as keyof typeof ICON_BUTTON] })}>
-            <PlusIcon weight="regular" aria-hidden />
+            <PlusIcon aria-hidden />
           </span>
         ))}
       </div>

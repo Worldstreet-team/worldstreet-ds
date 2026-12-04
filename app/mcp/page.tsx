@@ -8,11 +8,11 @@ import McpClients from "@/components/mcp/McpClients";
 import McpCode from "@/components/mcp/McpCode";
 import McpText from "@/components/mcp/McpText";
 import CodeBlock from "@/components/ui/code-block";
-import { MCP_CLI, MCP_COMPONENTS_JSON } from "@/lib/mcp";
+import { FOUNDATION_INSTALL, MCP_AGENT_PROMPT, MCP_CLI, MCP_COMPONENTS_JSON } from "@/lib/mcp";
 import { SITE_NAME } from "@/lib/site";
 
 const DESCRIPTION =
-  "Add WorldStreet from Claude Code, Cursor, Codex, or VS Code. One registry in components.json, then ask for any component.";
+  "Add the WorldStreet design system from Claude Code, Cursor, Codex, or VS Code: one registry, the foundation first, then any component, pattern or template.";
 
 export const metadata: Metadata = {
   title: "MCP",
@@ -55,6 +55,21 @@ const STEPS: { heading: string; content: ReactNode }[] = [
     content: <McpClients />,
   },
   {
+    heading: "Install the foundation first",
+    content: (
+      <>
+        <McpText>
+          {
+            "Tokens, base styles, fonts, the `cn` helper, the design rules and an agent skill. The setup script wires the styles in, switches shadcn to its Radix style and adds a note to `AGENTS.md`. It replaces Tailwind's default colors and type sizes, so existing classes need migrating."
+          }
+        </McpText>
+        <CodeBlock code={FOUNDATION_INSTALL} language="bash" showFrame={false} showLineNumbers={false} className="rounded-sm bg-muted p-3" />
+        <McpText>{"Or tell your agent:"}</McpText>
+        <McpCode value={MCP_AGENT_PROMPT} />
+      </>
+    ),
+  },
+  {
     heading: "Ask for a component",
     content: (
       <>
@@ -74,7 +89,7 @@ export default function McpPage() {
     <>
       <GooeyNavbar />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
+      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
         <header className="flex flex-col gap-3">
           <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
             MCP
@@ -101,7 +116,7 @@ export default function McpPage() {
           ))}
         </ol>
 
-        <section className="mt-16 flex flex-col gap-3 border-t border-foreground/10 pt-10">
+        <section className="mt-16 flex flex-col gap-3 pt-10">
           <h2 className="font-sans text-20 font-semibold tracking-tight">
             Without MCP
           </h2>
@@ -109,7 +124,7 @@ export default function McpPage() {
             The shadcn CLI installs the same files. Browse everything on the{" "}
             <Link
               href="/"
-              className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
+              className="text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-fast ease-standard hover:decoration-foreground"
             >
               components
             </Link>{" "}

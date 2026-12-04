@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { spring } from "@/lib/motion-tokens";
 
-const spring = { type: "spring", stiffness: 300, damping: 22 } as const;
+const SPRING = spring.bouncy;
 
 const STEP = 0.09;
 
@@ -25,7 +26,7 @@ export default function HeroIntro({
   const reduceMotion = useReducedMotion();
 
   const step = (index: number) =>
-    reduceMotion ? { duration: 0 } : { ...spring, delay: index * STEP };
+    reduceMotion ? { duration: 0 } : { ...SPRING, delay: index * STEP };
 
   return (
     <>
@@ -53,7 +54,7 @@ export default function HeroIntro({
         initial={reduceMotion ? false : rise.hidden}
         animate={rise.shown}
         transition={step(badge ? 2 : 1)}
-        className="max-w-xl font-medium text-black/60 dark:text-white/60 sm:text-20"
+        className="max-w-xl font-medium text-fg-muted sm:text-20"
       >
         {sub}
       </motion.p>

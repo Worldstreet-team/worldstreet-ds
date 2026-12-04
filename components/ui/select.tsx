@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { CaretDownIcon, CaretUpIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from "reicon-react";
 import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ function SelectValue({ ...props }: React.ComponentProps<typeof SelectPrimitive.V
 
 // same heights, border and type as Input, so a select and a field line up in a row
 const selectTriggerVariants = cva(
-  "flex w-fit cursor-pointer items-center justify-between gap-icon-gap rounded-control border border-line-control bg-transparent type-body-sm whitespace-nowrap text-fg transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-fg-disabled aria-invalid:border-error-border data-[placeholder]:text-fg-muted motion-reduce:transition-none *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-icon-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+  "flex w-fit cursor-pointer items-center justify-between gap-icon-gap rounded-control bg-surface-hover type-body-sm whitespace-nowrap text-fg transition-colors hover:bg-surface-strong disabled:cursor-not-allowed disabled:text-fg-disabled aria-invalid:bg-error-bg-subtle aria-invalid:rounded-b-none aria-invalid:border-b-2 aria-invalid:border-error-default data-[placeholder]:text-fg-muted motion-reduce:transition-none *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-icon-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
   {
     variants: {
       size: {
@@ -50,7 +50,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <CaretDownIcon weight="regular" className="size-glyph-sm text-fg-muted" />
+        <ChevronDownIcon className="size-glyph-sm text-fg-muted" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -72,7 +72,7 @@ function SelectContent({
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-panel border border-line-subtle bg-popover text-fg shadow-lg transition-[opacity,scale] duration-150 ease-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none",
+          "relative z-popover max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-panel bg-popover text-fg shadow-overlay transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none",
           position === "popper" && "min-w-(--radix-select-trigger-width)",
           className,
         )}
@@ -107,7 +107,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex h-control-sm w-full cursor-pointer items-center gap-icon-gap rounded-sm pr-8 pl-2 type-body-sm text-fg select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-surface-strong data-[state=checked]:text-brand-text [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+        "relative flex h-control-sm w-full cursor-pointer items-center gap-icon-gap rounded-sm pr-8 pl-2 type-body-sm text-fg select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled data-[highlighted]:bg-surface-strong data-[state=checked]:text-brand-text [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
         className,
       )}
       {...props}
@@ -117,7 +117,7 @@ function SelectItem({
         className="absolute right-2 flex items-center justify-center"
       >
         <SelectPrimitive.ItemIndicator>
-          <CheckIcon weight="regular" className="size-glyph-sm" />
+          <CheckIcon className="size-glyph-sm" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
@@ -132,7 +132,7 @@ function SelectSeparator({
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("pointer-events-none -mx-1 my-1 border-t border-line-subtle", className)}
+      className={cn("pointer-events-none h-stack-xs", className)}
       {...props}
     />
   );
@@ -148,7 +148,7 @@ function SelectScrollUpButton({
       className={cn("flex cursor-default items-center justify-center py-1 text-fg-muted", className)}
       {...props}
     >
-      <CaretUpIcon weight="regular" className="size-glyph-sm" />
+      <ChevronUpIcon className="size-glyph-sm" />
     </SelectPrimitive.ScrollUpButton>
   );
 }
@@ -163,7 +163,7 @@ function SelectScrollDownButton({
       className={cn("flex cursor-default items-center justify-center py-1 text-fg-muted", className)}
       {...props}
     >
-      <CaretDownIcon weight="regular" className="size-glyph-sm" />
+      <ChevronDownIcon className="size-glyph-sm" />
     </SelectPrimitive.ScrollDownButton>
   );
 }

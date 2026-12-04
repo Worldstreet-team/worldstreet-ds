@@ -1,10 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowLeft as ArrowLeftIcon,
+  ArrowRight as ArrowRightIcon,
+  Pause as PauseIcon,
+  Play as PlayIcon,
+} from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
-import { SLIDES } from "@/components/templates/ecommerce-01/data";
+import { SLIDES } from "@/components/templates/ecommerce-01/ecommerce-01-data";
 
 const INTERVAL = 6000;
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -45,24 +50,24 @@ function HeroCarousel() {
       aria-label="Featured"
       className="mx-auto w-full max-w-page px-gutter"
     >
-      <div className="grid overflow-hidden rounded-card border border-line-subtle lg:grid-cols-2">
+      <div className="grid overflow-hidden rounded-card bg-surface-default lg:grid-cols-2">
         <div
           key={index}
           role="group"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${SLIDES.length}`}
           aria-live={playing ? "off" : "polite"}
-          className="flex flex-col justify-center gap-stack-md p-card transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none lg:py-section"
+          className="flex flex-col justify-center gap-stack-md p-card transition-opacity duration-considered starting:opacity-0 motion-reduce:transition-none lg:py-section"
         >
           <span className="type-label text-brand-text">{slide.eyebrow}</span>
-          <h1 className="max-w-md text-balance type-heading-1 text-fg">
+          <h1 className="max-w-lg text-balance type-hero text-fg">
             {slide.title}
           </h1>
           <p className="max-w-md type-body text-fg-muted">{slide.body}</p>
           <div>
             <Button variant="inverse" size="lg" className="rounded-pill">
               {slide.cta}
-              <ArrowRightIcon weight="regular" />
+              <ArrowRightIcon />
             </Button>
           </div>
         </div>
@@ -74,7 +79,7 @@ function HeroCarousel() {
               key={slide.image}
               src={slide.image}
               alt={slide.alt}
-              className="transition-opacity duration-500 starting:opacity-0 motion-reduce:transition-none"
+              className="transition-opacity duration-considered starting:opacity-0 motion-reduce:transition-none"
             />
           </AspectRatio>
 
@@ -86,7 +91,7 @@ function HeroCarousel() {
               onClick={() => setChoice(!playing)}
               className="rounded-pill"
             >
-              {playing ? <PauseIcon weight="duotone" /> : <PlayIcon weight="duotone" />}
+              {playing ? <PauseIcon /> : <PlayIcon />}
             </Button>
             <Button
               variant="ghost"
@@ -95,7 +100,7 @@ function HeroCarousel() {
               onClick={() => go(-1)}
               className="rounded-pill"
             >
-              <ArrowLeftIcon weight="regular" />
+              <ArrowLeftIcon />
             </Button>
             <span className="px-1 type-label-sm text-fg tabular-nums">
               {index + 1} / {SLIDES.length}
@@ -107,7 +112,7 @@ function HeroCarousel() {
               onClick={() => go(1)}
               className="rounded-pill"
             >
-              <ArrowRightIcon weight="regular" />
+              <ArrowRightIcon />
             </Button>
           </div>
         </div>

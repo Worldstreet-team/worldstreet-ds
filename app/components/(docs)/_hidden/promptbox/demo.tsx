@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { GlobeIcon, PaperclipIcon } from "@phosphor-icons/react/ssr";
+import { Globe as GlobeIcon, Paperclip as PaperclipIcon } from "reicon-react";
 import { AiStatus } from "@/components/ui/ai-status";
 import {
   PromptBox,
@@ -210,7 +210,7 @@ export default function PromptBoxDemo() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             transition={SPRING}
-                            className="font-sans text-[15px] leading-6 text-foreground/90"
+                            className="font-sans text-[15px] leading-6 text-fg"
                           >
                             {message.answer}
                           </motion.p>
@@ -234,10 +234,10 @@ export default function PromptBoxDemo() {
             actions={
               <>
                 <ActionButton label="Attach a file">
-                  <PaperclipIcon weight="duotone" className="size-icon-sm" />
+                  <PaperclipIcon className="size-icon-sm" />
                 </ActionButton>
                 <ActionButton label="Search the web">
-                  <GlobeIcon weight="duotone" className="size-icon-sm" />
+                  <GlobeIcon className="size-icon-sm" />
                 </ActionButton>
               </>
             }

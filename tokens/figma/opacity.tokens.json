@@ -1,0 +1,14 @@
+{
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Disabled controls and their labels."
+    },
+    "dim": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Busy or unavailable media and icons, never text."
+    }
+  }
+}

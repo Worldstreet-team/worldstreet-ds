@@ -92,7 +92,7 @@ export function FoundationSection({
 
 export type Rule = { good: boolean; title: string; text?: ReactNode; example?: ReactNode };
 
-// outlined cards with a do / don't badge: the badge carries the state, the card stays unfilled
+// borderless cards with a do / don't badge: the badge carries the state
 export function DoDont({ rules }: { rules: Rule[] }) {
   return (
     <div className="grid gap-stack-md md:grid-cols-2">

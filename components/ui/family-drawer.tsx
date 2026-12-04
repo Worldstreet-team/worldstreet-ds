@@ -5,7 +5,7 @@ import { useMemo, useRef, useState, type ReactNode } from "react";
 type SetView = (view: string) => void;
 import { Drawer } from "vaul";
 import useMeasure from "react-use-measure";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import clsx from "clsx";
 
 
@@ -51,55 +51,57 @@ export default function FamilyDrawer() {
     }, [bounds.height]);
 
     return (
-        <>
-            <button
-                className="absolute top-1/2 left-1/2 h-control-lg -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white px-control-x-lg py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] md:font-medium dark:border-none dark:bg-muted dark:shadow-sm dark:text-foreground dark:hover:bg-muted"
-                onClick={() => setIsOpen(true)}
-                style={{ fontFamily: "var(--ws-font-body)" }}
-            >
-                Try it out
-            </button>
-            <Drawer.Root open={isOpen} onOpenChange={setIsOpen}>
-                <Drawer.Portal>
-                    <Drawer.Overlay
-                        className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-xs"
-                        onClick={() => setIsOpen(false)}
-                    />
-                    <Drawer.Content
-                        asChild
-                        className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-88 overflow-hidden rounded-3xl bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
-                    >
-                        <motion.div animate={{ height: bounds.height }}>
-                            <Drawer.Close asChild>
-                                <button
-                                    data-vaul-no-drag=""
-                                    className="absolute top-8 right-8 z-10 flex h-control-sm w-8 items-center justify-center rounded-full bg-[#F7F8F9] text-[#949595] transition-transform focus:scale-95 active:scale-75 dark:bg-secondary dark:text-muted-foreground"
-                                >
-                                    <CloseIcon />
-                                </button>
-                            </Drawer.Close>
-                            <AnimatePresence mode="popLayout">
-                                <motion.div
-                                    key={view}
-                                    transition={{
-                                        duration: opacityDuration,
-                                        ease: [0.26, 0.08, 0.25, 1],
-                                    }}
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    exit={{ opacity: 0, scale: 0.96 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    ref={elementRef}
-                                    className="px-6 pt-2 pb-12 antialiased"
-                                    style={{ fontFamily: "var(--ws-font-body)" }}
-                                >
-                                    {content}
-                                </motion.div>
-                            </AnimatePresence>
-                        </motion.div>
-                    </Drawer.Content>
-                </Drawer.Portal>
-            </Drawer.Root>
-        </>
+      <MotionConfig reducedMotion="user">
+          <>
+              <button
+                  className="absolute top-1/2 left-1/2 h-control-lg -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-200 bg-white px-control-x-lg py-2 font-medium text-black transition-colors hover:bg-[#F9F9F8] md:font-medium dark:border-none dark:bg-muted dark:text-foreground dark:hover:bg-muted"
+                  onClick={() => setIsOpen(true)}
+                  style={{ fontFamily: "var(--ws-font-body)" }}
+              >
+                  Try it out
+              </button>
+              <Drawer.Root open={isOpen} onOpenChange={setIsOpen}>
+                  <Drawer.Portal>
+                      <Drawer.Overlay
+                          className="fixed inset-0 z-overlay bg-scrim backdrop-blur-xs"
+                          onClick={() => setIsOpen(false)}
+                      />
+                      <Drawer.Content
+                          asChild
+                          className="fixed inset-x-4 bottom-4 z-overlay mx-auto max-w-88 overflow-hidden rounded-3xl border border-line-subtle shadow-modal bg-[#FEFFFE] md:mx-auto md:w-full dark:bg-popover"
+                      >
+                          <motion.div animate={{ height: bounds.height }}>
+                              <Drawer.Close asChild>
+                                  <button
+                                      data-vaul-no-drag=""
+                                      className="absolute top-8 right-8 z-1 flex h-control-sm w-8 items-center justify-center rounded-full bg-[#F7F8F9] text-[#949595] transition-transform focus:scale-95 active:scale-75 dark:bg-secondary dark:text-muted-foreground"
+                                  >
+                                      <CloseIcon />
+                                  </button>
+                              </Drawer.Close>
+                              <AnimatePresence mode="popLayout">
+                                  <motion.div
+                                      key={view}
+                                      transition={{
+                                          duration: opacityDuration,
+                                          ease: [0.26, 0.08, 0.25, 1],
+                                      }}
+                                      initial={{ opacity: 0, scale: 0.96 }}
+                                      exit={{ opacity: 0, scale: 0.96 }}
+                                      animate={{ opacity: 1, scale: 1 }}
+                                      ref={elementRef}
+                                      className="px-6 pt-2 pb-12 antialiased"
+                                      style={{ fontFamily: "var(--ws-font-body)" }}
+                                  >
+                                      {content}
+                                  </motion.div>
+                              </AnimatePresence>
+                          </motion.div>
+                      </Drawer.Content>
+                  </Drawer.Portal>
+              </Drawer.Root>
+          </>
+      </MotionConfig>
     );
 }
 

@@ -6,7 +6,7 @@ import ColorSwatches from "@/components/preview/ColorSwatches";
 import { usePreviewControl } from "@/components/preview/PreviewControls";
 
 const STEP =
-  "grid size-10 place-items-center rounded-full bg-[#F4F4F9] text-[#868593] transition-transform active:scale-90 disabled:opacity-40 disabled:active:scale-100 dark:bg-[#262626] dark:text-[#9B9AA7]";
+  "grid size-10 place-items-center rounded-full bg-[#F4F4F9] text-[#868593] transition-transform active:scale-90 disabled:opacity-disabled disabled:active:scale-100 dark:bg-[#262626] dark:text-[#9B9AA7]";
 
 function StepIcon({ plus }: { plus?: boolean }) {
   return (
@@ -63,7 +63,7 @@ export default function NotificationBellPage() {
       <ColorSwatches
         draggable
         constraintsRef={previewRef}
-        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-xl backdrop-blur"
+        className="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-muted px-4 py-2 shadow-overlay inset-ring inset-ring-line-subtle backdrop-blur"
       />
     </div>
   );

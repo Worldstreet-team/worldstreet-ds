@@ -168,7 +168,7 @@ export function HookSidebar({
           y={hoverY}
           visible={(pointerInside || focusInside) && hoverIndex !== activeIndex}
           dashed={dashed}
-          className="text-foreground/30"
+          className="text-fg-muted"
         />
         <Rail
           y={activeY}
@@ -198,10 +198,10 @@ export function HookSidebar({
             onBlur: () => setFocusInside(false),
             onClick: () => select(index),
             className: cn(
-              "flex h-control-sm items-center rounded-control pl-5 pr-2 text-left text-14 transition-colors duration-200 motion-reduce:transition-none",
+              "flex h-control-sm items-center rounded-control pl-5 pr-2 text-left text-14 transition-colors duration-standard motion-reduce:transition-none",
               isActive
                 ? "text-foreground"
-                : "text-foreground/50 hover:text-foreground/80",
+                : "text-fg-muted hover:text-fg",
             ),
           };
 

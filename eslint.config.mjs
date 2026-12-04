@@ -44,14 +44,43 @@ const widthMessage = "Border, ring and outline widths are 0, 1 (the default) or 
 const handFocus = `/(^|[\\s"'\`])((group-|peer-)?focus(-visible|-within)?:(ring|outline|shadow-focus)|outline-(none|hidden))(?=[-\\s"'\`]|$)/`;
 const focusMessage =
   "Don't draw or hide focus by hand. Every :focus-visible element gets the WorldStreet ring from base CSS; use focus-ring-inset inside an overflow-hidden parent. See tokens/border.tokens.json.";
-// line-control (3:1) is for fields, checkboxes and radios; a labelled pill (button, chip) uses line
+// line-control (3:1) is for checkboxes and radios; a labelled pill (button, chip) has no border
 const pillControlBorder = `/^(?=.*(^|\\s)rounded-pill(\\s|$))(?=.*(^|\\s)px-)(?=.*(border|inset-ring)-line-control(\\s|$))/`;
-// cards are outlined, not filled; floating layers (popover, menu, dialog, toast) keep a surface
-const filledCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)bg-(surface-(default|hover)|card)(\\s|$))/`;
-const filledCardMessage =
-  "Cards are outlined, not filled: use rounded-card with border-line-subtle (or inset-ring-line-subtle) and no bg-surface-*. Keep a fill for floating layers (bg-popover / bg-surface-elevated) and for state. See tokens/README.md.";
+// layout is borderless: surfaces are tone, not outline
+const borderedCard = `/^(?=.*(^|\\s)rounded-(card|panel|dialog)(\\s|$))(?=.*(^|\\s)(border|inset-ring)(\\s|$))/`;
+const borderedCardMessage =
+  "Layout is borderless: let content sit on the canvas, or use bg-surface-default where an object needs its own boundary. Don't outline cards or panels. See tokens/README.md.";
 const pillBorderMessage =
-  "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for fields, checkboxes and radios. See tokens/README.md.";
+  "Buttons and chips are identified by their label, so their outline is decorative: use border-line (or inset-ring-line). border-line-control is for checkboxes and radios. See tokens/README.md.";
+
+// shadows are roles from tokens/shadow.tokens.json; autofill needs its inset fill
+const rawShadow = `/(^|[\\s"'\`])(?!autofill:|dark:autofill:)([^\\s"'\`]*:)?(shadow-(2xs|xs|sm|md|lg|xl|2xl|black|white|\\[[^\\s]*)|\\[filter:drop-shadow[^\\s]*|drop-shadow-(xs|sm|md|lg|xl|2xl|\\[[^\\s]*))(?=[\\s"'\`]|$)/`;
+const shadowMessage =
+  "Use a WorldStreet shadow role (shadow-raised, shadow-overlay, shadow-modal, shadow-none; drop-shadow-overlay or drop-shadow-modal when clipped), only on floating layers. See tokens/shadow.tokens.json.";
+const filledShadowCard = `/^(?=.*(^|\\s)rounded-card(\\s|$))(?=.*(^|\\s)shadow-(raised|overlay|modal)(\\s|$))/`;
+
+// opacity is for states (tokens/opacity.tokens.json); text hierarchy uses color tokens.
+// arbitrary opacity-[n] is the escape hatch for artwork
+const rawOpacity = `/(^|[\\s"'\`:])opacity-(?!(0|100)(?![0-9]))[0-9]+(?=[\\s"'\`]|$)/`;
+const fadedText = `/(^|[\\s"'\`:])text-(fg[a-z-]*|foreground|muted-foreground|black|white|current|zinc-[0-9]+|\\[#[0-9a-fA-F]+\\])\\/[0-9]+(?=[\\s"'\`]|$)/`;
+const rawScrim = `/^(?=.*(^|\\s)fixed(\\s|$))(?=.*(^|\\s)inset-0(\\s|$))(?=.*(^|\\s|:)bg-black\\/)/`;
+const opacityMessage =
+  "Use a WorldStreet opacity: opacity-disabled, opacity-dim, opacity-0 or opacity-100. Quieter text uses text-fg-secondary or text-fg-muted; overlays use bg-scrim. See tokens/opacity.tokens.json.";
+
+// motion is roles from tokens/motion.tokens.json
+const rawMotion = `/(^|[\\s"'\`:])(duration-([1-9][0-9]*|\\[[^\\s]+\\])|ease-(out|in|\\[[^\\s]+\\])|transition-all)(?=[\\s"'\`]|$)/`;
+const motionMessage =
+  "Use a WorldStreet motion role: duration-fast, -standard, -slow or -considered; ease-standard, ease-exit, ease-in-out or ease-linear; name the properties instead of transition-all. See tokens/motion.tokens.json.";
+
+// page layers are roles from tokens/z-index.tokens.json; numbers are for order inside a component
+const rawZ = `/(^|[\\s"'\`:])-?z-(([4-9]|[1-9][0-9]+)|\\[[^\\s]+\\])(?=[\\s"'\`]|$)/`;
+const zMessage =
+  "Use a WorldStreet layer (z-header, z-floating, z-overlay, z-popover, z-toast, z-tooltip, z-skip) on page layers, or -1 to 3 inside a component. See tokens/z-index.tokens.json.";
+
+// screen widths are the prefixes from tokens/breakpoint.tokens.json, written mobile-first
+const rawBreakpoint = `/(^|[\\s"'\`:])((min|max)-\\[[^\\s]+\\]|max-(sm|md|lg|xl|2xl)):/`;
+const breakpointMessage =
+  "Use a WorldStreet breakpoint prefix (sm, md, lg, xl, 2xl), written upward, or a container query (@sm:) inside a component. See tokens/breakpoint.tokens.json.";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -80,7 +109,21 @@ const eslintConfig = defineConfig([
         { selector: `Literal[value=${handFocus}]`, message: focusMessage },
         { selector: `TemplateElement[value.raw=${handFocus}]`, message: focusMessage },
         { selector: `Literal[value=${pillControlBorder}]`, message: pillBorderMessage },
-        { selector: `Literal[value=${filledCard}]`, message: filledCardMessage },
+        { selector: `Literal[value=${borderedCard}]`, message: borderedCardMessage },
+        { selector: `Literal[value=${rawShadow}]`, message: shadowMessage },
+        { selector: `TemplateElement[value.raw=${rawShadow}]`, message: shadowMessage },
+        { selector: `Literal[value=${filledShadowCard}]`, message: shadowMessage },
+        { selector: `Literal[value=${rawOpacity}]`, message: opacityMessage },
+        { selector: `TemplateElement[value.raw=${rawOpacity}]`, message: opacityMessage },
+        { selector: `Literal[value=${fadedText}]`, message: opacityMessage },
+        { selector: `TemplateElement[value.raw=${fadedText}]`, message: opacityMessage },
+        { selector: `Literal[value=${rawScrim}]`, message: opacityMessage },
+        { selector: `Literal[value=${rawMotion}]`, message: motionMessage },
+        { selector: `TemplateElement[value.raw=${rawMotion}]`, message: motionMessage },
+        { selector: `Literal[value=${rawZ}]`, message: zMessage },
+        { selector: `TemplateElement[value.raw=${rawZ}]`, message: zMessage },
+        { selector: `Literal[value=${rawBreakpoint}]`, message: breakpointMessage },
+        { selector: `TemplateElement[value.raw=${rawBreakpoint}]`, message: breakpointMessage },
       ],
     },
   },

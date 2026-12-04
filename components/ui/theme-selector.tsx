@@ -26,18 +26,6 @@ export type ThemeOption = {
 
 export const DEFAULT_THEMES: ThemeOption[] = [
   {
-    value: "dark",
-    label: "Dark",
-    colors: {
-      sidebar: "#1C1C1E",
-      panel: "#111112",
-      border: "transparent",
-      strong: "#4A4A50",
-      muted: "#2C2C30",
-      tile: "#232326",
-    },
-  },
-  {
     value: "light",
     label: "Light",
     colors: {
@@ -47,6 +35,18 @@ export const DEFAULT_THEMES: ThemeOption[] = [
       strong: "#D6D6DE",
       muted: "#EBEBF0",
       tile: "#F2F2F6",
+    },
+  },
+  {
+    value: "dark",
+    label: "Dark",
+    colors: {
+      sidebar: "#1C1C1E",
+      panel: "#111112",
+      border: "transparent",
+      strong: "#4A4A50",
+      muted: "#2C2C30",
+      tile: "#232326",
     },
   },
 ];
@@ -69,7 +69,7 @@ function Preview({ colors }: { colors: ThemePalette }) {
       data-slot="theme-selector-preview"
       style={vars}
       // bleeds past the right and bottom edges so only the top-left corner shows
-      className="absolute -bottom-[10cqw] -right-[10cqw] left-[13cqw] top-[13cqw] flex rounded-tl-[5cqw] bg-(--ts-sidebar) shadow-[0_0_0_1px_var(--ts-border),0_1px_2px_rgba(0,0,0,0.06)]"
+      className="absolute -bottom-[10cqw] -right-[10cqw] left-[13cqw] top-[13cqw] flex rounded-tl-[5cqw] bg-(--ts-sidebar) ring ring-(--ts-border)"
     >
       <span className="flex w-[25cqw] shrink-0 flex-col px-[3cqw] pb-[14cqw] pt-[4cqw]">
         <span className="flex gap-[1.3cqw] px-[1.2cqw]">
@@ -96,7 +96,7 @@ function Preview({ colors }: { colors: ThemePalette }) {
           <span className={cn(bar, "w-[7cqw] bg-(--ts-muted)")} />
         </span>
       </span>
-      <span className="mt-[3cqw] flex min-w-0 flex-1 flex-col overflow-hidden rounded-tl-[4cqw] bg-(--ts-panel) pl-[5cqw] pt-[5cqw] shadow-[0_0_0_1px_var(--ts-border)]">
+      <span className="mt-[3cqw] flex min-w-0 flex-1 flex-col overflow-hidden rounded-tl-[4cqw] bg-(--ts-panel) pl-[5cqw] pt-[5cqw] ring ring-(--ts-border)">
         <span className="flex flex-col gap-[2cqw]">
           <span className={cn(bar, "w-[11cqw] bg-(--ts-strong)")} />
           <span className={cn(bar, "w-[19cqw] bg-(--ts-muted)")} />
@@ -105,11 +105,11 @@ function Preview({ colors }: { colors: ThemePalette }) {
           {[0, 1, 2].map((tile) => (
             <span
               key={tile}
-              className="h-[12cqw] w-[19cqw] shrink-0 rounded-[2.4cqw] bg-(--ts-tile) shadow-[0_0_0_1px_var(--ts-border)]"
+              className="h-[12cqw] w-[19cqw] shrink-0 rounded-[2.4cqw] bg-(--ts-tile) ring ring-(--ts-border)"
             />
           ))}
         </span>
-        <span className="mt-[2.5cqw] h-[20cqw] w-[70cqw] shrink-0 rounded-[2.4cqw] bg-(--ts-tile) shadow-[0_0_0_1px_var(--ts-border)]" />
+        <span className="mt-[2.5cqw] h-[20cqw] w-[70cqw] shrink-0 rounded-[2.4cqw] bg-(--ts-tile) ring ring-(--ts-border)" />
       </span>
     </span>
   );
@@ -123,7 +123,7 @@ const STEPS = new Map([
 ]);
 
 const ring =
-  "pointer-events-none absolute -inset-1 rounded-lg border sm:rounded-xl transition-opacity duration-150 motion-reduce:transition-none";
+  "pointer-events-none absolute -inset-1 rounded-lg border sm:rounded-xl transition-opacity duration-fast motion-reduce:transition-none";
 
 export type ThemeSelectorProps = Omit<
   ComponentProps<"div">,
@@ -188,7 +188,7 @@ export function ThemeSelector({
       {...props}
       className={cn(
         "flex min-w-0 gap-5",
-        disabled && "pointer-events-none opacity-50",
+        disabled && "pointer-events-none opacity-disabled",
         className,
       )}
     >
@@ -221,7 +221,7 @@ export function ThemeSelector({
                 itemClassName,
               )}
             >
-              <span className="@container absolute inset-0 overflow-hidden rounded-sm sm:rounded-lg bg-[#F4F4F9] transition-colors duration-150 group-hover:bg-[#EDEDF3] motion-reduce:transition-none dark:bg-[#262626] dark:group-hover:bg-[#2C2C2C]">
+              <span className="@container absolute inset-0 overflow-hidden rounded-sm sm:rounded-lg bg-[#F4F4F9] transition-colors duration-fast group-hover:bg-[#EDEDF3] motion-reduce:transition-none dark:bg-[#262626] dark:group-hover:bg-[#2C2C2C]">
                 <Preview colors={theme.colors} />
               </span>
               <span
@@ -246,7 +246,7 @@ export function ThemeSelector({
                 aria-hidden
                 data-slot="theme-selector-label"
                 className={cn(
-                  "text-12 font-medium transition-colors duration-150 motion-reduce:transition-none",
+                  "text-12 font-medium transition-colors duration-fast motion-reduce:transition-none",
                   active ? "text-black dark:text-white" : "text-[#868593]",
                 )}
               >

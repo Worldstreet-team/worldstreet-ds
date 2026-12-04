@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/motion-provider";
 import { StarPrompt } from "@/components/StarPrompt";
 import { CommandMenuLoader } from "@/components/CommandMenuLoader";
 import {
@@ -95,11 +96,13 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex flex-1 flex-col">{children}</div>
+          <MotionProvider>
+            <div className="flex flex-1 flex-col">{children}</div>
+          </MotionProvider>
           <StarPrompt />
           <CommandMenuLoader />
         </ThemeProvider>

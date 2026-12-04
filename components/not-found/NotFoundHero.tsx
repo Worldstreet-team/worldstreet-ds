@@ -3,7 +3,7 @@ import DodgingDigits from "@/components/not-found/DodgingDigits";
 import Rise from "@/components/not-found/Rise";
 
 const CARD =
-  "relative flex min-h-[min(100svh_-_0.75rem,60rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-black/[0.04] bg-[#F5F5F7] dark:border-transparent dark:border-apple dark:bg-[#121212] md:min-h-[min(100svh_-_1.25rem,60rem)]";
+  "relative flex min-h-[min(100svh_-_0.75rem,60rem)] w-full items-center justify-center overflow-hidden rounded-3xl border border-line-subtle bg-[#F5F5F7] dark:bg-[#121212] md:min-h-[min(100svh_-_1.25rem,60rem)]";
 
 const GLOW =
   "pointer-events-none absolute inset-0 hidden bg-[radial-gradient(120%_75%_at_50%_-5%,rgba(255,255,255,0.07),transparent_60%)] dark:block";
@@ -34,7 +34,7 @@ export default function NotFoundHero() {
           </Rise>
 
           <Rise index={2}>
-            <p className="max-w-md font-medium text-black/60 dark:text-white/60 sm:text-20">
+            <p className="max-w-md font-medium text-fg-muted sm:text-20">
               The link is broken or the page moved. Every component is still
               right where you left it.
             </p>

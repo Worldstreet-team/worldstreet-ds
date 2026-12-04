@@ -1,5 +1,5 @@
 import * as React from "react";
-import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
+import { ChevronRight as ChevronRightIcon, MoreH as MoreHIcon } from "reicon-react";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -77,7 +77,7 @@ function BreadcrumbSeparator({
       className={cn("text-fg-disabled [&>svg]:size-glyph-sm", className)}
       {...props}
     >
-      {children ?? <CaretRightIcon weight="regular" />}
+      {children ?? <ChevronRightIcon />}
     </li>
   );
 }
@@ -94,7 +94,7 @@ function BreadcrumbEllipsis({
       className={cn("flex size-control-xs items-center justify-center", className)}
       {...props}
     >
-      <DotsThreeIcon weight="regular" className="size-glyph-sm" />
+      <MoreHIcon className="size-glyph-sm" />
       <span className="sr-only">More</span>
     </span>
   );

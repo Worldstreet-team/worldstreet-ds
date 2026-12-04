@@ -77,7 +77,7 @@ const STRUCK: Stage[] = ["strike", "nudge", "settled"];
 
 const ACCENT_VAR = "--task-accent";
 const CARD =
-  "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_3px_10px_rgba(0,0,0,0.06)] hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_6px_18px_rgba(0,0,0,0.09)] active:brightness-95 dark:bg-[#1F1F1F] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_3px_10px_rgba(0,0,0,0.3)] dark:hover:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_6px_18px_rgba(0,0,0,0.4)] dark:active:brightness-110";
+  "bg-white inset-ring inset-ring-line-subtle hover:bg-surface-hover active:brightness-95 dark:bg-[#1F1F1F] dark:hover:bg-surface-hover dark:active:brightness-110";
 const FOCUS = ``;
 
 function useTiming() {
@@ -166,7 +166,7 @@ function TaskLabel({
       <motion.span
         style={STRIKE_STYLE}
         className={cn(
-          "font-medium tracking-[-0.01em] transition-colors duration-300",
+          "font-medium tracking-[-0.01em] transition-colors duration-slow",
           text,
           struck
             ? "text-neutral-400 dark:text-neutral-500"
@@ -260,7 +260,7 @@ export function TaskItem({
       transition={stage === STAGE.nudge ? timing(NUDGE) : INSTANT}
       onAnimationComplete={onFlicked}
       className={cn(
-        "flex w-fit max-w-full cursor-pointer items-start text-left transition-[filter,box-shadow] duration-300",
+        "flex w-fit max-w-full cursor-pointer items-start text-left transition-[filter,background-color] duration-slow",
         SIZES[size].row,
         CARD,
         FOCUS,

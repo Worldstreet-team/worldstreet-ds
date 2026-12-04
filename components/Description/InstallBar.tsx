@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { CaretUpDownIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { ChevronExpandY as ChevronExpandYIcon, X as XIcon } from "reicon-react";
 import {
   installCommand,
   PACKAGE_MANAGERS,
@@ -16,18 +16,19 @@ import {
 } from "@/lib/components";
 import { cn } from "@/lib/utils";
 import CopyButton from "../CopyButton";
+import { duration, ease } from "@/lib/motion-tokens";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = ease.standard;
 
 // closing reads as one gesture: the text blurs away first, then the bar folds shut behind it
 const barVariants: Variants = {
   hidden: {
     width: 0,
-    transition: { width: { duration: 0.26, ease: EASE, delay: 0.11 } },
+    transition: { width: { duration: duration.standard, ease: EASE, delay: 0.11 } },
   },
   shown: {
     width: "auto",
-    transition: { width: { duration: 0.3, ease: EASE }, delayChildren: 0.06 },
+    transition: { width: { duration: duration.slow, ease: EASE }, delayChildren: 0.06 },
   },
 };
 
@@ -35,12 +36,12 @@ const contentVariants: Variants = {
   hidden: {
     opacity: 0,
     filter: "blur(4px)",
-    transition: { duration: 0.13, ease: "easeIn" },
+    transition: { duration: duration.fast, ease: ease.exit },
   },
   shown: {
     opacity: 1,
     filter: "blur(0px)",
-    transition: { duration: 0.24, ease: "easeOut" },
+    transition: { duration: duration.standard, ease: ease.standard },
   },
 };
 
@@ -91,14 +92,14 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   const installTransition = reduceMotion
     ? instant
     : open
-      ? { duration: 0.12, ease: "easeIn" as const }
-      : { duration: 0.16, delay: 0.14, ease: "easeOut" as const };
+      ? { duration: duration.fast, ease: ease.exit }
+      : { duration: duration.fast, delay: 0.14, ease: ease.standard };
 
   const crossTransition = reduceMotion
     ? instant
     : open
-      ? { duration: 0.16, delay: 0.06, ease: "easeOut" as const }
-      : { duration: 0.1, ease: "easeIn" as const };
+      ? { duration: duration.fast, delay: 0.06, ease: ease.standard }
+      : { duration: duration.fast, ease: ease.exit };
 
   const toggle = () => {
     setMenuOpen(false);
@@ -108,7 +109,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
   return (
     <div
       ref={ref}
-      className="flex items-center rounded-l-lg border border-r-0 border-black/[0.06] bg-muted p-2 shadow-sm dark:border-transparent dark:border-apple"
+      className="flex items-center rounded-l-lg bg-popover p-2 shadow-overlay"
     >
       <motion.button
         layout={reduceMotion ? false : "size"}
@@ -117,14 +118,14 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
         aria-expanded={open}
         aria-label={open ? "Close install command" : "Show install command"}
         transition={{
-          layout: { duration: 0.24, ease: EASE, delay: open ? 0 : 0.1 },
+          layout: { duration: duration.standard, ease: EASE, delay: open ? 0 : 0.1 },
         }}
         className="flex h-control-sm shrink-0 cursor-pointer items-center justify-center rounded-pill bg-popover px-control-x-sm text-12 font-medium"
       >
         {/* an invisible copy of the active label sizes the pill, so layout can animate the width while both labels crossfade in place */}
         <span aria-hidden className="grid place-items-center">
           <span className="invisible col-start-1 row-start-1">
-            {open ? <XIcon weight="regular" className="size-glyph-sm" /> : "Install"}
+            {open ? <XIcon className="size-glyph-sm" /> : "Install"}
           </span>
           <motion.span
             className="col-start-1 row-start-1"
@@ -144,7 +145,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
             }}
             transition={crossTransition}
           >
-            <XIcon weight="regular" className="size-glyph-sm" />
+            <XIcon className="size-glyph-sm" />
           </motion.span>
         </span>
       </motion.button>
@@ -173,7 +174,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                   className="flex h-control-sm cursor-pointer items-center gap-2 rounded-control bg-popover px-2 text-12 font-medium"
                 >
                   {pm}
-                  <CaretUpDownIcon weight="bold" className="size-glyph-xs opacity-45" />
+                  <ChevronExpandYIcon strokeWidth={2} className="size-glyph-xs text-fg-muted" />
                 </button>
 
                 <AnimatePresence>
@@ -182,8 +183,8 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.12, ease: "easeOut" }}
-                      className="absolute left-0 top-full z-50 mt-2 rounded-sm bg-popover p-1 shadow-lg"
+                      transition={{ duration: duration.fast, ease: ease.standard }}
+                      className="absolute left-0 top-full z-popover mt-2 rounded-sm bg-popover p-1 shadow-overlay"
                     >
                       {PACKAGE_MANAGERS.map((manager) => (
                         <li key={manager}>
@@ -197,7 +198,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
                               "w-full cursor-pointer rounded-xs px-2 py-1 text-left text-12 font-medium transition-colors",
                               pm === manager
                                 ? "text-foreground"
-                                : "text-foreground/40 hover:text-foreground/70",
+                                : "text-fg-muted hover:text-fg",
                             )}
                           >
                             {manager}
@@ -211,7 +212,7 @@ export default function InstallBar({ item }: { item: ComponentItem }) {
 
               <span aria-hidden className="h-4 w-px bg-foreground/12" />
 
-              <code className="max-w-[34vw] truncate font-mono text-12 tracking-tight text-foreground/45">
+              <code className="max-w-[34vw] truncate font-mono text-12 tracking-tight text-fg-muted">
                 {prefix}
                 <span className="font-semibold text-foreground">{suffix}</span>
               </code>

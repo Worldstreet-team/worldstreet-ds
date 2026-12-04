@@ -1,6 +1,12 @@
 'use client'
 
-import { ArrowCounterClockwiseIcon, CheckIcon, CopyIcon, ThumbsDownIcon, ThumbsUpIcon } from "@phosphor-icons/react/ssr";
+import {
+  Check as CheckIcon,
+  Copy as CopyIcon,
+  RotateLeft as RotateLeftIcon,
+  ThumbsDown as ThumbsDownIcon,
+  ThumbsUp as ThumbsUpIcon,
+} from "reicon-react";
 import { AnimatePresence, motion, useReducedMotion, type Transition, type Variants } from 'motion/react'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
@@ -244,7 +250,7 @@ function Word({ animate, ink, children }: { animate: boolean; ink?: string; chil
         })
         if (ink) {
             const settled = getComputedStyle(el).color
-            el.animate([{ color: ink }, { color: settled }], { duration: DEVELOP_MS, delay, easing: 'ease-out', fill: 'backwards' })
+            el.animate([{ color: ink }, { color: settled }], { duration: DEVELOP_MS, delay, easing: 'ease-standard', fill: 'backwards' })
         }
     }, [animate, ink])
 
@@ -306,7 +312,7 @@ function renderInline(nodes: Inline[], ctx: Ctx): React.ReactNode[] {
                     {children}
                 </a>
             ) : (
-                <span key={`a${key}`} className="underline decoration-[1.5px] underline-offset-4 opacity-80">
+                <span key={`a${key}`} className="underline decoration-[1.5px] underline-offset-4">
                     {children}
                 </span>
             ),
@@ -353,7 +359,7 @@ function Caret({ ink, reduced, trackRef }: { ink?: string; reduced: boolean; tra
             ref={ref}
             aria-hidden
             data-slot="streaming-response-caret"
-            className="ml-2 inline-block size-[0.4em] rounded-full bg-current align-[0.05em] opacity-60 motion-safe:animate-pulse"
+            className="ml-2 inline-block size-[0.4em] rounded-full bg-current align-[0.05em] motion-safe:animate-pulse"
             style={ink ? { backgroundColor: ink } : undefined}
         />
     )
@@ -373,10 +379,10 @@ function CodeBlock({ lang, text, children }: { lang: string; text: string; child
 
     return (
         <div className="overflow-hidden rounded-lg border border-black/[0.06] bg-black/[0.03] dark:border-white/[0.08] dark:bg-white/[0.04]">
-            <div className="flex h-10 items-center justify-between pr-2 pl-4 text-[12px] text-black/45 dark:text-white/45">
+            <div className="flex h-10 items-center justify-between pr-2 pl-4 text-[12px] text-fg-muted">
                 <span className="font-mono">{lang || 'code'}</span>
                 <IconButton label={copied ? 'Copied' : 'Copy code'} onClick={copy} className="size-control-sm">
-                    <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
+                    <SwapIcon on={copied} off={<CopyIcon className="size-4" />} onIcon={<CheckIcon className="size-4" />} />
                 </IconButton>
             </div>
             <pre className="overflow-x-auto px-4 pb-4 font-mono text-[13px] leading-6">
@@ -561,11 +567,11 @@ function StreamingResponse({
                         initial={reduced ? false : 'hidden'}
                         animate="show"
                         exit="hidden"
-                        className="-ml-2 mt-2 flex items-center text-black/45 dark:text-white/45"
+                        className="-ml-2 mt-2 flex items-center text-fg-muted"
                     >
                         <motion.span variants={itemVariants}>
                             <IconButton label={copied ? 'Copied' : 'Copy'} onClick={copy}>
-                                <SwapIcon on={copied} off={<CopyIcon weight="duotone" className="size-4" />} onIcon={<CheckIcon weight="regular" className="size-4" />} />
+                                <SwapIcon on={copied} off={<CopyIcon className="size-4" />} onIcon={<CheckIcon className="size-4" />} />
                             </IconButton>
                         </motion.span>
                         {onRetry && (
@@ -584,7 +590,7 @@ function StreamingResponse({
                                         animate={{ rotate: -360 }}
                                         transition={{ type: 'spring', duration: 0.7, bounce: 0.2 }}
                                     >
-                                        <ArrowCounterClockwiseIcon weight="regular" className="size-4" />
+                                        <RotateLeftIcon className="size-4" />
                                     </motion.span>
                                 </IconButton>
                             </motion.span>
@@ -608,7 +614,7 @@ function StreamingResponse({
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={POP}
                                         >
-                                            <Icon className="size-icon-sm" weight={active ? 'fill' : 'duotone'} />
+                                            <Icon className="size-icon-sm" weight={active ? 'Filled' : 'Outline'} />
                                         </motion.span>
                                     </IconButton>
                                 </motion.span>
@@ -656,7 +662,7 @@ function renderBlock(block: Block, ctx: Ctx, caret: boolean, final = true): Reac
     }
     if (block.type === 'quote') {
         return (
-            <blockquote className="border-l-2 border-black/15 pl-4 text-black/70 dark:border-white/20 dark:text-white/70">
+            <blockquote className="border-l-2 border-black/15 pl-4 text-fg-secondary dark:border-white/20">
                 {inline(block.text, caret)}
             </blockquote>
         )
@@ -667,7 +673,7 @@ function renderBlock(block: Block, ctx: Ctx, caret: boolean, final = true): Reac
             <List
                 start={block.type === 'ol' && block.start !== 1 ? block.start : undefined}
                 className={cn(
-                    'flex flex-col gap-2 pl-5 marker:text-black/35 dark:marker:text-white/35',
+                    'flex flex-col gap-2 pl-5 marker:text-fg-muted',
                     block.type === 'ul' ? 'list-disc' : 'list-decimal marker:tabular-nums',
                 )}
             >

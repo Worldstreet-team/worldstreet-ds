@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { SealCheckIcon, StarIcon, ThumbsUpIcon } from "@phosphor-icons/react/ssr";
+import { Star as StarIcon, ThumbsUp as ThumbsUpIcon, Verify as VerifyIcon } from "reicon-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -45,7 +45,7 @@ function ReviewItem({ review, locale }: { review: Review; locale: string }) {
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(review.date));
 
   return (
-    <li className="flex flex-col gap-stack-sm border-b border-line-subtle py-stack-lg first:pt-0 last:border-b-0">
+    <li className="flex flex-col gap-stack-sm py-stack-lg first:pt-0">
       <div className="flex items-center gap-stack-sm">
         <Avatar size="sm">
           <AvatarFallback>{review.author[0]}</AvatarFallback>
@@ -56,7 +56,7 @@ function ReviewItem({ review, locale }: { review: Review; locale: string }) {
             <time dateTime={review.date}>{date}</time>
             {review.verified && (
               <span className="flex items-center gap-1 text-success-text">
-                <SealCheckIcon weight="fill" aria-hidden className="size-glyph-sm" />
+                <VerifyIcon weight="Filled" aria-hidden className="size-glyph-sm" />
                 Verified purchase
               </span>
             )}
@@ -78,7 +78,7 @@ function ReviewItem({ review, locale }: { review: Review; locale: string }) {
         onClick={() => setVoted(!voted)}
         className="-ml-control-x-sm self-start text-fg-muted aria-pressed:text-brand-text"
       >
-        <ThumbsUpIcon weight={voted ? "fill" : "duotone"} />
+        <ThumbsUpIcon weight={voted ? "Filled" : "Outline"} />
         Helpful
         {helpful > 0 && <span className="tabular-nums">({helpful})</span>}
       </Button>
@@ -129,7 +129,7 @@ function Reviews({
     >
       <div className="grid gap-stack-xl @3xl:grid-cols-3">
         <div className="flex flex-col gap-stack-md">
-          <h2 id={`${id}-title`} className="type-heading-3 text-fg">
+          <h2 id={`${id}-title`} className="type-section text-fg">
             {title}
           </h2>
           <div className="flex items-end gap-stack-sm">
@@ -156,13 +156,13 @@ function Reviews({
                       setShown(PAGE);
                     }}
                     className={cn(
-                      "group flex h-control-sm w-full cursor-pointer items-center gap-stack-sm rounded-sm px-2 transition-colors hover:bg-surface-hover disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none",
+                      "press group flex h-control-sm w-full cursor-pointer items-center gap-stack-sm rounded-sm px-2 transition-[color,background-color,scale] hover:bg-surface-hover disabled:cursor-default disabled:opacity-disabled disabled:hover:bg-transparent motion-reduce:transition-none",
                       active && "bg-brand-bg-subtle",
                     )}
                   >
                     <span className="flex w-8 shrink-0 items-center gap-1 type-label-sm text-fg tabular-nums">
                       {star}
-                      <StarIcon weight="fill" aria-hidden className="size-glyph-sm text-brand-solid" />
+                      <StarIcon weight="Filled" aria-hidden className="size-glyph-sm text-brand-solid" />
                     </span>
                     <Progress value={n} max={total || 1} aria-hidden className="flex-1" />
                     <span className="w-8 shrink-0 text-right type-label-sm text-fg-muted tabular-nums">

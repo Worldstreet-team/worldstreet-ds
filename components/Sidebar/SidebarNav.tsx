@@ -36,7 +36,7 @@ const Rail = ({
     aria-hidden
     style={{ opacity: visible && y !== null ? 1 : 0, color }}
     className={cn(
-      "pointer-events-none absolute inset-0 transition-opacity duration-200 motion-reduce:transition-none",
+      "pointer-events-none absolute inset-0 transition-opacity duration-standard motion-reduce:transition-none",
       className,
     )}
   >
@@ -46,7 +46,7 @@ const Rail = ({
         height: Math.max(0, (y ?? 0) - CORNER - from),
         backgroundImage: DASH,
       }}
-      className="absolute left-1 w-px transition-[top,height] duration-200 motion-reduce:transition-none"
+      className="absolute left-1 w-px transition-[top,height] duration-standard motion-reduce:transition-none"
     />
     <svg
       width="12"
@@ -54,7 +54,7 @@ const Rail = ({
       viewBox="0 0 12 7"
       fill="none"
       style={{ top: (y ?? 0) - CORNER }}
-      className="absolute left-1 transition-[top] duration-200 motion-reduce:transition-none"
+      className="absolute left-1 transition-[top] duration-standard motion-reduce:transition-none"
     >
       <path
         d="M0.5 0a6 6 0 0 0 6 6H12"
@@ -150,7 +150,7 @@ const SidebarGroup = ({
 
   return (
     <div className="flex flex-col">
-      <span className="pb-2 pl-1 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/40">
+      <span className="pb-2 pl-1 pr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
         {label}
       </span>
 
@@ -163,7 +163,7 @@ const SidebarGroup = ({
           from={hoverFrom}
           y={hoverY}
           visible={hovering && hoverIndex !== activeIndex}
-          className="text-foreground/30"
+          className="text-fg-muted"
         />
         <Rail y={activeY} visible={activeY !== null} color={ACTIVE_COLOR} />
 
@@ -191,10 +191,10 @@ const SidebarGroup = ({
               data-active={isActive}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex h-control-sm items-center rounded-control pl-5 pr-2 text-14 transition-colors duration-200",
+                "flex h-control-sm items-center rounded-control pl-5 pr-2 text-14 transition-colors duration-standard",
                 isActive
                   ? "text-foreground"
-                  : "text-foreground/50 hover:text-foreground/80",
+                  : "text-fg-muted hover:text-fg",
               )}
             >
               {item.name}

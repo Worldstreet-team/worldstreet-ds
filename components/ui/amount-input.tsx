@@ -174,7 +174,7 @@ function AmountInput({
           ...style,
         }}
         className={cn(
-          "w-full min-w-0 rounded-control border border-line-control bg-transparent px-control-x text-fg tabular-nums transition-colors placeholder:text-fg-muted disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-fg-disabled aria-invalid:border-error-border motion-reduce:transition-none",
+          "w-full min-w-0 rounded-control bg-surface-hover px-control-x text-fg tabular-nums transition-colors placeholder:text-fg-muted disabled:cursor-not-allowed disabled:text-fg-disabled aria-invalid:bg-error-bg-subtle aria-invalid:rounded-b-none aria-invalid:border-b-2 aria-invalid:border-error-default motion-reduce:transition-none",
           size === "xl"
             ? "h-control-xl type-heading-2"
             : "h-control-md type-body md:type-body-sm",

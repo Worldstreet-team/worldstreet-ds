@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { CreditCardIcon, PaperPlaneTiltIcon, PiggyBankIcon, ReceiptIcon } from "@phosphor-icons/react/ssr";
+import {
+  Card as CardIcon,
+  MoneyBag as MoneyBagIcon,
+  Receipt as ReceiptIcon,
+  Send as SendIcon,
+} from "reicon-react";
 import { Label } from "@/components/ui/label";
 import {
   NavigationMenu,
@@ -14,13 +19,13 @@ import {
 import { Switch } from "@/components/ui/switch";
 
 const PAY = [
-  { icon: PaperPlaneTiltIcon, title: "Send money", body: "To any bank account in seconds." },
+  { icon: SendIcon, title: "Send money", body: "To any bank account in seconds." },
   { icon: ReceiptIcon, title: "Pay bills", body: "Power, TV, data and airtime." },
 ];
 
 const SAVE = [
-  { icon: PiggyBankIcon, title: "Savings goals", body: "Put money aside for something." },
-  { icon: CreditCardIcon, title: "Cards", body: "Freeze, unfreeze and set limits." },
+  { icon: MoneyBagIcon, title: "Savings goals", body: "Put money aside for something." },
+  { icon: CardIcon, title: "Cards", body: "Freeze, unfreeze and set limits." },
 ];
 
 function Panel({ items }: { items: typeof PAY }) {
@@ -29,7 +34,7 @@ function Panel({ items }: { items: typeof PAY }) {
       {items.map(({ icon: Icon, title, body }) => (
         <li key={title}>
           <NavigationMenuLink href="#" className="items-start gap-stack-sm p-stack-sm">
-            <Icon weight="duotone" aria-hidden className="text-brand-text" />
+            <Icon aria-hidden className="size-icon-sm text-brand-text" />
             <span className="flex flex-col gap-1">
               <span className="type-label text-fg">{title}</span>
               <span>{body}</span>

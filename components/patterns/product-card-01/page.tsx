@@ -5,10 +5,12 @@ const IMAGE = {
   alt: "Black over-ear headphones",
 };
 
+const OPTIONS = [{ name: "Colour", values: [{ value: "Black" }, { value: "Silver" }] }];
+
 export default function Page() {
   return (
     <main className="mx-auto grid max-w-6xl gap-stack-xl p-card">
-      <section className="grid grid-cols-1 gap-x-stack-grid gap-y-stack-lg sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-x-stack-grid gap-y-stack-lg lg:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
           <ProductCard
             key={i}
@@ -20,8 +22,7 @@ export default function Page() {
             rating={4.6}
             reviewCount={623}
             distance="448km away"
-            options={["Black", "Standard"]}
-            optionsHint="Default"
+            options={OPTIONS}
           />
         ))}
       </section>
@@ -37,8 +38,7 @@ export default function Page() {
           rating={4.6}
           reviewCount={623}
           distance="448km away"
-          options={["Black", "Standard"]}
-          optionsHint="Default"
+          options={OPTIONS}
         />
       </section>
     </main>

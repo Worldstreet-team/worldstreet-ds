@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { DotsSixVerticalIcon } from "@phosphor-icons/react/ssr";
+import { Reorder as ReorderIcon } from "reicon-react";
 import { Squircle } from "@squircle-js/react";
 import MatrixOrb, { type MatrixOrbState } from "@/components/ui/matrix-orb";
 import { usePreviewControl } from "@/components/preview/PreviewControls";
@@ -33,13 +33,13 @@ export default function MatrixOrbPage() {
           dragMomentum={false}
           dragElastic={0}
           whileDrag={{ scale: 1.03 }}
-          className="border-apple absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-xl backdrop-blur"
+          className="inset-ring inset-ring-line-subtle absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-1 bg-muted p-1 shadow-overlay backdrop-blur"
         >
           <span
-            className="cursor-grab pr-1 pl-1 text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+            className="cursor-grab pr-1 pl-1 text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
             aria-hidden
           >
-            <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
+            <ReorderIcon className="size-icon-sm" />
           </span>
 
           {STATES.map((option) => {
@@ -56,12 +56,12 @@ export default function MatrixOrbPage() {
                   <motion.span
                     layoutId="matrix-orb-state-pill"
                     transition={slide}
-                    className="absolute inset-0 rounded-sm bg-background shadow-sm"
+                    className="absolute inset-0 rounded-sm bg-background"
                   />
                 )}
                 <span
-                  className={`relative transition-colors duration-200 ${
-                    selected ? "text-foreground" : "text-foreground/50"
+                  className={`relative transition-colors duration-standard ${
+                    selected ? "text-foreground" : "text-fg-muted"
                   }`}
                 >
                   {option}

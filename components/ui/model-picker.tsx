@@ -1,6 +1,6 @@
 'use client'
 
-import { CaretUpDownIcon, CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon, ChevronExpandY as ChevronExpandYIcon, Search as SearchIcon } from "reicon-react";
 import {
     AnimatePresence,
     animate,
@@ -85,8 +85,8 @@ function Meter({ label, value }: { label: string; value: number }) {
                     <span
                         key={i}
                         className={cn(
-                            'h-2 w-1 rounded-full bg-current transition-opacity duration-300',
-                            i < value ? 'opacity-80' : 'opacity-15',
+                            'h-2 w-1 rounded-full bg-current transition-opacity duration-slow',
+                            i < value ? 'opacity-[0.8]' : 'opacity-[0.15]',
                         )}
                         style={{ transitionDelay: `${i * 30}ms` }}
                     />
@@ -431,7 +431,7 @@ function ModelPicker({
                 onClick={() => (open ? close(selectedId, 'pointer') : show())}
                 onKeyDown={onTriggerKey}
                 className={cn(
-                    'flex h-control-sm cursor-pointer items-center gap-2 rounded-full pr-2 pl-2 text-[13px] font-medium text-black/90 transition-colors hover:bg-black/[0.05] dark:text-white/90 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
+                    'flex h-control-sm cursor-pointer items-center gap-2 rounded-full pr-2 pl-2 text-[13px] font-medium text-fg transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/25',
                     phase !== 'closed' && 'opacity-0',
                 )}
             >
@@ -456,7 +456,7 @@ function ModelPicker({
                     animate={{ opacity: phase === 'closed' ? 0.45 : 0 }}
                     transition={reduced || phase !== 'closed' ? INSTANT : { duration: 0.25 }}
                 >
-                    <CaretUpDownIcon weight="regular" className="size-4" />
+                    <ChevronExpandYIcon className="size-4" />
                 </motion.span>
             </button>
 
@@ -465,21 +465,21 @@ function ModelPicker({
                     <div
                         ref={surfaceRef}
                         aria-hidden
-                        className="pointer-events-none absolute top-0 left-0 z-50 border border-black/[0.08] bg-white opacity-0 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] dark:border-white/[0.08] dark:bg-[#1c1c1c] dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)]"
+                        className="pointer-events-none absolute top-0 left-0 z-popover border border-black/[0.08] bg-white opacity-0 shadow-overlay dark:border-white/[0.08] dark:bg-[#1c1c1c]"
                     />
                     <div
                         ref={contentRef}
                         data-slot="model-picker-panel"
                         onKeyDown={onPanelKey}
                         className={cn(
-                            'absolute top-0 left-0 z-50 flex flex-col [clip-path:inset(50%)]',
+                            'absolute top-0 left-0 z-popover flex flex-col [clip-path:inset(50%)]',
                             phase === 'closing' && 'pointer-events-none',
                         )}
                         style={{ width: PANEL_WIDTH }}
                     >
                         {searchable && (
-                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-black/40 dark:border-white/[0.06] dark:text-white/40">
-                                <MagnifyingGlassIcon weight="duotone" className="size-4 shrink-0" />
+                            <div className="flex h-10 items-center gap-2 border-b border-black/[0.06] px-4 text-fg-muted dark:border-white/[0.06]">
+                                <SearchIcon className="size-4 shrink-0" />
                                 <input
                                     ref={inputRef}
                                     value={query}
@@ -493,7 +493,7 @@ function ModelPicker({
                                     aria-controls={listId}
                                     aria-activedescendant={current ? `${id}-option-${active}` : undefined}
                                     aria-label="Search models"
-                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black placeholder:text-black/35 dark:text-white dark:placeholder:text-white/35"
+                                    className="h-full min-w-0 flex-1 bg-transparent text-[13px] text-black placeholder:text-fg-muted dark:text-white"
                                 />
                             </div>
                         )}
@@ -516,7 +516,7 @@ function ModelPicker({
                             {groups.map((group, g) => (
                                 <div key={`${group.provider ?? ''}-${g}`} role="group" aria-label={group.provider}>
                                     {group.provider && (
-                                        <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-black/35 dark:text-white/35">
+                                        <div className="px-2 pt-2 pb-1 text-[11px] font-medium text-fg-muted">
                                             {group.provider}
                                         </div>
                                     )}
@@ -536,8 +536,8 @@ function ModelPicker({
                                                 className={cn(
                                                     'relative flex h-control-md cursor-pointer items-center gap-2 rounded-control px-2 text-[13px] font-medium transition-colors',
                                                     i === active || model.id === foldTo
-                                                        ? 'text-black/90 dark:text-white/90'
-                                                        : 'text-black/65 dark:text-white/65',
+                                                        ? 'text-fg'
+                                                        : 'text-fg-secondary',
                                                 )}
                                             >
                                                 <span
@@ -548,9 +548,9 @@ function ModelPicker({
                                                 </span>
                                                 <span className="relative min-w-0 flex-1 truncate">{model.name}</span>
                                                 {isSelected && (
-                                                    <CheckIcon weight="regular"
+                                                    <CheckIcon
                                                         className={cn(
-                                                            'relative size-4 shrink-0 opacity-60 transition-opacity duration-150',
+                                                            'relative size-4 shrink-0 opacity-dim transition-opacity duration-fast',
                                                             phase === 'closing' && 'opacity-0',
                                                         )}
                                                     />
@@ -561,14 +561,14 @@ function ModelPicker({
                                 </div>
                             ))}
                             {!filtered.length && (
-                                <div className="px-2 py-6 text-center text-[13px] text-black/40 dark:text-white/40">
+                                <div className="px-2 py-6 text-center text-[13px] text-fg-muted">
                                     No models match
                                 </div>
                             )}
                         </div>
 
                         {detailed && current && (
-                            <div className="flex flex-col gap-2 border-t border-black/[0.06] px-4 py-3 text-[12px] text-black/45 dark:border-white/[0.06] dark:text-white/45">
+                            <div className="flex flex-col gap-2 border-t border-black/[0.06] px-4 py-3 text-[12px] text-fg-muted dark:border-white/[0.06]">
                                 <span className="relative grid">
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         <motion.span
@@ -577,7 +577,7 @@ function ModelPicker({
                                             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                                             exit={{ opacity: 0, y: -4, filter: 'blur(3px)' }}
                                             transition={reduced ? INSTANT : SLIDE}
-                                            className="col-start-1 row-start-1 truncate text-black/70 dark:text-white/70"
+                                            className="col-start-1 row-start-1 truncate text-fg-secondary"
                                         >
                                             {current.description ?? current.name}
                                         </motion.span>

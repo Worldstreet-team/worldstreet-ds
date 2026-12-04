@@ -277,6 +277,48 @@
         }
       }
     },
+    "hero": {
+      "$type": "typography",
+      "$description": "One large headline on a page, in the brand font",
+      "$value": {
+        "fontFamily": "{ws.font.family.brand}",
+        "fontSize": "{ws.font.size.48}",
+        "fontWeight": "{ws.font.weight.semibold}",
+        "lineHeight": 1.1667,
+        "letterSpacing": "{ws.font.tracking.tight}"
+      },
+      "$extensions": {
+        "ws.type": {
+          "lineHeightPx": 56,
+          "mobile": {
+            "fontSize": "{ws.font.size.32}",
+            "lineHeight": 1.25,
+            "lineHeightPx": 40
+          }
+        }
+      }
+    },
+    "section": {
+      "$type": "typography",
+      "$description": "Heading that opens a band of a page, in the brand font",
+      "$value": {
+        "fontFamily": "{ws.font.family.brand}",
+        "fontSize": "{ws.font.size.32}",
+        "fontWeight": "{ws.font.weight.semibold}",
+        "lineHeight": 1.25,
+        "letterSpacing": "{ws.font.tracking.tight}"
+      },
+      "$extensions": {
+        "ws.type": {
+          "lineHeightPx": 40,
+          "mobile": {
+            "fontSize": "{ws.font.size.24}",
+            "lineHeight": 1.3333,
+            "lineHeightPx": 32
+          }
+        }
+      }
+    },
     "heading-1": {
       "$type": "typography",
       "$description": "Page title",

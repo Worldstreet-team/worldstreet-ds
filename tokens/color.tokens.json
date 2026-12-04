@@ -1,5 +1,5 @@
 {
-  "$description": "WorldStreet color tokens (DTCG 2025.10). Source of truth for rare-ui. Edit here, then run npm run tokens. Dark is the default theme.",
+  "$description": "WorldStreet color tokens (DTCG 2025.10). Source of truth for rare-ui. Edit here, then run npm run tokens. Light is the default theme.",
   "ws": {
     "color": {
       "gold": {
@@ -1088,7 +1088,13 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.900}"
+        "$value": "{ws.color.zinc.800}",
+        "$extensions": {
+          "ws.mix": {
+            "into": "{ws.color.zinc.950}",
+            "amount": 0.6
+          }
+        }
       },
       "surface-hover": {
         "$type": "color",
@@ -1165,6 +1171,13 @@
       "inverse-on-solid": {
         "$type": "color",
         "$value": "{ws.color.zinc.950}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "ws.alpha": 0.6
+        }
       },
       "focus-ring": {
         "$type": "color",
@@ -1374,7 +1387,13 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.50}"
+        "$value": "{ws.color.zinc.100}",
+        "$extensions": {
+          "ws.mix": {
+            "into": "#FFFFFF",
+            "amount": 0.55
+          }
+        }
       },
       "surface-hover": {
         "$type": "color",
@@ -1451,6 +1470,13 @@
       "inverse-on-solid": {
         "$type": "color",
         "$value": "#FFFFFF"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{ws.color.zinc.950}",
+        "$extensions": {
+          "ws.alpha": 0.4
+        }
       },
       "focus-ring": {
         "$type": "color",

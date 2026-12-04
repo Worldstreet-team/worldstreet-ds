@@ -361,8 +361,8 @@ function PromptBox({
             data-charging={charging || undefined}
             data-disabled={disabled || undefined}
             className={cn(
-                'relative flex w-144 max-w-full flex-col rounded-2xl border border-black/[0.08] bg-white font-sans text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#0f0f0f] dark:text-white',
-                disabled && 'opacity-60',
+                'relative flex w-144 max-w-full flex-col rounded-2xl border border-black/[0.08] bg-white font-sans text-black dark:border-white/10 dark:bg-[#0f0f0f] dark:text-white',
+                disabled && 'opacity-disabled',
                 className,
             )}
             {...props}
@@ -432,7 +432,7 @@ function PromptBox({
                         key={ghost.id}
                         ref={ghostRef}
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-4 z-10 overflow-hidden"
+                        className="pointer-events-none absolute inset-x-4 z-1 overflow-hidden"
                         style={{
                             top: 16 - (flyWords ? RISE : 0),
                             height: ghost.height + (flyWords ? RISE : 0),
@@ -480,11 +480,11 @@ function PromptBox({
                                 exit="exit"
                                 transition={reduced ? INSTANT : SWAP}
                                 data-slot="prompt-box-effort"
-                                className="flex items-center gap-2 text-black/75 dark:text-white/80"
+                                className="flex items-center gap-2 text-fg-secondary"
                             >
                                 <span
                                     aria-hidden
-                                    className="flex h-3 items-end gap-1 transition-colors duration-300"
+                                    className="flex h-3 items-end gap-1 transition-colors duration-slow"
                                     style={{ color: effort.color ?? rgba(NEUTRAL, 1) }}
                                 >
                                     {efforts.map((item, i) => (
@@ -524,7 +524,7 @@ function PromptBox({
                                     animate="center"
                                     exit="exit"
                                     transition={reduced ? INSTANT : SWAP}
-                                    className="text-[#868593]/70"
+                                    className="text-fg-secondary"
                                 >
                                     {hint}
                                 </motion.span>
@@ -642,7 +642,7 @@ function PromptBox({
                         <motion.span
                             ref={iconRef}
                             // stays dark until the fill reaches it, or it vanishes on the white dark-mode button
-                            className={cn('relative grid size-4 place-items-center transition-colors duration-200', charging && level > 0 && 'text-white')}
+                            className={cn('relative grid size-4 place-items-center transition-colors duration-standard', charging && level > 0 && 'text-white')}
                         >
                             {/* both icons share one cell; popLayout mismeasures svgs and drops the square low */}
                             <AnimatePresence initial={false}>

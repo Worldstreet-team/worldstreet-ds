@@ -71,26 +71,26 @@ const squircle = (width: number, height: number, radius: number) =>
 const TILE_CLIP = `path('${squircle(TILE, TILE, TILE_RADIUS)}')`;
 
 const TONES: Record<Exclude<ToastType, "default">, string> = {
-  success: "bg-[#34C759] text-white dark:bg-[#30D158]",
-  error: "bg-[#FF3B30] text-white dark:bg-[#FF453A]",
-  warning: "bg-[#FF9500] text-white dark:bg-[#FF9F0A]",
-  info: "bg-[#007AFF] text-white dark:bg-[#0A84FF]",
-  loading: "bg-[#F4F4F9] text-[#868593] dark:bg-[#2C2C2E] dark:text-[#9B9AA7]",
+  success: "bg-success-solid text-success-on-solid",
+  error: "bg-error-solid text-error-on-solid",
+  warning: "bg-dispute-solid text-dispute-on-solid",
+  info: "bg-info-solid text-info-on-solid",
+  loading: "bg-surface-hover text-fg-muted",
 };
 
-const POP = { type: "spring", stiffness: 520, damping: 30 } as const;
+const POP = { type: "spring", visualDuration: 0.25, bounce: 0.1 } as const;
 // critically damped, so the tile eases in without the glyph's bounce
-const SETTLE = { type: "spring", stiffness: 320, damping: 36 } as const;
-const DRAW = { duration: 0.3, delay: 0.1, ease: "easeOut" } as const;
+const SETTLE = { type: "spring", visualDuration: 0.4, bounce: 0 } as const;
+const DRAW = { duration: 0.3, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const } as const;
 // sonner's enter slide is 400ms, so the icon waits for most of it before popping in
 const ARRIVAL = 0.32;
 const INSTANT = { duration: 0 } as const;
 // a promise result waits for the spinner to leave, then the tile gives one small bump
-const LEAVE = { duration: 0.14, ease: "easeIn" } as const;
+const LEAVE = { duration: 0.15, ease: [0.7, 0, 0.84, 0] as const } as const;
 const BUMP = {
-  duration: 0.4,
+  duration: 0.3,
   delay: LEAVE.duration,
-  ease: "easeOut" as const,
+  ease: [0.22, 1, 0.36, 1] as const,
   times: [0, 0.4, 1],
 };
 
@@ -180,7 +180,7 @@ function ToastIcon({ type }: { type: Exclude<ToastType, "default"> }) {
       }
       style={{ width: TILE, height: TILE, clipPath: TILE_CLIP }}
       className={cn(
-        "relative shrink-0 transition-colors duration-200 motion-reduce:transition-none",
+        "relative shrink-0 transition-colors duration-standard motion-reduce:transition-none",
         TONES[type],
       )}
     >
@@ -249,9 +249,9 @@ export function ToastCard({
       data-slot="toast"
       data-type={type}
       {...props}
-      // drop-shadow, since a box-shadow would be cut off by the squircle clip; its blur reads about twice a box-shadow's
+      // drop-shadow, since a box-shadow would be cut off by the squircle clip
       className={cn(
-        "relative h-full w-full [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.05))_drop-shadow(0_2px_5px_rgba(0,0,0,0.06))] dark:[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.3))_drop-shadow(0_2px_5px_rgba(0,0,0,0.3))]",
+        "relative h-full w-full drop-shadow-overlay",
         className,
       )}
     >
@@ -262,7 +262,7 @@ export function ToastCard({
           borderRadius: CARD_RADIUS,
           clipPath: outline ? `path('${outline}')` : undefined,
         }}
-        className="relative flex h-full items-center bg-white dark:bg-[#1C1C1E]"
+        className="relative flex h-full items-center bg-popover"
       >
         {outline && (
           <svg
@@ -276,12 +276,12 @@ export function ToastCard({
               d={outline}
               fill="none"
               strokeWidth={2}
-              className="stroke-black/[0.07] dark:stroke-white/10"
+              className="stroke-line-subtle"
             />
           </svg>
         )}
         {/* sonner squeezes back toasts to the front one's height, so their content hides */}
-        <div className="flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-300 group-data-[expanded=false]/toast:group-data-[front=false]/toast:opacity-0 motion-reduce:transition-none">
+        <div className="flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-slow group-data-[expanded=false]/toast:group-data-[front=false]/toast:opacity-0 motion-reduce:transition-none">
           {type !== "default" && <ToastIcon type={type} />}
           <div
             className={cn(
@@ -291,14 +291,14 @@ export function ToastCard({
           >
             <p
               data-slot="toast-title"
-              className="text-14 font-semibold leading-5 tracking-[-0.01em] text-black dark:text-white"
+              className="text-14 font-semibold leading-5 tracking-[-0.01em] text-fg"
             >
               {title}
             </p>
             {description && (
               <p
                 data-slot="toast-description"
-                className="text-[13px] font-medium leading-[18px] text-[#868593]"
+                className="text-[13px] font-medium leading-[18px] text-fg-muted"
               >
                 {description}
               </p>
@@ -313,7 +313,7 @@ export function ToastCard({
                 sonner.dismiss(toastId);
               }}
               style={{ borderRadius: TILE_RADIUS }}
-              className="h-control-md shrink-0 cursor-pointer bg-[#F4F4F9] px-control-x text-[13px] font-semibold text-black transition-[background-color,transform] hover:bg-[#EDEDF3] active:scale-95 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-white dark:hover:bg-[#3A3A3C]"
+              className="h-control-md shrink-0 cursor-pointer bg-surface-hover px-control-x text-[13px] font-semibold text-fg transition-[background-color,transform] hover:bg-surface-strong active:scale-95 motion-reduce:transition-none"
             >
               {action.label}
             </button>
@@ -327,7 +327,7 @@ export function ToastCard({
           data-slot="toast-close"
           onClick={() => sonner.dismiss(toastId)}
           // sits on the corner, outside the clipped card, so it never pushes the content around
-          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-white text-[#868593] opacity-0 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] transition-[opacity,color] hover:text-black focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none dark:bg-[#2C2C2E] dark:text-[#9B9AA7] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)] dark:hover:text-white [@media(hover:none)]:hidden"
+          className="absolute -left-2 -top-2 grid size-control-xs cursor-pointer place-items-center rounded-full bg-popover text-fg-muted opacity-0 ring ring-line-subtle transition-[opacity,color] hover:text-fg focus-visible:opacity-100 group-hover/toast:opacity-100 motion-reduce:transition-none [@media(hover:none)]:hidden"
         >
           <svg
             viewBox="0 0 24 24"
@@ -433,6 +433,8 @@ export function Toaster({
       position={position}
       gap={gap}
       {...props}
+      // sonner defaults to 999999999
+      style={{ zIndex: "var(--ws-z-toast, 50)", ...props.style }}
       toastOptions={{
         unstyled: true,
         ...toastOptions,

@@ -1,7 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { ChatCircleIcon, CheckIcon, PlusIcon, SealCheckIcon, StorefrontIcon } from "@phosphor-icons/react/ssr";
+import {
+  Check as CheckIcon,
+  Comment as CommentIcon,
+  Plus as PlusIcon,
+  Store as StoreIcon,
+  Verify as VerifyIcon,
+} from "reicon-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -60,7 +66,7 @@ function SellerCard({
       data-slot="seller-card"
       aria-labelledby={`${id}-name`}
       className={cn(
-        "@container flex flex-col gap-stack-md rounded-card border border-line-subtle p-card-sm @sm:p-card",
+        "@container flex flex-col gap-stack-md rounded-card bg-surface-default p-card-sm @sm:p-card",
         className,
       )}
       {...props}
@@ -80,7 +86,7 @@ function SellerCard({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <span tabIndex={0} className="inline-flex shrink-0 rounded-pill text-brand-text">
-                    <SealCheckIcon weight="fill" aria-label="Verified seller" className="size-icon-sm" />
+                    <VerifyIcon weight="Filled" aria-label="Verified seller" className="size-icon-sm" />
                   </span>
                 </TooltipTrigger>
                 <TooltipContent>ID and address checked by us</TooltipContent>
@@ -92,13 +98,13 @@ function SellerCard({
       </div>
 
       {stats.length > 0 && (
-        <dl className="grid grid-cols-3 border-y border-line-subtle py-stack-sm">
+        <dl className="grid grid-cols-3 py-stack-sm">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
               className={cn(
                 "flex flex-col gap-1 px-stack-sm first:pl-0",
-                index > 0 && "border-l border-line-subtle",
+                index > 0 && "pl-stack-xs",
               )}
             >
               <dt className="order-last type-caption text-fg-muted">{stat.label}</dt>
@@ -110,7 +116,7 @@ function SellerCard({
 
       <div className="flex flex-wrap gap-stack-sm">
         <Button variant="outline" onClick={onMessage} className="flex-1">
-          <ChatCircleIcon weight="duotone" />
+          <CommentIcon />
           Message
         </Button>
         <Button
@@ -119,14 +125,14 @@ function SellerCard({
           onClick={toggleFollow}
           className="flex-1"
         >
-          {isFollowing ? <CheckIcon weight="regular" /> : <PlusIcon weight="regular" />}
+          {isFollowing ? <CheckIcon /> : <PlusIcon />}
           {isFollowing ? "Following" : "Follow"}
         </Button>
       </div>
 
       <Button asChild variant="link" className="self-start">
         <a href={href}>
-          <StorefrontIcon weight="duotone" />
+          <StoreIcon />
           Visit shop
         </a>
       </Button>

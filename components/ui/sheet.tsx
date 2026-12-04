@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { XIcon } from "@phosphor-icons/react/ssr";
+import { X as XIcon } from "reicon-react";
 import { Dialog as SheetPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in motion-reduce:animate-none",
+        "fixed inset-0 z-overlay bg-scrim data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in motion-reduce:animate-none",
         className,
       )}
       {...props}
@@ -40,11 +40,11 @@ function SheetOverlay({
 
 const SIDES = {
   right:
-    "inset-y-0 right-0 h-full w-3/4 rounded-l-dialog border-l data-[state=closed]:animate-sheet-out-right data-[state=open]:animate-sheet-in-right sm:max-w-sm",
-  left: "inset-y-0 left-0 h-full w-3/4 rounded-r-dialog border-r data-[state=closed]:animate-sheet-out-left data-[state=open]:animate-sheet-in-left sm:max-w-sm",
-  top: "inset-x-0 top-0 h-auto rounded-b-dialog border-b data-[state=closed]:animate-sheet-out-top data-[state=open]:animate-sheet-in-top",
+    "inset-y-0 right-0 h-full w-3/4 rounded-l-dialog data-[state=closed]:animate-sheet-out-right data-[state=open]:animate-sheet-in-right sm:max-w-sm",
+  left: "inset-y-0 left-0 h-full w-3/4 rounded-r-dialog data-[state=closed]:animate-sheet-out-left data-[state=open]:animate-sheet-in-left sm:max-w-sm",
+  top: "inset-x-0 top-0 h-auto rounded-b-dialog data-[state=closed]:animate-sheet-out-top data-[state=open]:animate-sheet-in-top",
   bottom:
-    "inset-x-0 bottom-0 h-auto rounded-t-dialog border-t data-[state=closed]:animate-sheet-out-bottom data-[state=open]:animate-sheet-in-bottom",
+    "inset-x-0 bottom-0 h-auto rounded-t-dialog data-[state=closed]:animate-sheet-out-bottom data-[state=open]:animate-sheet-in-bottom",
 };
 
 function SheetContent({
@@ -64,7 +64,7 @@ function SheetContent({
         data-slot="sheet-content"
         data-side={side}
         className={cn(
-          "fixed z-50 flex flex-col border-line-subtle bg-surface-elevated text-fg shadow-lg motion-reduce:animate-none",
+          "fixed z-overlay flex flex-col bg-surface-elevated text-fg shadow-modal motion-reduce:animate-none",
           SIDES[side],
           className,
         )}
@@ -79,7 +79,7 @@ function SheetContent({
               aria-label="Close"
               className="absolute top-stack-sm right-stack-sm"
             >
-              <XIcon weight="regular" />
+              <XIcon />
             </Button>
           </SheetPrimitive.Close>
         )}

@@ -285,7 +285,7 @@ const RailToc = ({
     >
       <p
         data-slot="rail-toc-title"
-        className="mb-3 flex items-center gap-2 font-medium text-foreground/70"
+        className="mb-3 flex items-center gap-2 font-medium text-fg-secondary"
       >
         <svg
           viewBox="0 0 16 16"
@@ -400,7 +400,7 @@ const RailToc = ({
                     r={covered ? 3 : 3.25}
                     strokeWidth="1.25"
                     className={cn(
-                      "transition-[fill,stroke] duration-200",
+                      "transition-[fill,stroke] duration-standard",
                       covered
                         ? "fill-[var(--rail)] stroke-[var(--rail)]"
                         : "fill-transparent stroke-foreground/30",
@@ -415,7 +415,7 @@ const RailToc = ({
         {geometry && (
           <motion.div
             data-slot="rail-toc-plane"
-            className="pointer-events-none absolute left-0 top-0 -ml-2 -mt-2 h-4 w-4 text-foreground [filter:drop-shadow(0_0_2px_rgb(0_0_0/0.35))]"
+            className="pointer-events-none absolute left-0 top-0 -ml-2 -mt-2 h-4 w-4 text-foreground"
             style={{ x, y, rotate: reduceMotion ? heading : turn }}
             aria-hidden
           >
@@ -445,10 +445,10 @@ const RailToc = ({
                 onClick={() => select(i)}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-200",
+                  "flex min-h-control-sm w-full items-center rounded-control py-1 pr-2 text-left leading-5 transition-colors duration-standard",
                   isActive
                     ? "font-medium text-foreground"
-                    : "text-foreground/50 hover:text-foreground/80",
+                    : "text-fg-muted hover:text-fg",
                 )}
                 style={{
                   paddingLeft: RAIL_X + (item.depth ?? 0) * indent + LABEL_GAP,

@@ -141,7 +141,7 @@ export default function BounceSidebarPage() {
           <motion.p
             variants={fadeUp}
             custom={order++}
-            className="mt-2 text-20 text-foreground/40"
+            className="mt-2 text-20 text-fg-muted"
           >
             From WorldStreet, the free component encyclopedia
           </motion.p>
@@ -157,7 +157,7 @@ export default function BounceSidebarPage() {
               <motion.h2
                 variants={fadeUp}
                 custom={order++}
-                className="border-b pb-2 font-display tracking-wide text-32 font-medium text-foreground/90"
+                className="border-b pb-2 font-display tracking-wide text-32 font-medium text-fg"
               >
                 {section.title}
               </motion.h2>
@@ -170,11 +170,11 @@ export default function BounceSidebarPage() {
                   className="mt-6"
                 >
                   {"heading" in block && block.heading && (
-                    <h3 className="text-20 font-display tracking-wide font-normal text-foreground/80">
+                    <h3 className="text-20 font-display tracking-wide font-normal text-fg-secondary">
                       {block.heading}
                     </h3>
                   )}
-                  <p className="mt-3 font-sans text-14 leading-6 text-foreground/40">
+                  <p className="mt-3 font-sans text-14 leading-6 text-fg-muted">
                     {block.text}
                   </p>
                 </motion.div>

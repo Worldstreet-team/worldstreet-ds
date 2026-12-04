@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Sidebar from "./Sidebar";
 import { DescriptionPanel } from "../Description/DescriptionPanel";
+import { spring } from "@/lib/motion-tokens";
 
 const NAV_SPACE = 368;
 const INFO_SPACE = 576;
@@ -36,10 +37,12 @@ export default function DesktopShell({
           paddingLeft: navOpen ? NAV_SPACE : 0,
           paddingRight: infoOpen ? INFO_SPACE : 0,
         }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        transition={spring.smooth}
         className="h-full"
       >
         <div
+          id="content"
+          tabIndex={-1}
           className="relative z-0 h-full rounded-3xl bg-background p-4"
           style={{ cornerShape: "squircle" } as React.CSSProperties}
         >

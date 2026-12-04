@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon } from "@phosphor-icons/react/ssr";
+import { Check as CheckIcon } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 type TimelineOrientation = "vertical" | "horizontal";
@@ -63,10 +63,10 @@ function TimelineItem({
             "grid size-control-sm shrink-0 place-items-center rounded-pill border [&_svg]:size-glyph-sm",
             state === "complete" && "border-brand-solid bg-brand-solid text-brand-on-solid",
             state === "current" && "border-2 border-brand-border bg-brand-bg-subtle text-brand-text",
-            state === "upcoming" && "border-line bg-canvas text-fg-muted",
+            state === "upcoming" && "border-transparent bg-surface-hover text-fg-muted",
           )}
         >
-          {state === "complete" ? <CheckIcon weight="regular" /> : (indicator ?? <span className="type-label-sm tabular-nums">{step}</span>)}
+          {state === "complete" ? <CheckIcon /> : (indicator ?? <span className="type-label-sm tabular-nums">{step}</span>)}
         </span>
         <span
           data-slot="timeline-separator"

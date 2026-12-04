@@ -7,6 +7,7 @@ import SidebarScroll from "./SidebarScroll";
 import { ClosedIcon, OpenIcon } from "./icons";
 import { Squircle } from "@squircle-js/react";
 import { CommandMenuTrigger } from "../CommandMenuTrigger";
+import { spring } from "@/lib/motion-tokens";
 
 const PANEL_SHIFT = 400;
 
@@ -18,13 +19,13 @@ const Sidebar = ({
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   return (
-    <div className="pointer-events-none absolute left-0 top-0 z-40 h-full">
+    <div className="pointer-events-none absolute left-0 top-0 z-header h-full">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close sidebar" : "Open sidebar"}
         data-chrome
-        className="pointer-events-auto absolute top-4 left-4 z-50 cursor-pointer rounded-sm bg-[#F4F4F9] p-2 dark:bg-popover"
+        className="pointer-events-auto absolute top-4 left-4 z-1 cursor-pointer rounded-sm bg-[#F4F4F9] p-2 dark:bg-popover"
       >
         {open ? <OpenIcon /> : <ClosedIcon />}
       </button>
@@ -33,7 +34,7 @@ const Sidebar = ({
         <motion.div
           initial={false}
           animate={{ x: open ? 0 : -PANEL_SHIFT }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          transition={spring.smooth}
           className="pointer-events-auto flex h-full w-88 flex-col bg-card p-4 pl-6"
         >
           <div className="mt-20 flex items-center justify-between gap-3">

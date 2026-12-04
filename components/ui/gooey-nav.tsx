@@ -22,7 +22,7 @@ const NECK_BREAK = 0.22;
 // nominal viewBox height; the svg stretches to whatever the tile actually is
 const NECK_H = 100;
 
-const FADE_IN = "transition-colors duration-[400ms]";
+const FADE_IN = "transition-colors duration-considered";
 const FADE_OUT = "transition-colors duration-0";
 
 const BAR = "bg-[#F4F4F9] dark:bg-[#262626]";

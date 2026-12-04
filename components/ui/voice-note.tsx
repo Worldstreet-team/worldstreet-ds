@@ -395,7 +395,7 @@ function VoiceNote({
       }}
       {...props}
     >
-      <div className="absolute inset-0 -z-10 rounded-full bg-[#F4F4F9] dark:bg-[#1C1C1C]" />
+      <div className="absolute inset-0 -z-1 rounded-full bg-[#F4F4F9] dark:bg-[#1C1C1C]" />
       <Aurora
         accent={accent}
         height={metrics.height}
@@ -413,7 +413,7 @@ function VoiceNote({
         whileTap={shouldReduceMotion || blocked ? undefined : { scale: 0.9 }}
         transition={shouldReduceMotion ? INSTANT : TAP}
         style={{ width: control, height: control }}
-        className="z-10 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black disabled:cursor-default disabled:opacity-40 dark:bg-[#0E0E0E] dark:text-white"
+        className="z-1 flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-white text-black disabled:cursor-default disabled:opacity-disabled dark:bg-[#0E0E0E] dark:text-white"
       >
         <TransportIcon
           playing={isPlaying}
@@ -434,7 +434,7 @@ function VoiceNote({
         className={cn(
           "relative h-full flex-1 touch-none rounded-xs transition-opacity",
           seekable && !blocked && "cursor-pointer",
-          blocked && "opacity-40",
+          blocked && "opacity-disabled",
         )}
       >
         <Bars
@@ -567,7 +567,7 @@ function Aurora({
   return (
     <div
       data-slot="voice-note-glow"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-full mix-blend-multiply dark:mix-blend-screen"
+      className="pointer-events-none absolute inset-0 -z-1 overflow-hidden rounded-full mix-blend-multiply dark:mix-blend-screen"
     >
       <motion.div
         ref={fieldRef}
@@ -690,7 +690,7 @@ function TimeLabel({
     >
       {children}
       {speed !== 1 && (
-        <span className="rounded-full bg-black/10 px-1 py-px text-[0.85em] leading-none text-black/70 dark:bg-white/15 dark:text-white/80">
+        <span className="rounded-full bg-black/10 px-1 py-px text-[0.85em] leading-none text-fg-secondary dark:bg-white/15">
           {speed}×
         </span>
       )}

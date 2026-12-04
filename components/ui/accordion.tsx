@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CaretDownIcon } from "@phosphor-icons/react/ssr";
+import { ChevronDown as ChevronDownIcon } from "reicon-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-line-subtle last:border-b-0", className)}
+      className={cn(className)}
       {...props}
     />
   );
@@ -32,16 +32,15 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex min-h-control-lg flex-1 cursor-pointer items-center justify-between gap-stack-md py-stack-sm text-left type-label text-fg transition-colors disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+          "group flex min-h-control-lg flex-1 cursor-pointer items-center justify-between gap-stack-md py-stack-sm text-left type-label text-fg transition-colors disabled:pointer-events-none disabled:opacity-disabled motion-reduce:transition-none",
           className,
         )}
         {...props}
       >
         {children}
-        <CaretDownIcon
-          weight="regular"
+        <ChevronDownIcon
           aria-hidden
-          className="pointer-events-none size-glyph-sm shrink-0 text-fg-muted transition-transform duration-200 group-hover:text-fg group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+          className="pointer-events-none size-glyph-sm shrink-0 text-fg-muted transition-transform duration-standard group-hover:text-fg group-data-[state=open]:rotate-180 motion-reduce:transition-none"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

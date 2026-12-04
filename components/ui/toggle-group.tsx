@@ -6,14 +6,14 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const toggleGroupItemVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-icon-gap border whitespace-nowrap type-label transition-colors disabled:pointer-events-none disabled:opacity-50 data-[state=on]:text-brand-text motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
+  "inline-flex shrink-0 cursor-pointer press items-center justify-center gap-icon-gap whitespace-nowrap type-label transition-[color,background-color,scale] disabled:pointer-events-none disabled:opacity-disabled data-[state=on]:text-brand-text motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm",
   {
     variants: {
       variant: {
         // reads like a Chip: a pill with no fill until it is picked
-        chip: "rounded-pill border-line text-fg-secondary hover:bg-surface-hover data-[state=on]:border-brand-border data-[state=on]:bg-brand-bg-subtle",
+        chip: "rounded-pill bg-surface-hover text-fg-secondary hover:bg-surface-strong data-[state=on]:bg-inverse-solid data-[state=on]:text-inverse-on-solid",
         // a framed picture, such as a colour shown as a product photo; the picked frame is 2px gold
-        tile: "relative rounded-control border-line-subtle p-1 hover:border-line after:pointer-events-none after:absolute after:-inset-px after:rounded-control after:border-2 after:border-brand-border after:opacity-0 data-[state=on]:after:opacity-100 [&>img]:size-full [&>img]:rounded-xs [&>img]:object-cover",
+        tile: "relative rounded-control bg-surface-default p-1 hover:bg-surface-hover after:pointer-events-none after:absolute after:-inset-px after:rounded-control after:border-2 after:border-brand-border after:opacity-0 data-[state=on]:after:opacity-100 [&>img]:size-full [&>img]:rounded-xs [&>img]:object-cover",
       },
       size: {
         sm: "",

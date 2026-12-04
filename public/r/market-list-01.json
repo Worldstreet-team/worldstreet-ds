@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "market-list-01",
+  "title": "Market list",
+  "description": "A price list with filters and 24-hour change.",
+  "dependencies": [
+    "reicon-react"
+  ],
+  "registryDependencies": [
+    "https://worldstreet-ds.vercel.app/r/foundation.json",
+    "https://worldstreet-ds.vercel.app/r/chip.json",
+    "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/market-list-01/market-list.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ArrowDown as ArrowDownIcon, ArrowUp as ArrowUpIcon } from \"reicon-react\";\nimport { Chip } from \"@/components/ui/chip\";\nimport { ScrollArea } from \"@/components/ui/scroll-area\";\nimport { cn } from \"@/lib/utils\";\n\ntype Market = {\n  symbol: string;\n  name: string;\n  kind: string;\n  price: number;\n  // percent over the last 24 hours\n  change: number;\n  decimals?: number;\n};\n\ntype MarketListProps = Omit<React.ComponentProps<\"section\">, \"onSelect\"> & {\n  markets: Market[];\n  onSelect?: (market: Market) => void;\n};\n\nconst format = (value: number, decimals = 2) =>\n  value.toLocaleString(\"en-US\", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });\n\n// open rows: aligned columns and space do the work of borders\nfunction MarketList({ markets, onSelect, className, ...props }: MarketListProps) {\n  const kinds = [\"All\", ...new Set(markets.map((m) => m.kind))];\n  const [kind, setKind] = React.useState(\"All\");\n  const shown = kind === \"All\" ? markets : markets.filter((m) => m.kind === kind);\n\n  return (\n    <section data-slot=\"market-list\" aria-label=\"Markets\" className={cn(\"flex flex-col gap-stack-sm\", className)} {...props}>\n      <ScrollArea orientation=\"horizontal\">\n        <div className=\"flex w-max gap-stack-xs px-gutter pt-1 pb-3 md:px-1\">\n          {kinds.map((k) => (\n            <Chip key={k} selected={k === kind} onClick={() => setKind(k)}>\n              {k}\n            </Chip>\n          ))}\n        </div>\n      </ScrollArea>\n      <ul className=\"flex flex-col\">\n        {shown.map((market) => {\n          const up = market.change >= 0;\n          const Direction = up ? ArrowUpIcon : ArrowDownIcon;\n          return (\n            <li key={market.symbol}>\n              <button\n                type=\"button\"\n                onClick={() => onSelect?.(market)}\n                className=\"press flex w-full cursor-pointer items-center gap-stack-sm px-gutter py-stack-sm text-left transition-[background-color,scale] hover:bg-surface-hover md:rounded-panel md:px-3\"\n              >\n                <span aria-hidden className=\"grid size-avatar-md shrink-0 place-items-center rounded-pill bg-surface-default type-label text-fg\">\n                  {market.symbol.charAt(0)}\n                </span>\n                <span className=\"flex min-w-0 flex-1 flex-col\">\n                  <span className=\"truncate type-label text-fg\">{market.symbol}</span>\n                  <span className=\"truncate type-caption text-fg-muted\">{market.name}</span>\n                </span>\n                <span className=\"flex flex-col items-end tabular-nums\">\n                  <span className=\"type-label text-fg\">{format(market.price, market.decimals)}</span>\n                  <span className={cn(\"flex items-center gap-1 type-caption\", up ? \"text-gain-text\" : \"text-loss-text\")}>\n                    <Direction aria-hidden strokeWidth={2} className=\"size-glyph-xs\" />\n                    {up ? \"+\" : \"−\"}\n                    {format(Math.abs(market.change))}%\n                  </span>\n                </span>\n              </button>\n            </li>\n          );\n        })}\n      </ul>\n    </section>\n  );\n}\n\nexport { MarketList, type Market, type MarketListProps };\n",
+      "type": "registry:component",
+      "target": "@components/patterns/market-list-01/market-list.tsx"
+    },
+    {
+      "path": "components/patterns/market-list-01/page.tsx",
+      "content": "import { MarketList } from \"@/components/patterns/market-list-01/market-list\";\n\nconst MARKETS = [\n  { symbol: \"EUR/USD\", name: \"Euro, US dollar\", kind: \"Forex\", price: 1.0842, change: 0.21, decimals: 4 },\n  { symbol: \"XAU/USD\", name: \"Gold\", kind: \"Metals\", price: 2365.4, change: 0.82 },\n  { symbol: \"BTC/USD\", name: \"Bitcoin\", kind: \"Crypto\", price: 68240.1, change: -1.93 },\n];\n\nexport default function Page() {\n  return (\n    <main className=\"mx-auto max-w-reading py-stack-lg md:px-gutter\">\n      <MarketList markets={MARKETS} />\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/market-list/page.tsx"
+    }
+  ],
+  "categories": [
+    "patterns",
+    "finance"
+  ],
+  "type": "registry:block"
+}

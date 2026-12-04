@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { DotsSixVerticalIcon } from "@phosphor-icons/react/ssr";
+import { Reorder as ReorderIcon } from "reicon-react";
 import { Squircle } from "@squircle-js/react";
 import { activeComponent, cleanDefault, swatchProp } from "@/lib/components";
 import { usePreviewControl } from "./PreviewControls";
@@ -35,10 +35,10 @@ export default function ColorSwatches({
 
   const handle = draggable && (
     <span
-      className="-ml-1 cursor-grab text-foreground/30 transition-colors hover:text-foreground/60 active:cursor-grabbing"
+      className="-ml-1 cursor-grab text-fg-muted transition-colors hover:text-fg active:cursor-grabbing"
       aria-hidden
     >
-      <DotsSixVerticalIcon weight="regular" className="size-icon-sm" />
+      <ReorderIcon className="size-icon-sm" />
     </span>
   );
 
@@ -46,7 +46,7 @@ export default function ColorSwatches({
     <>
       {handle}
       {showLabel && (
-        <span className="mr-1 text-12 font-medium text-foreground/55">
+        <span className="mr-1 text-12 font-medium text-fg-muted">
           {prop.name}
         </span>
       )}
@@ -60,7 +60,7 @@ export default function ColorSwatches({
             aria-label={`Set ${prop.name} to ${option}`}
             aria-pressed={selected}
             title={option}
-            className={`size-control-sm cursor-pointer rounded-sm shadow-xl transition-transform duration-150  ${
+            className={`size-control-sm cursor-pointer rounded-sm transition-transform duration-fast  ${
               selected
                 ? "ring-2 ring-neutral-700 ring-offset-1 ring-offset-background"
                 : ""
@@ -81,7 +81,7 @@ export default function ColorSwatches({
           dragMomentum={false}
           dragElastic={0}
           whileDrag={{ scale: 1.03 }}
-          className={`border-apple flex items-center gap-2 ${className}`}
+          className={`inset-ring inset-ring-line-subtle flex items-center gap-2 ${className}`}
         >
           {swatches}
         </motion.div>
@@ -92,7 +92,7 @@ export default function ColorSwatches({
   return (
     <Squircle
       {...SQUIRCLE}
-      className={`border-apple flex items-center gap-2 ${className}`}
+      className={`inset-ring inset-ring-line-subtle flex items-center gap-2 ${className}`}
     >
       {swatches}
     </Squircle>

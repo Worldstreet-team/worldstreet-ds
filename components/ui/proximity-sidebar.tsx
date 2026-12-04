@@ -171,7 +171,7 @@ const Dash = ({
       onClick={() => onSelect(section.id)}
     >
       <motion.span
-        className={`block transition-colors duration-150 ease-out ${preset.className}`}
+        className={`block transition-colors duration-fast ease-standard ${preset.className}`}
         style={{
           height: preset.thickness,
           scaleX,

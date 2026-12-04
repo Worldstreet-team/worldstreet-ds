@@ -1,125 +1,12 @@
 @import "tailwindcss";
-@import "./tokens.css";
-@import "./typography.css";
-@import "./spacing.css";
-@import "./sizing.css";
-@import "./radius.css";
-@import "./border.css";
+@import "./worldstreet.css";
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-}
-
-.dark {
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-}
-
-@theme inline {
-  --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
-  --shadow-2xl: var(--shadow-2xl);
-}
-
-/* enter and exit motion for sheets, overlays and accordions; components pair each with motion-reduce:animate-none */
-@theme {
-  --animate-fade-in: fade-in 200ms ease-out;
-  --animate-fade-out: fade-out 150ms ease-in;
-  --animate-sheet-in-left: sheet-in-left 300ms cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-sheet-out-left: sheet-out-left 200ms ease-in;
-  --animate-sheet-in-right: sheet-in-right 300ms cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-sheet-out-right: sheet-out-right 200ms ease-in;
-  --animate-sheet-in-top: sheet-in-top 300ms cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-sheet-out-top: sheet-out-top 200ms ease-in;
-  --animate-sheet-in-bottom: sheet-in-bottom 300ms cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-sheet-out-bottom: sheet-out-bottom 200ms ease-in;
-  --animate-accordion-down: accordion-down 200ms ease-out;
-  --animate-accordion-up: accordion-up 200ms ease-out;
-
-  @keyframes fade-in { from { opacity: 0; } }
-  @keyframes fade-out { to { opacity: 0; } }
-  @keyframes sheet-in-left { from { transform: translateX(-100%); } }
-  @keyframes sheet-out-left { to { transform: translateX(-100%); } }
-  @keyframes sheet-in-right { from { transform: translateX(100%); } }
-  @keyframes sheet-out-right { to { transform: translateX(100%); } }
-  @keyframes sheet-in-top { from { transform: translateY(-100%); } }
-  @keyframes sheet-out-top { to { transform: translateY(-100%); } }
-  @keyframes sheet-in-bottom { from { transform: translateY(100%); } }
-  @keyframes sheet-out-bottom { to { transform: translateY(100%); } }
-  @keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
-  @keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
-}
+/* agent skills contain example classes that must not end up in the stylesheet */
+@source not "../.claude";
 
 html {
   scrollbar-width: thin;
   scrollbar-color: gray transparent;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-@utility border-apple {
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.07),
-    inset 0 1px 0 0 rgb(80 80 80 / 0.30),
-    inset 0 -1px 0 0 rgb(0 0 0 / 0.3);
-}
-
-@layer base {
-  * {
-    border-color: var(--border);
-  }
-}
-
-::selection {
-  background-color: color-mix(in oklab, var(--ws-brand-solid) 25%, transparent);
-  color: var(--brand-text);
 }
 
 .selection-contrast::selection,
@@ -193,11 +80,11 @@ html {
 }
 
 [vaul-drawer] {
-  transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: transform var(--ws-duration-standard) var(--ws-ease-standard);
 }
 
 [vaul-overlay] {
-  transition: opacity 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: opacity var(--ws-duration-standard) var(--ws-ease-standard);
 }
 
 html[data-record] [data-chrome] {

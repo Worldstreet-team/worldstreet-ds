@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowSquareOutIcon, DeviceMobileIcon, DeviceTabletIcon, MonitorIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowUpRight as ArrowUpRightIcon,
+  Mobile as MobileIcon,
+  Monitor as MonitorIcon,
+  Tablet as TabletIcon,
+} from "reicon-react";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -36,9 +41,9 @@ export default function TemplateViewer({ src, title }: { src: string; title: str
           value={viewport}
           onValueChange={setViewport}
           options={[
-            { value: "desktop", label: <><MonitorIcon weight="duotone" aria-hidden className="size-icon-sm" />Desktop</> },
-            { value: "tablet", label: <><DeviceTabletIcon weight="duotone" aria-hidden className="size-icon-sm" />Tablet</> },
-            { value: "mobile", label: <><DeviceMobileIcon weight="duotone" aria-hidden className="size-icon-sm" />Mobile</> },
+            { value: "desktop", label: <><MonitorIcon aria-hidden className="size-icon-sm" />Desktop</> },
+            { value: "tablet", label: <><TabletIcon aria-hidden className="size-icon-sm" />Tablet</> },
+            { value: "mobile", label: <><MobileIcon aria-hidden className="size-icon-sm" />Mobile</> },
           ]}
         />
         <a
@@ -47,7 +52,7 @@ export default function TemplateViewer({ src, title }: { src: string; title: str
           rel="noreferrer"
           className={buttonVariants({ variant: "ghost", size: "sm", className: "rounded-pill" })}
         >
-          <ArrowSquareOutIcon weight="regular" />
+          <ArrowUpRightIcon />
           Open in new tab
         </a>
       </div>
@@ -62,7 +67,8 @@ export default function TemplateViewer({ src, title }: { src: string; title: str
               height: box.height / scale,
               transform: `translateX(-50%) scale(${scale})`,
             }}
-            className="absolute top-0 left-1/2 origin-top rounded-panel border border-line-subtle bg-canvas"
+            // square: rounding the frame reads as if the page inside had a rounded top
+            className="absolute top-0 left-1/2 origin-top bg-canvas"
           />
         )}
       </div>

@@ -1085,7 +1085,15 @@
       },
       "surface-default": {
         "$type": "color",
-        "$value": "{ws.color.zinc.900}"
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1255
+          ],
+          "hex": "#1C1C20"
+        }
       },
       "surface-hover": {
         "$type": "color",
@@ -1162,6 +1170,19 @@
       "inverse-on-solid": {
         "$type": "color",
         "$value": "{ws.color.zinc.950}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "hex": "#000000",
+          "alpha": 0.6
+        }
       },
       "focus-ring": {
         "$type": "color",

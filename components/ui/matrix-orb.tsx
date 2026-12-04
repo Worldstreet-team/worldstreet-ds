@@ -242,7 +242,7 @@ const MatrixOrb = ({
         className="block"
         style={{ width: size, height: size }}
       />
-      <span role="status" aria-live="polite" className="text-14 text-foreground/70">
+      <span role="status" aria-live="polite" className="text-14 text-fg-secondary">
         {labels?.[state] ?? LABELS[state]}
       </span>
     </div>

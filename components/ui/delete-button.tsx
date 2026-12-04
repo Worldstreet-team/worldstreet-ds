@@ -49,10 +49,9 @@ const GLYPH = "text-[#868593] dark:text-[#9B9AA7]";
 const FOCUS = "";
 const ACCENT = "#FF5F2E";
 
-const LIFT =
-  "shadow-[0_0.5px_1px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.08),inset_0_0.5px_0_rgba(255,255,255,0.9)] dark:shadow-[0_0.5px_1px_rgba(0,0,0,0.35),0_1.5px_4px_rgba(0,0,0,0.25),inset_0_0.5px_0_rgba(255,255,255,0.07)]";
+const EDGE = "inset-ring inset-ring-line-subtle";
 
-const CIRCLE = `grid size-control-sm place-items-center rounded-full transition-colors duration-200 hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${LIFT}`;
+const CIRCLE = `grid size-control-sm place-items-center rounded-full transition-colors duration-standard hover:bg-[#FAFAFD] dark:hover:bg-[#2C2C2C] ${FOCUS} ${SURFACE} ${EDGE}`;
 
 const ICON = {
   viewBox: "0 0 24 24",
@@ -190,7 +189,7 @@ export function DeleteButton({
         whileTap={reduced ? undefined : { scale: 0.94 }}
         transition={TAP}
         className={cn(
-          "relative z-10 grid h-12 w-12 place-items-center rounded-lg",
+          "relative z-1 grid h-12 w-12 place-items-center rounded-lg",
           FOCUS,
         )}
       >
@@ -265,7 +264,7 @@ export function DeleteButton({
             <span
               aria-hidden
               className={cn(
-                "absolute -left-1 top-1/2 z-20 h-2 w-2 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
+                "absolute -left-1 top-1/2 z-2 h-2 w-2 -translate-y-1/2 [clip-path:polygon(100%_0,0_50%,100%_100%)]",
                 RECESS,
               )}
             />

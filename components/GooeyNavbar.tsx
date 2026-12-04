@@ -6,11 +6,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
+import { duration, ease } from "@/lib/motion-tokens";
+import { SkipLink } from "@/components/SkipLink";
 
 const LINKS = [{ label: "Components", href: "/" }];
 
 const pill =
-  "rounded-full border border-black/[0.06] bg-white shadow-sm dark:border-transparent dark:border-apple dark:bg-neutral-900";
+  "rounded-full border border-line-subtle bg-white shadow-overlay dark:bg-neutral-900";
 
 export default function GooeyNavbar() {
   const pathname = usePathname();
@@ -46,12 +48,14 @@ export default function GooeyNavbar() {
   const animateLayout = !reduceMotion;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-50 flex justify-center px-5  sm:px-6 md:top-8">
+    <>
+    <SkipLink />
+    <div className="pointer-events-none fixed inset-x-0 top-5 md:top-4 z-header flex justify-center px-5  sm:px-6 md:top-8">
       <motion.nav
         layout={animateLayout}
         transition={spring}
         className={cn(
-          "relative z-10 flex items-center",
+          "relative z-1 flex items-center",
           scrolled
             ? "w-full max-w-3xl justify-between md:w-auto md:gap-2"
             : "w-full max-w-3xl justify-between",
@@ -92,7 +96,7 @@ export default function GooeyNavbar() {
                   "px-4 text-14",
                   pathname === link.href
                     ? "text-neutral-900 dark:text-white"
-                    : "text-neutral-500 transition-colors duration-150 ease-out hover:text-neutral-900 dark:text-white/60 dark:hover:text-white",
+                    : "text-neutral-500 transition-colors duration-fast ease-standard hover:text-neutral-900 dark:text-fg-muted dark:hover:text-white",
                 )}
               >
                 {link.label}
@@ -109,7 +113,7 @@ export default function GooeyNavbar() {
           <ThemeToggle
             className={cn(
               pill,
-              "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-white/80 dark:hover:bg-neutral-800 dark:hover:text-white [&_svg]:h-6 [&_svg]:w-6",
+              "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-fg-secondary dark:hover:bg-neutral-800 dark:hover:text-white [&_svg]:h-6 [&_svg]:w-6",
             )}
           />
         </motion.div>
@@ -150,7 +154,7 @@ export default function GooeyNavbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+            transition={{ duration: reduceMotion ? 0 : duration.standard, ease: ease.standard }}
             className="pointer-events-auto fixed inset-0 z-0 bg-[#F5F5F7]/85 backdrop-blur-2xl md:hidden dark:bg-neutral-950/85"
           >
             <div className="flex h-full flex-col items-center justify-center gap-8 px-6">
@@ -170,10 +174,10 @@ export default function GooeyNavbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "font-sans text-32 font-semibold transition-colors duration-150 ease-out",
+                      "font-sans text-32 font-semibold transition-colors duration-fast ease-standard",
                       pathname === link.href
                         ? "text-neutral-900 dark:text-white"
-                        : "text-neutral-400 dark:text-white/50",
+                        : "text-neutral-400 dark:text-fg-muted",
                     )}
                   >
                     {link.label}
@@ -195,7 +199,7 @@ export default function GooeyNavbar() {
                 <ThemeToggle
                   className={cn(
                     pill,
-                    "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 dark:text-white/80 [&_svg]:h-6 [&_svg]:w-6",
+                    "flex h-12 w-12 items-center justify-center p-0 text-neutral-600 dark:text-fg-secondary [&_svg]:h-6 [&_svg]:w-6",
                   )}
                 />
               </motion.div>
@@ -204,5 +208,6 @@ export default function GooeyNavbar() {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 }

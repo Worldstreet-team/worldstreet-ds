@@ -51,7 +51,7 @@ const Proximity = () => (
       ))}
     </ol>
     <p className="type-caption text-fg-muted">
-      App values; marketing uses the same ladder. stack-grid is the one exception: 16px is the nearest grid step above 12px. With outline-only cards the eye
+      App values; marketing uses the same ladder. stack-grid is the one exception: 16px is the nearest grid step above 12px. With borderless layout the eye
       measures content to content (padding + gap + padding), so a 24px gap between cards read as far apart as two sections.
     </p>
   </div>

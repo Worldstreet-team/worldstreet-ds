@@ -5,6 +5,7 @@ import { Squircle } from "@squircle-js/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { GithubLogo } from "@/components/logos";
 import { SITE_REPO } from "@/lib/site";
+import { duration, spring } from "@/lib/motion-tokens";
 
 const SEEN_KEY = "worldstreet:star-prompt-seen";
 const SHOWN_KEY = "worldstreet:star-prompt-shown";
@@ -32,7 +33,7 @@ const PADDING = 12;
 const BUTTON_RADIUS = 11;
 const CARD_RADIUS = BUTTON_RADIUS + PADDING;
 
-const spring = { type: "spring", stiffness: 420, damping: 32 } as const;
+const SPRING = spring.snappy;
 
 export function StarPrompt() {
   const reduceMotion = useReducedMotion();
@@ -71,9 +72,9 @@ export function StarPrompt() {
           initial={reduceMotion ? { opacity: 0 } : { x: "120%" }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { x: "120%" }}
-          transition={reduceMotion ? { duration: 0.15 } : spring}
+          transition={reduceMotion ? { duration: duration.fast } : SPRING}
           // drop-shadow, since a box-shadow would be cut off by the squircle clip
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] font-sans [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.05))_drop-shadow(0_2px_4px_rgba(0,0,0,0.05))_drop-shadow(0_6px_10px_rgba(0,0,0,0.06))] sm:bottom-6 sm:right-6 sm:w-72 dark:[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.4))_drop-shadow(0_2px_4px_rgba(0,0,0,0.35))_drop-shadow(0_6px_10px_rgba(0,0,0,0.4))]"
+          className="fixed bottom-4 right-4 z-floating w-[calc(100vw-2rem)] font-sans drop-shadow-overlay sm:bottom-6 sm:right-6 sm:w-72"
         >
           {/* the outer squircle shows through the 1px gap as a hairline, which a border can't do on a clipped shape */}
           <Squircle asChild cornerRadius={CARD_RADIUS + 1} cornerSmoothing={1}>
@@ -127,7 +128,7 @@ export function StarPrompt() {
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => setOpen(false)}
-                        className="flex h-control-md flex-1 items-center justify-center gap-2 bg-[linear-gradient(135deg,#FBF1D3,#F4E2AE)] text-[13px] font-semibold text-[#7A5300] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[filter,transform] hover:brightness-[1.03] dark:bg-[linear-gradient(135deg,#3B3018,#2B2414)] dark:text-[#F2C14E] dark:shadow-[inset_0_1px_0_rgba(255,214,120,0.12)] dark:hover:brightness-125 active:scale-[0.97] motion-reduce:transition-none focus-ring-inset"
+                        className="flex h-control-md flex-1 items-center justify-center gap-2 bg-[linear-gradient(135deg,#FBF1D3,#F4E2AE)] text-[13px] font-semibold text-[#7A5300] transition-[filter,transform] hover:brightness-[1.03] dark:bg-[linear-gradient(135deg,#3B3018,#2B2414)] dark:text-[#F2C14E] dark:hover:brightness-125 active:scale-[0.97] motion-reduce:transition-none focus-ring-inset"
                       >
                         <GithubLogo className="size-4" />
                         Star

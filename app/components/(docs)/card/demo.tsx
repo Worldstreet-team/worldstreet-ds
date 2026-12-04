@@ -1,4 +1,4 @@
-import { ArrowDownLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowDownLeft as ArrowDownLeftIcon, ArrowUpRight as ArrowUpRightIcon } from "reicon-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,11 +28,11 @@ export default function CardDemo() {
         </CardContent>
         <CardFooter>
           <Button className="flex-1">
-            <ArrowDownLeftIcon weight="regular" />
+            <ArrowDownLeftIcon />
             Add money
           </Button>
           <Button variant="outline" className="flex-1">
-            <ArrowUpRightIcon weight="regular" />
+            <ArrowUpRightIcon />
             Send
           </Button>
         </CardFooter>

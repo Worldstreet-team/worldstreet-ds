@@ -32,7 +32,7 @@ export function Swatch({
       <span
         style={{ background: `var(${swatch.cssVar})` }}
         className={cn(
-          "block h-14 w-full rounded-sm inset-ring inset-ring-line-subtle transition-transform duration-150 group-hover:scale-[1.04] motion-reduce:transition-none",
+          "block h-14 w-full rounded-sm inset-ring inset-ring-line-subtle transition-transform duration-fast group-hover:scale-[1.04] motion-reduce:transition-none",
           anchor && "ring-2 ring-fg ring-offset-2 ring-offset-canvas",
         )}
       />

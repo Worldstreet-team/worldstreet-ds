@@ -49,6 +49,8 @@ export const metadata: Metadata = {
 const SAMPLE: Record<string, string> = {
   display: "Money that moves",
   "display-number": "₦2,480,150.00",
+  hero: "Check it before the seller is paid",
+  section: "Deals near you",
   "heading-1": "Portfolio overview",
   "heading-2": "Recent activity",
   "heading-3": "Savings goal",
@@ -66,6 +68,7 @@ const SAMPLE: Record<string, string> = {
 
 const GROUPS: [string, string[]][] = [
   ["Display", ["display", "display-number"]],
+  ["Brand headings", ["hero", "section"]],
   ["Headings", ["heading-1", "heading-2", "heading-3", "heading-4"]],
   ["Reading", ["lead", "body", "body-sm"]],
   ["Interface", ["label", "label-sm", "caption", "overline"]],
@@ -322,7 +325,9 @@ export default function TypographyPage() {
           <>
             Two surfaces, one set of styles, all on the {SCALE.grid}px grid. The
             product uses Geist, marketing pages use Manrope, and code uses Geist
-            Mono. Components only name a <Code>type-*</Code> style; the surface
+            Mono. The two big headings, <Code>type-hero</Code> and{" "}
+            <Code>type-section</Code>, are Manrope on both surfaces and never
+            smaller than 24px. Components only name a <Code>type-*</Code> style; the surface
             picks the font and sizes. Every value here is read from{" "}
             <Code>tokens/typography.tokens.json</Code>.
           </>
@@ -425,7 +430,7 @@ export default function TypographyPage() {
           </div>
         </Section>
 
-        <div className="sticky top-0 z-10 flex flex-wrap items-center gap-stack-md bg-canvas/90 py-stack-sm backdrop-blur">
+        <div className="sticky top-0 z-header flex flex-wrap items-center gap-stack-md bg-canvas/90 py-stack-sm backdrop-blur">
           <SurfaceToggle />
           <span className="type-caption text-fg-muted">
             Switches the type styles below.

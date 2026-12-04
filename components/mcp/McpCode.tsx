@@ -18,7 +18,7 @@ export default function McpCode({
         className,
       )}
     >
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-12 text-foreground/80 [scrollbar-width:none]">
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-12 text-fg-secondary [scrollbar-width:none]">
         {value}
       </code>
       <Tooltip label="Copy" align="end">
