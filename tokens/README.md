@@ -136,7 +136,7 @@ Import `tokens/figma/dark.tokens.json` and `tokens/figma/light.tokens.json` as t
 
 WorldStreet type lives in one file: `tokens/typography.tokens.json`. Everything else is generated from it.
 
-There are two surfaces. **App** is the default and uses Geist: dashboards, portals, product UI. **Marketing** uses Manrope and applies inside `data-surface="marketing"`. Geist Mono is the code font on both. Components use the same `type-*` names everywhere; the surface picks the font and sizes.
+There are two surfaces. **App** is the default: dashboards, portals, product UI. It uses Manrope for headings (`type-display`, `type-hero`, `type-section`, `type-heading-1` and `2`) and Geist for everything else. **Marketing** uses Manrope and applies inside `data-surface="marketing"`. Geist Mono is the code font on both. Components use the same `type-*` names everywhere; the surface picks the font and sizes.
 
 ```tsx
 <main data-surface="marketing">
@@ -191,7 +191,7 @@ The JSON has two tiers:
 
 Each style sets family, size, weight, line height and tracking together. Values are size/line height in px; mobile applies below 768px.
 
-| Class | App (Geist) | Marketing (Manrope) | Use for |
+| Class | App | Marketing (Manrope) | Use for |
 | --- | --- | --- | --- |
 | `type-display` | 40/48, 32/40 mobile | 76/80, 48/56 mobile | Hero headline, one per page |
 | `type-display-number` | 40/48, 32/40 mobile, tabular | 48/56, 40/48 mobile, light, tabular | Account balance, hero figure |
@@ -244,7 +244,7 @@ In CSS, use the variables: `font-size: var(--ws-type-body-size);`.
 - Don't use bold (700) or heavier. Semibold (600) is the maximum.
 - Don't use Tailwind's default type classes (`text-sm`, `text-2xl`, `font-bold`, `leading-relaxed`). They don't exist here, and ESLint flags them.
 - Don't name a font in a component (`font-family: Geist`). Use `font-sans`, `font-display` or `font-mono`, so the surface can switch it.
-- Don't mix Manrope and Geist on one screen. One surface per page.
+- Don't mix surfaces on one screen. One surface per page.
 - Don't use Cryonix type tokens or `--cx-*` names.
 
 ### Figma

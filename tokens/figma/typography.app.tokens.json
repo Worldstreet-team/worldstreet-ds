@@ -238,7 +238,7 @@
       "$type": "typography",
       "$description": "Hero headline, one per page",
       "$value": {
-        "fontFamily": "{ws.font.family.ui}",
+        "fontFamily": "{ws.font.family.brand}",
         "fontSize": "{ws.font.size.40}",
         "fontWeight": "{ws.font.weight.semibold}",
         "lineHeight": 1.2,
@@ -323,7 +323,7 @@
       "$type": "typography",
       "$description": "Page title",
       "$value": {
-        "fontFamily": "{ws.font.family.ui}",
+        "fontFamily": "{ws.font.family.brand}",
         "fontSize": "{ws.font.size.32}",
         "fontWeight": "{ws.font.weight.semibold}",
         "lineHeight": 1.25,
@@ -344,7 +344,7 @@
       "$type": "typography",
       "$description": "Section title",
       "$value": {
-        "fontFamily": "{ws.font.family.ui}",
+        "fontFamily": "{ws.font.family.brand}",
         "fontSize": "{ws.font.size.24}",
         "fontWeight": "{ws.font.weight.semibold}",
         "lineHeight": 1.3333,

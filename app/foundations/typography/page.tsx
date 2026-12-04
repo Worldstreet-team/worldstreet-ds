@@ -76,8 +76,8 @@ const GROUPS: [string, string[]][] = [
 ];
 
 const FAMILY_ROLE: Record<string, string> = {
-  ui: "App surface",
-  brand: "Marketing surface",
+  ui: "App text",
+  brand: "Headings, and all of marketing",
   mono: "Code, both surfaces",
 };
 
@@ -119,7 +119,7 @@ const Row = ({
 
 const AppDemo = () => (
   <Card data-surface="app" className="gap-0 px-card py-card text-fg">
-    <span className="type-overline text-fg-muted">App surface · Geist</span>
+    <span className="type-overline text-fg-muted">App surface · Manrope headings, Geist text</span>
     <div className="mt-6 grid gap-8 md:grid-cols-[1fr_1.4fr]">
       <div className="flex flex-col gap-6">
         <div>
@@ -248,7 +248,7 @@ const RULES: {
     dontNote: "Proportional figures shift with each digit.",
   },
   {
-    label: "One surface per screen",
+    label: "Small titles stay Geist",
     do: (
       <span data-surface="app" className="flex flex-col">
         <span className="type-heading-3 text-fg">Savings goal</span>
@@ -266,9 +266,9 @@ const RULES: {
         <span className="type-body-sm text-fg-muted">₦120,000 of ₦500,000</span>
       </span>
     ),
-    doNote: "The surface picks one font for the whole page.",
+    doNote: "Card, panel and dialog titles share the font of their text.",
     dontNote:
-      "Manrope headings over Geist text: two sans-serifs on one screen.",
+      "Manrope at 20px or below looks like a mistake beside Geist.",
   },
   {
     label: "Stay on the grid",
@@ -324,10 +324,10 @@ export default function TypographyPage() {
         intro={
           <>
             Two surfaces, one set of styles, all on the {SCALE.grid}px grid. The
-            product uses Geist, marketing pages use Manrope, and code uses Geist
-            Mono. The two big headings, <Code>type-hero</Code> and{" "}
-            <Code>type-section</Code>, are Manrope on both surfaces and never
-            smaller than 24px. Components only name a <Code>type-*</Code> style; the surface
+            product uses Manrope for headings and Geist for everything else,
+            marketing pages use Manrope, and code uses Geist Mono. Card, panel
+            and dialog titles (<Code>type-heading-3</Code> and{" "}
+            <Code>4</Code>) stay Geist. Components only name a <Code>type-*</Code> style; the surface
             picks the font and sizes. Every value here is read from{" "}
             <Code>tokens/typography.tokens.json</Code>.
           </>
@@ -338,7 +338,7 @@ export default function TypographyPage() {
               [
                 [
                   "app",
-                  "Geist",
+                  "Manrope and Geist",
                   "Dashboards, portals, product UI. The default.",
                   "Narrow, so tables and panels fit more per line.",
                 ],
