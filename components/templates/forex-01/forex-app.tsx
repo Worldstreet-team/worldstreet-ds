@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import {
-  ArrowDown as ArrowDownIcon,
-  ArrowUp as ArrowUpIcon,
-  Bell as BellIcon,
-  ChartLine as ChartLineIcon,
-  Eye as EyeIcon,
-  EyeOff as EyeOffIcon,
-  Home as HomeIcon,
-  Repeat as RepeatIcon,
-  Send as SendIcon,
-  User as UserIcon,
-  Wallet as WalletIcon,
-} from "reicon-react";
+  ArrowDownIcon,
+  ArrowUpIcon,
+  BellIcon,
+  ChartLineIcon,
+  EyeIcon,
+  EyeOffIcon,
+  HomeIcon,
+  RepeatIcon,
+  SendIcon,
+  UserIcon,
+  WalletIcon,
+} from "@worldstreet/icons";
 import { AppShell, type AppNavItem } from "@/components/patterns/app-shell-01/app-shell";
 import { MarketList, type Market } from "@/components/patterns/market-list-01/market-list";
 import { TradeSheet, type Order } from "@/components/templates/forex-01/trade-sheet";

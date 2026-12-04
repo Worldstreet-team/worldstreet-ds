@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bell as BellIcon, Plus as PlusIcon, Search as SearchIcon, Star as StarIcon } from "reicon-react";
+import { BellIcon, PlusIcon, SearchIcon, StarIcon } from "@worldstreet/icons";
 import { CheckList, DoDont, FoundationPage, FoundationSection, InlineCode as Code, Workflow } from "@/components/foundations/FoundationLayout";
 import { SizingControls } from "@/components/foundations/SizingControls";
 import { Avatar, AvatarFallback, type AvatarSize } from "@/components/ui/avatar";

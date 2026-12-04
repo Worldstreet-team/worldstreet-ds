@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check as CheckIcon, Copy as CopyIcon } from "reicon-react";
+import { CheckIcon, CopyIcon } from "@worldstreet/icons";
 import { cn } from "@/lib/utils";
 
 const RESET_MS = 2000;

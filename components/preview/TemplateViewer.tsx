@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight as ArrowUpRightIcon,
-  Mobile as MobileIcon,
-  Monitor as MonitorIcon,
-  Tablet as TabletIcon,
-} from "reicon-react";
+import { ArrowUpRightIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "@worldstreet/icons";
 import { SegmentedControl } from "@/components/foundations/SegmentedControl";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -43,7 +38,7 @@ export default function TemplateViewer({ src, title }: { src: string; title: str
           options={[
             { value: "desktop", label: <><MonitorIcon aria-hidden className="size-icon-sm" />Desktop</> },
             { value: "tablet", label: <><TabletIcon aria-hidden className="size-icon-sm" />Tablet</> },
-            { value: "mobile", label: <><MobileIcon aria-hidden className="size-icon-sm" />Mobile</> },
+            { value: "mobile", label: <><SmartphoneIcon aria-hidden className="size-icon-sm" />Mobile</> },
           ]}
         />
         <a

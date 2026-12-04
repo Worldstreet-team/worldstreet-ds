@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Sliders as SlidersIcon } from "reicon-react";
+import { SlidersIcon } from "@worldstreet/icons";
 import {
   Accordion,
   AccordionContent,

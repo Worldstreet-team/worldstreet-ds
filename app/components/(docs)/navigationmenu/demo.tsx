@@ -1,12 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Card as CardIcon,
-  MoneyBag as MoneyBagIcon,
-  Receipt as ReceiptIcon,
-  Send as SendIcon,
-} from "reicon-react";
+import { CardIcon, CoinsIcon, ReceiptIcon, SendIcon } from "@worldstreet/icons";
 import { Label } from "@/components/ui/label";
 import {
   NavigationMenu,
@@ -24,7 +19,7 @@ const PAY = [
 ];
 
 const SAVE = [
-  { icon: MoneyBagIcon, title: "Savings goals", body: "Put money aside for something." },
+  { icon: CoinsIcon, title: "Savings goals", body: "Put money aside for something." },
   { icon: CardIcon, title: "Cards", body: "Freeze, unfreeze and set limits." },
 ];
 

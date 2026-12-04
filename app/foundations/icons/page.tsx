@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Bell as BellIcon, Check as CheckIcon, Home as HomeIcon, Plus as PlusIcon, Star as StarIcon } from "reicon-react";
+import { BellIcon, CheckIcon, HomeIcon, PlusIcon, StarIcon } from "@worldstreet/icons";
 import { CheckList, DoDont, FoundationPage, FoundationSection, InlineCode as Code, Workflow } from "@/components/foundations/FoundationLayout";
 import { IconGallery } from "@/components/foundations/IconGallery";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CHECKS, GRID, MATRIX, WEIGHTS } from "@/lib/icon-tokens";
+import { CHECKS, GRID, MATRIX, STROKE_UNITS, STYLES } from "@/lib/icon-tokens";
 import { GLYPHS, ICONS, MIN_ICON_PX } from "@/lib/sizing-tokens";
 
 export const metadata: Metadata = {
   title: "Icons",
-  description: "The WorldStreet icon rules: reicon in two styles, Outline and Filled, the essential set, and sizes tied to the text beside them.",
+  description: "The WorldStreet icon rules: one icon set in two styles, Duotone and Filled, the essential set, and sizes tied to the text beside them.",
 };
 
 const Matrix = () => (
@@ -21,7 +21,7 @@ const Matrix = () => (
         <TableRow>
           <TableHead>Size</TableHead>
           <TableHead>Pairs with</TableHead>
-          <TableHead className="text-right">strokeWidth</TableHead>
+          <TableHead className="text-right">Line units</TableHead>
           <TableHead className="text-right">Line on screen</TableHead>
         </TableRow>
       </TableHeader>
@@ -39,7 +39,7 @@ const Matrix = () => (
         ))}
       </TableBody>
     </Table>
-    <p className="type-caption text-fg-muted">Line = strokeWidth / {GRID} × size. Filled shapes have no line to thin out.</p>
+    <p className="type-caption text-fg-muted">Line = {STROKE_UNITS} / {GRID} × size. It is the same for every icon and is never set by hand.</p>
   </div>
 );
 
@@ -53,11 +53,11 @@ const Choosing = () => (
           <span className="type-caption">Off</span>
         </span>
         <span className="flex flex-col items-center gap-1 text-brand-text">
-          <HomeIcon weight="Filled" aria-hidden className="size-icon-md" />
+          <HomeIcon data-filled aria-hidden className="size-icon-md" />
           <span className="type-caption">Selected</span>
         </span>
         <span className="flex flex-col items-center gap-1 text-brand-text">
-          <StarIcon weight="Filled" aria-hidden className="size-icon-md" />
+          <StarIcon data-filled aria-hidden className="size-icon-md" />
           <span className="type-caption">Rated</span>
         </span>
         <span className="flex flex-col items-center gap-1 text-fg-muted">
@@ -75,7 +75,7 @@ const Choosing = () => (
           Add money
         </span>
         <Badge variant="success" className="w-fit">
-          <CheckIcon strokeWidth={2} aria-hidden className="size-glyph-xs" />
+          <CheckIcon aria-hidden className="size-glyph-xs" />
           Paid
         </Badge>
       </div>
@@ -92,19 +92,19 @@ export default function IconsPage() {
       title="Icons"
       intro={
         <>
-          One library, <Code>reicon-react</Code>, in two styles: Outline at rest, Filled for state. An icon&apos;s size comes from the text beside it. The sizes here are
+          One library, <Code>@worldstreet/icons</Code>, in two styles: Duotone at rest, Filled for state. An icon&apos;s size comes from the text beside it. The sizes here are
           read from <Code>tokens/sizing.tokens.json</Code>.
         </>
       }
       stats={[
-        { value: "Reicon", label: "Library" },
-        { value: `${WEIGHTS.length}`, label: "Styles: Outline, Filled" },
+        { value: "WorldStreet", label: "Library" },
+        { value: `${STYLES.length}`, label: "Styles: Duotone, Filled" },
         { value: `${MIN_ICON_PX}px`, label: `Smallest icon (${sizes}px)` },
         { value: `${glyphs}px`, label: "Glyphs, inside controls only" },
       ]}
       nav={[
         ["essentials", "Essential set"],
-        ["styles", "Outline and Filled"],
+        ["styles", "Duotone and Filled"],
         ["sizes", "Sizes"],
         ["rules", "Do and don't"],
         ["workflow", "Adding an icon"],
@@ -114,7 +114,7 @@ export default function IconsPage() {
         <IconGallery />
       </FoundationSection>
 
-      <FoundationSection id="styles" title="Outline and Filled" intro={WEIGHTS.map((w) => `${w.weight}: ${w.use}`).join(" ")}>
+      <FoundationSection id="styles" title="Duotone and Filled" intro={STYLES.map((s) => `${s.style}: ${s.use}`).join(" ")}>
         <Choosing />
       </FoundationSection>
 
@@ -126,23 +126,23 @@ export default function IconsPage() {
       <FoundationSection id="rules" title="Do and don't" intro="The short version of tokens/README.md.">
         <DoDont
           rules={[
-            { good: true, title: "Always give a size", text: <>Reicon draws at 24px unless sized. Use <Code>size-icon-*</Code>, or let a Button or Chip size it.</> },
-            { good: false, title: "Don't mix icon libraries", text: <>Phosphor, Lucide, Heroicons, Tabler and React Icons are rejected by the check.</> },
-            { good: true, title: "Filled for state", text: <>Switch to <Code>weight=&quot;Filled&quot;</Code> when the item is selected, saved or on.</> },
+            { good: true, title: "Always give a size", text: <>An icon draws at 24px unless sized. Use <Code>size-icon-*</Code>, or let a Button or Chip size it.</> },
+            { good: false, title: "Don't mix icon libraries", text: <>Reicon, Phosphor, Lucide, Heroicons, Tabler and React Icons are rejected by the check.</> },
+            { good: true, title: "Filled for state", text: <>Add <Code>data-filled</Code> when the item is selected, saved or on.</> },
             { good: false, title: "Don't put an object icon under 20px", text: <>12 and 16px are glyph sizes (<Code>size-glyph-*</Code>) for carets, ×, checks and badge marks only.</> },
-            { good: true, title: "Color with text tokens", text: <>Icons use <Code>currentColor</Code>. Gold only on the one gold action.</> },
-            { good: false, title: "Don't tune the line", text: <>The only <Code>strokeWidth</Code> is 2 on 12px glyphs, to keep a 1px line.</> },
+            { good: true, title: "Color with text tokens", text: <>Icons take the color of their text. <Code>icon-gold</Code> paints the brand gradient on a feature icon.</> },
+            { good: false, title: "Don't tune the line", text: <>Never set <Code>strokeWidth</Code> or <Code>weight</Code>. The line is 1px at 12px already.</> },
           ]}
         />
       </FoundationSection>
 
-      <FoundationSection id="workflow" title="Adding an icon" intro="Find it on reicon.dev, then:">
+      <FoundationSection id="workflow" title="Adding an icon" intro="Find it in the icon browser, then:">
         <Workflow
           steps={[
-            ["Import it with an Icon alias", "import { Wallet as WalletIcon } from \"reicon-react\". Names like Card and Link would otherwise clash with components."],
-            ["Leave it Outline", "Add weight=\"Filled\" only for a selected or on state."],
-            ["Size it", "Objects take size-icon-* from the text beside them. Marks inside a control take size-glyph-*; at 12px add strokeWidth={2}."],
-            ["Run npm run tokens:check", "Checks the library, the alias, the style names and the 12px rule."],
+            ["Import it by name", "import { WalletIcon } from \"@worldstreet/icons\". Every export ends in Icon, so it never clashes with a component."],
+            ["Leave it Duotone", "Add data-filled only for a selected or on state."],
+            ["Size it", "Objects take size-icon-* from the text beside them. Marks inside a control take size-glyph-*."],
+            ["Run npm run tokens:check", "Checks the library, the import names and that no icon sets weight or strokeWidth."],
           ]}
           note={<>Full guide: <Code>tokens/README.md</Code>, section Icons.</>}
         />

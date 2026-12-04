@@ -1,12 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Refresh as RefreshIcon,
-  ShieldCheck as ShieldCheckIcon,
-  ShoppingCart as ShoppingCartIcon,
-  Trash2 as Trash2Icon,
-} from "reicon-react";
+import { RefreshIcon, ShieldCheckIcon, ShoppingCartIcon, Trash2Icon } from "@worldstreet/icons";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

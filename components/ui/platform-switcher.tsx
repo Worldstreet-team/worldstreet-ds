@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
-import { Add as AddIcon, Check as CheckIcon, Minus as MinusIcon, PenLine as PenLineIcon } from "reicon-react";
+import { CheckIcon, MinusIcon, PencilLineIcon, PlusIcon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 import { PLATFORMS, PlatformLogo, type PlatformId } from "@/components/ui/platform-logos";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -13,7 +13,7 @@ const DEFAULT_FAVORITES: PlatformId[] = ["forex", "crypto", "vsion", "worldhealt
 const MAX_BADGE = 99;
 const LABEL = "WorldStreet platforms";
 
-// reicon has no nine-dot grid
+// the icon set has no nine-dot grid
 function DotsIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-icon-md">
@@ -98,9 +98,9 @@ function PlatformSwitcher({
           {editing ? (
             <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-inverse-solid text-inverse-on-solid">
               {favorite ? (
-                <MinusIcon aria-hidden strokeWidth={2} className="size-glyph-xs" />
+                <MinusIcon aria-hidden className="size-glyph-xs" />
               ) : (
-                <AddIcon aria-hidden strokeWidth={2} className="size-glyph-xs" />
+                <PlusIcon aria-hidden className="size-glyph-xs" />
               )}
             </span>
           ) : (
@@ -167,7 +167,7 @@ function PlatformSwitcher({
       }}
       className="rounded-pill"
     >
-      {editing ? <CheckIcon /> : <PenLineIcon />}
+      {editing ? <CheckIcon /> : <PencilLineIcon />}
     </Button>
   );
 

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ArrowRight as ArrowRightIcon } from "reicon-react";
+import { ArrowRightIcon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

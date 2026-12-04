@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentProps, KeyboardEvent } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { X as XIcon } from "reicon-react";
+import { XIcon } from "@worldstreet/icons";
 import { Emoji, EmojiProvider, type EmojiData } from "react-apple-emojis";
 import { cn } from "@/lib/utils";
 

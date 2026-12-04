@@ -1,11 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  ChevronDown as ChevronDownIcon,
-  Location as LocationIcon,
-  Menu as MenuIcon,
-} from "reicon-react";
+import { ChevronDownIcon, MapPinIcon, MenuIcon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 import { Toaster, toast } from "@/components/ui/toast";
 import { CategoryDrawer } from "@/components/patterns/category-nav-01/category-drawer";
@@ -187,7 +183,7 @@ function Storefront() {
         className="hidden border-b border-line-subtle bg-canvas md:block"
         end={
           <Button variant="ghost" size="sm">
-            <LocationIcon />
+            <MapPinIcon />
             {STORE.location}
             <ChevronDownIcon className="size-glyph-sm" />
           </Button>

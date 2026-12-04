@@ -1,4 +1,4 @@
-import { ArrowDownLeft as ArrowDownLeftIcon, ArrowUpRight as ArrowUpRightIcon } from "reicon-react";
+import { ArrowDownLeftIcon, ArrowUpRightIcon } from "@worldstreet/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

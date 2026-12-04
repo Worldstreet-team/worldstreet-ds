@@ -107,11 +107,12 @@ Never outline cards, panels, rows or fields. Never divide a list with lines. Nev
 
 ## Icons
 
-- `reicon-react` only. Import with an alias: `import { Wallet as WalletIcon } from "reicon-react"`.
-- Outline by default; `weight="Filled"` for selected or on.
-- Size every icon (`size-icon-*` beside text, `size-glyph-*` inside controls). Reicon draws at 24px otherwise.
-- 12px glyphs take `strokeWidth={2}`; nothing else sets it.
-- Never a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `ChatDots`.
+- `@worldstreet/icons` only. Import by name: `import { WalletIcon } from "@worldstreet/icons"`. Browse the set at https://worldstreet-design-system.vercel.app/icons/preview.html.
+- Duotone by default: a line over a soft shape. `data-filled` for selected or on, except an icon with a mark inside its shape (`BadgeCheckIcon`), which it would hide.
+- Size every icon (`size-icon-*` beside text, `size-glyph-*` inside controls). An icon draws at 24px otherwise.
+- An icon takes the color of its text. `icon-gold` paints the brand gradient on a feature icon, never on a gold surface. Never set `tone`, `weight` or `strokeWidth`.
+- An icon is hidden from assistive technology unless it has `label="Verified"`. `aria-label` on an icon does nothing.
+- Never a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `MessageDotsIcon`.
 
 ## Motion and micro-interactions
 
@@ -171,6 +172,6 @@ For anything that changes data or money:
 2. List the flows and what each screen is for. Redesign flows, not boxes.
 3. Replace the old shell first, then screens, then details.
 4. Remove cards, borders and dividers that only grouped content; use order, type and space.
-5. Replace raw colors, sizes and icons with tokens and Reicon.
+5. Replace raw colors, sizes and icons with tokens and `@worldstreet/icons`.
 6. Add the missing states, especially pending and failed.
 7. Run the checklist above on each screen.

@@ -1,16 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Bell as BellIcon,
-  Check as CheckIcon,
-  Home as HomeIcon,
-  Messages as MessagesIcon,
-  Refresh as RefreshIcon,
-  Search as SearchIcon,
-  Setting2 as Setting2Icon,
-  User as UserIcon,
-} from "reicon-react";
+import { BellIcon, CheckIcon, HomeIcon, MessagesIcon, RefreshIcon, SearchIcon, SettingsIcon, UserIcon } from "@worldstreet/icons";
 import { AppShell, type AppNavItem } from "@/components/patterns/app-shell-01/app-shell";
 import { SocialPost, type Post } from "@/components/patterns/social-post-01/social-post";
 import { POSTS, STORIES, SUGGESTIONS } from "@/components/templates/social-01/social-01-data";
@@ -218,7 +209,7 @@ function SocialApp() {
         onBack={tab === "home" ? undefined : () => setTab("home")}
         actions={
           <Button variant="ghost" size="icon" aria-label="Settings" className="rounded-pill">
-            <Setting2Icon />
+            <SettingsIcon />
           </Button>
         }
         aside={<Suggestions request={request} />}

@@ -1,9 +1,4 @@
-import {
-  Copy as CopyIcon,
-  InfoCircle as InfoCircleIcon,
-  Share as ShareIcon,
-  Star as StarIcon,
-} from "reicon-react";
+import { CopyIcon, InfoIcon, ShareIcon, StarIcon } from "@worldstreet/icons";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -41,7 +36,7 @@ export default function TooltipDemo() {
         <Tooltip>
           <TooltipTrigger asChild>
             <Button size="icon-xs" variant="ghost" aria-label="About fees">
-              <InfoCircleIcon strokeWidth={2} className="size-glyph-xs" />
+              <InfoIcon className="size-glyph-xs" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>No fees on transfers under ₦10,000</TooltipContent>

@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ChevronDown as ChevronDownIcon,
-  Plus as PlusIcon,
-  ShoppingCart as ShoppingCartIcon,
-} from "reicon-react";
+import { ChevronDownIcon, PlusIcon, ShoppingCartIcon } from "@worldstreet/icons";
 import { DropdownMenu } from "radix-ui";
 import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button";
 
