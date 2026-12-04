@@ -4355,6 +4355,86 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Platform Switcher",
+    href: "/components/platformswitcher",
+    category: "core",
+    isNew: true,
+    registry: "platform-switcher",
+    description: "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/platform-switcher.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
+    interaction:
+      "Press the dot button to see your favorite platforms and the rest below them; choosing one opens it in the same tab. The pencil turns on editing, where selecting a platform adds it to or removes it from your favorites. The platform you are on is highlighted and each count shows what is new. App experiences use a bottom sheet below 768px.",
+    props: [
+      {
+        name: "hrefs",
+        type: "Record<PlatformId, string>",
+        required: true,
+        description: "The address of every platform.",
+      },
+      {
+        name: "current",
+        type: "PlatformId",
+        description: "The platform the person is on. It is highlighted, and choosing it only closes the menu.",
+      },
+      {
+        name: "badges",
+        type: "Partial<Record<PlatformId, number>>",
+        description: "New item count per platform. Zero is hidden and anything above 99 shows as 99+.",
+      },
+      {
+        name: "defaultFavorites",
+        type: "PlatformId[]",
+        default: "the first six",
+        description: "Favorites on first render when you don't control them.",
+      },
+      {
+        name: "favorites",
+        type: "PlatformId[]",
+        description: "Controlled favorites, in the order shown; pair it with onFavoritesChange.",
+      },
+      {
+        name: "onFavoritesChange",
+        type: "(favorites: PlatformId[]) => void",
+        description: "Called after an edit. Save the list to the person's account so it follows them across platforms.",
+      },
+      {
+        name: "experience",
+        type: '"app" | "website"',
+        default: '"app"',
+        description: "A website keeps the popover on phones; an app uses a bottom sheet.",
+      },
+      {
+        name: "align",
+        type: '"start" | "center" | "end"',
+        default: '"end"',
+        description: "How the popover lines up with the dot button.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the dot button. Other button props go there too.",
+      },
+    ],
+    usage: `import { PlatformSwitcher } from "@/components/ui/platform-switcher"
+
+// replace with the real address of each platform
+const hrefs = {
+  forex: "/forex",
+  crypto: "/crypto",
+  vsion: "/vsion",
+  worldhealth: "/worldhealth",
+  worldwork: "/worldwork",
+  worldmeet: "/worldmeet",
+  studio: "/studio",
+  arcade: "/arcade",
+}
+
+export function Demo() {
+  return <PlatformSwitcher hrefs={hrefs} current="forex" badges={{ crypto: 3 }} />
+}`,
+  },
+  {
     name: "Sheet",
     href: "/components/sheet",
     category: "core",

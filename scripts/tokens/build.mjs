@@ -21,6 +21,7 @@ const check = process.argv.includes("--check");
 const doc = JSON.parse(readFileSync(`${root}tokens/color.tokens.json`, "utf8"));
 const ramps = doc.ws.color;
 const themes = doc.theme;
+const platforms = doc.ws.platform;
 const steps = doc.$extensions["ws.ramps"].steps;
 
 const refPath = (v) => v.match(/^\{ws\.color\.([a-z]+)\.(\d+)\}$/);
@@ -116,6 +117,8 @@ function css() {
     L.push("");
     for (const s of steps) L.push(`  --color-${name}-${s}: ${oklch(ramp[s].$value)}; /* ${ramp[s].$value.hex} */`);
   }
+  L.push("", "  /* platform identity: the same in both themes */");
+  for (const [name, t] of Object.entries(platforms)) L.push(`  --color-platform-${name}: ${t.$value.hex};`);
   L.push("", "  /* legacy: neutral and gray point at zinc until components migrate */");
   for (const n of legacy) for (const s of steps) L.push(`  --color-${n}-${s}: var(--color-zinc-${s});`);
   L.push("}", "");
@@ -157,7 +160,7 @@ function figma(theme) {
       return [k, { $type: "color", $value: { ...base, alpha } }];
     }),
   );
-  return JSON.stringify({ ws: { color: ramps, semantic } }, null, 2) + "\n";
+  return JSON.stringify({ ws: { color: ramps, platform: platforms, semantic } }, null, 2) + "\n";
 }
 
 function contrastChecks() {

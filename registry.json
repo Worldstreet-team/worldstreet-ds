@@ -940,6 +940,35 @@
       ]
     },
     {
+      "name": "platform-switcher",
+      "type": "registry:ui",
+      "title": "Platform Switcher",
+      "description": "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
+      "dependencies": [
+        "radix-ui",
+        "reicon-react"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/platform-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-logos.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",

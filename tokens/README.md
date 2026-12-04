@@ -48,6 +48,8 @@ The JSON has three tiers:
 
 Primitives: `gold`, `zinc`, `emerald`, `red`, `amber`, `blue`, `violet`, `orange`. Each has steps 50 to 950. Tailwind's default palette is turned off, so only these exist.
 
+Platform identity colors live in `ws.platform.<name>` and become `bg-platform-<name>`. They are exact brand values, the same in both themes. Use them only to identify a platform, never for text, actions or state.
+
 ### Commands
 
 | Command | When |
