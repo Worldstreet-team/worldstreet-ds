@@ -1135,7 +1135,7 @@ export function Demo() {
         type: "ThemeOption[]",
         default: "DEFAULT_THEMES",
         description:
-          "The themes to show, each with a value, a label and a palette of six colors for its preview. Defaults to dark and light.",
+          "The themes to show, each with a value, a label and a palette of six colors for its preview. Defaults to light and dark.",
       },
       {
         name: "value",
@@ -3491,6 +3491,69 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Scroll area",
+    href: "/components/scrollarea",
+    category: "core",
+    isNew: true,
+    registry: "scroll-area",
+    description: "A region that scrolls with a slim, themed scrollbar.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/scroll-area.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Scroll with a wheel, trackpad, touch or the keyboard. The scrollbar appears while the pointer is over the region and stays out of the way otherwise. Give a vertical area a height or max height; give a horizontal one content wider than itself.",
+    props: [
+      {
+        name: "orientation",
+        type: '"vertical" | "horizontal" | "both"',
+        default: '"vertical"',
+        options: ["vertical", "horizontal", "both"],
+        description: "Which way it scrolls. A horizontal area needs bottom padding on its content so the bar doesn't cover it.",
+      },
+      {
+        name: "viewportClassName",
+        type: "string",
+        description: "Extra classes on the scrolling element itself.",
+      },
+    ],
+    usage: `import { ScrollArea } from "@/components/ui/scroll-area"
+
+export function Demo() {
+  return (
+    <ScrollArea orientation="horizontal">
+      <div className="flex w-max gap-stack-xs pb-3">{chips}</div>
+    </ScrollArea>
+  )
+}`,
+    credits: ["Restyled from shadcn/ui"],
+  },
+  {
+    name: "Search field",
+    href: "/components/searchfield",
+    category: "core",
+    isNew: true,
+    registry: "search-input",
+    description: "A pill-shaped search box with a clear button and an optional submit.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/search-input.tsx`,
+    dependencies: [{ name: "reicon-react" }],
+    interaction:
+      "Type to show a clear button, which empties the field and keeps focus in it. Put it in a form with role=search when it submits; leave the submit off when results filter as you type. The pill shape belongs to search only, so people can tell it from other fields.",
+    props: [
+      { name: "size", type: '"default" | "lg"', default: '"default"', options: ["default", "lg"], description: "Height of the field. lg for a page's main search." },
+      { name: "submitLabel", type: "string", description: "Adds a submit button with this text." },
+      { name: "iconSubmit", type: "boolean", default: "false", description: "Makes the submit a magnifier at the end of the field, named by submitLabel." },
+      { name: "wrapperClassName", type: "string", description: "Classes on the wrapper. className goes to the input, and every other input prop passes through." },
+    ],
+    usage: `import { SearchInput } from "@/components/ui/search-input"
+
+export function Demo() {
+  return (
+    <form role="search">
+      <SearchInput size="lg" iconSubmit submitLabel="Search" aria-label="Search the store" />
+    </form>
+  )
+}`,
+  },
+  {
     name: "Textarea",
     href: "/components/textarea",
     category: "core",
@@ -4640,9 +4703,9 @@ export function Demo() {
     registry: "product-card-01",
     description: "A storefront product card that adapts to the space it is given.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/product-card-01`,
-    dependencies: [{ name: "reicon-react" }],
+    dependencies: [{ name: "reicon-react" }, { name: "radix-ui" }],
     interaction:
-      "The card shows the product photo, title, rating, price and discount, with a split button to add it to the cart or pick its options. The heart saves it to a wishlist. When the card links to a product, clicking anywhere outside the buttons opens it. Narrow cards drop the review count, original price and options first; from 512px wide the card turns into a row with the photo on the left.",
+      "The square photo carries the discount, a heart to save the product and a plus to add it to the cart. Under it are the title, the price with the original struck through beside it, then one line for condition, rating and distance. When there is a size or colour to pick, the plus asks first, in a sheet on a phone or a popover from 768px, and adds once everything is chosen. Sold-out choices are struck through. When the card links to a product, clicking anywhere outside the buttons opens it. From 512px wide the card turns into a row with the photo on the left.",
     props: [
       {
         name: "layout",
@@ -4650,7 +4713,7 @@ export function Demo() {
         default: '"auto"',
         options: ["auto", "small", "medium", "large", "compact-row", "wide-row"],
         description:
-          "auto picks a layout from the card's width: small under 256px, medium under 288px, large under 512px, compact row under 576px, then wide row. The other values fix one layout.",
+          "auto stacks the photo over the text and turns into a row from 512px, with a larger photo from 576px. The other values fix one layout; small leaves out the original price and review count.",
       },
       {
         name: "appearance",
@@ -4658,7 +4721,7 @@ export function Demo() {
         default: '"plain"',
         options: ["plain", "surface"],
         description:
-          "plain has no box: the rounded photo tile gives the card its shape and the text sits 12px under it. surface fills the whole card, with no border. Row layouts are always surface. In a grid of plain cards, put more space between rows than between columns (gap-x-stack-grid gap-y-stack-lg).",
+          "plain has no box: the rounded square photo gives the card its shape and the text sits 12px under it. surface fills the whole card, with no border; use it only when a product has to read as one object. Rows are plain too: the tile sits beside the text. In a grid of plain cards, put more space between rows than between columns (gap-x-stack-grid gap-y-stack-lg).",
       },
       {
         name: "title",
@@ -4670,7 +4733,7 @@ export function Demo() {
         name: "image",
         type: "{ src: string; alt: string }",
         required: true,
-        description: "Product photo, cropped to fill its frame.",
+        description: "Product photo, cropped to a square.",
       },
       {
         name: "price",
@@ -4681,7 +4744,7 @@ export function Demo() {
       {
         name: "originalPrice",
         type: "number",
-        description: "Price before the discount. When it is higher than price, a percent-off badge and the struck-through original appear.",
+        description: "Price before the discount. When it is higher than price, a percent-off badge appears on the photo and the original is struck through beside the price.",
       },
       {
         name: "href",
@@ -4703,12 +4766,12 @@ export function Demo() {
       {
         name: "rating",
         type: "number",
-        description: "Average rating out of 5, shown as stars rounded to the nearest whole star.",
+        description: "Average rating out of 5, shown as one star and the figure to one decimal place.",
       },
       {
         name: "reviewCount",
         type: "number",
-        description: "Number of reviews shown beside the stars.",
+        description: "Number of reviews shown beside the rating.",
       },
       {
         name: "distance",
@@ -4716,20 +4779,14 @@ export function Demo() {
         description: "Seller distance, for example \"448km away\".",
       },
       {
-        name: "quantity",
-        type: "number",
-        default: "1",
-        description: "Quantity shown first in the selection row.",
+        name: "condition",
+        type: "string",
+        description: "State of the item, such as \"Used\", shown before the rating.",
       },
       {
         name: "options",
-        type: "string[]",
-        description: "Selected variant values, such as color and style, shown after the quantity.",
-      },
-      {
-        name: "optionsHint",
-        type: "string",
-        description: "Short note at the end of the selection row, such as \"Default\" before the shopper picks options.",
+        type: "{ name: string; values: { value: string; label?: string; disabled?: boolean }[] }[]",
+        description: "Choices such as colour and size. One value is filled in for the shopper; two or more make the plus ask before adding.",
       },
       {
         name: "wishlisted",
@@ -4743,13 +4800,18 @@ export function Demo() {
       },
       {
         name: "onAddToCart",
-        type: "() => void",
-        description: "Called by the Add to cart button.",
+        type: "(selection: Record<string, string>) => void",
+        description: "Called with the value picked for each option.",
       },
       {
-        name: "onChooseOptions",
-        type: "() => void",
-        description: "Called by the plus button, to open a variant and quantity picker.",
+        name: "unavailable",
+        type: "string",
+        description: "Turns quick add off and names the reason, such as \"Sale ended\".",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Extra lines under the details, such as a stock bar.",
       },
       {
         name: "className",
@@ -4772,7 +4834,8 @@ export function Demo() {
         originalPrice={799.99}
         rating={4.6}
         reviewCount={623}
-        onAddToCart={() => console.log("added")}
+        options={[{ name: "Colour", values: [{ value: "Black" }, { value: "Silver" }] }]}
+        onAddToCart={(selection) => console.log(selection)}
       />
     </div>
   )
@@ -4878,57 +4941,43 @@ export function Demo() {
     category: "patterns",
     isNew: true,
     registry: "category-nav-01",
-    description: "A strip of store categories that opens a panel of product types for each one.",
+    description: "A store navigation bar with a two-part category menu, and a picture menu on phones.",
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/category-nav-01`,
     dependencies: [{ name: "radix-ui" }, { name: "reicon-react" }],
     interaction:
-      "Point at a category, or tap it, to open a full-width panel under the strip with its product types in groups, a link to the whole category and, on wide screens, a featured card. Moving to another category swaps the panel; moving away or pressing Escape closes it. All categories, at the start of the strip, opens a side panel listing every category: pick one to see its product types in the same panel, grouped in sections that open and close, and go back with Main menu. When the categories don't fit, the strip scrolls sideways under a fixed All categories item, and a caret button at the end pages to the hidden ones, then back.",
+      "From 768px a bar holds Categories and your other menus on the left, with service links and an end control on the right. Open Categories, marked by a menu icon: every category is on the left, and everything inside the first one is on the right, five links to a subcategory with More for the rest. Rest the mouse on another category to see inside it, and click to go there. On touch, a tap shows what is inside and See all goes there. With a keyboard, the right arrow moves into the panel and the left arrow back; Escape closes it. A long list scrolls, with All categories pinned under it. Below 768px one button opens a side panel of categories with pictures; a category opens its own screen with a banner and its groups, five links each until you ask for more.",
     props: [
-      {
-        name: "items",
-        type: "CategoryNavItem[]",
-        required: true,
-        description: "Categories in order. Each has a label, href and icon; add groups of links to give it a panel, and featured for the card beside them. An item without groups is a plain link.",
-      },
-      {
-        name: "allCategories",
-        type: "boolean",
-        default: "true",
-        description: "Starts the strip with an All categories item that opens every category in a side panel.",
-      },
-      {
-        name: "label",
-        type: "string",
-        default: '"Categories"',
-        description: "Name of the navigation for screen readers.",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Extra classes merged onto the strip.",
-      },
+      { name: "items", type: "CategoryNavItem[]", required: true, description: "The categories. Each has a label and href; add an image for its thumbnail and phone banner, and groups of links for the panel beside the list." },
+      { name: "menus", type: "CategoryNavItem[]", description: "Other menus after Categories, such as offers. Their groups all show at once." },
+      { name: "links", type: "CategoryNavLink[]", description: "Service links on the right, shown from 1024px." },
+      { name: "accountLinks", type: "CategoryNavLink[]", description: "Account rows at the end of the phone menu, each with an optional icon." },
+      { name: "end", type: "React.ReactNode", description: "A control after the links, such as location or language." },
+      { name: "label", type: "string", default: '"Categories"', description: "Name of the first menu and of the navigation." },
+      { name: "allHref", type: "string", description: "Page listing every category. Adds a link pinned under the list." },
+      { name: "data-tone", type: '"band"', description: "Gives the bar its own tone. Use it when it sits under a primary header, so navigation reads apart from content." },
     ],
     usage: `import { CategoryNav } from "@/components/patterns/category-nav-01/category-nav"
 
 export function Demo() {
   return (
     <CategoryNav
-      label="Categories"
+      data-tone="band"
       items={[
-        { label: "Official stores", href: "/stores", icon: <VerifyIcon /> },
         {
           label: "Phones & Tablets",
           href: "/phones",
-          icon: <MobileIcon />,
-          groups: [
-            { title: "Phones", links: [{ label: "Smartphones", href: "/phones/smart" }] },
-            { title: "Accessories", links: [{ label: "Chargers", href: "/phones/chargers" }] },
-          ],
+          image: { src: "/phones.webp", alt: "" },
+          groups: [{ title: "Phones", links: [{ label: "Smartphones", href: "/phones/smart" }] }],
         },
       ]}
+      menus={[{ label: "Offers", href: "/offers", groups: [] }]}
+      links={[{ label: "Order status", href: "/orders" }]}
     />
   )
-}`,
+}
+
+// for a phone menu button elsewhere, for example in your header:
+// import { CategoryDrawer } from "@/components/patterns/category-nav-01/category-drawer"`,
   },
   {
     name: "Product gallery",
@@ -5188,12 +5237,15 @@ export function Demo() {
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/flash-deals-01`,
     dependencies: [{ name: "reicon-react" }],
     interaction:
-      "A countdown beside the heading ticks down every second to the end of the sale. Swipe the deals or step through them with the arrows; each shows its discount, price, the old price and a bar of how much stock is claimed, with the count left turning red at five or fewer. Clicking a deal opens it.",
+      "A countdown ticks down every second to the end of the sale. Swipe the deals or step through them with the arrows. Each deal is a product card: discount, save and quick add on the photo, then title, price, rating and distance, with a bar of how much stock is claimed. At five or fewer the text reads Only left and turns red. Quick add switches off when a deal is all claimed or the sale ends. Clicking a deal opens it.",
     props: [
-      { name: "deals", type: "FlashDeal[]", required: true, description: "Each has id, title, href, image, price, originalPrice, claimed and stock." },
+      { name: "deals", type: "FlashDeal[]", required: true, description: "Each has id, title, href, image, price, originalPrice, claimed and stock, and optionally rating, reviewCount, distance and options." },
       { name: "endsAt", type: "string", required: true, description: "ISO date and time the sale ends." },
       { name: "title", type: "string", default: '"Flash deals"', description: "Section heading." },
       { name: "href", type: "string", description: "Page with every deal. Adds a See all link." },
+      { name: "onAddToCart", type: "(deal: FlashDeal, selection: Record<string, string>) => void", description: "Called by a card's plus, after any options are picked. Charge deal.price." },
+      { name: "saved", type: "ReadonlySet<string>", description: "Ids of saved deals. Leave it out to let each card manage its heart." },
+      { name: "onWishlistChange", type: "(deal: FlashDeal, saved: boolean) => void", description: "Called when a heart is pressed." },
       { name: "currency", type: "string", default: '"USD"', description: "ISO 4217 code for the prices. locale sets how they are written." },
     ],
     usage: `import { FlashDeals } from "@/components/patterns/flash-deals-01/flash-deals"
@@ -5228,7 +5280,7 @@ export function Demo() {
     source: `${REGISTRY_HOMEPAGE}/tree/main/components/templates/ecommerce-01`,
     dependencies: [{ name: "reicon-react" }, { name: "embla-carousel-react" }, { name: "radix-ui" }, { name: "sonner" }],
     interaction:
-      "Switch between desktop, tablet and mobile widths to see the page reflow, or open it in its own tab. Filter deals by department, save products and add them to the cart: a notice shows each action running, then done or not done, and a failed save goes back. Checkout shows progress and keeps the cart if it fails. The hero rotates through three offers until you pause it, and stays still for anyone who prefers reduced motion. Open a category from the strip under the header to see its product types. Flash deals count down under the hero. Items you add go into a cart panel that opens from the header, where you can change quantities and see how close you are to free delivery. Browse categories in a carousel with its arrow buttons or by swiping. Product cards change layout with the space their grid gives them.",
+      "Switch between desktop, tablet and mobile widths to see the page reflow, or open it in its own tab. Filter deals by department, save products and add them to the cart: a notice shows each action running, then done or not done, and a failed save goes back. Checkout shows progress and keeps the cart if it fails. The hero rotates through three offers until you pause it, and stays still for anyone who prefers reduced motion. Open Categories under the header and rest on a category to see inside it, or type in the search box for category suggestions; on a phone use the menu button. The store is light only, so it ignores a dark theme. Flash deals count down under the hero. Items you add go into a cart panel that opens from the header, where you can change quantities and see how close you are to free delivery. Browse categories in a carousel with its arrow buttons or by swiping. Product cards change layout with the space their grid gives them.",
     usage: `// installing adds app/shop/page.tsx, which renders the whole page
 import { Storefront } from "@/components/templates/ecommerce-01/storefront"
 

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "A region that scrolls with a slim, themed scrollbar.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ScrollArea as ScrollAreaPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\ntype Orientation = \"vertical\" | \"horizontal\" | \"both\";\n\nfunction ScrollArea({\n  className,\n  viewportClassName,\n  orientation = \"vertical\",\n  children,\n  ...props\n}: React.ComponentProps<typeof ScrollAreaPrimitive.Root> & {\n  orientation?: Orientation;\n  viewportClassName?: string;\n}) {\n  return (\n    <ScrollAreaPrimitive.Root\n      data-slot=\"scroll-area\"\n      className={cn(\"relative flex min-h-0 min-w-0 flex-col\", className)}\n      {...props}\n    >\n      <ScrollAreaPrimitive.Viewport\n        data-slot=\"scroll-area-viewport\"\n        // flex-1 rather than a full height, so it also scrolls inside a parent that only has a max height.\n        // radix wraps the content in a table, which stops long text from wrapping or truncating\n        className={cn(\n          \"min-h-0 w-full flex-1 rounded-[inherit]\",\n          orientation === \"vertical\" && \"[&>div]:block!\",\n          viewportClassName,\n        )}\n      >\n        {children}\n      </ScrollAreaPrimitive.Viewport>\n      {orientation !== \"horizontal\" && <ScrollBar />}\n      {orientation !== \"vertical\" && <ScrollBar orientation=\"horizontal\" />}\n      <ScrollAreaPrimitive.Corner />\n    </ScrollAreaPrimitive.Root>\n  );\n}\n\nfunction ScrollBar({\n  className,\n  orientation = \"vertical\",\n  ...props\n}: React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>) {\n  return (\n    <ScrollAreaPrimitive.ScrollAreaScrollbar\n      data-slot=\"scroll-area-scrollbar\"\n      orientation={orientation}\n      className={cn(\n        \"z-1 flex touch-none p-px select-none\",\n        orientation === \"vertical\" ? \"h-full w-3\" : \"h-3 flex-col\",\n        className,\n      )}\n      {...props}\n    >\n      <ScrollAreaPrimitive.ScrollAreaThumb\n        data-slot=\"scroll-area-thumb\"\n        className=\"relative flex-1 rounded-pill bg-line-control\"\n      />\n    </ScrollAreaPrimitive.ScrollAreaScrollbar>\n  );\n}\n\nexport { ScrollArea, ScrollBar };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

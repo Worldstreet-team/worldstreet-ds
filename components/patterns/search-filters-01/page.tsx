@@ -44,7 +44,7 @@ export default function Page() {
             </Button>
           </div>
         )}
-        <div className="grid grid-cols-1 gap-stack-md @lg:grid-cols-2 @3xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-stack-grid gap-y-stack-lg @2xl:grid-cols-3 @4xl:grid-cols-4">
           {results.map((item) => (
             <ProductCard
               key={item.id}
@@ -56,7 +56,7 @@ export default function Page() {
               rating={item.rating}
               reviewCount={item.reviewCount}
               distance={`${item.distanceKm} km away`}
-              options={[item.condition]}
+              condition={item.condition}
               currency="NGN"
               locale="en-NG"
             />

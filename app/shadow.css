@@ -2,20 +2,20 @@
 /* shadows are for floating layers; tailwind's size names are removed */
 
 :root,
-.dark {
-  --ws-shadow-raised: 0 4px 8px -4px oklch(0 0 0 / 0.4);
-  --ws-shadow-overlay: 0 8px 24px -8px oklch(0 0 0 / 0.6);
-  --ws-shadow-modal: 0 24px 64px -16px oklch(0 0 0 / 0.8);
-  --ws-drop-shadow-overlay: 0 8px 12px oklch(0 0 0 / 0.6);
-  --ws-drop-shadow-modal: 0 24px 32px oklch(0 0 0 / 0.8);
-}
-
 .light {
   --ws-shadow-raised: 0 4px 8px -4px oklch(0.155 0.006 285.94 / 0.16);
   --ws-shadow-overlay: 0 8px 24px -8px oklch(0.155 0.006 285.94 / 0.12);
   --ws-shadow-modal: 0 24px 64px -16px oklch(0.155 0.006 285.94 / 0.16);
   --ws-drop-shadow-overlay: 0 8px 12px oklch(0.155 0.006 285.94 / 0.12);
   --ws-drop-shadow-modal: 0 24px 32px oklch(0.155 0.006 285.94 / 0.16);
+}
+
+.dark {
+  --ws-shadow-raised: 0 4px 8px -4px oklch(0 0 0 / 0.4);
+  --ws-shadow-overlay: 0 8px 24px -8px oklch(0 0 0 / 0.6);
+  --ws-shadow-modal: 0 24px 64px -16px oklch(0 0 0 / 0.8);
+  --ws-drop-shadow-overlay: 0 8px 12px oklch(0 0 0 / 0.6);
+  --ws-drop-shadow-modal: 0 24px 32px oklch(0 0 0 / 0.8);
 }
 
 @theme {

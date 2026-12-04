@@ -3,10 +3,10 @@
 import * as React from "react";
 import {
   ArrowRight as ArrowRightIcon,
-  ChevronLeft as ChevronLeftIcon,
+  ChevronDown as ChevronDownIcon,
   ChevronRight as ChevronRightIcon,
+  Menu as MenuIcon,
 } from "reicon-react";
-import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -15,192 +15,403 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { AllCategories } from "@/components/patterns/category-nav-01/all-categories";
-import { CategoryCard } from "@/components/patterns/category-card-01/category-card";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { CategoryDrawer } from "@/components/patterns/category-nav-01/category-drawer";
 import { cn } from "@/lib/utils";
 
-type CategoryNavLink = { label: string; href: string };
+type CategoryNavLink = { label: string; href: string; icon?: React.ReactNode };
 
-type CategoryNavGroup = { title: string; links: CategoryNavLink[] };
+type CategoryNavGroup = { title: string; href?: string; links: CategoryNavLink[] };
 
 type CategoryNavItem = {
   label: string;
   href: string;
   icon?: React.ReactNode;
+  image?: { src: string; alt: string };
   groups?: CategoryNavGroup[];
-  featured?: {
-    title: string;
-    href: string;
-    image: { src: string; alt: string };
-    eyebrow?: string;
-    action?: string;
-  };
 };
 
-// the list scrolls sideways, which clips anything drawn outside it, so the ring sits inside
-const STRIP_ITEM = "h-control-lg text-fg focus-ring-inset";
+// how long the mouse rests on a category before the panel follows, so a diagonal move doesn't switch it
+const HOVER_INTENT = 200;
 
-function CategoryPanel({ item }: { item: CategoryNavItem }) {
+// links shown under a subcategory before "More"
+const FIRST = 5;
+
+const TRIGGER = "h-control-lg text-fg data-[state=open]:after:opacity-100 focus-ring-inset";
+
+const CONTENT = "border-t border-line-subtle p-0 md:static md:w-full";
+
+// floating layer, so hover is surface-strong
+const ROW =
+  "flex w-full items-center gap-stack-sm rounded-control px-stack-sm py-0 text-left type-body-sm text-fg transition-colors hover:bg-surface-strong hover:text-fg focus-ring-inset motion-reduce:transition-none";
+
+// tighter for a mouse so more fits, taller under a finger
+const ROW_HEIGHT = "h-control-md pointer-coarse:h-control-lg";
+
+// a fixed height keeps the panel still while its contents change
+const PANEL = "mx-auto flex h-176 max-h-[calc(100svh-14rem)] max-w-page px-gutter py-card-sm";
+
+function PanelLink({ className, ...props }: React.ComponentProps<typeof NavigationMenuLink>) {
+  return <NavigationMenuLink className={cn(ROW, ROW_HEIGHT, className)} {...props} />;
+}
+
+// a click goes to the category; resting, focusing or tapping shows what is inside it
+function RailLink({
+  item,
+  selected,
+  controls,
+  onPreview,
+  onEnter,
+}: {
+  item: CategoryNavItem;
+  selected: boolean;
+  controls: string;
+  onPreview: () => void;
+  // moves focus into the panel
+  onEnter: () => void;
+}) {
+  const timer = React.useRef<number | undefined>(undefined);
+  const pointer = React.useRef("");
+  const held = React.useRef(false);
+  const cancel = () => window.clearTimeout(timer.current);
+  React.useEffect(() => cancel, []);
+
+  const opens = Boolean(item.groups?.length);
+
+  return (
+    <NavigationMenuLink
+      href={item.href}
+      aria-expanded={opens ? selected : undefined}
+      aria-controls={opens ? controls : undefined}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        cancel();
+        timer.current = window.setTimeout(onPreview, HOVER_INTENT);
+      }}
+      onPointerLeave={cancel}
+      onPointerDown={(event) => {
+        pointer.current = event.pointerType;
+      }}
+      onFocus={onPreview}
+      onClick={(event) => {
+        cancel();
+        // a finger can't hover, so a tap only shows the panel; "See all" goes to the category
+        held.current = opens && event.detail !== 0 && pointer.current !== "" && pointer.current !== "mouse";
+        if (!held.current) return;
+        event.preventDefault();
+        onPreview();
+      }}
+      // radix closes the menu on any link click unless this is cancelled
+      onSelect={(event) => {
+        if (held.current) event.preventDefault();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowRight" || !opens) return;
+        onEnter();
+      }}
+      className={cn(ROW, ROW_HEIGHT, "px-1", selected && "bg-brand-bg-subtle")}
+    >
+      {item.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={item.image.src} alt="" loading="lazy" className="size-8 shrink-0 rounded-sm object-cover" />
+      ) : (
+        // kept when empty, so every name starts on the same line
+        <span className="grid size-8 shrink-0 place-items-center">{item.icon}</span>
+      )}
+      <span className="truncate">{item.label}</span>
+      {opens && (
+        <ChevronRightIcon
+          aria-hidden
+          className={cn("ml-auto size-glyph-sm shrink-0", selected ? "text-brand-text" : "text-fg-muted")}
+        />
+      )}
+    </NavigationMenuLink>
+  );
+}
+
+// categories, subcategories and links whose name holds the query, each with where it sits
+function findCategories(items: CategoryNavItem[], query: string) {
+  const term = query.trim().toLowerCase();
+  if (!term) return [];
+  const has = (text: string) => text.toLowerCase().includes(term);
+  const matches = items.flatMap((item) => [
+    ...(has(item.label) ? [{ label: item.label, path: "Category", href: item.href }] : []),
+    ...(item.groups ?? []).flatMap((g) => [
+      ...(has(g.title) ? [{ label: g.title, path: item.label, href: g.href ?? item.href }] : []),
+      ...g.links
+        .filter((link) => has(link.label))
+        .map((link) => ({ label: link.label, path: `${item.label} / ${g.title}`, href: link.href })),
+    ]),
+  ]);
+  // names that start with the query come first
+  const rank = (label: string) => (label.toLowerCase().startsWith(term) ? 0 : 1);
+  return matches.sort((a, b) => rank(a.label) - rank(b.label));
+}
+
+// every category on the left, everything inside the chosen one on the right
+function CategoryPanel({
+  items,
+  label,
+  allHref,
+}: {
+  items: CategoryNavItem[];
+  label: string;
+  allHref?: string;
+}) {
+  const id = React.useId();
+  const [category, setCategory] = React.useState<string | null>(null);
+  const rail = React.useRef<HTMLDivElement>(null);
+  const panel = React.useRef<HTMLDivElement>(null);
+
+  // something is always chosen, so the panel never opens empty
+  const current =
+    items.find((item) => item.label === category) ?? items.find((item) => item.groups?.length) ?? items[0];
+
+  return (
+    <div className={PANEL}>
+      <div
+        ref={rail}
+        // captured so radix's own arrow handling stands down
+        onKeyDownCapture={(event) => {
+          if (event.key === "ArrowRight") event.preventDefault();
+        }}
+        className="flex w-64 shrink-0 flex-col lg:w-72"
+      >
+        <ScrollArea type="auto" className="flex-1">
+          <ul aria-label={label} className="flex flex-col gap-1 pr-stack-sm">
+            {items.map((item) => (
+              <li key={item.label}>
+                <RailLink
+                  item={item}
+                  selected={item === current}
+                  controls={id}
+                  onPreview={() => setCategory(item.label)}
+                  // focusing the row already put its links in the panel
+                  onEnter={() => panel.current?.querySelector<HTMLElement>("section a")?.focus()}
+                />
+              </li>
+            ))}
+          </ul>
+        </ScrollArea>
+        {allHref && (
+          <div className="shrink-0 pt-stack-sm pr-stack-sm">
+            <PanelLink href={allHref} className="type-label text-brand-text">
+              All {label.toLowerCase()}
+              <ArrowRightIcon aria-hidden />
+            </PanelLink>
+          </div>
+        )}
+      </div>
+
+      <div
+        ref={panel}
+        id={id}
+        onKeyDownCapture={(event) => {
+          if (event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          rail.current?.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus();
+        }}
+        className="@container flex min-w-0 flex-1 flex-col border-l border-line-subtle pl-stack-sm"
+      >
+        {current && (
+          <>
+            <div className="mb-stack-sm flex shrink-0 items-center justify-between gap-stack-sm px-stack-sm">
+              <h3 className="truncate type-heading-3 text-fg">{current.label}</h3>
+              <NavigationMenuLink
+                href={current.href}
+                aria-label={`See all ${current.label}`}
+                className="h-control-md shrink-0 rounded-pill type-label text-brand-text"
+              >
+                See all
+                <ArrowRightIcon aria-hidden />
+              </NavigationMenuLink>
+            </div>
+            <ScrollArea key={current.label} type="auto" className="flex-1">
+              <div className="grid grid-cols-2 items-start gap-x-stack-sm gap-y-stack-md pr-stack-sm @2xl:grid-cols-3 @4xl:grid-cols-4">
+                {current.groups?.map((g) => (
+                  <LinkGroup
+                    key={g.title}
+                    title={g.title}
+                    href={g.href}
+                    links={g.href ? g.links.slice(0, FIRST) : g.links}
+                    more={Boolean(g.href) && g.links.length > FIRST}
+                  />
+                ))}
+              </div>
+            </ScrollArea>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function LinkGroup({
+  title,
+  href,
+  links,
+  more = false,
+}: {
+  title: string;
+  href?: string;
+  links: CategoryNavLink[];
+  more?: boolean;
+}) {
   const id = React.useId();
 
   return (
-    <div className="mx-auto flex max-w-page gap-stack-lg px-gutter py-card-sm md:py-card">
-      <div className="flex min-w-0 flex-1 flex-col gap-stack-md">
-        <NavigationMenuLink href={item.href} className="self-start text-brand-text">
-          All {item.label}
-          <ArrowRightIcon aria-hidden className="size-icon-sm" />
-        </NavigationMenuLink>
-        <div className="grid grid-cols-2 gap-x-stack-md gap-y-stack-lg sm:grid-cols-3 lg:grid-cols-4">
-          {item.groups?.map((group, index) => (
-            <div key={group.title} className="flex flex-col gap-stack-xs">
-              <h3 id={`${id}-${index}`} className="px-2 type-label text-fg">
-                {group.title}
-              </h3>
-              <ul aria-labelledby={`${id}-${index}`} className="flex flex-col">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <NavigationMenuLink href={link.href} className="text-fg">
-                      {link.label}
-                    </NavigationMenuLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section aria-labelledby={id} className="flex min-w-0 flex-col">
+      <h4 id={id} className="type-label font-semibold text-fg">
+        {href ? (
+          <PanelLink href={href} className="type-label font-semibold">
+            <span className="truncate">{title}</span>
+          </PanelLink>
+        ) : (
+          <span className={cn("flex items-center px-stack-sm", ROW_HEIGHT)}>{title}</span>
+        )}
+      </h4>
+      <ul>
+        {links.map((link) => (
+          <li key={link.label}>
+            <PanelLink href={link.href}>
+              <span className="truncate">{link.label}</span>
+            </PanelLink>
+          </li>
+        ))}
+        {more && href && (
+          <li>
+            <PanelLink href={href} aria-label={`More ${title}`} className="type-label text-brand-text">
+              More
+              <ArrowRightIcon aria-hidden />
+            </PanelLink>
+          </li>
+        )}
+      </ul>
+    </section>
+  );
+}
 
-      {item.featured && (
-        <CategoryCard
-          href={item.featured.href}
-          eyebrow={item.featured.eyebrow}
-          title={item.featured.title}
-          image={item.featured.image}
-          action={item.featured.action}
-          className="hidden w-64 shrink-0 self-start lg:flex"
-        />
-      )}
+// the other menus are short, so all their groups show at once
+function MenuPanel({ item }: { item: CategoryNavItem }) {
+  return (
+    <div className="mx-auto flex max-w-page flex-col px-gutter py-card-sm">
+      <div className="mb-stack-sm border-b border-line-subtle pb-stack-sm">
+        <PanelLink href={item.href} className="w-fit type-label text-brand-text">
+          All {item.label}
+          <ArrowRightIcon aria-hidden />
+        </PanelLink>
+      </div>
+      <div className="grid grid-cols-3 gap-x-stack-md gap-y-stack-lg lg:grid-cols-4">
+        {item.groups?.map((g) => (
+          <LinkGroup key={g.title} title={g.title} links={g.links} />
+        ))}
+      </div>
     </div>
   );
 }
 
 function CategoryNav({
   items,
+  menus = [],
+  links = [],
+  accountLinks,
+  end,
   label = "Categories",
-  allCategories = true,
+  allHref,
   className,
   ...props
 }: Omit<React.ComponentProps<"div">, "children"> & {
   items: CategoryNavItem[];
+  menus?: CategoryNavItem[];
+  // short service links on the right, from 1024px
+  links?: CategoryNavLink[];
+  // only listed in the phone menu
+  accountLinks?: CategoryNavLink[];
+  // sits after the links, for example a location or language control
+  end?: React.ReactNode;
   label?: string;
-  allCategories?: boolean;
+  // a pinned link under the list to a page with every category
+  allHref?: string;
 }) {
   const [openPanel, setOpenPanel] = React.useState("");
-  const list = React.useRef<HTMLUListElement>(null);
-  const [scroll, setScroll] = React.useState({ overflows: false, atEnd: false });
-
-  React.useEffect(() => {
-    const el = list.current;
-    if (!el) return;
-    const measure = () => {
-      const overflows = el.scrollWidth > el.clientWidth + 1;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
-      setScroll((prev) =>
-        prev.overflows === overflows && prev.atEnd === atEnd ? prev : { overflows, atEnd },
-      );
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    el.addEventListener("scroll", measure, { passive: true });
-    return () => {
-      observer.disconnect();
-      el.removeEventListener("scroll", measure);
-    };
-  }, []);
-
-  // at the end the same button pages back, so there is always a way to the hidden items
-  const page = () => {
-    const el = list.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({
-      left: (scroll.atEnd ? -1 : 1) * el.clientWidth * 0.75,
-      behavior: reduce ? "auto" : "smooth",
-    });
-  };
+  const trigger = (text: string) => (
+    <NavigationMenuTrigger className={TRIGGER}>
+      {text}
+      <ChevronDownIcon
+        aria-hidden
+        className="size-glyph-sm transition-transform duration-standard group-data-[state=open]:rotate-180 motion-reduce:transition-none"
+      />
+    </NavigationMenuTrigger>
+  );
 
   return (
     <div data-slot="category-nav" className={className} {...props}>
-      {/* the root spans the window so the panel under it can too */}
-      <NavigationMenu
-        variant="line"
-        value={openPanel}
-        onValueChange={setOpenPanel}
-        aria-label={label}
-        className="block w-full max-w-none"
-        viewportClassName="mt-0 w-full rounded-none bg-popover starting:scale-100 md:w-full"
-      >
-        {/* radix wraps the list in a div, which has to shrink for the list to scroll */}
-        <div className="mx-auto flex max-w-page items-center gap-4 px-gutter [&>div]:min-w-0 [&>div]:flex-1">
-          {allCategories && (
-            <>
-              <AllCategories
-                items={items}
-                onOpenChange={(open) => open && setOpenPanel("")}
-                className={cn(STRIP_ITEM, "shrink-0")}
-              />
-              <span aria-hidden className="w-stack-sm shrink-0" />
-            </>
-          )}
-          <NavigationMenuList
-            ref={list}
-            className={cn(
-              "no-scrollbar justify-start overflow-x-auto",
-              !allCategories && "-ml-gutter pl-gutter",
-              scroll.overflows && !scroll.atEnd && "mask-r-from-85%",
-            )}
-          >
-            {items.map((item) => (
-              <NavigationMenuItem key={item.label} value={item.label}>
-                {item.groups?.length ? (
-                  <>
-                    <NavigationMenuTrigger className={STRIP_ITEM}>
-                      {item.icon}
-                      {item.label}
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent className="md:static md:w-full">
-                      <CategoryPanel item={item} />
-                    </NavigationMenuContent>
-                  </>
-                ) : (
-                  <NavigationMenuLink href={item.href} variant="trigger" className={STRIP_ITEM}>
-                    {item.icon}
-                    {item.label}
-                  </NavigationMenuLink>
-                )}
+      <div className="px-gutter py-1 md:hidden">
+        <CategoryDrawer items={items} menus={menus} accountLinks={accountLinks} label={label} />
+      </div>
+
+      <div className="hidden md:block">
+        {/* the root spans the window so the panel under it can too */}
+        <NavigationMenu
+          variant="line"
+          openOnClick
+          value={openPanel}
+          onValueChange={setOpenPanel}
+          aria-label={label}
+          className="block w-full max-w-none"
+          viewportClassName="mt-0 w-full rounded-none bg-popover starting:scale-100 md:w-full"
+        >
+          <div className="mx-auto flex max-w-page items-center gap-stack-md px-gutter">
+            <NavigationMenuList className="justify-start gap-stack-md">
+              <NavigationMenuItem value={label}>
+                <NavigationMenuTrigger className={TRIGGER}>
+                  <MenuIcon aria-hidden />
+                  {label}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className={CONTENT}>
+                  <CategoryPanel items={items} label={label} allHref={allHref} />
+                </NavigationMenuContent>
               </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-          {scroll.overflows && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={scroll.atEnd ? "Scroll categories back" : "Scroll to more categories"}
-              onClick={page}
-              className="shrink-0"
-            >
-              {scroll.atEnd ? <ChevronLeftIcon /> : <ChevronRightIcon />}
-            </Button>
-          )}
-        </div>
-      </NavigationMenu>
+              {menus.map((item) => (
+                <NavigationMenuItem key={item.label} value={item.label}>
+                  {item.groups?.length ? (
+                    <>
+                      {trigger(item.label)}
+                      <NavigationMenuContent className={CONTENT}>
+                        <MenuPanel item={item} />
+                      </NavigationMenuContent>
+                    </>
+                  ) : (
+                    <NavigationMenuLink href={item.href} variant="trigger" className={TRIGGER}>
+                      {item.label}
+                    </NavigationMenuLink>
+                  )}
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+            <span className="flex-1" />
+            {links.length > 0 && (
+              <ul className="hidden items-center gap-stack-md lg:flex">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} className="rounded-xs type-body-sm whitespace-nowrap text-fg hover:underline">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {end}
+          </div>
+        </NavigationMenu>
+      </div>
     </div>
   );
 }
 
 export {
   CategoryNav,
+  findCategories,
   type CategoryNavItem,
   type CategoryNavGroup,
   type CategoryNavLink,

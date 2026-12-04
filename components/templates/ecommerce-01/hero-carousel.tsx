@@ -60,7 +60,7 @@ function HeroCarousel() {
           className="flex flex-col justify-center gap-stack-md p-card transition-opacity duration-considered starting:opacity-0 motion-reduce:transition-none lg:py-section"
         >
           <span className="type-label text-brand-text">{slide.eyebrow}</span>
-          <h1 className="max-w-md text-balance type-heading-1 text-fg">
+          <h1 className="max-w-lg text-balance type-hero text-fg">
             {slide.title}
           </h1>
           <p className="max-w-md type-body text-fg-muted">{slide.body}</p>

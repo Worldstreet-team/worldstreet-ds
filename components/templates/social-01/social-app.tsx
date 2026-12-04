@@ -16,8 +16,9 @@ import { SocialPost, type Post } from "@/components/patterns/social-post-01/soci
 import { POSTS, STORIES, SUGGESTIONS } from "@/components/templates/social-01/social-01-data";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { SearchInput } from "@/components/ui/search-input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster, toast } from "@/components/ui/toast";
@@ -26,26 +27,28 @@ import { cn } from "@/lib/utils";
 function Stories() {
   const [seen, setSeen] = useState<Set<string>>(new Set());
   return (
-    <ul className="flex gap-stack-md overflow-x-auto px-gutter py-stack-sm md:px-0">
-      {STORIES.map((name) => (
-        <li key={name}>
-          <button
-            type="button"
-            aria-label={`${name}${seen.has(name) ? ", seen" : ", new story"}`}
-            onClick={() => setSeen((s) => new Set(s).add(name))}
-            className="press flex w-16 cursor-pointer flex-col items-center gap-stack-xs rounded-sm transition-[scale]"
-          >
-            {/* the ring marks an unseen story: state, not layout */}
-            <span className={cn("rounded-pill p-1 ring-2", seen.has(name) ? "ring-transparent" : "ring-brand-solid")}>
-              <Avatar size="lg">
-                <AvatarFallback>{name.charAt(0)}</AvatarFallback>
-              </Avatar>
-            </span>
-            <span aria-hidden className="w-full truncate text-center type-caption text-fg-muted">{name}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
+    <ScrollArea orientation="horizontal">
+      <ul className="flex w-max gap-stack-md px-gutter py-stack-sm md:px-1">
+        {STORIES.map((name) => (
+          <li key={name}>
+            <button
+              type="button"
+              aria-label={`${name}${seen.has(name) ? ", seen" : ", new story"}`}
+              onClick={() => setSeen((s) => new Set(s).add(name))}
+              className="press flex w-16 cursor-pointer flex-col items-center gap-stack-xs rounded-sm transition-[scale]"
+            >
+              {/* the ring marks an unseen story: state, not layout */}
+              <span className={cn("rounded-pill p-1 ring-2", seen.has(name) ? "ring-transparent" : "ring-brand-solid")}>
+                <Avatar size="lg">
+                  <AvatarFallback>{name.charAt(0)}</AvatarFallback>
+                </Avatar>
+              </span>
+              <span aria-hidden className="w-full truncate text-center type-caption text-fg-muted">{name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </ScrollArea>
   );
 }
 
@@ -238,7 +241,7 @@ function SocialApp() {
         {tab === "search" && (
           <>
             <div className="px-gutter py-stack-sm md:px-0">
-              <Input type="search" aria-label="Search posts" placeholder="Search WorldSocial" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <SearchInput aria-label="Search posts" placeholder="Search WorldSocial" value={query} onChange={(e) => setQuery(e.target.value)} />
             </div>
             {matches.length ? feed(matches) : <p className="p-card text-center type-body-sm text-fg-muted">Nothing matches “{query}”.</p>}
           </>

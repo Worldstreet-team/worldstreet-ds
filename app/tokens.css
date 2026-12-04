@@ -129,82 +129,6 @@
 }
 
 :root,
-.dark {
-  color-scheme: dark;
-  --ws-bg-canvas: var(--color-zinc-950);
-  --ws-bg-subtle: var(--color-zinc-900);
-  --ws-surface-default: color-mix(in srgb, var(--color-zinc-800) 60%, var(--color-zinc-950));
-  --ws-surface-hover: var(--color-zinc-800);
-  --ws-surface-elevated: var(--color-zinc-800);
-  --ws-surface-strong: var(--color-zinc-700);
-  --ws-text-primary: var(--color-zinc-50);
-  --ws-text-secondary: var(--color-zinc-200);
-  --ws-text-muted: var(--color-zinc-400);
-  --ws-text-disabled: var(--color-zinc-500);
-  --ws-border-subtle: var(--color-zinc-800);
-  --ws-border-default: var(--color-zinc-700);
-  --ws-border-control: var(--color-zinc-500);
-  --ws-brand-solid: var(--color-gold-500);
-  --ws-brand-solid-hover: var(--color-gold-400);
-  --ws-brand-on-solid: var(--color-zinc-950);
-  --ws-brand-text: var(--color-gold-400);
-  --ws-brand-bg-subtle: var(--color-gold-950);
-  --ws-brand-border: var(--color-gold-800);
-  --ws-inverse-solid: var(--color-zinc-50);
-  --ws-inverse-solid-hover: var(--color-zinc-200);
-  --ws-inverse-on-solid: var(--color-zinc-950);
-  --ws-scrim: color-mix(in srgb, var(--color-black) 60%, transparent);
-  --ws-focus-ring: var(--color-gold-200);
-  --ws-success-default: var(--color-emerald-400);
-  --ws-success-text: var(--color-emerald-300);
-  --ws-success-bg-subtle: var(--color-emerald-950);
-  --ws-success-bg-hover: var(--color-emerald-900);
-  --ws-success-border: var(--color-emerald-800);
-  --ws-success-solid: var(--color-emerald-600);
-  --ws-success-on-solid: var(--color-zinc-950);
-  --ws-error-default: var(--color-red-400);
-  --ws-error-text: var(--color-red-300);
-  --ws-error-bg-subtle: var(--color-red-950);
-  --ws-error-bg-hover: var(--color-red-900);
-  --ws-error-border: var(--color-red-800);
-  --ws-error-solid: var(--color-red-600);
-  --ws-error-on-solid: var(--color-zinc-50);
-  --ws-warning-default: var(--color-amber-400);
-  --ws-warning-text: var(--color-amber-300);
-  --ws-warning-bg-subtle: var(--color-amber-950);
-  --ws-warning-bg-hover: var(--color-amber-900);
-  --ws-warning-border: var(--color-amber-800);
-  --ws-warning-solid: var(--color-amber-600);
-  --ws-warning-on-solid: var(--color-zinc-950);
-  --ws-info-default: var(--color-blue-400);
-  --ws-info-text: var(--color-blue-300);
-  --ws-info-bg-subtle: var(--color-blue-950);
-  --ws-info-bg-hover: var(--color-blue-900);
-  --ws-info-border: var(--color-blue-800);
-  --ws-info-solid: var(--color-blue-600);
-  --ws-info-on-solid: var(--color-zinc-50);
-  --ws-processing-default: var(--color-violet-400);
-  --ws-processing-text: var(--color-violet-300);
-  --ws-processing-bg-subtle: var(--color-violet-950);
-  --ws-processing-bg-hover: var(--color-violet-900);
-  --ws-processing-border: var(--color-violet-800);
-  --ws-processing-solid: var(--color-violet-600);
-  --ws-processing-on-solid: var(--color-zinc-50);
-  --ws-dispute-default: var(--color-orange-400);
-  --ws-dispute-text: var(--color-orange-300);
-  --ws-dispute-bg-subtle: var(--color-orange-950);
-  --ws-dispute-bg-hover: var(--color-orange-900);
-  --ws-dispute-border: var(--color-orange-800);
-  --ws-dispute-solid: var(--color-orange-600);
-  --ws-dispute-on-solid: var(--color-zinc-950);
-  --ws-chart-1: var(--color-gold-400);
-  --ws-chart-2: var(--color-blue-400);
-  --ws-chart-3: var(--color-emerald-400);
-  --ws-chart-4: var(--color-violet-400);
-  --ws-chart-5: var(--color-orange-400);
-  --ws-chart-6: var(--color-red-400);
-}
-
 .light {
   color-scheme: light;
   --ws-bg-canvas: var(--color-white);
@@ -281,7 +205,85 @@
   --ws-chart-6: var(--color-red-600);
 }
 
-:root {
+.dark {
+  color-scheme: dark;
+  --ws-bg-canvas: var(--color-zinc-950);
+  --ws-bg-subtle: var(--color-zinc-900);
+  --ws-surface-default: color-mix(in srgb, var(--color-zinc-800) 60%, var(--color-zinc-950));
+  --ws-surface-hover: var(--color-zinc-800);
+  --ws-surface-elevated: var(--color-zinc-800);
+  --ws-surface-strong: var(--color-zinc-700);
+  --ws-text-primary: var(--color-zinc-50);
+  --ws-text-secondary: var(--color-zinc-200);
+  --ws-text-muted: var(--color-zinc-400);
+  --ws-text-disabled: var(--color-zinc-500);
+  --ws-border-subtle: var(--color-zinc-800);
+  --ws-border-default: var(--color-zinc-700);
+  --ws-border-control: var(--color-zinc-500);
+  --ws-brand-solid: var(--color-gold-500);
+  --ws-brand-solid-hover: var(--color-gold-400);
+  --ws-brand-on-solid: var(--color-zinc-950);
+  --ws-brand-text: var(--color-gold-400);
+  --ws-brand-bg-subtle: var(--color-gold-950);
+  --ws-brand-border: var(--color-gold-800);
+  --ws-inverse-solid: var(--color-zinc-50);
+  --ws-inverse-solid-hover: var(--color-zinc-200);
+  --ws-inverse-on-solid: var(--color-zinc-950);
+  --ws-scrim: color-mix(in srgb, var(--color-black) 60%, transparent);
+  --ws-focus-ring: var(--color-gold-200);
+  --ws-success-default: var(--color-emerald-400);
+  --ws-success-text: var(--color-emerald-300);
+  --ws-success-bg-subtle: var(--color-emerald-950);
+  --ws-success-bg-hover: var(--color-emerald-900);
+  --ws-success-border: var(--color-emerald-800);
+  --ws-success-solid: var(--color-emerald-600);
+  --ws-success-on-solid: var(--color-zinc-950);
+  --ws-error-default: var(--color-red-400);
+  --ws-error-text: var(--color-red-300);
+  --ws-error-bg-subtle: var(--color-red-950);
+  --ws-error-bg-hover: var(--color-red-900);
+  --ws-error-border: var(--color-red-800);
+  --ws-error-solid: var(--color-red-600);
+  --ws-error-on-solid: var(--color-zinc-50);
+  --ws-warning-default: var(--color-amber-400);
+  --ws-warning-text: var(--color-amber-300);
+  --ws-warning-bg-subtle: var(--color-amber-950);
+  --ws-warning-bg-hover: var(--color-amber-900);
+  --ws-warning-border: var(--color-amber-800);
+  --ws-warning-solid: var(--color-amber-600);
+  --ws-warning-on-solid: var(--color-zinc-950);
+  --ws-info-default: var(--color-blue-400);
+  --ws-info-text: var(--color-blue-300);
+  --ws-info-bg-subtle: var(--color-blue-950);
+  --ws-info-bg-hover: var(--color-blue-900);
+  --ws-info-border: var(--color-blue-800);
+  --ws-info-solid: var(--color-blue-600);
+  --ws-info-on-solid: var(--color-zinc-50);
+  --ws-processing-default: var(--color-violet-400);
+  --ws-processing-text: var(--color-violet-300);
+  --ws-processing-bg-subtle: var(--color-violet-950);
+  --ws-processing-bg-hover: var(--color-violet-900);
+  --ws-processing-border: var(--color-violet-800);
+  --ws-processing-solid: var(--color-violet-600);
+  --ws-processing-on-solid: var(--color-zinc-50);
+  --ws-dispute-default: var(--color-orange-400);
+  --ws-dispute-text: var(--color-orange-300);
+  --ws-dispute-bg-subtle: var(--color-orange-950);
+  --ws-dispute-bg-hover: var(--color-orange-900);
+  --ws-dispute-border: var(--color-orange-800);
+  --ws-dispute-solid: var(--color-orange-600);
+  --ws-dispute-on-solid: var(--color-zinc-950);
+  --ws-chart-1: var(--color-gold-400);
+  --ws-chart-2: var(--color-blue-400);
+  --ws-chart-3: var(--color-emerald-400);
+  --ws-chart-4: var(--color-violet-400);
+  --ws-chart-5: var(--color-orange-400);
+  --ws-chart-6: var(--color-red-400);
+}
+
+:root,
+.light,
+.dark {
   --ws-gain-default: var(--ws-success-default);
   --ws-loss-default: var(--ws-error-default);
   --ws-gain-text: var(--ws-success-text);

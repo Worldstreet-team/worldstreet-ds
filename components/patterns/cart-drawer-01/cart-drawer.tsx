@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NumberField } from "@/components/ui/number-field";
 import { Progress } from "@/components/ui/progress";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Sheet,
   SheetClose,
@@ -165,7 +166,8 @@ function CartDrawer({
               </div>
             )}
 
-            <ul className="flex-1 overflow-y-auto px-card-sm">
+            <ScrollArea className="flex-1">
+              <ul className="px-card-sm">
               {items.map((item) => (
                 <li
                   key={item.id}
@@ -213,7 +215,8 @@ function CartDrawer({
                   </div>
                 </li>
               ))}
-            </ul>
+              </ul>
+            </ScrollArea>
 
             <SheetFooter className="gap-stack-md bg-surface-default">
               <dl className="flex flex-col gap-2">

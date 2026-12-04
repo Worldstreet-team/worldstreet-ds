@@ -127,9 +127,10 @@ function css() {
     "}",
     "",
   ];
-  L.push(...block(":root,\n.dark", "dark", themes.dark), ...block(".light", "light", themes.light));
+  // light is the default; .dark comes after so it wins on the same element
+  L.push(...block(":root,\n.light", "light", themes.light), ...block(".dark", "dark", themes.dark));
 
-  L.push(":root {");
+  L.push(":root,\n.light,\n.dark {");
   for (const [a, b] of money) L.push(`  --ws-${a}: var(--ws-${b});`);
   for (const [a, b] of Object.entries(shadcn)) L.push(`  --${a}: var(--ws-${b});`);
   L.push("  --brand-text: var(--ws-brand-text);", "}", "");

@@ -225,7 +225,7 @@ export default function ColorPage() {
       intro={
         <>
           One gold, one cool neutral and six status hues, built in OKLCH for
-          Tailwind CSS v4. Dark is the default theme. Every value on this page
+          Tailwind CSS v4. Light is the default theme. Every value on this page
           is read from <Code>tokens/color.tokens.json</Code>, so it always
           matches the code.
         </>

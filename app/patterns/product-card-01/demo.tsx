@@ -4,14 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { ProductCard } from "@/components/patterns/product-card-01/product-card";
 
-const MIN = 240;
+const MIN = 160;
 const MAX = 720;
 
 // where auto switches layout; the card measures inside its 1px border, so the slider value is 2px wider
 const STEPS = [
-  { from: 0, name: "Small" },
-  { from: 256, name: "Medium" },
-  { from: 288, name: "Large" },
+  { from: 0, name: "Stacked" },
   { from: 512, name: "Compact row" },
   { from: 576, name: "Wide row" },
 ];
@@ -69,10 +67,11 @@ export default function ProductCardDemo() {
             rating={4.6}
             reviewCount={623}
             distance="448km away"
-            options={["Black", "Standard"]}
-            optionsHint="Default"
-            onAddToCart={() => setStatus("Added to cart.")}
-            onChooseOptions={() => setStatus("Opened color and quantity options.")}
+            options={[
+              { name: "Colour", values: [{ value: "Black" }, { value: "Silver" }] },
+              { name: "Size", values: [{ value: "Standard" }, { value: "Large", disabled: true }] },
+            ]}
+            onAddToCart={(selection) => setStatus(`Added to cart: ${Object.values(selection).join(", ")}.`)}
             onWishlistChange={(saved) =>
               setStatus(saved ? "Saved to wishlist." : "Removed from wishlist.")
             }

@@ -90,7 +90,8 @@ if (!current.includes(marker)) {
 
 say("done. Next steps:");
 console.log(`
-  1. Theme: dark is the default. Put class="light" on <html> for light, or let next-themes switch it.
+  1. Theme: light is the default. Put class="dark" on <html> for dark, or let next-themes switch it
+     with defaultTheme="light".
   2. Fonts: Geist, Geist Mono and Manrope come with the styles. Remove other font setup that sets font-family.
   3. Tailwind's default colors, type sizes, radii, shadows and breakpoints are replaced by WorldStreet's.
      Existing classes such as bg-blue-500 or text-sm stop working and need migrating.

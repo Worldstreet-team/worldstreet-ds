@@ -67,7 +67,8 @@ export default function TemplateViewer({ src, title }: { src: string; title: str
               height: box.height / scale,
               transform: `translateX(-50%) scale(${scale})`,
             }}
-            className="absolute top-0 left-1/2 origin-top rounded-panel bg-canvas"
+            // square: rounding the frame reads as if the page inside had a rounded top
+            className="absolute top-0 left-1/2 origin-top bg-canvas"
           />
         )}
       </div>

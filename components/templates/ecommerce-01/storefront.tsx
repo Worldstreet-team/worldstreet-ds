@@ -1,7 +1,19 @@
 "use client";
 
 import * as React from "react";
+import {
+  ChevronDown as ChevronDownIcon,
+  Location as LocationIcon,
+  Menu as MenuIcon,
+} from "reicon-react";
+import { Button } from "@/components/ui/button";
 import { Toaster, toast } from "@/components/ui/toast";
+import { CategoryDrawer } from "@/components/patterns/category-nav-01/category-drawer";
+import {
+  CATEGORY_ACCOUNT_LINKS,
+  CATEGORY_LINKS,
+  CATEGORY_MENUS,
+} from "@/components/patterns/category-nav-01/category-nav-01-data";
 import { HeroCarousel } from "@/components/templates/ecommerce-01/hero-carousel";
 import {
   CategoryCarousel,
@@ -46,6 +58,10 @@ function Storefront() {
         originalPrice: product.originalPrice,
         claimed,
         stock,
+        rating: product.rating,
+        reviewCount: product.reviewCount,
+        distance: product.distance,
+        options: product.options,
       },
     ];
   });
@@ -90,41 +106,41 @@ function Storefront() {
       }
     },
     // the cart only changes once the item is really in it
-    onAddToCart: async (product) => {
-      if (adding.current.has(product.id)) return;
-      adding.current.add(product.id);
-      const pending = toast.loading("Adding to cart", { description: product.title });
+    onAddToCart: async (product, selection) => {
+      const variant = Object.values(selection).join(", ");
+      // each choice, and each price, is its own line, so a sale price never merges with the listed one
+      const id = `${product.id}:${variant}:${product.price}`;
+      const detail = `${product.title}, ${variant}`;
+      if (adding.current.has(id)) return;
+      adding.current.add(id);
+      const pending = toast.loading("Adding to cart", { description: detail });
       try {
         await request();
       } catch (error) {
         toast.error("Not added to cart", { id: pending, description: `${reasonOf(error)} Try again.` });
         return;
       } finally {
-        adding.current.delete(product.id);
+        adding.current.delete(id);
       }
       setCart((items) =>
-        items.some((item) => item.id === product.id)
+        items.some((item) => item.id === id)
           ? items.map((item) =>
-              item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+              item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
             )
           : [
               ...items,
               {
-                id: product.id,
+                id,
                 title: product.title,
                 image: { src: product.image, alt: product.alt },
                 price: product.price,
                 quantity: 1,
-                variant: product.options.join(", "),
+                variant,
               },
             ],
       );
-      toast.success("Added to cart", { id: pending, description: product.title });
+      toast.success("Added to cart", { id: pending, description: detail });
     },
-    onChooseOptions: (product) =>
-      toast.info("Choose options", {
-        description: `Pick ${product.options.join(" and ").toLowerCase()} on the product page.`,
-      }),
   };
 
   return (
@@ -132,6 +148,19 @@ function Storefront() {
       <StoreHeader
         cartCount={cartCount}
         savedCount={saved.size}
+        categories={STORE_NAV}
+        menu={
+          <CategoryDrawer
+            items={STORE_NAV}
+            menus={CATEGORY_MENUS}
+            accountLinks={CATEGORY_ACCOUNT_LINKS}
+            trigger={
+              <Button variant="ghost" size="icon" aria-label="Menu" className="rounded-pill">
+                <MenuIcon />
+              </Button>
+            }
+          />
+        }
         cart={
           <CartDrawer
             items={cart}
@@ -149,7 +178,21 @@ function Storefront() {
           />
         }
       />
-      <CategoryNav items={STORE_NAV} label="Categories" />
+      {/* a lined strip instead of a band is a deliberate exception, recorded in DESIGN.md */}
+      <CategoryNav
+        items={STORE_NAV}
+        menus={CATEGORY_MENUS}
+        links={CATEGORY_LINKS}
+        allHref="#"
+        className="hidden border-b border-line-subtle bg-canvas md:block"
+        end={
+          <Button variant="ghost" size="sm">
+            <LocationIcon />
+            {STORE.location}
+            <ChevronDownIcon className="size-glyph-sm" />
+          </Button>
+        }
+      />
       <main className="flex flex-col gap-section py-stack-lg">
         <HeroCarousel />
         <FlashDeals
@@ -158,6 +201,15 @@ function Storefront() {
           href="#"
           currency={STORE.currency}
           locale={STORE.locale}
+          saved={saved}
+          onWishlistChange={(deal, next) => {
+            const product = PRODUCTS.find((p) => p.id === deal.id);
+            if (product) actions.onToggleSave(product, next);
+          }}
+          onAddToCart={(deal, selection) => {
+            const product = PRODUCTS.find((p) => p.id === deal.id);
+            if (product) actions.onAddToCart({ ...product, price: deal.price }, selection);
+          }}
           className="mx-auto w-full max-w-page px-gutter"
         />
         <CategoryCarousel />

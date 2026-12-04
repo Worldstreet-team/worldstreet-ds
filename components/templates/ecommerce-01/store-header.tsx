@@ -2,18 +2,16 @@
 
 import * as React from "react";
 import {
-  Bell as BellIcon,
-  ChevronDown as ChevronDownIcon,
   Heart as HeartIcon,
-  Location as LocationIcon,
-  Search as SearchIcon,
   ShoppingCart as ShoppingCartIcon,
+  User as UserIcon,
 } from "reicon-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { STORE } from "@/components/templates/ecommerce-01/ecommerce-01-data";
+import type { CategoryNavItem } from "@/components/patterns/category-nav-01/category-nav";
+import { StoreSearch } from "@/components/templates/ecommerce-01/store-search";
+import { STORE, STORE_BENEFITS } from "@/components/templates/ecommerce-01/ecommerce-01-data";
 import { cn } from "@/lib/utils";
 
 function StoreLogo({ className }: { className?: string }) {
@@ -21,6 +19,7 @@ function StoreLogo({ className }: { className?: string }) {
     <a href="#" className={cn("flex shrink-0 items-center gap-2 rounded-sm", className)}>
       <span
         aria-hidden
+        data-slot="brand-mark"
         className="grid size-control-sm place-items-center rounded-sm bg-brand-solid type-label text-brand-on-solid"
       >
         W
@@ -72,78 +71,72 @@ function StoreHeader({
   cartCount,
   savedCount,
   cart,
+  menu,
+  categories,
 }: {
   cartCount: number;
   savedCount: number;
   // replaces the plain cart button, for example with a cart drawer
   cart?: React.ReactNode;
+  // the phone menu button, before the logo
+  menu?: React.ReactNode;
+  // suggested under the search box as you type
+  categories?: CategoryNavItem[];
 }) {
   return (
     <header data-slot="store-header">
-      <div className="hidden bg-surface-default md:block">
-        <nav
-          aria-label="Account"
-          className="mx-auto flex h-control-md max-w-page items-center gap-stack-md px-gutter type-body-sm text-fg-muted"
-        >
-          <span className="text-fg">Hi there!</span>
-          <a href="#" className="hover:text-fg">Deals</a>
-          <a href="#" className="hover:text-fg">Help & contact</a>
+      {/* what a buyer gets, said once above the brand bar */}
+      <div className="hidden md:block">
+        <div className="mx-auto flex h-control-md max-w-page items-center gap-stack-lg px-gutter type-body-sm text-fg">
+          <ul className="flex min-w-0 items-center gap-stack-lg overflow-hidden whitespace-nowrap">
+            {STORE_BENEFITS.map(([strong, rest]) => (
+              <li key={strong}>
+                <span className="font-semibold">{strong}</span> {rest}
+              </li>
+            ))}
+          </ul>
           <span className="flex-1" />
-          <a href="#" className="hover:text-fg">Sell</a>
-          <a href="#" className="hover:text-fg">Saved</a>
-          <a href="#" className="flex items-center gap-1 hover:text-fg">
-            My {STORE.name}
-            <ChevronDownIcon aria-hidden className="size-glyph-sm" />
+          <a href="#" className="hidden shrink-0 items-center gap-stack-xs rounded-pill lg:flex">
+            <Badge variant="default">Sell</Badge>
+            Start selling on {STORE.name}
           </a>
-          <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="rounded-pill">
-            <BellIcon />
-          </Button>
-        </nav>
+        </div>
       </div>
 
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-stack-md gap-y-stack-sm px-gutter py-stack-md">
-        <StoreLogo />
+      <div data-tone="brand">
+        <div className="@container mx-auto flex max-w-page flex-wrap items-center gap-x-stack-xs gap-y-stack-sm px-gutter py-stack-sm md:gap-x-stack-md md:py-stack-md">
+          <div className="flex items-center gap-1">
+            {menu && <div className="-ml-2 md:hidden">{menu}</div>}
+            <StoreLogo />
+          </div>
 
-        <form
-          role="search"
-          onSubmit={(event) => event.preventDefault()}
-          className="relative order-last basis-full md:order-none md:flex-1 md:basis-auto"
-        >
-          <SearchIcon
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-4 size-icon-sm -translate-y-1/2 text-fg-muted"
+          <StoreSearch
+            label={`Search ${STORE.name}`}
+            categories={categories}
+            className="order-last basis-full md:order-none md:ml-stack-lg md:min-w-0 md:flex-1 md:basis-0"
           />
-          <Input
-            type="search"
-            aria-label={`Search ${STORE.name}`}
-            placeholder="Search for anything"
-            className="h-control-lg pr-28 pl-10"
-          />
-          <Button
-            type="submit"
-            size="sm"
-            className="absolute inset-y-1 right-1 h-auto rounded-sm"
-          >
-            Search
-          </Button>
-        </form>
 
-        <span className="flex-1 md:hidden" />
+          <span className="flex-1 md:hidden" />
 
-        <Button variant="ghost" className="hidden rounded-pill xl:inline-flex">
-          <LocationIcon />
-          {STORE.location}, {STORE.radius}
-        </Button>
-
-        <div className="flex items-center gap-1">
-          <CountButton label="Saved" count={savedCount}>
-            <HeartIcon />
-          </CountButton>
-          {cart ?? (
-            <CountButton label="Cart" count={cartCount}>
-              <ShoppingCartIcon />
+          <div className="flex items-center gap-1 md:ml-stack-lg">
+            {/* dropped on the narrowest phones, where My account in the menu covers it */}
+            <Button
+              variant="ghost"
+              aria-label="Log in"
+              className="hidden size-control-md rounded-pill px-0 @xs:inline-flex md:w-auto md:px-control-x"
+            >
+              <UserIcon className="md:hidden" />
+              <span className="hidden md:inline">Log in</span>
+            </Button>
+            <CountButton label="Saved" count={savedCount}>
+              <HeartIcon />
             </CountButton>
-          )}
+            {cart ?? (
+              <CountButton label="Cart" count={cartCount}>
+                <ShoppingCartIcon />
+              </CountButton>
+            )}
+          </div>
         </div>
       </div>
     </header>

@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "reicon-react";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
 
@@ -81,22 +82,24 @@ function ProductGallery({
         </div>
 
         {count > 1 && (
-          <ToggleGroup
-            type="single"
-            variant="tile"
-            size="lg"
-            value={String(index)}
-            onValueChange={(next) => next && setIndex(Number(next))}
-            aria-label="Product photos"
-            className="flex-nowrap gap-2 overflow-x-auto p-1 @xl:flex-col @xl:overflow-visible @xl:p-0"
-          >
-            {images.map((thumb, i) => (
-              <ToggleGroupItem key={thumb.src} value={String(i)} aria-label={`Photo ${i + 1}: ${thumb.alt}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb.src} alt="" loading="lazy" />
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+          <ScrollArea orientation="horizontal" className="@xl:shrink-0">
+            <ToggleGroup
+              type="single"
+              variant="tile"
+              size="lg"
+              value={String(index)}
+              onValueChange={(next) => next && setIndex(Number(next))}
+              aria-label="Product photos"
+              className="flex-nowrap gap-2 p-1 pb-3 @xl:flex-col @xl:p-0"
+            >
+              {images.map((thumb, i) => (
+                <ToggleGroupItem key={thumb.src} value={String(i)} aria-label={`Photo ${i + 1}: ${thumb.alt}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={thumb.src} alt="" loading="lazy" />
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </ScrollArea>
         )}
       </div>
     </div>

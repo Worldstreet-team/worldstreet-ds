@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowDown as ArrowDownIcon, ArrowUp as ArrowUpIcon } from "reicon-react";
 import { Chip } from "@/components/ui/chip";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 type Market = {
@@ -31,13 +32,15 @@ function MarketList({ markets, onSelect, className, ...props }: MarketListProps)
 
   return (
     <section data-slot="market-list" aria-label="Markets" className={cn("flex flex-col gap-stack-sm", className)} {...props}>
-      <div className="flex gap-stack-xs overflow-x-auto px-gutter md:px-0">
-        {kinds.map((k) => (
-          <Chip key={k} selected={k === kind} onClick={() => setKind(k)}>
-            {k}
-          </Chip>
-        ))}
-      </div>
+      <ScrollArea orientation="horizontal">
+        <div className="flex w-max gap-stack-xs px-gutter pt-1 pb-3 md:px-1">
+          {kinds.map((k) => (
+            <Chip key={k} selected={k === kind} onClick={() => setKind(k)}>
+              {k}
+            </Chip>
+          ))}
+        </div>
+      </ScrollArea>
       <ul className="flex flex-col">
         {shown.map((market) => {
           const up = market.change >= 0;

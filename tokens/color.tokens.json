@@ -1,5 +1,5 @@
 {
-  "$description": "WorldStreet color tokens (DTCG 2025.10). Source of truth for rare-ui. Edit here, then run npm run tokens. Dark is the default theme.",
+  "$description": "WorldStreet color tokens (DTCG 2025.10). Source of truth for rare-ui. Edit here, then run npm run tokens. Light is the default theme.",
   "ws": {
     "color": {
       "gold": {

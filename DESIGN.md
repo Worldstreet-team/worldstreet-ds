@@ -41,6 +41,23 @@ Every platform is a web product.
 
 A website on a phone stays a responsive website.
 
+The ecommerce marketplace is light only. Give it no theme switch and never set the `dark` class on it; with `next-themes`, pass `forcedTheme="light"`. Product photos and the gold brand bar are designed for a light page.
+
+## Navigation levels
+
+Navigation is chrome, not content, and how much of it there is decides how it is set apart.
+
+| Levels | Treatment |
+| --- | --- |
+| One (a header, a tab bar) | No fill of its own, except what floats over scrolling content |
+| Two on a website: primary (logo, search, account) and secondary (categories, service links) | Primary takes `data-tone="brand"`, the second takes `data-tone="band"` |
+
+- `data-tone="brand"` fills the bar gold. Text, hover, focus ring, primary buttons and counts flip to the color made for gold, and a search field inside stays white. One per page, websites only.
+- `data-tone="band"` is one tonal step that runs edge to edge. It separates the navigation block from the page without a line.
+- Neither is a card: no radius, no border, no shadow, full width.
+- Exception, ecommerce storefront only: the second level sits on `bg-canvas` with a `border-b border-line-subtle` line under it, not on `data-tone="band"`.
+- On a phone the second level moves behind a menu button; don't stack two bars.
+
 ## Surfaces and edges
 
 Default to no container: content sits on the canvas.
@@ -55,7 +72,9 @@ Use a surface (`bg-surface-default`, borderless) only when:
 
 | Element | Fill | Edge |
 | --- | --- | --- |
-| Content, lists, sections, headers, footers | None | None: space separates |
+| Content, lists, sections, footers, a single header | None | None: space separates |
+| Primary and secondary navigation together | `data-tone="brand"`, `data-tone="band"` | None |
+| Product or listing in a collection, grid or row | None | None. A surface only if it must read as one object |
 | Object that needs a boundary | `bg-surface-default` | None |
 | Field | `bg-surface-hover` | None. Invalid only: red tint and a 2px red bottom line |
 | Tonal button, chip | `bg-surface-hover` | None |
@@ -78,6 +97,9 @@ Never outline cards, panels, rows or fields. Never divide a list with lines. Nev
 ## Type, space and size
 
 - Type uses the `type-*` styles. Geist for product UI, Manrope on `data-surface="marketing"`. Nothing above semibold.
+- Big headings are the exception: `type-hero` (one per page) and `type-section` (a heading that opens a band of the page, such as "Deals near you") are Manrope everywhere. Manrope never goes below 24px in product UI, so panel, card, dialog and list titles stay on `type-heading-3` and `4`. Dense screens, such as trading or settings, usually need neither.
+- Search is a pill: use `SearchInput`, not `Input type="search"`. No other field is a pill.
+- Use `ScrollArea` for a region that scrolls inside the page.
 - Spacing sits on the 8px grid with 4px half steps. Use the roles: `px-gutter`, `py-section`, `gap-stack-xs / sm / grid / md / lg / xl`, `p-card`, `p-card-sm`, `px-control-x`, `gap-icon-gap`.
 - Each level of grouping has at least 1.5 times the gap of the level inside it.
 - Controls use `h-control-*` and `size-control-*`. Targets are at least 24px, 44px on touch.
@@ -89,6 +111,7 @@ Never outline cards, panels, rows or fields. Never divide a list with lines. Nev
 - Outline by default; `weight="Filled"` for selected or on.
 - Size every icon (`size-icon-*` beside text, `size-glyph-*` inside controls). Reicon draws at 24px otherwise.
 - 12px glyphs take `strokeWidth={2}`; nothing else sets it.
+- Never a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `ChatDots`.
 
 ## Motion and micro-interactions
 
@@ -125,7 +148,7 @@ For anything that changes data or money:
 - Every field has a label or accessible name. Every icon-only button has `aria-label`.
 - Meaning never rests on color alone.
 - WCAG 2.2 AA contrast in both themes.
-- Dark is the default theme; the `light` class switches. Check both.
+- Light is the default theme; the `dark` class switches. Check both.
 
 ## Before approving a component, pattern or screen
 

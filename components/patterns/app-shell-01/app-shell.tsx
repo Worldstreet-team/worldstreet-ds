@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ArrowLeft as ArrowLeftIcon, type IconComponent } from "reicon-react";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 type AppNavItem = {
@@ -106,7 +107,13 @@ function AppShell({ brand, title, items, value, onValueChange, onBack, actions, 
         </main>
       </div>
 
-      {aside && <aside className="sticky top-0 hidden h-svh w-rail shrink-0 overflow-y-auto py-stack-md lg:block">{aside}</aside>}
+      {aside && (
+        <aside className="sticky top-0 hidden h-svh w-rail shrink-0 flex-col lg:flex">
+          <ScrollArea className="flex-1">
+            <div className="py-stack-md">{aside}</div>
+          </ScrollArea>
+        </aside>
+      )}
 
       <nav
         aria-label={`${brand} tabs`}

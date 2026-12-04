@@ -23,7 +23,7 @@ WorldStreet tokens are W3C DTCG 2025.10 JSON files in this folder. Everything el
 
 WorldStreet colors live in one file: `tokens/color.tokens.json`. Everything else is generated from it.
 
-Dark is the default theme. Light applies when `next-themes` sets the `.light` class.
+Light is the default theme. Dark applies when `next-themes` sets the `.dark` class.
 
 ### How it works
 
@@ -911,6 +911,8 @@ Import `tokens/figma/breakpoint.tokens.json`.
 ## Icons
 
 WorldStreet uses one icon library, [Reicon](https://reicon.dev) (`reicon-react`), in two styles: Outline and Filled. Sizes are the `size-icon-*` (20px and up) and `size-glyph-*` (12 and 16px) tokens in [Sizing](#sizing). The page at `/foundations/icons` previews the essential set.
+
+Never use a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `ChatDots`. `npm run tokens:check` fails on a sparkle or magic import.
 
 ```tsx
 import { Wallet as WalletIcon, ChevronDown as ChevronDownIcon } from "reicon-react";

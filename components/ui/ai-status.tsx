@@ -30,7 +30,6 @@ const DEFAULT_STATES: Record<AiStatusState, AiStatusStateConfig> = {
 }
 
 const PEN_PATH = 'M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z'
-const SPARKLE_PATH = 'M11 5Q12 12 19 13Q12 14 11 21Q10 14 3 13Q10 12 11 5Z'
 const WAVE_PATH = 'M3 19C4.11 16.3 5.06 16.3 6.17 19C7.27 21.7 8.22 21.7 9.33 19C10.44 16.3 11.39 16.3 12.5 19'
 // points along the wave at eased arc length, so the pen tip stays on the ink as it draws
 const WAVE_X = [3, 3.05, 3.18, 3.42, 3.78, 4.42, 5.26, 5.83, 6.29, 6.84, 7.76, 8.67, 9.22, 9.68, 10.25, 11.09, 11.72, 12.09, 12.33, 12.46, 12.5]
@@ -44,7 +43,6 @@ const SCRIBBLE: Transition = {
     repeat: Infinity,
     times: [...WAVE_PROGRESS.map((_, i) => (i / (WAVE_PROGRESS.length - 1)) * DRAW_END), HOLD_END, 1],
 }
-const TWINKLE_PATH = 'M18 2Q18.4 4.6 21 5Q18.4 5.4 18 8Q17.6 5.4 15 5Q17.6 4.6 18 2Z'
 
 const SWAP: Transition = { type: 'spring', duration: 0.5, bounce: 0.15 }
 const ICON: Transition = { type: 'spring', duration: 0.55, bounce: 0.35 }
@@ -243,18 +241,17 @@ function AiStatusIcon({ state }: AiStatusIconProps) {
         case 'thinking':
             return (
                 <svg viewBox="0 0 24 24" width={18} height={18} className="text-[#868593]">
-                    <motion.path
-                        d={SPARKLE_PATH}
-                        fill="currentColor"
-                        animate={reduced ? undefined : { rotate: [0, 90], scale: [1, 0.8, 1] }}
-                        transition={loop({ duration: 2.4, ...LOOP })}
-                    />
-                    <motion.path
-                        d={TWINKLE_PATH}
-                        fill="currentColor"
-                        animate={reduced ? undefined : { scale: [0.4, 1, 0.4], opacity: [0.3, 1, 0.3] }}
-                        transition={loop({ duration: 1.2, ...LOOP })}
-                    />
+                    {[5, 12, 19].map((x, i) => (
+                        <motion.circle
+                            key={x}
+                            cx={x}
+                            cy={12}
+                            r={2.5}
+                            fill="currentColor"
+                            animate={reduced ? undefined : { y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}
+                            transition={loop({ duration: 1, delay: i * 0.15, ...LOOP })}
+                        />
+                    ))}
                 </svg>
             )
         case 'researching':

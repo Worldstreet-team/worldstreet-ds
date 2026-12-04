@@ -11,6 +11,7 @@ import { AmountInput } from "@/components/ui/amount-input";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
@@ -115,12 +116,14 @@ function TradeSheet({ market, balance, holdings, placeOrder, onFilled, onClose }
 
   return (
     <Sheet open={!!market} onOpenChange={(open) => !open && close()}>
-      <SheetContent side="bottom" className="mx-auto max-h-[90svh] max-w-sheet gap-stack-md overflow-y-auto">
+      <SheetContent side="bottom" className="mx-auto max-h-[90svh] max-w-sheet gap-stack-md">
         <SheetHeader>
           <SheetTitle>{symbol}</SheetTitle>
           <SheetDescription>{market?.name}</SheetDescription>
         </SheetHeader>
 
+        <ScrollArea>
+        <div className="flex flex-col gap-stack-md">
         {status.name === "editing" && (
           <>
             <form
@@ -207,6 +210,8 @@ function TradeSheet({ market, balance, holdings, placeOrder, onFilled, onClose }
             </SheetFooter>
           </>
         )}
+        </div>
+        </ScrollArea>
       </SheetContent>
     </Sheet>
   );

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-input",
+  "title": "Search Field",
+  "description": "A pill-shaped search box with a clear button and an optional submit.",
+  "dependencies": [
+    "reicon-react"
+  ],
+  "registryDependencies": [
+    "https://worldstreet-ds.vercel.app/r/foundation.json",
+    "https://worldstreet-ds.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/search-input.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Search as SearchIcon, X as XIcon } from \"reicon-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\ntype SearchInputProps = Omit<React.ComponentProps<\"input\">, \"type\" | \"size\" | \"value\" | \"defaultValue\"> & {\n  size?: \"default\" | \"lg\";\n  value?: string;\n  defaultValue?: string;\n  // shows a submit button inside the field; leave it out for search that filters as you type\n  submitLabel?: string;\n  // the submit button is a magnifier at the end of the field, named by submitLabel\n  iconSubmit?: boolean;\n  wrapperClassName?: string;\n};\n\nfunction SearchInput({\n  className,\n  wrapperClassName,\n  size = \"default\",\n  value,\n  defaultValue = \"\",\n  submitLabel,\n  iconSubmit = false,\n  onChange,\n  disabled,\n  ...props\n}: SearchInputProps) {\n  const [typed, setTyped] = React.useState(defaultValue);\n  const current = value ?? typed;\n\n  // goes through the native setter so a controlled parent hears the change too\n  const clear = (event: React.MouseEvent<HTMLButtonElement>) => {\n    const input = event.currentTarget.closest(\"[data-slot=search-input-root]\")?.querySelector(\"input\");\n    if (!input) return;\n    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, \"value\")?.set?.call(input, \"\");\n    input.dispatchEvent(new Event(\"input\", { bubbles: true }));\n    input.focus();\n  };\n\n  return (\n    <div data-slot=\"search-input-root\" className={cn(\"relative w-full\", wrapperClassName)}>\n      {!iconSubmit && (\n        <SearchIcon\n          aria-hidden\n          className=\"pointer-events-none absolute top-1/2 left-4 z-1 size-icon-sm -translate-y-1/2 text-fg-muted\"\n        />\n      )}\n      <input\n        type=\"search\"\n        data-slot=\"search-input\"\n        value={current}\n        disabled={disabled}\n        onChange={(event) => {\n          setTyped(event.target.value);\n          onChange?.(event);\n        }}\n        className={cn(\n          \"w-full min-w-0 rounded-pill bg-surface-hover type-body text-fg transition-colors placeholder:text-fg-muted disabled:cursor-not-allowed disabled:text-fg-disabled motion-reduce:transition-none md:type-body-sm [&::-webkit-search-cancel-button]:appearance-none\",\n          size === \"lg\" ? \"h-control-lg\" : \"h-control-md\",\n          iconSubmit ? \"pr-24 pl-5\" : cn(\"pl-12\",submitLabel ? \"pr-40\" : \"pr-12\"),\n          className,\n        )}\n        {...props}\n      />\n      <div className=\"absolute inset-y-1 right-1 flex items-center gap-1\">\n        {current && !disabled && (\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label=\"Clear search\"\n            onClick={clear}\n            className=\"rounded-pill text-fg-muted hover:bg-surface-strong hover:text-fg\"\n          >\n            <XIcon />\n          </Button>\n        )}\n        {iconSubmit ? (\n          <Button\n            type=\"submit\"\n            variant=\"ghost\"\n            size=\"icon\"\n            disabled={disabled}\n            aria-label={submitLabel ?? \"Search\"}\n            className=\"rounded-pill hover:bg-surface-strong\"\n          >\n            <SearchIcon />\n          </Button>\n        ) : (\n          submitLabel && (\n            <Button type=\"submit\" size=\"sm\" disabled={disabled} className=\"h-full rounded-pill\">\n              {submitLabel}\n            </Button>\n          )\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport { SearchInput, type SearchInputProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -718,6 +718,34 @@
       ]
     },
     {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A region that scrolls with a slim, themed scrollbar.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Field",
+      "description": "A pill-shaped search box with a clear button and an optional submit.",
+      "dependencies": ["reicon-react"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "files": [
+        {
+          "path": "components/ui/search-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -1146,14 +1174,14 @@
       "title": "Product card",
       "description": "A storefront product card that adapts to the space it is given.",
       "categories": ["patterns", "ecommerce", "cards"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["reicon-react", "radix-ui"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/rating.json",
-        "https://worldstreet-ds.vercel.app/r/split-button.json"
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
       ],
       "files": [
         {
@@ -1193,15 +1221,15 @@
       "name": "category-nav-01",
       "type": "registry:block",
       "title": "Category navigation",
-      "description": "A strip of store categories that opens a panel of product types for each one.",
+      "description": "A store navigation bar with a two-part category menu, and a picture menu on phones.",
       "categories": ["patterns", "ecommerce", "navigation"],
       "dependencies": ["reicon-react"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/navigation-menu.json",
-        "https://worldstreet-ds.vercel.app/r/category-card-01.json",
         "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/accordion.json"
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1210,9 +1238,9 @@
           "target": "@components/patterns/category-nav-01/category-nav.tsx"
         },
         {
-          "path": "components/patterns/category-nav-01/all-categories.tsx",
+          "path": "components/patterns/category-nav-01/category-drawer.tsx",
           "type": "registry:component",
-          "target": "@components/patterns/category-nav-01/all-categories.tsx"
+          "target": "@components/patterns/category-nav-01/category-drawer.tsx"
         },
         {
           "path": "components/patterns/category-nav-01/category-nav-01-data.tsx",
@@ -1237,7 +1265,8 @@
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+        "https://worldstreet-ds.vercel.app/r/toggle-group.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1364,7 +1393,8 @@
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/number-field.json",
         "https://worldstreet-ds.vercel.app/r/progress.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json"
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1405,7 +1435,8 @@
         "https://worldstreet-ds.vercel.app/r/slider.json",
         "https://worldstreet-ds.vercel.app/r/switch.json",
         "https://worldstreet-ds.vercel.app/r/toggle-group.json",
-        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1466,10 +1497,9 @@
       "dependencies": ["reicon-react"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/carousel.json",
-        "https://worldstreet-ds.vercel.app/r/progress.json"
+        "https://worldstreet-ds.vercel.app/r/progress.json",
+        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
       ],
       "files": [
         {
@@ -1495,7 +1525,7 @@
       "title": "E-commerce storefront",
       "description": "A marketplace front page with search, category navigation, flash deals and a cart.",
       "categories": ["templates", "ecommerce", "marketplace"],
-      "dependencies": ["reicon-react"],
+      "dependencies": ["reicon-react", "radix-ui"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
@@ -1512,13 +1542,21 @@
         "https://worldstreet-ds.vercel.app/r/flash-deals-01.json",
         "https://worldstreet-ds.vercel.app/r/cart-drawer-01.json",
         "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json"],
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json"
+      ],
       "docs": "Product photos load from /templates/ecommerce-01/ in your public folder. Add your own there, or change the image paths in components/templates/ecommerce-01/ecommerce-01-data.ts. The demo photos are at https://worldstreet-ds.vercel.app/templates/ecommerce-01/headphones.webp and the same folder.",
       "files": [
         {
           "path": "components/templates/ecommerce-01/ecommerce-01-data.ts",
           "type": "registry:lib",
           "target": "@components/templates/ecommerce-01/ecommerce-01-data.ts"
+        },
+        {
+          "path": "components/templates/ecommerce-01/store-search.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/ecommerce-01/store-search.tsx"
         },
         {
           "path": "components/templates/ecommerce-01/store-header.tsx",
@@ -1566,7 +1604,8 @@
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/button.json"
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1624,7 +1663,8 @@
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json"
+        "https://worldstreet-ds.vercel.app/r/chip.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1661,7 +1701,10 @@
         "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
         "https://worldstreet-ds.vercel.app/r/social-post-01.json",
         "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json"],
+        "https://worldstreet-ds.vercel.app/r/switch.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json"
+      ],
       "files": [
         {
           "path": "components/templates/social-01/social-01-data.ts",
@@ -1703,7 +1746,8 @@
         "https://worldstreet-ds.vercel.app/r/chip.json",
         "https://worldstreet-ds.vercel.app/r/switch.json",
         "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
-        "https://worldstreet-ds.vercel.app/r/market-list-01.json"
+        "https://worldstreet-ds.vercel.app/r/market-list-01.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],
       "files": [
         {

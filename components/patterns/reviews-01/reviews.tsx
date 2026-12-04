@@ -129,7 +129,7 @@ function Reviews({
     >
       <div className="grid gap-stack-xl @3xl:grid-cols-3">
         <div className="flex flex-col gap-stack-md">
-          <h2 id={`${id}-title`} className="type-heading-3 text-fg">
+          <h2 id={`${id}-title`} className="type-section text-fg">
             {title}
           </h2>
           <div className="flex items-end gap-stack-sm">

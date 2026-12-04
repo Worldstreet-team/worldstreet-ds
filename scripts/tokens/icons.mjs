@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 
 const OTHER_LIBRARIES = ["@phosphor-icons/react", "lucide-react", "react-icons", "@heroicons/react", "@tabler/icons-react", "@radix-ui/react-icons"];
 const WEIGHTS = ["Outline", "Filled"];
+// a plain Star is fine for ratings; these are the sparkle and magic family
+const SPARKLE = /Sparkle|Magic|Wand|^Stars\d*$/;
 
 function files(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -18,7 +20,7 @@ export function icons(root) {
     const results = [];
     const test = (label, pass, detail) => results.push({ label, pass, detail });
     const all = ["components", "app", "lib"].flatMap((d) => files(`${root}${d}`));
-    const other = [], unaliased = [], badWeight = [], thinXs = [], strokeElsewhere = [];
+    const other = [], unaliased = [], badWeight = [], thinXs = [], strokeElsewhere = [], sparkles = [];
     let tags = 0;
     for (const file of all) {
       const src = readFileSync(file, "utf8");
@@ -31,6 +33,7 @@ export function icons(root) {
       const gallery = rel.endsWith("IconGallery.tsx");
       for (const spec of names) {
         const [, name, local] = spec.match(/^(\w+)(?: as (\w+))?$/) ?? [];
+        if (SPARKLE.test(name ?? "")) sparkles.push(`${rel}: ${name}`);
         // reicon names like Card, Link and Search collide with components, so every import is aliased
         if (!gallery && local !== `${name}Icon`) unaliased.push(`${rel}: ${spec}`);
         for (const m of src.matchAll(new RegExp(`<${local ?? name}\\b((?:[^>"'{}]|"[^"]*"|'[^']*'|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)/?>`, "g"))) {
@@ -48,6 +51,7 @@ export function icons(root) {
       }
     }
     test("no other icon library is imported (reicon only)", other.length === 0, other.join(", "));
+    test("no sparkle or magic icons, AI features included", sparkles.length === 0, sparkles.join(", "));
     test("every reicon import is aliased as <Name>Icon", unaliased.length === 0, unaliased.join(", "));
     test(`weights are only ${WEIGHTS.join(" or ")} (${tags} tags)`, badWeight.length === 0, badWeight.join(", "));
     test("12px outline glyphs set strokeWidth={2} (1.5 would draw 0.75px)", thinXs.length === 0, thinXs.join(", "));
