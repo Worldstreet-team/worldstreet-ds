@@ -7,7 +7,7 @@
       "name": "foundation",
       "type": "registry:item",
       "title": "Foundation",
-      "description": "Install first. Tokens, base styles, the cn helper, the design rules and an agent skill. Then run: node worldstreet/setup.mjs",
+      "description": "Install first. Tokens, base styles, the cn helper, the design rules, the changelog and an agent skill. Then run: node worldstreet/setup.mjs",
       "dependencies": [
         "clsx",
         "tailwind-merge",
@@ -98,6 +98,11 @@
           "path": "DESIGN.md",
           "type": "registry:file",
           "target": "~/worldstreet/DESIGN.md"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "type": "registry:file",
+          "target": "~/worldstreet/CHANGELOG.md"
         },
         {
           "path": "foundation/setup.mjs",

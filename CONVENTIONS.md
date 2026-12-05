@@ -114,6 +114,7 @@ Before calling a component done, check it against this list, then run the workfl
 
 ## Workflow
 
+- Any change a platform can pull (a registry item or the foundation: added, changed, removed) gets a `CHANGELOG.md` entry in the same commit. Put it under today's date, name the registry item in backticks, and give an **Action** saying what the platform must do. Mark anything that breaks existing code under Breaking.
 - A new registry item lists the foundation in `registryDependencies` and every other dependency as a full URL. Name block data files `<slug>-data.ts`. `npm run tokens` checks this.
 - A new generated stylesheet goes in `app/worldstreet.css`, `foundation/index.css` and the `foundation` item.
 - After changing anything in `components/ui/*` or `registry.json`, run `npm run registry:build` so `public/r/*.json` stays in sync. The registry description must match the one in `lib/components.ts`.

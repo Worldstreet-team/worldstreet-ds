@@ -26,6 +26,10 @@ node worldstreet/setup.mjs
 
 Then read `worldstreet/DESIGN.md`. The design rules are in [DESIGN.md](DESIGN.md).
 
+## What changed
+
+[CHANGELOG.md](CHANGELOG.md) lists what was added, changed or broke, and how to update a platform. Agents should read it before updating.
+
 ## Quick start
 
 Install any component with the shadcn CLI:
