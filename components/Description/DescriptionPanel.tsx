@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import CodeDrawer from "./CodeDrawer";
 import DescriptionContent from "./DescriptionContent";
 import InstallBar from "./InstallBar";
-import ThemeToggle from "../ThemeToggle";
 import Tooltip from "../Tooltip";
 import { spring } from "@/lib/motion-tokens";
 
@@ -83,10 +82,6 @@ export function DescriptionPanel({ open, setOpen }: DescriptionPanelProps) {
               </button>
             </Tooltip>
           )}
-
-          <Tooltip label="Toggle theme" align="end">
-            <ThemeToggle className="rounded-full p-1 bg-popover" />
-          </Tooltip>
         </div>
       </div>
 

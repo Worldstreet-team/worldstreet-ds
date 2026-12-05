@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import Sidebar from "./Sidebar";
+import SideNav from "../site/SideNav";
+import { activeComponent } from "@/lib/components";
 import { DescriptionPanel } from "../Description/DescriptionPanel";
 import { spring } from "@/lib/motion-tokens";
 
-const NAV_SPACE = 368;
 const INFO_SPACE = 576;
 
 export default function DesktopShell({
@@ -14,7 +15,7 @@ export default function DesktopShell({
 }: {
   children: React.ReactNode;
 }) {
-  const [navOpen, setNavOpen] = useState(true);
+  const item = activeComponent(usePathname());
   const [infoOpen, setInfoOpen] = useState(false);
 
   // ?record hides the floating controls so a demo can be screen recorded clean
@@ -27,18 +28,15 @@ export default function DesktopShell({
   }, []);
 
   return (
-    <div className="relative h-full">
-      <Sidebar open={navOpen} setOpen={setNavOpen} />
-      <DescriptionPanel open={infoOpen} setOpen={setInfoOpen} />
+    <div className="relative flex h-full gap-2">
+      <SideNav className="w-sidebar shrink-0" />
+      {item && <DescriptionPanel open={infoOpen} setOpen={setInfoOpen} />}
 
       <motion.div
         initial={false}
-        animate={{
-          paddingLeft: navOpen ? NAV_SPACE : 0,
-          paddingRight: infoOpen ? INFO_SPACE : 0,
-        }}
+        animate={{ paddingRight: item && infoOpen ? INFO_SPACE : 0 }}
         transition={spring.smooth}
-        className="h-full"
+        className="h-full min-w-0 flex-1"
       >
         <div
           id="content"

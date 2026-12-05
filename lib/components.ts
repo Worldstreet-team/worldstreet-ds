@@ -26,7 +26,8 @@ export type ComponentCategory =
   | "feedback"
   | "display"
   | "patterns"
-  | "templates";
+  | "templates"
+  | "labs";
 
 export const CATEGORY_LABELS: Record<ComponentCategory, string> = {
   core: "Core",
@@ -37,6 +38,7 @@ export const CATEGORY_LABELS: Record<ComponentCategory, string> = {
   display: "Display",
   patterns: "Patterns",
   templates: "Templates",
+  labs: "Labs",
 };
 
 export const CATEGORY_ORDER: ComponentCategory[] = [
@@ -48,6 +50,7 @@ export const CATEGORY_ORDER: ComponentCategory[] = [
   "feedback",
   "patterns",
   "templates",
+  "labs",
 ];
 
 export type ComponentItem = {
@@ -4800,66 +4803,6 @@ export function Demo() {
     credits: ["Restyled from ReUI"],
   },
   {
-    name: "Send money",
-    href: "/patterns/send-money-01",
-    category: "patterns",
-    isNew: true,
-    registry: "send-money-01",
-    description: "A transfer form for sending money to a bank account.",
-    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/send-money-01`,
-    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
-    interaction:
-      "Type a 10-digit account number and an amount, or tap a quick amount to fill it. Going over the balance shows an error straight away; missing fields are flagged when you press Send. The button shows the amount you are about to send.",
-    props: [
-      {
-        name: "balance",
-        type: "number",
-        required: true,
-        description: "Money available to send. Amounts above it are rejected.",
-      },
-      {
-        name: "currency",
-        type: "string",
-        default: '"NGN"',
-        description: "ISO 4217 code used for the amount field and every formatted figure.",
-      },
-      {
-        name: "locale",
-        type: "string",
-        default: '"en-NG"',
-        description: "Locale for number and currency formatting.",
-      },
-      {
-        name: "quickAmounts",
-        type: "number[]",
-        default: "[5000, 10000, 20000, 50000]",
-        description: "Preset amounts shown as chips under the amount field.",
-      },
-      {
-        name: "onSend",
-        type: "(transfer: { account: string; amount: number; note: string }) => void",
-        description: "Called with the transfer once every field is valid.",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Extra classes merged onto the form.",
-      },
-    ],
-    usage: `"use client"
-
-import { SendMoneyForm } from "@/components/patterns/send-money-01/send-money-form"
-
-export function Demo() {
-  return (
-    <SendMoneyForm
-      balance={250000}
-      onSend={(transfer) => console.log(transfer)}
-    />
-  )
-}`,
-  },
-  {
     name: "Product card",
     href: "/patterns/product-card-01",
     category: "patterns",
@@ -5517,16 +5460,11 @@ export default function Page() {
   },
 ];
 
-// only these categories are listed; the other pages sit in _hidden folders so their routes 404
-export const VISIBLE_CATEGORIES: ComponentCategory[] = [
-  "core",
-  "feedback",
-  "patterns",
-  "templates",
-];
+// showpieces outside the design system are listed together under labs
+const LAB_CATEGORIES: ComponentCategory[] = ["display", "navigation", "inputs", "ai"];
 
-export const components = allComponents.filter((c) =>
-  VISIBLE_CATEGORIES.includes(c.category),
+export const components: ComponentItem[] = allComponents.map((c) =>
+  LAB_CATEGORIES.includes(c.category) ? { ...c, category: "labs" } : c,
 );
 
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";

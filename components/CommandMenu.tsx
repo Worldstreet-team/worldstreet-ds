@@ -6,12 +6,8 @@ import { Squircle } from "@squircle-js/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import PreviewFallback from "@/components/gallery/PreviewFallback";
 import PreviewVideo from "@/components/gallery/PreviewVideo";
-import {
-  CATEGORY_LABELS,
-  CATEGORY_ORDER,
-  components,
-  type ComponentItem,
-} from "@/lib/components";
+import { components } from "@/lib/components";
+import { SECTION_GROUPS, SECTIONS } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { OPEN_EVENT, SearchIcon } from "./CommandMenuTrigger";
 import { duration, ease, spring } from "@/lib/motion-tokens";
@@ -28,28 +24,38 @@ const VIDEO_DELAY = 150;
 const SPRING = spring.snappy;
 
 
-const rankCategory = (item: ComponentItem) => {
-  const index = CATEGORY_ORDER.indexOf(item.category);
-  return index === -1 ? CATEGORY_ORDER.length : index;
+type SearchItem = {
+  name: string;
+  href: string;
+  group: string;
+  description?: string;
+  isNew?: boolean;
+  preview?: string;
+  previewScale?: number;
 };
 
-const browseOrder = [...components].sort(
-  (a, b) => rankCategory(a) - rankCategory(b),
-);
+const byHref = new Map(components.map((c) => [c.href, c]));
+
+// every page the site has, in the order the navigation shows them
+const browseOrder: SearchItem[] = [
+  ...SECTIONS.map((section) => ({ name: section.label, href: section.href, group: "Pages" })),
+  ...Object.values(SECTION_GROUPS).flatMap((groups) =>
+    groups.flatMap((group) =>
+      group.items.map((item) => ({ ...byHref.get(item.href), name: item.name, href: item.href, group: group.label })),
+    ),
+  ),
+];
 
 const haystacks = new Map(
-  components.map((item) => [
-    item,
-    `${item.name} ${CATEGORY_LABELS[item.category]} ${item.description ?? ""}`.toLowerCase(),
-  ]),
+  browseOrder.map((item) => [item, `${item.name} ${item.group} ${item.description ?? ""}`.toLowerCase()]),
 );
 
-const search = (query: string): ComponentItem[] => {
+const search = (query: string): SearchItem[] => {
   const q = query.trim().toLowerCase();
   if (!q) return browseOrder;
 
   const terms = q.split(/\s+/);
-  const rank = (item: ComponentItem) => {
+  const rank = (item: SearchItem) => {
     const name = item.name.toLowerCase();
     if (name.startsWith(q)) return 0;
     if (name.includes(q)) return 1;
@@ -98,7 +104,7 @@ const ArrowIcon = () => (
   </svg>
 );
 
-const Preview = ({ item }: { item: ComponentItem }) => {
+const Preview = ({ item }: { item: SearchItem }) => {
   const [settled, setSettled] = useState(false);
 
   // skips fetching videos for rows the highlight only passes through
@@ -232,7 +238,7 @@ export default function CommandMenu({
     returnFocus.current?.focus();
   };
 
-  const go = (item: ComponentItem | undefined) => {
+  const go = (item: SearchItem | undefined) => {
     if (!item) return;
     setOpen(false);
     router.push(item.href);
@@ -268,7 +274,7 @@ export default function CommandMenu({
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Search components"
+            aria-label="Search"
             data-slot="command-menu"
             initial={
               reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }
@@ -312,7 +318,7 @@ export default function CommandMenu({
                             setActive(0);
                           }}
                           onKeyDown={onInputKeyDown}
-                          placeholder="Search components"
+                          placeholder="Search the design system"
                           role="combobox"
                           aria-expanded="true"
                           aria-controls="command-menu-list"
@@ -369,7 +375,7 @@ export default function CommandMenu({
                               Nothing found
                             </p>
                             <p className="text-[13px] font-medium text-[#868593]">
-                              No components match &ldquo;{query.trim()}&rdquo;
+                              No pages match &ldquo;{query.trim()}&rdquo;
                             </p>
                           </div>
                         ) : (
@@ -377,13 +383,13 @@ export default function CommandMenu({
                             const selected = index === active;
                             const header =
                               browsing &&
-                              item.category !== results[index - 1]?.category;
+                              item.group !== results[index - 1]?.group;
 
                             return (
                               <Fragment key={item.href}>
                                 {header && (
                                   <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A0AB] first:pt-2 dark:text-[#6E6D78]">
-                                    {CATEGORY_LABELS[item.category]}
+                                    {item.group}
                                   </p>
                                 )}
                                 <div
@@ -410,7 +416,7 @@ export default function CommandMenu({
                                   </span>
                                   {!browsing && (
                                     <span className="shrink-0 text-[11px] font-medium text-[#A1A0AB] dark:text-[#6E6D78]">
-                                      {CATEGORY_LABELS[item.category]}
+                                      {item.group}
                                     </span>
                                   )}
                                   {selected && (
@@ -449,7 +455,7 @@ export default function CommandMenu({
                           alt=""
                           className="h-3 w-auto"
                         />
-                        {results.length} of {components.length}
+                        {results.length} of {browseOrder.length}
                       </span>
                     </div>
                   </div>

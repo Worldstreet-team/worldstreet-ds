@@ -1,17 +1,17 @@
 import { Fragment } from "react";
 
 const LINKS = [
+  { label: "Get started", href: "/mcp" },
+  { label: "Changelog", href: "/changelog" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
-  { label: "Sitemap", href: "/sitemap.xml" },
-  { label: "robots.txt", href: "/robots.txt" },
 ];
 
 export default function Footer() {
   return (
     <footer className="w-full border-t border-foreground/10">
       <nav
-        aria-label="Legal"
+        aria-label="Footer"
         className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-5 py-5 text-12 text-muted-foreground sm:px-6"
       >
         {LINKS.map((link, index) => (

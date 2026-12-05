@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
-import GooeyNavbar from "@/components/GooeyNavbar";
 import LegalPage from "@/components/legal/LegalPage";
 import { LEGAL_UPDATED, TERMS_SECTIONS } from "@/lib/legal";
 import { SITE_NAME } from "@/lib/site";
@@ -26,16 +24,12 @@ export const metadata: Metadata = {
 export default function TermsOfServicePage() {
   return (
     <>
-      <GooeyNavbar />
-
       <LegalPage
         title="Terms of Service"
         updated={LEGAL_UPDATED}
         intro={DESCRIPTION}
         sections={TERMS_SECTIONS}
       />
-
-      <Footer />
     </>
   );
 }

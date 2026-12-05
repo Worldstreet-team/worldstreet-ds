@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Footer from "@/components/Footer";
-import GooeyNavbar from "@/components/GooeyNavbar";
 import McpAsk from "@/components/mcp/McpAsk";
 import McpClients from "@/components/mcp/McpClients";
 import McpCode from "@/components/mcp/McpCode";
@@ -87,9 +85,7 @@ const STEPS: { heading: string; content: ReactNode }[] = [
 export default function McpPage() {
   return (
     <>
-      <GooeyNavbar />
-
-      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-32 sm:px-6 md:pt-40">
+      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-section sm:px-6">
         <header className="flex flex-col gap-3">
           <h1 className="font-sans text-32 font-semibold tracking-tight sm:text-40">
             MCP
@@ -133,8 +129,6 @@ export default function McpPage() {
           <McpCode value={MCP_CLI} />
         </section>
       </main>
-
-      <Footer />
     </>
   );
 }

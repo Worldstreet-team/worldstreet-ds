@@ -18,6 +18,11 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ## 2026-12-05
 
+### Removed
+
+- `send-money-01`: the Send money pattern is gone from the registry.
+  - Action: don't install or update it. A platform that already has it keeps its copy and now owns it.
+
 ### Platform links
 
 - `platform-rail`, `platform-switcher`: every platform is now a favorite by default, not just the first six. People remove the ones they don't want.

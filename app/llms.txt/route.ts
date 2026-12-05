@@ -27,13 +27,17 @@ export function GET() {
   };
 
   const componentSections = components
-    .filter((item) => item.category !== "patterns" && item.category !== "templates")
+    .filter((item) => !["patterns", "templates", "labs"].includes(item.category))
     .map(describe);
   const templateSections = components
     .filter((item) => item.category === "templates")
     .map(describe);
   const patternSections = components
     .filter((item) => item.category === "patterns")
+    .map(describe);
+
+  const labSections = components
+    .filter((item) => item.category === "labs")
     .map(describe);
 
   const body = [
@@ -109,6 +113,12 @@ export function GET() {
     "Templates are whole pages built from the components and patterns above. Installing one adds its sections, its sample data and a page route.",
     "",
     templateSections.join("\n\n"),
+    "",
+    "## Labs",
+    "",
+    "Animation showpieces that are not part of the design system. Don't use them in a product unless asked for.",
+    "",
+    labSections.join("\n\n"),
     "",
     "## Notes",
     "",

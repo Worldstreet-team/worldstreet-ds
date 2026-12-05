@@ -1,8 +1,5 @@
 "use client";
 
-import { Squircle } from "@squircle-js/react";
-import { cn } from "@/lib/utils";
-
 export const OPEN_EVENT = "worldstreet:command-menu";
 
 export const openCommandMenu = () =>
@@ -24,37 +21,3 @@ export const SearchIcon = ({ className }: { className?: string }) => (
     <path d="m20 20-3.5-3.5" />
   </svg>
 );
-
-export function CommandMenuTrigger({
-  className,
-  onClick,
-}: {
-  className?: string;
-  onClick?: () => void;
-}) {
-  return (
-    <Squircle asChild cornerRadius={9} cornerSmoothing={1}>
-      <button
-        type="button"
-        aria-label="Search components"
-        aria-keyshortcuts="Meta+K Control+K"
-        onPointerEnter={preloadCommandMenu}
-        onFocus={preloadCommandMenu}
-        onClick={() => {
-          onClick?.();
-          openCommandMenu();
-        }}
-        className={cn(
-          "flex h-control-sm min-w-8 shrink-0 cursor-pointer items-center justify-center bg-[#F4F4F9] px-2 font-sans text-[12px] font-semibold text-[#868593] transition-[color,transform] duration-standard hover:text-black active:scale-95 motion-reduce:transition-none dark:bg-popover dark:hover:text-white focus-ring-inset",
-          className,
-        )}
-      >
-        {/* touch screens have no keyboard shortcut to show, so they get the icon */}
-        <SearchIcon className="size-icon-sm [@media(hover:hover)]:hidden" />
-        <kbd className="hidden font-sans tracking-wide [@media(hover:hover)]:inline">
-          ⌘K
-        </kbd>
-      </button>
-    </Squircle>
-  );
-}

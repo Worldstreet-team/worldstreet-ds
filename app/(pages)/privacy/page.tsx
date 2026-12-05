@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "@/components/Footer";
-import GooeyNavbar from "@/components/GooeyNavbar";
 import LegalPage from "@/components/legal/LegalPage";
 import { LEGAL_UPDATED, PRIVACY_SECTIONS } from "@/lib/legal";
 import { SITE_NAME } from "@/lib/site";
@@ -26,16 +24,12 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <GooeyNavbar />
-
       <LegalPage
         title="Privacy Policy"
         updated={LEGAL_UPDATED}
         intro={DESCRIPTION}
         sections={PRIVACY_SECTIONS}
       />
-
-      <Footer />
     </>
   );
 }

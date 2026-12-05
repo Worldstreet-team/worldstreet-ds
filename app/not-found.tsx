@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import GooeyNavbar from "@/components/GooeyNavbar";
+import SiteHeader from "@/components/site/SiteHeader";
 import NotFoundHero from "@/components/not-found/NotFoundHero";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <GooeyNavbar />
+      <SiteHeader />
 
       <main id="content" tabIndex={-1}>
         <NotFoundHero />

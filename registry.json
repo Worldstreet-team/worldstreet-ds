@@ -1219,34 +1219,6 @@
       ]
     },
     {
-      "name": "send-money-01",
-      "type": "registry:block",
-      "title": "Send money",
-      "description": "A transfer form for sending money to a bank account.",
-      "categories": ["patterns", "payments", "forms"],
-      "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/card.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/input.json",
-        "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/amount-input.json"
-      ],
-      "files": [
-        {
-          "path": "components/patterns/send-money-01/send-money-form.tsx",
-          "type": "registry:component",
-          "target": "@components/patterns/send-money-01/send-money-form.tsx"
-        },
-        {
-          "path": "components/patterns/send-money-01/page.tsx",
-          "type": "registry:page",
-          "target": "app/send-money/page.tsx"
-        }
-      ]
-    },
-    {
       "name": "product-card-01",
       "type": "registry:block",
       "title": "Product card",
