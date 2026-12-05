@@ -4350,16 +4350,119 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Platform Rail",
+    href: "/components/platformrail",
+    category: "core",
+    isNew: true,
+    registry: "platform-rail",
+    description: "An app frame with a strip of favorite WorldStreet platforms beside a rounded page.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/platform-rail.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "The avatar at the top opens the universal WorldStreet dashboard. Choose a platform in the strip to open it in the same tab; its name shows on hover or focus. The plus button adds or removes favorites, and the arrow at the bottom closes the strip, leaving a tab on the right edge that opens it again. The page scrolls inside the rounded panel. Below 768px the frame and strip are hidden and the page fills the screen, so offer the Platform Switcher there.",
+    props: [
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "The page shown inside the rounded panel.",
+      },
+      {
+        name: "hrefs",
+        type: "Record<PlatformId, string>",
+        required: true,
+        description: "The address of every platform.",
+      },
+      {
+        name: "account",
+        type: "{ name: string; href: string; image?: string }",
+        required: true,
+        description: "The signed-in person. href is the dashboard address; without an image their initials show.",
+      },
+      {
+        name: "current",
+        type: "PlatformId",
+        description: "The platform the person is on. It is highlighted, and choosing it does nothing.",
+      },
+      {
+        name: "badges",
+        type: "Partial<Record<PlatformId, number>>",
+        description: "New item count per platform. Zero is hidden and anything above 99 shows as 99+.",
+      },
+      {
+        name: "defaultFavorites",
+        type: "PlatformId[]",
+        default: "the first six",
+        description: "Favorites on first render when you don't control them.",
+      },
+      {
+        name: "favorites",
+        type: "PlatformId[]",
+        description: "Controlled favorites, in the order shown; pair it with onFavoritesChange.",
+      },
+      {
+        name: "onFavoritesChange",
+        type: "(favorites: PlatformId[]) => void",
+        description: "Called after an edit. Save the list to the person's account.",
+      },
+      {
+        name: "defaultCollapsed",
+        type: "boolean",
+        default: "false",
+        description: "Starts with the strip hidden when you don't control it.",
+      },
+      {
+        name: "collapsed",
+        type: "boolean",
+        description: "Controlled hidden state; pair it with onCollapsedChange.",
+      },
+      {
+        name: "onCollapsedChange",
+        type: "(collapsed: boolean) => void",
+        description: "Called when the strip is hidden or shown.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes merged onto the frame, which is a full screen tall by default.",
+      },
+    ],
+    usage: `import { PlatformRail } from "@/components/ui/platform-rail"
+
+// replace with the real address of each platform
+const hrefs = {
+  forex: "/forex",
+  crypto: "/crypto",
+  vsion: "/vsion",
+  worldhealth: "/worldhealth",
+  worldwork: "/worldwork",
+  worldmeet: "/worldmeet",
+  studio: "/studio",
+  arcade: "/arcade",
+}
+
+export function Demo() {
+  return (
+    <PlatformRail
+      hrefs={hrefs}
+      account={{ name: "Ada Obi", href: "/dashboard", image: "/ada.jpg" }}
+      current="forex"
+    >
+      <main>Your page</main>
+    </PlatformRail>
+  )
+}`,
+  },
+  {
     name: "Platform Switcher",
     href: "/components/platformswitcher",
     category: "core",
     isNew: true,
     registry: "platform-switcher",
-    description: "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
+    description: "A menu of every WorldStreet platform, so people can switch between them in the same window.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/platform-switcher.tsx`,
     dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
-      "Press the dot button to see your favorite platforms and the rest below them; choosing one opens it in the same tab. The pencil turns on editing, where selecting a platform adds it to or removes it from your favorites. The platform you are on is highlighted and each count shows what is new. App experiences use a bottom sheet below 768px.",
+      "The button is a grid of dots, with the platform you are on beside it. A red dot on it means another platform has something new. Press it to see your account, your favorite platforms and the rest; the account row opens the WorldStreet dashboard and choosing one opens it in the same tab. The pencil turns on editing, where selecting a platform adds it to or removes it from your favorites. The platform you are on is highlighted and each count shows what is new. App experiences use a bottom sheet below 768px.",
     props: [
       {
         name: "hrefs",
@@ -4368,9 +4471,14 @@ export function Demo() {
         description: "The address of every platform.",
       },
       {
+        name: "account",
+        type: "{ name: string; href: string; image?: string }",
+        description: "The signed-in person, shown above the platforms. href is the dashboard address; without an image their initials show.",
+      },
+      {
         name: "current",
         type: "PlatformId",
-        description: "The platform the person is on. It is highlighted, and choosing it only closes the menu.",
+        description: "The platform the person is on. It shows on the button and is highlighted; choosing it only closes the menu.",
       },
       {
         name: "badges",
@@ -4403,12 +4511,12 @@ export function Demo() {
         name: "align",
         type: '"start" | "center" | "end"',
         default: '"end"',
-        description: "How the popover lines up with the dot button.",
+        description: "How the popover lines up with the button.",
       },
       {
         name: "className",
         type: "string",
-        description: "Extra classes merged onto the dot button. Other button props go there too.",
+        description: "Extra classes merged onto the button. Other button props go there too.",
       },
     ],
     usage: `import { PlatformSwitcher } from "@/components/ui/platform-switcher"
@@ -4426,7 +4534,14 @@ const hrefs = {
 }
 
 export function Demo() {
-  return <PlatformSwitcher hrefs={hrefs} current="forex" badges={{ crypto: 3 }} />
+  return (
+    <PlatformSwitcher
+      hrefs={hrefs}
+      account={{ name: "Ada Obi", href: "/dashboard" }}
+      current="forex"
+      badges={{ crypto: 3 }}
+    />
+  )
 }`,
   },
   {

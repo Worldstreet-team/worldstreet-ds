@@ -70,10 +70,10 @@ function AppShell({ brand, title, items, value, onValueChange, onBack, actions, 
     <div
       data-slot="app-shell"
       data-experience="app"
-      className={cn("mx-auto flex min-h-svh w-full max-w-page justify-center bg-canvas text-fg md:gap-stack-lg md:px-gutter", className)}
+      className={cn("mx-auto flex min-h-[100cqh] w-full max-w-page justify-center bg-canvas text-fg md:gap-stack-lg md:px-gutter", className)}
       {...props}
     >
-      <nav aria-label={brand} className="sticky top-0 hidden h-svh shrink-0 flex-col gap-stack-xs py-stack-md md:flex xl:w-sidebar">
+      <nav aria-label={brand} className="sticky top-0 hidden h-[100cqh] shrink-0 flex-col gap-stack-xs py-stack-md md:flex xl:w-sidebar">
         <span className="mb-stack-sm flex h-control-lg items-center gap-stack-sm px-3">
           <span aria-hidden className="grid size-control-sm shrink-0 place-items-center rounded-sm bg-brand-solid type-label text-brand-on-solid">
             {brand.charAt(0)}
@@ -108,7 +108,7 @@ function AppShell({ brand, title, items, value, onValueChange, onBack, actions, 
       </div>
 
       {aside && (
-        <aside className="sticky top-0 hidden h-svh w-rail shrink-0 flex-col lg:flex">
+        <aside className="sticky top-0 hidden h-[100cqh] w-rail shrink-0 flex-col lg:flex">
           <ScrollArea className="flex-1">
             <div className="py-stack-md">{aside}</div>
           </ScrollArea>

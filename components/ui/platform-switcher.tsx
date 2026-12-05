@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
-import { CheckIcon, MinusIcon, PencilLineIcon, PlusIcon } from "@worldstreet/icons";
+import { CheckIcon, ChevronRightIcon, MinusIcon, PencilLineIcon, PlusIcon } from "@worldstreet/icons";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { PLATFORMS, PlatformLogo, type PlatformId } from "@/components/ui/platform-logos";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -24,6 +25,7 @@ function DotsIcon() {
 
 type PlatformSwitcherProps = Omit<React.ComponentProps<typeof Button>, "children" | "asChild"> & {
   hrefs: Record<PlatformId, string>;
+  account?: { name: string; href: string; image?: string };
   current?: PlatformId;
   badges?: Partial<Record<PlatformId, number>>;
   favorites?: PlatformId[];
@@ -35,6 +37,7 @@ type PlatformSwitcherProps = Omit<React.ComponentProps<typeof Button>, "children
 
 function PlatformSwitcher({
   hrefs,
+  account,
   current,
   badges,
   favorites,
@@ -171,8 +174,35 @@ function PlatformSwitcher({
     </Button>
   );
 
+  const active = PLATFORMS.find((p) => p.id === current);
+
+  const initials = account?.name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join("");
+
+  const accountLink = account && (
+    <a
+      href={account.href}
+      onClick={() => setTimeout(() => changeOpen(false))}
+      className="press mb-1 flex items-center gap-stack-sm rounded-md p-2 transition-[background-color,scale] hover:bg-surface-strong"
+    >
+      <Avatar>
+        {account.image && <AvatarImage src={account.image} alt="" />}
+        <AvatarFallback>{initials}</AvatarFallback>
+      </Avatar>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate type-label text-fg">{account.name}</span>
+        <span className="truncate type-caption text-fg-muted">WorldStreet dashboard</span>
+      </span>
+      <ChevronRightIcon aria-hidden className="size-glyph-sm text-fg-muted" />
+    </a>
+  );
+
   const groups = (
     <nav aria-label={LABEL}>
+      {accountLink}
       <div className="rounded-md bg-surface-default p-2">
         <div className="flex items-center justify-between gap-stack-sm py-1 pl-2">
           <h2 className="type-heading-4">Your favorites</h2>
@@ -197,16 +227,30 @@ function PlatformSwitcher({
     </nav>
   );
 
+  // the current platform shows its own notices, so only the others light the dot
+  const unread = PLATFORMS.some((p) => p.id !== current && (badges?.[p.id] ?? 0) > 0);
+  const label = active ? `${LABEL}, current: ${active.name}` : LABEL;
+
   const trigger = (
     <Button
       data-slot="platform-switcher"
-      variant="ghost"
-      size="icon"
-      aria-label={LABEL}
-      className={cn("rounded-pill", className)}
+      variant={active ? "secondary" : "ghost"}
+      size={active ? "default" : "icon"}
+      aria-label={unread ? `${label}, new notifications` : label}
+      // a round mark sits 4px inside its end of the pill
+      className={cn("relative rounded-pill", active && "gap-1 pr-2 pl-1", className)}
       {...props}
     >
+      {active && (
+        <span className={cn("grid size-control-sm place-items-center rounded-pill text-white", active.color)}>
+          <PlatformLogo platform={active.id} className="size-icon-sm" />
+        </span>
+      )}
       <DotsIcon />
+      {unread && (
+        // the ring is the page color, so the dot reads as cut out of the button's corner
+        <span aria-hidden className="absolute top-0 right-0 size-indicator-sm rounded-pill bg-error-solid ring-2 ring-canvas" />
+      )}
     </Button>
   );
 

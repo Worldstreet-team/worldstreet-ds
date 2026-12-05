@@ -940,16 +940,44 @@
       ]
     },
     {
-      "name": "platform-switcher",
+      "name": "platform-rail",
       "type": "registry:ui",
-      "title": "Platform Switcher",
-      "description": "A dot menu that opens every WorldStreet platform, so people can switch between them in the same window.",
+      "title": "Platform Rail",
+      "description": "An app frame with a strip of favorite WorldStreet platforms beside a rounded page.",
       "dependencies": [
         "radix-ui",
         "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/avatar.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/platform-rail.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-logos.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "platform-switcher",
+      "type": "registry:ui",
+      "title": "Platform Switcher",
+      "description": "A menu of every WorldStreet platform, so people can switch between them in the same window.",
+      "dependencies": [
+        "radix-ui",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/avatar.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
         "https://worldstreet-ds.vercel.app/r/sheet.json"
       ],
@@ -1728,6 +1756,8 @@
         "https://worldstreet-ds.vercel.app/r/textarea.json",
         "https://worldstreet-ds.vercel.app/r/toast.json",
         "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
+        "https://worldstreet-ds.vercel.app/r/platform-rail.json",
+        "https://worldstreet-ds.vercel.app/r/platform-switcher.json",
         "https://worldstreet-ds.vercel.app/r/social-post-01.json",
         "https://worldstreet-ds.vercel.app/r/label.json",
         "https://worldstreet-ds.vercel.app/r/switch.json",
@@ -1775,6 +1805,8 @@
         "https://worldstreet-ds.vercel.app/r/chip.json",
         "https://worldstreet-ds.vercel.app/r/switch.json",
         "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
+        "https://worldstreet-ds.vercel.app/r/platform-rail.json",
+        "https://worldstreet-ds.vercel.app/r/platform-switcher.json",
         "https://worldstreet-ds.vercel.app/r/market-list-01.json",
         "https://worldstreet-ds.vercel.app/r/scroll-area.json"
       ],

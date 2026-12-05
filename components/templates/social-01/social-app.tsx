@@ -8,6 +8,8 @@ import { POSTS, STORIES, SUGGESTIONS } from "@/components/templates/social-01/so
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { PlatformRail, type PlatformId } from "@/components/ui/platform-rail";
+import { PlatformSwitcher } from "@/components/ui/platform-switcher";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SearchInput } from "@/components/ui/search-input";
 import { Switch } from "@/components/ui/switch";
@@ -143,6 +145,21 @@ function Suggestions({ request }: { request: () => Promise<void> }) {
   );
 }
 
+// replace with the real address of each platform
+const HREFS: Record<PlatformId, string> = {
+  forex: "#forex",
+  crypto: "#crypto",
+  vsion: "#vsion",
+  worldhealth: "#worldhealth",
+  worldwork: "#worldwork",
+  worldmeet: "#worldmeet",
+  studio: "#studio",
+  arcade: "#arcade",
+};
+
+// replace with the signed-in person and the dashboard address
+const ACCOUNT = { name: "Ada Obi", href: "#dashboard" };
+
 const TITLES: Record<string, string> = { home: "Home", search: "Search", messages: "Messages", alerts: "Notifications", profile: "Profile" };
 
 const EMPTY: Record<string, string> = {
@@ -200,51 +217,56 @@ function SocialApp() {
 
   return (
     <>
-      <AppShell
-        brand="WorldSocial"
-        title={TITLES[tab]}
-        items={items}
-        value={tab}
-        onValueChange={setTab}
-        onBack={tab === "home" ? undefined : () => setTab("home")}
-        actions={
-          <Button variant="ghost" size="icon" aria-label="Settings" className="rounded-pill">
-            <SettingsIcon />
-          </Button>
-        }
-        aside={<Suggestions request={request} />}
-      >
-        {tab === "home" && (
-          <>
-            <Stories />
-            <Composer
-              onPost={async (text) => {
-                await request();
-                setPosts((list) => [
-                  { id: String(Date.now()), author: { name: "You", handle: "you" }, time: "now", text, replies: 0, reposts: 0, likes: 0 },
-                  ...list,
-                ]);
-              }}
-            />
-            {feed(posts)}
-          </>
-        )}
-        {tab === "search" && (
-          <>
-            <div className="px-gutter py-stack-sm md:px-0">
-              <SearchInput aria-label="Search posts" placeholder="Search WorldSocial" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <PlatformRail hrefs={HREFS} account={ACCOUNT}>
+        <AppShell
+          brand="WorldSocial"
+          title={TITLES[tab]}
+          items={items}
+          value={tab}
+          onValueChange={setTab}
+          onBack={tab === "home" ? undefined : () => setTab("home")}
+          actions={
+            <>
+              <Button variant="ghost" size="icon" aria-label="Settings" className="rounded-pill">
+                <SettingsIcon />
+              </Button>
+              <PlatformSwitcher hrefs={HREFS} account={ACCOUNT} className="md:hidden" />
+            </>
+          }
+          aside={<Suggestions request={request} />}
+        >
+          {tab === "home" && (
+            <>
+              <Stories />
+              <Composer
+                onPost={async (text) => {
+                  await request();
+                  setPosts((list) => [
+                    { id: String(Date.now()), author: { name: "You", handle: "you" }, time: "now", text, replies: 0, reposts: 0, likes: 0 },
+                    ...list,
+                  ]);
+                }}
+              />
+              {feed(posts)}
+            </>
+          )}
+          {tab === "search" && (
+            <>
+              <div className="px-gutter py-stack-sm md:px-0">
+                <SearchInput aria-label="Search posts" placeholder="Search WorldSocial" value={query} onChange={(e) => setQuery(e.target.value)} />
+              </div>
+              {matches.length ? feed(matches) : <p className="p-card text-center type-body-sm text-fg-muted">Nothing matches “{query}”.</p>}
+            </>
+          )}
+          {tab === "profile" && (
+            <div className="flex items-center justify-between gap-stack-md px-gutter py-stack-md md:px-0">
+              <Label htmlFor="fail-next">Demo: make the next request fail</Label>
+              <Switch id="fail-next" checked={failNext} onCheckedChange={setFailNext} />
             </div>
-            {matches.length ? feed(matches) : <p className="p-card text-center type-body-sm text-fg-muted">Nothing matches “{query}”.</p>}
-          </>
-        )}
-        {tab === "profile" && (
-          <div className="flex items-center justify-between gap-stack-md px-gutter py-stack-md md:px-0">
-            <Label htmlFor="fail-next">Demo: make the next request fail</Label>
-            <Switch id="fail-next" checked={failNext} onCheckedChange={setFailNext} />
-          </div>
-        )}
-        {EMPTY[tab] && <p className="p-card text-center type-body-sm text-fg-muted">{EMPTY[tab]}</p>}
-      </AppShell>
+          )}
+          {EMPTY[tab] && <p className="p-card text-center type-body-sm text-fg-muted">{EMPTY[tab]}</p>}
+        </AppShell>
+      </PlatformRail>
       <Toaster />
     </>
   );

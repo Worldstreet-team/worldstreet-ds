@@ -19,6 +19,8 @@ import { MarketList, type Market } from "@/components/patterns/market-list-01/ma
 import { TradeSheet, type Order } from "@/components/templates/forex-01/trade-sheet";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { PlatformRail, type PlatformId } from "@/components/ui/platform-rail";
+import { PlatformSwitcher } from "@/components/ui/platform-switcher";
 import { Switch } from "@/components/ui/switch";
 import { Toaster, toast } from "@/components/ui/toast";
 
@@ -84,6 +86,21 @@ function QuickActions() {
   );
 }
 
+// replace with the real address of each platform
+const HREFS: Record<PlatformId, string> = {
+  forex: "#forex",
+  crypto: "#crypto",
+  vsion: "#vsion",
+  worldhealth: "#worldhealth",
+  worldwork: "#worldwork",
+  worldmeet: "#worldmeet",
+  studio: "#studio",
+  arcade: "#arcade",
+};
+
+// replace with the signed-in person and the dashboard address
+const ACCOUNT = { name: "Ada Obi", href: "#dashboard" };
+
 const TITLES: Record<string, string> = { home: "Home", markets: "Markets", wallet: "Wallet", profile: "Profile" };
 
 function ForexApp() {
@@ -121,36 +138,41 @@ function ForexApp() {
 
   return (
     <>
-      <AppShell
-        brand="WorldTrade"
-        title={TITLES[tab]}
-        items={items}
-        value={tab}
-        onValueChange={setTab}
-        onBack={tab === "home" ? undefined : () => setTab("home")}
-        actions={
-          <Button variant="ghost" size="icon" aria-label="Notifications" className="rounded-pill">
-            <BellIcon />
-          </Button>
-        }
-      >
-        {(tab === "home" || tab === "wallet") && (
-          <>
-            <Balance balance={balance} />
-            <QuickActions />
-          </>
-        )}
-        {(tab === "home" || tab === "markets") && <MarketList markets={MARKETS} onSelect={setMarket} />}
-        {tab === "profile" && (
-          <div className="flex flex-col gap-stack-md px-gutter py-stack-md md:px-0">
-            <p className="type-body-sm text-fg-muted">Your account details will show up here.</p>
-            <div className="flex items-center justify-between gap-stack-md">
-              <Label htmlFor="fail-next">Demo: make the next order fail</Label>
-              <Switch id="fail-next" checked={failNext} onCheckedChange={setFailNext} />
+      <PlatformRail hrefs={HREFS} account={ACCOUNT} current="forex">
+        <AppShell
+          brand="WorldTrade"
+          title={TITLES[tab]}
+          items={items}
+          value={tab}
+          onValueChange={setTab}
+          onBack={tab === "home" ? undefined : () => setTab("home")}
+          actions={
+            <>
+              <Button variant="ghost" size="icon" aria-label="Notifications" className="rounded-pill">
+                <BellIcon />
+              </Button>
+              <PlatformSwitcher hrefs={HREFS} account={ACCOUNT} current="forex" className="md:hidden" />
+            </>
+          }
+        >
+          {(tab === "home" || tab === "wallet") && (
+            <>
+              <Balance balance={balance} />
+              <QuickActions />
+            </>
+          )}
+          {(tab === "home" || tab === "markets") && <MarketList markets={MARKETS} onSelect={setMarket} />}
+          {tab === "profile" && (
+            <div className="flex flex-col gap-stack-md px-gutter py-stack-md md:px-0">
+              <p className="type-body-sm text-fg-muted">Your account details will show up here.</p>
+              <div className="flex items-center justify-between gap-stack-md">
+                <Label htmlFor="fail-next">Demo: make the next order fail</Label>
+                <Switch id="fail-next" checked={failNext} onCheckedChange={setFailNext} />
+              </div>
             </div>
-          </div>
-        )}
-      </AppShell>
+          )}
+        </AppShell>
+      </PlatformRail>
       <TradeSheet
         market={market}
         balance={balance}
