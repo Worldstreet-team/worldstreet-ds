@@ -19,7 +19,7 @@ import { MarketList, type Market } from "@/components/patterns/market-list-01/ma
 import { TradeSheet, type Order } from "@/components/templates/forex-01/trade-sheet";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { PlatformRail, type PlatformId } from "@/components/ui/platform-rail";
+import { PlatformRail } from "@/components/ui/platform-rail";
 import { PlatformSwitcher } from "@/components/ui/platform-switcher";
 import { Switch } from "@/components/ui/switch";
 import { Toaster, toast } from "@/components/ui/toast";
@@ -86,20 +86,8 @@ function QuickActions() {
   );
 }
 
-// replace with the real address of each platform
-const HREFS: Record<PlatformId, string> = {
-  forex: "#forex",
-  crypto: "#crypto",
-  vsion: "#vsion",
-  worldhealth: "#worldhealth",
-  worldwork: "#worldwork",
-  worldmeet: "#worldmeet",
-  studio: "#studio",
-  arcade: "#arcade",
-};
-
-// replace with the signed-in person and the dashboard address
-const ACCOUNT = { name: "Ada Obi", href: "#dashboard" };
+// replace with the signed-in person
+const ACCOUNT = { name: "Ada Obi" };
 
 const TITLES: Record<string, string> = { home: "Home", markets: "Markets", wallet: "Wallet", profile: "Profile" };
 
@@ -138,7 +126,7 @@ function ForexApp() {
 
   return (
     <>
-      <PlatformRail hrefs={HREFS} account={ACCOUNT} current="forex">
+      <PlatformRail account={ACCOUNT} current="forex">
         <AppShell
           brand="WorldTrade"
           title={TITLES[tab]}
@@ -151,7 +139,7 @@ function ForexApp() {
               <Button variant="ghost" size="icon" aria-label="Notifications" className="rounded-pill">
                 <BellIcon />
               </Button>
-              <PlatformSwitcher hrefs={HREFS} account={ACCOUNT} current="forex" className="md:hidden" />
+              <PlatformSwitcher account={ACCOUNT} current="forex" className="md:hidden" />
             </>
           }
         >

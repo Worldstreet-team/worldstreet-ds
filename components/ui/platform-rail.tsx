@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { CheckIcon, ChevronRightIcon, PlusIcon } from "@worldstreet/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { DASHBOARD_URL, PLATFORM_URLS } from "@/components/ui/platform-links";
 import {
   PLATFORMS,
   PlatformLogo,
@@ -18,20 +19,13 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-const DEFAULT_FAVORITES: PlatformId[] = [
-  "forex",
-  "crypto",
-  "vsion",
-  "worldhealth",
-  "worldwork",
-  "worldmeet",
-];
+const DEFAULT_FAVORITES = PLATFORMS.map((p) => p.id);
 const MAX_BADGE = 99;
 const LABEL = "WorldStreet platforms";
 
 type PlatformRailProps = React.ComponentProps<"div"> & {
-  hrefs: Record<PlatformId, string>;
-  account: { name: string; href: string; image?: string };
+  hrefs?: Partial<Record<PlatformId, string>>;
+  account: { name: string; href?: string; image?: string };
   current?: PlatformId;
   badges?: Partial<Record<PlatformId, number>>;
   favorites?: PlatformId[];
@@ -60,8 +54,10 @@ function PlatformRail({
   const [ownFavorites, setOwnFavorites] = React.useState(defaultFavorites);
   const [ownCollapsed, setOwnCollapsed] = React.useState(defaultCollapsed);
   const isCollapsed = collapsed ?? ownCollapsed;
+  const urls = { ...PLATFORM_URLS, ...hrefs };
+  const available = PLATFORMS.filter((p) => urls[p.id]);
   const pinned = (favorites ?? ownFavorites).flatMap(
-    (id) => PLATFORMS.find((p) => p.id === id) ?? [],
+    (id) => available.find((p) => p.id === id) ?? [],
   );
 
   // closing is quicker than opening
@@ -126,7 +122,8 @@ function PlatformRail({
           <Tooltip>
             <TooltipTrigger asChild>
               <a
-                href={account.href}
+                href={account.href ?? DASHBOARD_URL}
+                target="_top"
                 aria-label={`${account.name}, WorldStreet dashboard`}
                 className="press grid size-control-md shrink-0 place-items-center rounded-pill transition-[background-color,scale] hover:bg-surface-strong"
               >
@@ -149,7 +146,8 @@ function PlatformRail({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <a
-                          href={hrefs[id]}
+                          href={urls[id]}
+                          target="_top"
                           aria-label={
                             count > 0 ? `${name}, ${count} new` : name
                           }
@@ -212,7 +210,7 @@ function PlatformRail({
                 className="z-popover max-h-(--radix-popover-content-available-height) w-56 origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-panel bg-popover p-1 text-fg shadow-overlay transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
               >
                 <ul>
-                  {PLATFORMS.map(({ id, name, color }) => {
+                  {available.map(({ id, name, color }) => {
                     const favorite = pinned.some((p) => p.id === id);
                     return (
                       <li key={id}>

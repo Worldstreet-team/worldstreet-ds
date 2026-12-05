@@ -18,6 +18,15 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ## 2026-12-05
 
+### Platform links
+
+- `platform-rail`, `platform-switcher`: every platform is now a favorite by default, not just the first six. People remove the ones they don't want.
+  - Action: update both items. Platforms that save favorites keep the saved list; add the new ids to it if people should see them.
+- `platform-rail`, `platform-switcher`: the live WorldStreet addresses are now built in (`platform-links.ts`), and links open in the same tab. `hrefs` is optional and only overrides. `account.href` is optional and defaults to the dashboard.
+  - Action: update both items. Delete placeholder or copied `hrefs` and dashboard addresses unless the platform really needs a different one.
+- `platform-rail`, `platform-switcher`: added WorldStore, Prediction, Academy, Xtream, Movie, Tap and E-Embassy, with placeholder icons. Studio is hidden until it has an address.
+  - Action: if you type platform ids or store favorites, allow `shop`, `prediction`, `academy`, `xtream`, `movie`, `tap` and `embassy`.
+
 ### Added
 
 - `platform-rail`: an app frame with a gray surround, a rounded page panel and a strip on the right. The strip holds the person's avatar (opens the dashboard), favorite platforms with counts, and an add button. It closes to a tab on the screen edge. Hidden below 768px.

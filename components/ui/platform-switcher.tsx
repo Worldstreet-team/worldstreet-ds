@@ -5,12 +5,13 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { CheckIcon, ChevronRightIcon, MinusIcon, PencilLineIcon, PlusIcon } from "@worldstreet/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { DASHBOARD_URL, PLATFORM_URLS } from "@/components/ui/platform-links";
 import { PLATFORMS, PlatformLogo, type PlatformId } from "@/components/ui/platform-logos";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
-const DEFAULT_FAVORITES: PlatformId[] = ["forex", "crypto", "vsion", "worldhealth", "worldwork", "worldmeet"];
+const DEFAULT_FAVORITES = PLATFORMS.map((p) => p.id);
 const MAX_BADGE = 99;
 const LABEL = "WorldStreet platforms";
 
@@ -24,8 +25,8 @@ function DotsIcon() {
 }
 
 type PlatformSwitcherProps = Omit<React.ComponentProps<typeof Button>, "children" | "asChild"> & {
-  hrefs: Record<PlatformId, string>;
-  account?: { name: string; href: string; image?: string };
+  hrefs?: Partial<Record<PlatformId, string>>;
+  account?: { name: string; href?: string; image?: string };
   current?: PlatformId;
   badges?: Partial<Record<PlatformId, number>>;
   favorites?: PlatformId[];
@@ -55,8 +56,10 @@ function PlatformSwitcher({
   const [announcement, setAnnouncement] = React.useState("");
   const moved = React.useRef<PlatformId | null>(null);
 
-  const pinned = (favorites ?? ownFavorites).flatMap((id) => PLATFORMS.find((p) => p.id === id) ?? []);
-  const others = PLATFORMS.filter((p) => !pinned.includes(p));
+  const urls = { ...PLATFORM_URLS, ...hrefs };
+  const available = PLATFORMS.filter((p) => urls[p.id]);
+  const pinned = (favorites ?? ownFavorites).flatMap((id) => available.find((p) => p.id === id) ?? []);
+  const others = available.filter((p) => !pinned.includes(p));
 
   function changeOpen(next: boolean) {
     setOpen(next);
@@ -142,7 +145,8 @@ function PlatformSwitcher({
           </button>
         ) : (
           <a
-            href={hrefs[id]}
+            href={urls[id]}
+            target="_top"
             aria-current={selected ? "page" : undefined}
             onClick={(event) => {
               if (selected) event.preventDefault();
@@ -184,7 +188,8 @@ function PlatformSwitcher({
 
   const accountLink = account && (
     <a
-      href={account.href}
+      href={account.href ?? DASHBOARD_URL}
+      target="_top"
       onClick={() => setTimeout(() => changeOpen(false))}
       className="press mb-1 flex items-center gap-stack-sm rounded-md p-2 transition-[background-color,scale] hover:bg-surface-strong"
     >
@@ -228,7 +233,7 @@ function PlatformSwitcher({
   );
 
   // the current platform shows its own notices, so only the others light the dot
-  const unread = PLATFORMS.some((p) => p.id !== current && (badges?.[p.id] ?? 0) > 0);
+  const unread = available.some((p) => p.id !== current && (badges?.[p.id] ?? 0) > 0);
   const label = active ? `${LABEL}, current: ${active.name}` : LABEL;
 
   const trigger = (

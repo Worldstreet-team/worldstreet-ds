@@ -4368,15 +4368,15 @@ export function Demo() {
       },
       {
         name: "hrefs",
-        type: "Record<PlatformId, string>",
-        required: true,
-        description: "The address of every platform.",
+        type: "Partial<Record<PlatformId, string>>",
+        default: "the live WorldStreet addresses",
+        description: "Overrides addresses. A platform with no address is not shown.",
       },
       {
         name: "account",
-        type: "{ name: string; href: string; image?: string }",
+        type: "{ name: string; href?: string; image?: string }",
         required: true,
-        description: "The signed-in person. href is the dashboard address; without an image their initials show.",
+        description: "The signed-in person. href overrides the dashboard address; without an image their initials show.",
       },
       {
         name: "current",
@@ -4391,7 +4391,7 @@ export function Demo() {
       {
         name: "defaultFavorites",
         type: "PlatformId[]",
-        default: "the first six",
+        default: "every platform",
         description: "Favorites on first render when you don't control them.",
       },
       {
@@ -4428,23 +4428,10 @@ export function Demo() {
     ],
     usage: `import { PlatformRail } from "@/components/ui/platform-rail"
 
-// replace with the real address of each platform
-const hrefs = {
-  forex: "/forex",
-  crypto: "/crypto",
-  vsion: "/vsion",
-  worldhealth: "/worldhealth",
-  worldwork: "/worldwork",
-  worldmeet: "/worldmeet",
-  studio: "/studio",
-  arcade: "/arcade",
-}
-
 export function Demo() {
   return (
     <PlatformRail
-      hrefs={hrefs}
-      account={{ name: "Ada Obi", href: "/dashboard", image: "/ada.jpg" }}
+      account={{ name: "Ada Obi", image: "/ada.jpg" }}
       current="forex"
     >
       <main>Your page</main>
@@ -4466,14 +4453,14 @@ export function Demo() {
     props: [
       {
         name: "hrefs",
-        type: "Record<PlatformId, string>",
-        required: true,
-        description: "The address of every platform.",
+        type: "Partial<Record<PlatformId, string>>",
+        default: "the live WorldStreet addresses",
+        description: "Overrides addresses. A platform with no address is not shown.",
       },
       {
         name: "account",
-        type: "{ name: string; href: string; image?: string }",
-        description: "The signed-in person, shown above the platforms. href is the dashboard address; without an image their initials show.",
+        type: "{ name: string; href?: string; image?: string }",
+        description: "The signed-in person, shown above the platforms. href overrides the dashboard address; without an image their initials show.",
       },
       {
         name: "current",
@@ -4488,7 +4475,7 @@ export function Demo() {
       {
         name: "defaultFavorites",
         type: "PlatformId[]",
-        default: "the first six",
+        default: "every platform",
         description: "Favorites on first render when you don't control them.",
       },
       {
@@ -4521,23 +4508,10 @@ export function Demo() {
     ],
     usage: `import { PlatformSwitcher } from "@/components/ui/platform-switcher"
 
-// replace with the real address of each platform
-const hrefs = {
-  forex: "/forex",
-  crypto: "/crypto",
-  vsion: "/vsion",
-  worldhealth: "/worldhealth",
-  worldwork: "/worldwork",
-  worldmeet: "/worldmeet",
-  studio: "/studio",
-  arcade: "/arcade",
-}
-
 export function Demo() {
   return (
     <PlatformSwitcher
-      hrefs={hrefs}
-      account={{ name: "Ada Obi", href: "/dashboard" }}
+      account={{ name: "Ada Obi" }}
       current="forex"
       badges={{ crypto: 3 }}
     />

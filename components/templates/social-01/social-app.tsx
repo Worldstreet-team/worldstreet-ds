@@ -8,7 +8,7 @@ import { POSTS, STORIES, SUGGESTIONS } from "@/components/templates/social-01/so
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { PlatformRail, type PlatformId } from "@/components/ui/platform-rail";
+import { PlatformRail } from "@/components/ui/platform-rail";
 import { PlatformSwitcher } from "@/components/ui/platform-switcher";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SearchInput } from "@/components/ui/search-input";
@@ -145,20 +145,8 @@ function Suggestions({ request }: { request: () => Promise<void> }) {
   );
 }
 
-// replace with the real address of each platform
-const HREFS: Record<PlatformId, string> = {
-  forex: "#forex",
-  crypto: "#crypto",
-  vsion: "#vsion",
-  worldhealth: "#worldhealth",
-  worldwork: "#worldwork",
-  worldmeet: "#worldmeet",
-  studio: "#studio",
-  arcade: "#arcade",
-};
-
-// replace with the signed-in person and the dashboard address
-const ACCOUNT = { name: "Ada Obi", href: "#dashboard" };
+// replace with the signed-in person
+const ACCOUNT = { name: "Ada Obi" };
 
 const TITLES: Record<string, string> = { home: "Home", search: "Search", messages: "Messages", alerts: "Notifications", profile: "Profile" };
 
@@ -217,7 +205,7 @@ function SocialApp() {
 
   return (
     <>
-      <PlatformRail hrefs={HREFS} account={ACCOUNT}>
+      <PlatformRail account={ACCOUNT}>
         <AppShell
           brand="WorldSocial"
           title={TITLES[tab]}
@@ -230,7 +218,7 @@ function SocialApp() {
               <Button variant="ghost" size="icon" aria-label="Settings" className="rounded-pill">
                 <SettingsIcon />
               </Button>
-              <PlatformSwitcher hrefs={HREFS} account={ACCOUNT} className="md:hidden" />
+              <PlatformSwitcher account={ACCOUNT} className="md:hidden" />
             </>
           }
           aside={<Suggestions request={request} />}

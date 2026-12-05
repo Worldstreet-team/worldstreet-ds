@@ -1,4 +1,5 @@
 import * as React from "react";
+import { PLACEHOLDER_ICONS } from "@/components/ui/platform-icons";
 
 const MARKS = {
   forex: {
@@ -83,7 +84,7 @@ const MARKS = {
   },
 } as const;
 
-type PlatformId = keyof typeof MARKS;
+type PlatformId = keyof typeof MARKS | keyof typeof PLACEHOLDER_ICONS;
 
 // listed in the order they appear; bg classes are written out so tailwind can see them
 const PLATFORMS: readonly { id: PlatformId; name: string; color: string }[] = [
@@ -95,10 +96,30 @@ const PLATFORMS: readonly { id: PlatformId; name: string; color: string }[] = [
   { id: "worldmeet", name: "WorldMeet", color: "bg-platform-worldmeet" },
   { id: "studio", name: "Studio", color: "bg-platform-studio" },
   { id: "arcade", name: "Arcade", color: "bg-platform-arcade" },
+  // placeholder icons carry their own background
+  { id: "shop", name: "WorldStore", color: "" },
+  { id: "prediction", name: "Prediction", color: "" },
+  { id: "academy", name: "Academy", color: "" },
+  { id: "xtream", name: "Xtream", color: "" },
+  { id: "movie", name: "Movie", color: "" },
+  { id: "tap", name: "Tap", color: "" },
+  { id: "embassy", name: "E-Embassy", color: "" },
 ];
 
 function PlatformLogo({ platform, ...props }: React.ComponentProps<"svg"> & { platform: PlatformId }) {
-  const { viewBox, shapes } = MARKS[platform];
+  if (platform in PLACEHOLDER_ICONS) {
+    // fills the tile around it, so the mark sizes passed in don't apply
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- ships to apps that may not use next
+      <img
+        data-slot="platform-logo"
+        src={PLACEHOLDER_ICONS[platform as keyof typeof PLACEHOLDER_ICONS]}
+        alt=""
+        className="size-full rounded-[inherit]"
+      />
+    );
+  }
+  const { viewBox, shapes } = MARKS[platform as keyof typeof MARKS];
   return (
     <svg data-slot="platform-logo" viewBox={viewBox} fill="currentColor" aria-hidden {...props}>
       {shapes}

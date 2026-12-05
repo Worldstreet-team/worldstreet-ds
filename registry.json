@@ -968,6 +968,14 @@
         {
           "path": "components/ui/platform-logos.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-icons.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-links.ts",
+          "type": "registry:ui"
         }
       ]
     },
@@ -993,6 +1001,14 @@
         },
         {
           "path": "components/ui/platform-logos.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-icons.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/platform-links.ts",
           "type": "registry:ui"
         },
         {
