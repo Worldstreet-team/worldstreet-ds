@@ -4,7 +4,7 @@
   "title": "Gravity Letters",
   "description": "A playful gravity field where letters, numbers, emoji, or any components you pass fall and pile up like real objects.",
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"
   ],
   "files": [
     {

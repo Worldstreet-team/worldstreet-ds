@@ -1,7 +1,7 @@
 // keeps the registry installable: every item brings the foundation, and block data files have unique names
 import { existsSync, readFileSync } from "node:fs";
 
-const FOUNDATION = "https://worldstreet-ds.vercel.app/r/foundation.json";
+const FOUNDATION = "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json";
 
 export function registry(root) {
   function checks() {

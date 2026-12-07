@@ -7,10 +7,10 @@
     "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json",
-    "https://worldstreet-ds.vercel.app/r/carousel.json",
-    "https://worldstreet-ds.vercel.app/r/progress.json",
-    "https://worldstreet-ds.vercel.app/r/product-card-01.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/carousel.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/progress.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/product-card-01.json"
   ],
   "files": [
     {

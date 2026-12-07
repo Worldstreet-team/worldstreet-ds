@@ -7,19 +7,19 @@
     "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json",
-    "https://worldstreet-ds.vercel.app/r/amount-input.json",
-    "https://worldstreet-ds.vercel.app/r/button.json",
-    "https://worldstreet-ds.vercel.app/r/label.json",
-    "https://worldstreet-ds.vercel.app/r/sheet.json",
-    "https://worldstreet-ds.vercel.app/r/toast.json",
-    "https://worldstreet-ds.vercel.app/r/chip.json",
-    "https://worldstreet-ds.vercel.app/r/switch.json",
-    "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
-    "https://worldstreet-ds.vercel.app/r/platform-rail.json",
-    "https://worldstreet-ds.vercel.app/r/platform-switcher.json",
-    "https://worldstreet-ds.vercel.app/r/market-list-01.json",
-    "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/amount-input.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toast.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/app-shell-01.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-rail.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-switcher.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/market-list-01.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
   ],
   "files": [
     {

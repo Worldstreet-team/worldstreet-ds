@@ -8,12 +8,12 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json",
-    "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-    "https://worldstreet-ds.vercel.app/r/badge.json",
-    "https://worldstreet-ds.vercel.app/r/button.json",
-    "https://worldstreet-ds.vercel.app/r/sheet.json",
-    "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json"
   ],
   "files": [
     {

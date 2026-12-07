@@ -136,7 +136,7 @@
       "title": "Folder Component",
       "description": "An animated folder whose cards fan out on hover and lift open on click, with a 3D-tilted flap. Supports color and size (sm/md/lg) props.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/folder-component.tsx",
@@ -150,7 +150,7 @@
       "title": "Bounce Sidebar",
       "description": "A vertical navigation list with a bouncy, spring-animated active indicator.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/bounce-sidebar.tsx",
@@ -164,7 +164,7 @@
       "title": "Hook Sidebar",
       "description": "A vertical navigation list with a dashed rail that marks the active item.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/hook-sidebar.tsx",
@@ -178,7 +178,7 @@
       "title": "Family Drawer",
       "description": "A bottom drawer with smooth, morphing transitions between stacked views, inspired by the Family app. Built on Vaul.",
       "dependencies": ["motion", "vaul"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/family-drawer.tsx",
@@ -192,7 +192,7 @@
       "title": "Proximity Sidebar",
       "description": "A dash-style scroll sidebar whose items expand as the pointer approaches.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/proximity-sidebar.tsx",
@@ -212,7 +212,7 @@
         "react-use-measure",
         "@radix-ui/react-slot"
       ],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/duration-picker.tsx",
@@ -225,7 +225,7 @@
       "type": "registry:ui",
       "title": "Fluid Orb",
       "description": "An animated WebGL orb with drifting fluid shading. Supports size and color props.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/fluid-orb.tsx",
@@ -239,7 +239,7 @@
       "title": "Scroll Progress",
       "description": "A scroll progress pill that tracks reading position and expands into a squircle menu of sections you can jump to.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/scroll-progress.tsx",
@@ -253,7 +253,7 @@
       "title": "Rail TOC",
       "description": "A table of contents with a paper plane that flies to the section you're reading.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/rail-toc.tsx",
@@ -267,7 +267,7 @@
       "title": "Code Block",
       "description": "A clean code block that builds its entire theme from a single accent color. Pass code and a hex, it does the rest.",
       "dependencies": ["motion", "prism-react-renderer", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/code-block.tsx",
@@ -281,7 +281,7 @@
       "title": "OTP Input",
       "description": "A one-time-code input whose characters roll into place behind a caret that slides from slot to slot.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/otp-input.tsx",
@@ -295,7 +295,7 @@
       "title": "Password Input",
       "description": "A password field with an eye toggle to show or hide what you type, and a strength meter that shows the password level as you type.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/password-input.tsx",
@@ -309,7 +309,7 @@
       "title": "Toast",
       "description": "A toast notification with animated status icons, built on Sonner.",
       "dependencies": ["sonner", "motion", "figma-squircle"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/toast.tsx",
@@ -322,7 +322,7 @@
       "type": "registry:ui",
       "title": "Theme Selector",
       "description": "A row of miniature app previews, one per theme, with a ring that marks the one you pick.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/theme-selector.tsx",
@@ -335,7 +335,7 @@
       "type": "registry:ui",
       "title": "Gravity Letters",
       "description": "A playful gravity field where letters, numbers, emoji, or any components you pass fall and pile up like real objects.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/gravity-letters.tsx",
@@ -349,7 +349,7 @@
       "title": "GitHub Activity",
       "description": "A contribution heatmap with a footer panel that expands over the grid to rank your top repositories.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/github-activity.tsx",
@@ -368,7 +368,7 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
         "@radix-ui/react-slot"
       ],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/emoji-reaction.tsx",
@@ -382,7 +382,7 @@
       "title": "Notification Bell",
       "description": "An iOS-style notification bell with an unread count badge.",
       "dependencies": ["motion", "@radix-ui/react-slot"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/notification-bell.tsx",
@@ -396,7 +396,7 @@
       "title": "Step Player",
       "description": "An iOS-style stepped progress track with a play, pause and replay control. The active step stretches into a bar that fills as it plays.",
       "dependencies": ["motion", "flubber"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/step-player.tsx",
@@ -410,7 +410,7 @@
       "title": "Grid Reveal",
       "description": "A loading state for AI images that turns into the real picture when it arrives.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/grid-reveal.tsx",
@@ -424,7 +424,7 @@
       "title": "Gooey Nav",
       "description": "A gooey navigation bar that separates the selected item from the group.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/gooey-nav.tsx",
@@ -438,7 +438,7 @@
       "title": "Delete Button",
       "description": "A delete button that asks for confirmation in place, no dialog needed.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/delete-button.tsx",
@@ -452,7 +452,7 @@
       "title": "Animated Counter",
       "description": "A number that counts to its new value on a wheel of digits, like an odometer.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/animated-counter.tsx",
@@ -465,7 +465,7 @@
       "type": "registry:ui",
       "title": "Matrix Orb",
       "description": "A dot-matrix orb that animates through idle, listening and thinking states.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/matrix-orb.tsx",
@@ -479,7 +479,7 @@
       "title": "Task List",
       "description": "A checklist that strikes out completed tasks and moves them to the bottom of the list.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/task-list.tsx",
@@ -493,7 +493,7 @@
       "title": "Voice Note",
       "description": "A voice message bar with a scrubbable waveform and a play control.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/voice-note.tsx",
@@ -507,7 +507,7 @@
       "title": "FAQ",
       "description": "An FAQ styled as a message thread, with each answer sent as a reply bubble.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/faq.tsx",
@@ -521,7 +521,7 @@
       "title": "Web Search",
       "description": "The sources behind an AI answer, shown as a search pill, source cards, a streaming answer, and inline citations.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/web-search.tsx",
@@ -535,7 +535,7 @@
       "title": "Inline AI Status",
       "description": "An inline status that shows what an AI is doing, from thinking and researching to writing and done.",
       "dependencies": ["motion", "react-use-measure"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/ai-status.tsx",
@@ -549,7 +549,7 @@
       "title": "AI Prompt Box",
       "description": "A chat input where how long you hold send sets how hard the AI thinks.",
       "dependencies": ["motion"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/prompt-box.tsx",
@@ -563,7 +563,7 @@
       "title": "Streaming Response",
       "description": "An AI reply that develops into focus word by word, with markdown, a quiet caret, and a reply bar.",
       "dependencies": ["motion", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/streaming-response.tsx",
@@ -577,7 +577,7 @@
       "title": "Model Picker",
       "description": "A model switcher for AI chat inputs that unfolds out of its own pill into a searchable list.",
       "dependencies": ["motion", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/model-picker.tsx",
@@ -591,7 +591,7 @@
       "title": "Button",
       "description": "A button for actions, in brand, inverse, secondary, outline, ghost, glass, destructive and link styles.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/button.tsx",
@@ -605,7 +605,7 @@
       "title": "Split Button",
       "description": "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "files": [
         {
           "path": "components/ui/split-button.tsx",
@@ -619,7 +619,7 @@
       "title": "Stack",
       "description": "Lays out related items with a gap from the proximity ladder, so grouping comes from space, not boxes.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/stack.tsx",
@@ -633,7 +633,7 @@
       "title": "Badge",
       "description": "A small pill label for a status, a count or a tag.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/badge.tsx",
@@ -647,7 +647,7 @@
       "title": "Chip",
       "description": "A compact pill for a filter you toggle on and off, or a tag you can remove.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/chip.tsx",
@@ -661,7 +661,7 @@
       "title": "Avatar",
       "description": "A round picture of a person or account, with an initials fallback, a status dot and stacked groups.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/avatar.tsx",
@@ -674,7 +674,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "A borderless surface for an object that needs its own boundary.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/card.tsx",
@@ -687,7 +687,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "A data table with muted column headers, row hover and aligned figures.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/table.tsx",
@@ -701,7 +701,7 @@
       "title": "Label",
       "description": "A form label that pairs with a text field, checkbox, radio or switch.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/label.tsx",
@@ -714,7 +714,7 @@
       "type": "registry:ui",
       "title": "Text Field",
       "description": "A single-line text field.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/input.tsx",
@@ -728,7 +728,7 @@
       "title": "Scroll Area",
       "description": "A region that scrolls with a slim, themed scrollbar.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/scroll-area.tsx",
@@ -742,7 +742,7 @@
       "title": "Search Field",
       "description": "A pill-shaped search box with a clear button and an optional submit.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "files": [
         {
           "path": "components/ui/search-input.tsx",
@@ -755,7 +755,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line text field that grows with its content.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/textarea.tsx",
@@ -768,7 +768,7 @@
       "type": "registry:ui",
       "title": "Amount Input",
       "description": "A money field that shows the currency symbol and groups the digits as you type.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/amount-input.tsx",
@@ -782,7 +782,7 @@
       "title": "Copy Field",
       "description": "A read-only field with a button that copies its value.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/copy-field.tsx",
@@ -796,7 +796,7 @@
       "title": "Checkbox",
       "description": "A checkbox with checked, unchecked and mixed states.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/checkbox.tsx",
@@ -810,7 +810,7 @@
       "title": "Radio Group",
       "description": "A set of options where only one can be picked.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/radio-group.tsx",
@@ -824,7 +824,7 @@
       "title": "Switch",
       "description": "A toggle for a setting that takes effect right away.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/switch.tsx",
@@ -838,7 +838,7 @@
       "title": "Slider",
       "description": "A slider for picking a value or a range along a track.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/slider.tsx",
@@ -852,7 +852,7 @@
       "title": "Tabs",
       "description": "Tabs that switch between panels, as a segmented control or an underlined row.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/tabs.tsx",
@@ -866,7 +866,7 @@
       "title": "Breadcrumb",
       "description": "A trail of links that shows where a page sits in the hierarchy.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/breadcrumb.tsx",
@@ -880,7 +880,7 @@
       "title": "Pagination",
       "description": "Page links for moving through long lists of results.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "files": [
         {
           "path": "components/ui/pagination.tsx",
@@ -894,7 +894,7 @@
       "title": "Tooltip",
       "description": "A short label that appears when you hover or focus an element.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/tooltip.tsx",
@@ -908,7 +908,7 @@
       "title": "Rating",
       "description": "A row of stars that shows a score, or lets someone give one.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/rating.tsx",
@@ -922,7 +922,7 @@
       "title": "Carousel",
       "description": "A row of slides that people swipe, drag or step through with arrow buttons.",
       "dependencies": ["embla-carousel-react", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "files": [
         {
           "path": "components/ui/carousel.tsx",
@@ -936,7 +936,7 @@
       "title": "Navigation Menu",
       "description": "A row of site links whose items can open a panel of more links.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/navigation-menu.tsx",
@@ -954,11 +954,11 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
-        "https://worldstreet-ds.vercel.app/r/tooltip.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/tooltip.json"
       ],
       "files": [
         {
@@ -989,10 +989,10 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json"
       ],
       "files": [
         {
@@ -1023,7 +1023,7 @@
       "title": "Sheet",
       "description": "A panel that slides in from an edge of the screen over the page.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "cssVars": {
         "theme": {
           "animate-fade-in": "fade-in 200ms ease-out",
@@ -1103,7 +1103,7 @@
       "title": "Accordion",
       "description": "A stack of headings that each show or hide the content under them.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "cssVars": {
         "theme": {
           "animate-accordion-down": "accordion-down 200ms ease-out",
@@ -1141,7 +1141,7 @@
       "title": "Progress",
       "description": "A bar that shows how far along something is.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/progress.tsx",
@@ -1155,7 +1155,7 @@
       "title": "Select",
       "description": "A button that opens a list to pick one option from.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/select.tsx",
@@ -1169,7 +1169,7 @@
       "title": "Toggle Group",
       "description": "A set of buttons where one, or several, can be switched on.",
       "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/toggle-group.tsx",
@@ -1183,7 +1183,7 @@
       "title": "Number Field",
       "description": "A whole-number field with minus and plus buttons.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/number-field.tsx",
@@ -1197,7 +1197,7 @@
       "title": "Timeline",
       "description": "A list of steps that shows which are done, which is current and which are next.",
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/timeline.tsx",
@@ -1210,7 +1210,7 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "A frame that keeps an image or video at a fixed shape as its width changes.",
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"],
       "files": [
         {
           "path": "components/ui/aspect-ratio.tsx",
@@ -1226,12 +1226,12 @@
       "categories": ["patterns", "ecommerce", "cards"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "radix-ui"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json"
       ],
       "files": [
         {
@@ -1253,7 +1253,7 @@
       "description": "A full-bleed photo card that promotes a product or collection.",
       "categories": ["patterns", "ecommerce", "cards"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "registryDependencies": ["https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json", "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"],
       "files": [
         {
           "path": "components/patterns/category-card-01/category-card.tsx",
@@ -1275,11 +1275,11 @@
       "categories": ["patterns", "ecommerce", "navigation"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/navigation-menu.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/navigation-menu.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1312,11 +1312,11 @@
       "categories": ["patterns", "ecommerce", "product"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1344,12 +1344,12 @@
       "categories": ["patterns", "ecommerce", "product"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/number-field.json",
-        "https://worldstreet-ds.vercel.app/r/rating.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/number-field.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/rating.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json"
       ],
       "files": [
         {
@@ -1377,10 +1377,10 @@
       "categories": ["patterns", "ecommerce", "marketplace"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/tooltip.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/tooltip.json"
       ],
       "files": [
         {
@@ -1403,13 +1403,13 @@
       "categories": ["patterns", "ecommerce", "product"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/progress.json",
-        "https://worldstreet-ds.vercel.app/r/rating.json",
-        "https://worldstreet-ds.vercel.app/r/select.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/progress.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/rating.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/select.json"
       ],
       "files": [
         {
@@ -1437,14 +1437,14 @@
       "categories": ["patterns", "ecommerce", "checkout"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/number-field.json",
-        "https://worldstreet-ds.vercel.app/r/progress.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/number-field.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/progress.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1472,21 +1472,21 @@
       "categories": ["patterns", "ecommerce", "search"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/accordion.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/checkbox.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/radio-group.json",
-        "https://worldstreet-ds.vercel.app/r/select.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/slider.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json",
-        "https://worldstreet-ds.vercel.app/r/toggle-group.json",
-        "https://worldstreet-ds.vercel.app/r/product-card-01.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/accordion.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/checkbox.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/radio-group.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/select.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/slider.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/product-card-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1514,11 +1514,11 @@
       "categories": ["patterns", "ecommerce", "orders"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/timeline.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/timeline.json"
       ],
       "files": [
         {
@@ -1546,10 +1546,10 @@
       "categories": ["patterns", "ecommerce", "promotion"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/carousel.json",
-        "https://worldstreet-ds.vercel.app/r/progress.json",
-        "https://worldstreet-ds.vercel.app/r/product-card-01.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/carousel.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/progress.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/product-card-01.json"
       ],
       "files": [
         {
@@ -1577,24 +1577,24 @@
       "categories": ["templates", "ecommerce", "marketplace"],
       "dependencies": ["@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz", "radix-ui"],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/aspect-ratio.json",
-        "https://worldstreet-ds.vercel.app/r/badge.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/input.json",
-        "https://worldstreet-ds.vercel.app/r/toast.json",
-        "https://worldstreet-ds.vercel.app/r/tooltip.json",
-        "https://worldstreet-ds.vercel.app/r/product-card-01.json",
-        "https://worldstreet-ds.vercel.app/r/category-card-01.json",
-        "https://worldstreet-ds.vercel.app/r/carousel.json",
-        "https://worldstreet-ds.vercel.app/r/category-nav-01.json",
-        "https://worldstreet-ds.vercel.app/r/flash-deals-01.json",
-        "https://worldstreet-ds.vercel.app/r/cart-drawer-01.json",
-        "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
-        "https://worldstreet-ds.vercel.app/r/search-input.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/aspect-ratio.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/input.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toast.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/tooltip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/product-card-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/category-card-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/carousel.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/category-nav-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/flash-deals-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/cart-drawer-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/search-input.json"
       ],
       "docs": "Product photos load from /templates/ecommerce-01/ in your public folder. Add your own there, or change the image paths in components/templates/ecommerce-01/ecommerce-01-data.ts. The demo photos are at https://worldstreet-ds.vercel.app/templates/ecommerce-01/headphones.webp and the same folder.",
       "files": [
@@ -1653,9 +1653,9 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1683,8 +1683,8 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json"
       ],
       "files": [
         {
@@ -1712,9 +1712,9 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {
@@ -1742,20 +1742,20 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/avatar.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/input.json",
-        "https://worldstreet-ds.vercel.app/r/textarea.json",
-        "https://worldstreet-ds.vercel.app/r/toast.json",
-        "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
-        "https://worldstreet-ds.vercel.app/r/platform-rail.json",
-        "https://worldstreet-ds.vercel.app/r/platform-switcher.json",
-        "https://worldstreet-ds.vercel.app/r/social-post-01.json",
-        "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
-        "https://worldstreet-ds.vercel.app/r/search-input.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/input.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/textarea.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toast.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/app-shell-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-rail.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-switcher.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/social-post-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/search-input.json"
       ],
       "files": [
         {
@@ -1789,19 +1789,19 @@
         "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
       ],
       "registryDependencies": [
-        "https://worldstreet-ds.vercel.app/r/foundation.json",
-        "https://worldstreet-ds.vercel.app/r/amount-input.json",
-        "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/label.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json",
-        "https://worldstreet-ds.vercel.app/r/toast.json",
-        "https://worldstreet-ds.vercel.app/r/chip.json",
-        "https://worldstreet-ds.vercel.app/r/switch.json",
-        "https://worldstreet-ds.vercel.app/r/app-shell-01.json",
-        "https://worldstreet-ds.vercel.app/r/platform-rail.json",
-        "https://worldstreet-ds.vercel.app/r/platform-switcher.json",
-        "https://worldstreet-ds.vercel.app/r/market-list-01.json",
-        "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/amount-input.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toast.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/app-shell-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-rail.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/platform-switcher.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/market-list-01.json",
+        "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
       ],
       "files": [
         {

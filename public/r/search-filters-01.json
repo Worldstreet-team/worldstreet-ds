@@ -7,21 +7,21 @@
     "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json",
-    "https://worldstreet-ds.vercel.app/r/accordion.json",
-    "https://worldstreet-ds.vercel.app/r/badge.json",
-    "https://worldstreet-ds.vercel.app/r/button.json",
-    "https://worldstreet-ds.vercel.app/r/checkbox.json",
-    "https://worldstreet-ds.vercel.app/r/chip.json",
-    "https://worldstreet-ds.vercel.app/r/label.json",
-    "https://worldstreet-ds.vercel.app/r/radio-group.json",
-    "https://worldstreet-ds.vercel.app/r/select.json",
-    "https://worldstreet-ds.vercel.app/r/sheet.json",
-    "https://worldstreet-ds.vercel.app/r/slider.json",
-    "https://worldstreet-ds.vercel.app/r/switch.json",
-    "https://worldstreet-ds.vercel.app/r/toggle-group.json",
-    "https://worldstreet-ds.vercel.app/r/product-card-01.json",
-    "https://worldstreet-ds.vercel.app/r/scroll-area.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/accordion.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/badge.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/checkbox.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/chip.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/label.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/radio-group.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/select.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/sheet.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/slider.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/switch.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/toggle-group.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/product-card-01.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/scroll-area.json"
   ],
   "files": [
     {

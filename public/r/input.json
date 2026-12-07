@@ -4,7 +4,7 @@
   "title": "Text Field",
   "description": "A single-line text field.",
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Aspect Ratio",
   "description": "A frame that keeps an image or video at a fixed shape as its width changes.",
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"
   ],
   "files": [
     {

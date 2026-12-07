@@ -8,8 +8,8 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json",
-    "https://worldstreet-ds.vercel.app/r/button.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json",
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/button.json"
   ],
   "files": [
     {

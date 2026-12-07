@@ -4,7 +4,7 @@
   "title": "Amount Input",
   "description": "A money field that shows the currency symbol and groups the digits as you type.",
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"
   ],
   "files": [
     {

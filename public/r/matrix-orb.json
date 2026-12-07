@@ -4,7 +4,7 @@
   "title": "Matrix Orb",
   "description": "A dot-matrix orb that animates through idle, listening and thinking states.",
   "registryDependencies": [
-    "https://worldstreet-ds.vercel.app/r/foundation.json"
+    "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/foundation.json"
   ],
   "files": [
     {
