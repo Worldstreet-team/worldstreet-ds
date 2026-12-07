@@ -70,7 +70,7 @@ Surfaces and edges:
 - Don't outline cards, panels, headers, footers or rows, and don't divide lists with lines: use space.
 - Fields are filled and borderless (`rounded-control bg-surface-hover`), always with a visible or accessible label; an invalid field tints `bg-error-bg-subtle`, gains a 2px red bottom line (the only line a field ever has) and says why in text. Tonal buttons and chips use `bg-surface-hover`.
 - Allowed edges: the focus ring, unchecked checkboxes and radios, dense data-table rows, a 2px selection or unread ring, and forced or increased contrast.
-- Floating layers (menus, popovers, sheets, toasts, floating bars) use `glass`, which brings its own tint, blur, rim and shadow; add no other shadow or border. Over photos and video add `glass-clear`. Content surfaces stay solid.
+- Floating layers (menus, popovers, sheets, toasts, floating bars) use `liquid-glass`, which brings its own tint, blur, rim and shadow; add no other shadow or border. Over photos and video add `liquid-glass-clear`. Content surfaces stay solid.
 - Media in a collection has no box: the rounded image is the shape. Grid rows sit further apart than columns.
 - Gold (`default`) is the one primary action per view. An action that must not be gold uses `inverse`.
 - The brand tint (`bg-brand-bg-subtle`) is for state, never hover. Hover is gray: `surface-hover` on the page, `surface-strong` on surfaces and in floating layers. Hover text goes to `text-fg`.

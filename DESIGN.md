@@ -78,8 +78,8 @@ Use a surface (`bg-surface-default`, borderless) only when:
 | Object that needs a boundary | `bg-surface-default` | None |
 | Field | `bg-surface-hover` | None. Invalid only: red tint and a 2px red bottom line |
 | Tonal button, chip | `bg-surface-hover` | None |
-| Menu, popover, sheet, dialog, toast, floating bar | `glass` (liquid glass) | None: the glass draws its own rim |
-| Button or label floating over photos or video | `Button variant="glass"`, `glass glass-clear` | None |
+| Menu, popover, sheet, dialog, toast, floating bar | `liquid-glass` | None: the glass draws its own rim |
+| Button or label floating over photos or video | `Button variant="glass"`, `liquid-glass liquid-glass-clear` | None |
 | Media in a collection | None | None: the rounded image is the shape |
 
 The only edges allowed: the focus ring, unchecked checkboxes and radios, the invalid-field line, rows of a dense data table, a 2px selection or unread ring, and the outlines that forced or increased contrast add back.

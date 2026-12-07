@@ -153,7 +153,7 @@ function NavigationMenuContent({
       onPointerLeave={blockHover(openOnClick, onPointerLeave)}
       className={cn(
         "top-0 left-0 w-full p-stack-xs transition-opacity duration-standard starting:opacity-0 motion-reduce:transition-none md:absolute md:w-auto",
-        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:glass group-data-[viewport=false]/navigation-menu:text-fg",
+        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:rounded-panel group-data-[viewport=false]/navigation-menu:liquid-glass group-data-[viewport=false]/navigation-menu:text-fg",
         className,
       )}
       {...props}
@@ -173,7 +173,7 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-panel glass text-fg transition-[opacity,scale] duration-standard ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none md:w-(--radix-navigation-menu-viewport-width)",
+          "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-panel liquid-glass text-fg transition-[opacity,scale] duration-standard ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none md:w-(--radix-navigation-menu-viewport-width)",
           className,
         )}
         {...props}

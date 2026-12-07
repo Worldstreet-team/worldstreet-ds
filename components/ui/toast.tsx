@@ -262,7 +262,7 @@ export function ToastCard({
           borderRadius: CARD_RADIUS,
           clipPath: outline ? `path('${outline}')` : undefined,
         }}
-        className="relative flex h-full items-center glass"
+        className="relative flex h-full items-center liquid-glass"
       >
         {outline && (
           <svg

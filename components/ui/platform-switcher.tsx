@@ -283,7 +283,7 @@ function PlatformSwitcher({
           align={align}
           sideOffset={8}
           collisionPadding={8}
-          className="z-popover max-h-(--radix-popover-content-available-height) w-88 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-panel glass p-1 text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
+          className="z-popover max-h-(--radix-popover-content-available-height) w-88 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-panel liquid-glass p-1 text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
         >
           {groups}
         </PopoverPrimitive.Content>

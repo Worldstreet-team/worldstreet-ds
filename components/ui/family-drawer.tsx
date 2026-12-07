@@ -68,7 +68,7 @@ export default function FamilyDrawer() {
                       />
                       <Drawer.Content
                           asChild
-                          className="fixed inset-x-4 bottom-4 z-overlay mx-auto max-w-88 overflow-hidden rounded-3xl glass md:mx-auto md:w-full"
+                          className="fixed inset-x-4 bottom-4 z-overlay mx-auto max-w-88 overflow-hidden rounded-3xl liquid-glass md:mx-auto md:w-full"
                       >
                           <motion.div animate={{ height: bounds.height }}>
                               <Drawer.Close asChild>

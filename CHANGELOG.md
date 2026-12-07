@@ -20,8 +20,8 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Liquid glass
 
-- `foundation`: adds the `glass` material (a translucent tint over a blurred, saturated backdrop, a light rim and a soft lift) and `glass-clear` for use over photos and video. It turns near solid with reduced transparency or more contrast, and plain under forced colors.
-  - Action: update the foundation first. Never wrap a glass layer in a filter, opacity or mask; the blur stops seeing the page.
+- `foundation`: adds the `liquid-glass` material (a translucent tint over a blurred, saturated backdrop, a light rim and a soft lift) and `liquid-glass-clear` for use over photos and video. It turns near solid with reduced transparency or more contrast, and plain under forced colors.
+  - Action: update the foundation first. It is named `liquid-glass` so it never collides with an older `.glass` class a platform already has. Never wrap a glass layer in a filter, opacity or mask; the blur stops seeing the page.
 - `select`, `navigation-menu`, `sheet`, `toast`, `platform-rail`, `platform-switcher`, `family-drawer`: the floating layer is now glass instead of a solid fill and shadow.
   - Action: update each item you use. Look at it over real content in light and dark.
 - `button`: new `variant="glass"` for actions floating over photos, video or scrolling content.

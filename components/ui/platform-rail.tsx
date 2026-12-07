@@ -207,7 +207,7 @@ function PlatformRail({
                 align="start"
                 sideOffset={8}
                 collisionPadding={8}
-                className="z-popover max-h-(--radix-popover-content-available-height) w-56 origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-panel glass p-1 text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
+                className="z-popover max-h-(--radix-popover-content-available-height) w-56 origin-(--radix-popover-content-transform-origin) overflow-y-auto rounded-panel liquid-glass p-1 text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
               >
                 <ul>
                   {available.map(({ id, name, color }) => {

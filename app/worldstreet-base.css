@@ -162,8 +162,8 @@ svg[data-filled="true"] > path:first-of-type {
 
 /* no pseudo-elements and no position, so it drops onto any fixed, sticky or portalled layer.
    a filter, opacity or mask on an ancestor cuts the blur off from the page, so never wrap glass in one.
-   the fallbacks live inside the utility so variants like md:glass keep them */
-@utility glass {
+   the fallbacks live inside the utility so variants like md:liquid-glass keep them */
+@utility liquid-glass {
   background-color: color-mix(in srgb, var(--ws-glass-tint) var(--ws-glass-alpha), transparent);
   background-image: radial-gradient(130% 85% at 30% -24%, var(--ws-glass-sheen), transparent 58%);
   -webkit-backdrop-filter: blur(var(--ws-glass-blur)) saturate(180%);
@@ -198,11 +198,11 @@ svg[data-filled="true"] > path:first-of-type {
 }
 
 /* over photos and video: lets more of the picture through */
-@utility glass-clear {
+@utility liquid-glass-clear {
   --ws-glass-alpha: 26%;
   --ws-glass-blur: 14px;
 }
-.dark .glass-clear {
+.dark .liquid-glass-clear {
   --ws-glass-alpha: 16%;
 }
 
