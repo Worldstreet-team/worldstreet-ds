@@ -6,7 +6,7 @@
   "dependencies": [
     "motion",
     "react-apple-emojis",
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
     "@radix-ui/react-slot"
   ],
   "registryDependencies": [

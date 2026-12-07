@@ -1,6 +1,8 @@
 <div align="center">
 
-**A shadcn registry of ready-to-use components and animations.**
+**The WorldStreet design system.**
+
+Designed and built by [Joshua Miller](https://github.com/millercreator).
 
 <img src="https://img.shields.io/badge/Next.js-0a0a0a?logo=nextdotjs&logoColor=FCBE11" alt="Next.js" />
 <img src="https://img.shields.io/badge/Tailwind_CSS-0a0a0a?logo=tailwindcss&logoColor=FCBE11" alt="Tailwind CSS" />
@@ -14,13 +16,13 @@
 
 <br />
 
-WorldStreet is a shadcn registry built with Next.js, Tailwind CSS, and TypeScript. Every component is animated with Motion, honors `prefers-reduced-motion`, and installs straight into your codebase. You own the code: no package to depend on, restyle anything.
+WorldStreet's design system, by Joshua Miller, is a shadcn registry built with Next.js, Tailwind CSS, and TypeScript. Every component is animated with Motion, honors `prefers-reduced-motion`, and installs straight into your codebase. You own the code: no package to depend on, restyle anything.
 
 ## For agents and new projects: foundation first
 
 ```bash
 npx shadcn@latest init
-npx shadcn@latest add millercreator/worldstreet-ds/foundation --overwrite
+npx shadcn@latest add Worldstreet-team/worldstreet-ds/foundation --overwrite
 node worldstreet/setup.mjs
 ```
 
@@ -35,13 +37,13 @@ Then read `worldstreet/DESIGN.md`. The design rules are in [DESIGN.md](DESIGN.md
 Install any component with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add millercreator/worldstreet-ds/{component-name}
+npx shadcn@latest add Worldstreet-team/worldstreet-ds/{component-name}
 ```
 
 For example:
 
 ```bash
-npx shadcn@latest add millercreator/worldstreet-ds/toast
+npx shadcn@latest add Worldstreet-team/worldstreet-ds/toast
 ```
 
 Browse every component, with live previews and props, at [worldstreet-ds.vercel.app](https://worldstreet-ds.vercel.app).
@@ -53,7 +55,7 @@ In your project, add this to `components.json`:
 ```json
 {
   "registries": {
-    "@worldstreet": "https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/r/{name}.json"
+    "@worldstreet": "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/{name}.json"
   }
 }
 ```
@@ -76,7 +78,7 @@ Full steps: [worldstreet-ds.vercel.app/mcp](https://worldstreet-ds.vercel.app/mc
 ## Running locally
 
 ```bash
-git clone https://github.com/millercreator/worldstreet-ds.git
+git clone https://github.com/Worldstreet-team/worldstreet-ds.git
 cd worldstreet-ds
 npm install
 npm run dev

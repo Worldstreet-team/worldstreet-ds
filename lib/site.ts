@@ -9,4 +9,4 @@ export const SITE_TAGLINE = "WorldStreet — Animated React Components";
 export const SITE_DESCRIPTION =
   "WorldStreet is a free, open-source registry of animated React components. Built with Tailwind CSS, Motion and the shadcn CLI — copy, paste, and own the code.";
 
-export const SITE_REPO = "https://github.com/millercreator/worldstreet-ds";
+export const SITE_REPO = "https://github.com/Worldstreet-team/worldstreet-ds";

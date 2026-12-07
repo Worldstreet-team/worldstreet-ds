@@ -4,7 +4,7 @@
   "title": "Social app",
   "description": "A social feed with stories, composer, search and an app shell.",
   "dependencies": [
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
     "https://worldstreet-ds.vercel.app/r/foundation.json",

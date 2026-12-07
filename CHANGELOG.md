@@ -2,7 +2,7 @@
 
 What changed in the design system, newest first. Written for people and AI agents updating a platform that already uses it.
 
-Latest version of this file: https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/CHANGELOG.md
+Latest version of this file: https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/CHANGELOG.md
 
 ## How to update a platform
 

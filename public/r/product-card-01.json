@@ -4,7 +4,7 @@
   "title": "Product card",
   "description": "A storefront product card that adapts to the space it is given.",
   "dependencies": [
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
     "radix-ui"
   ],
   "registryDependencies": [

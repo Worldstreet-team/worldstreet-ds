@@ -5,7 +5,7 @@
   "description": "A button that opens a list to pick one option from.",
   "dependencies": [
     "radix-ui",
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
     "class-variance-authority"
   ],
   "registryDependencies": [

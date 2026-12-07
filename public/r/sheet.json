@@ -5,7 +5,7 @@
   "description": "A panel that slides in from an edge of the screen over the page.",
   "dependencies": [
     "radix-ui",
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
     "https://worldstreet-ds.vercel.app/r/foundation.json",

@@ -5,7 +5,7 @@
   "description": "A row of slides that people swipe, drag or step through with arrow buttons.",
   "dependencies": [
     "embla-carousel-react",
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
     "https://worldstreet-ds.vercel.app/r/foundation.json",

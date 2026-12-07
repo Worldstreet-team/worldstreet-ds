@@ -4,7 +4,7 @@
   "title": "E-commerce storefront",
   "description": "A marketplace front page with search, category navigation, flash deals and a cart.",
   "dependencies": [
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
     "radix-ui"
   ],
   "registryDependencies": [

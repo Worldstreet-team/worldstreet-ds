@@ -946,7 +946,7 @@ WorldStreet uses one icon library, `@worldstreet/icons`, in two styles: Duotone 
 The package is not on npm. Its file lives in this repo at `public/icons`, and registry items install it from there. For a new icons release, replace that file and the version in `registry.json` and `package.json`:
 
 ```bash
-npm i https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz
+npm i https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz
 ```
 
 Never use a sparkle, twinkle or magic wand icon, drawn or imported. AI and assistant features are named in words, or use `MessageDotsIcon`. `npm run tokens:check` fails on a sparkle or magic import.

@@ -1,7 +1,7 @@
 import type { LogoName } from "@/components/logos";
 
 export const MCP_REGISTRY_URL =
-  "https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/r/{name}.json";
+  "https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/r/{name}.json";
 
 export const MCP_COMPONENTS_JSON = `{
   "registries": {
@@ -70,4 +70,4 @@ export const MCP_PROMPT = "add @worldstreet/toast";
 export const MCP_ASK = "Add the toast from WorldStreet";
 
 export const MCP_CLI =
-  "npx shadcn@latest add millercreator/worldstreet-ds/toast";
+  "npx shadcn@latest add Worldstreet-team/worldstreet-ds/toast";

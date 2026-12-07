@@ -4,7 +4,7 @@
   "title": "App shell",
   "description": "An app-style frame: bottom tabs on a phone, an icon rail on larger screens.",
   "dependencies": [
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
     "https://worldstreet-ds.vercel.app/r/foundation.json",

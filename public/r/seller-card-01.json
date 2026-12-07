@@ -4,7 +4,7 @@
   "title": "Seller card",
   "description": "A summary of who sells a product, with ways to contact and follow them.",
   "dependencies": [
-    "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+    "@worldstreet/icons@https://raw.githubusercontent.com/Worldstreet-team/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
   ],
   "registryDependencies": [
     "https://worldstreet-ds.vercel.app/r/foundation.json",

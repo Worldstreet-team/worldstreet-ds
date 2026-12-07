@@ -71,8 +71,8 @@ export type ComponentItem = {
   credits?: string[];
 };
 
-export const REGISTRY_HOMEPAGE = "https://github.com/millercreator/worldstreet-ds";
-export const REGISTRY_REPO = "millercreator/worldstreet-ds";
+export const REGISTRY_HOMEPAGE = "https://github.com/Worldstreet-team/worldstreet-ds";
+export const REGISTRY_REPO = "Worldstreet-team/worldstreet-ds";
 
 export const PANEL_INFO = {
   sourceHint:
