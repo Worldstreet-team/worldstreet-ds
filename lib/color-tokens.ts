@@ -13,7 +13,7 @@ const themes = tokens.theme as unknown as Record<Theme, Record<string, Semantic>
 export const STEPS = tokens.$extensions["ws.ramps"].steps;
 
 export const RAMP_ROLES: Record<string, string> = {
-  gold: "House brand, Crypto, WorldStore",
+  gold: "House brand, Crypto, WorldStore, WorldMeet",
   zinc: "Neutrals",
   emerald: "Success, gain",
   red: "Error, loss",
@@ -25,12 +25,11 @@ export const RAMP_ROLES: Record<string, string> = {
   rose: "VSion",
   mint: "WorldHealth",
   coral: "WorldWork",
-  cyan: "WorldMeet",
   magenta: "Studio",
   lime: "Arcade",
   purple: "Prediction",
   cobalt: "WorldSpace",
-  aqua: "Xtream",
+  scarlet: "Xtream",
   green: "Academy",
   leaf: "Tap",
   orchid: "Movie",

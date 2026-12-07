@@ -319,7 +319,7 @@ export default function ColorPage() {
       <Section
         id="palette"
         title="Palette"
-        intro="Ramps of eleven steps. Step 500 is the anchor; brand gold is the gold 500. Eight ramps serve the house brand, neutrals and status, and fourteen more carry the platforms. Click a swatch to copy its hex."
+        intro="Ramps of eleven steps. Step 500 is the anchor; brand gold is the gold 500. Eight ramps serve the house brand, neutrals and status, and thirteen more carry the platforms. Click a swatch to copy its hex."
       >
         <div className="flex flex-col gap-8">
           {palette.map((ramp) => (

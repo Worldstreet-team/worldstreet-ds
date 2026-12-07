@@ -20,12 +20,13 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Added
 
-- `foundation`: platform brand colors. Set `data-platform="<name>"` on the page root and `brand-*` and `focus-ring` change with it. Fourteen new ramps, 16 platforms, light and dark. `crypto` and `shop` use the house gold.
+- `foundation`: platform brand colors. Set `data-platform="<name>"` on the page root and `brand-*` and `focus-ring` change with it. Thirteen new ramps, 16 platforms, light and dark. `crypto`, `shop` and `worldmeet` use the house gold.
 - `foundation`: `text-platform-<name>-on`, the readable color on a platform's identity fill.
 
 ### Changed
 
 - `bg-platform-vsion`, `-worldmeet`, `-studio` and `-arcade` have new values.
+- `foundation`: `xtream` is now red `#E3122A`, `embassy` sky blue `#00BAF4` and `worldmeet` house gold. The `aqua` and `cyan` ramps are gone; `scarlet` is new.
 - `platform-rail`, `platform-switcher`: marks are dark on bright platform colors instead of always white. Action: update `foundation` first, then these items.
 
 ## 2026-12-06

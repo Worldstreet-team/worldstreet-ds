@@ -151,18 +151,6 @@
   --color-coral-900: oklch(0.3429 0.1040 28.30); /* #641C17 */
   --color-coral-950: oklch(0.2550 0.0807 27.50); /* #420E0B */
 
-  --color-cyan-50: oklch(0.9850 0.0107 218.52); /* #F3FCFF */
-  --color-cyan-100: oklch(0.9157 0.0303 219.32); /* #CEE8F1 */
-  --color-cyan-200: oklch(0.8312 0.0555 220.12); /* #A0D1E1 */
-  --color-cyan-300: oklch(0.7398 0.0807 220.92); /* #6EB7CF */
-  --color-cyan-400: oklch(0.6437 0.0958 221.72); /* #3E9AB7 */
-  --color-cyan-500: oklch(0.5438 0.1009 222.52); /* #007C9A */
-  --color-cyan-600: oklch(0.4812 0.0900 223.32); /* #006883 */
-  --color-cyan-700: oklch(0.4229 0.0796 224.12); /* #00576E */
-  --color-cyan-800: oklch(0.3660 0.0695 224.92); /* #00465A */
-  --color-cyan-900: oklch(0.3102 0.0585 225.72); /* #013647 */
-  --color-cyan-950: oklch(0.2550 0.0454 226.52); /* #042734 */
-
   --color-magenta-50: oklch(0.9850 0.0089 347.03); /* #FFF8FB */
   --color-magenta-100: oklch(0.9221 0.0484 347.43); /* #FFD9EB */
   --color-magenta-200: oklch(0.8455 0.1031 347.83); /* #FFB1D8 */
@@ -211,17 +199,17 @@
   --color-cobalt-900: oklch(0.3164 0.1346 263.44); /* #0A2975 */
   --color-cobalt-950: oklch(0.2550 0.1044 263.84); /* #071D54 */
 
-  --color-aqua-50: oklch(0.9850 0.0186 187.84); /* #EDFFFC */
-  --color-aqua-100: oklch(0.9514 0.0400 188.24); /* #D2F8F4 */
-  --color-aqua-200: oklch(0.9104 0.0733 188.64); /* #A8F2EB */
-  --color-aqua-300: oklch(0.8660 0.1066 189.04); /* #76EAE1 */
-  --color-aqua-400: oklch(0.8194 0.1265 189.44); /* #43DED5 */
-  --color-aqua-500: oklch(0.7710 0.1332 189.84); /* #00CFC7 */
-  --color-aqua-600: oklch(0.6591 0.1136 190.64); /* #00A8A2 */
-  --color-aqua-700: oklch(0.5549 0.0955 191.44); /* #008481 */
-  --color-aqua-800: oklch(0.4534 0.0779 192.24); /* #006461 */
-  --color-aqua-900: oklch(0.3536 0.0607 193.04); /* #004544 */
-  --color-aqua-950: oklch(0.2550 0.0439 193.84); /* #002929 */
+  --color-scarlet-50: oklch(0.9850 0.0073 28.87); /* #FFF8F7 */
+  --color-scarlet-100: oklch(0.9216 0.0401 28.07); /* #FFDCD6 */
+  --color-scarlet-200: oklch(0.8443 0.0854 27.27); /* #FFB7AE */
+  --color-scarlet-300: oklch(0.7607 0.1426 26.47); /* #FF8B80 */
+  --color-scarlet-400: oklch(0.6728 0.2148 25.67); /* #FF4D4B */
+  --color-scarlet-500: oklch(0.5814 0.2295 24.87); /* #E3122A */
+  --color-scarlet-600: oklch(0.5107 0.2069 24.47); /* #C10020 */
+  --color-scarlet-700: oklch(0.4447 0.1801 24.07); /* #A0001A */
+  --color-scarlet-800: oklch(0.3805 0.1540 23.67); /* #810014 */
+  --color-scarlet-900: oklch(0.3174 0.1285 23.27); /* #64000E */
+  --color-scarlet-950: oklch(0.2550 0.1033 22.87); /* #490008 */
 
   --color-green-50: oklch(0.9850 0.0211 146.96); /* #F1FEF2 */
   --color-green-100: oklch(0.9144 0.0453 147.36); /* #D0ECD2 */
@@ -259,17 +247,17 @@
   --color-orchid-900: oklch(0.3476 0.1108 323.59); /* #54215A */
   --color-orchid-950: oklch(0.2550 0.0860 323.99); /* #36103A */
 
-  --color-azure-50: oklch(0.9850 0.0090 229.17); /* #F4FBFF */
-  --color-azure-100: oklch(0.9670 0.0197 229.57); /* #E7F7FF */
-  --color-azure-200: oklch(0.9450 0.0329 229.97); /* #D8F2FF */
-  --color-azure-300: oklch(0.9213 0.0472 230.37); /* #C6ECFF */
-  --color-azure-400: oklch(0.8963 0.0624 230.77); /* #B3E5FF */
-  --color-azure-500: oklch(0.8704 0.0746 231.17); /* #A2DEFD */
-  --color-azure-600: oklch(0.7370 0.0709 232.37); /* #7CB2CF */
-  --color-azure-700: oklch(0.6127 0.0634 233.57); /* #5D8BA4 */
-  --color-azure-800: oklch(0.4916 0.0537 234.77); /* #42667B */
-  --color-azure-900: oklch(0.3726 0.0433 235.97); /* #294454 */
-  --color-azure-950: oklch(0.2550 0.0336 237.17); /* #122531 */
+  --color-azure-50: oklch(0.9850 0.0091 227.70); /* #F4FBFF */
+  --color-azure-100: oklch(0.9463 0.0330 228.10); /* #D7F2FF */
+  --color-azure-200: oklch(0.8990 0.0627 228.50); /* #B3E7FF */
+  --color-azure-300: oklch(0.8480 0.0956 228.90); /* #88DAFF */
+  --color-azure-400: oklch(0.7942 0.1312 229.30); /* #4DCBFF */
+  --color-azure-500: oklch(0.7384 0.1467 229.70); /* #00BAF4 */
+  --color-azure-600: oklch(0.6337 0.1276 230.90); /* #0097C9 */
+  --color-azure-700: oklch(0.5360 0.1096 232.10); /* #0077A2 */
+  --color-azure-800: oklch(0.4409 0.0915 233.30); /* #005A7D */
+  --color-azure-900: oklch(0.3473 0.0734 234.50); /* #003F5A */
+  --color-azure-950: oklch(0.2550 0.0550 235.70); /* #002639 */
 
   /* platform identity: the same in both themes */
   --color-platform-forex: #33BFFF;
@@ -282,8 +270,8 @@
   --color-platform-worldhealth-on: var(--color-zinc-950);
   --color-platform-worldwork: #FF7058;
   --color-platform-worldwork-on: var(--color-zinc-950);
-  --color-platform-worldmeet: #007C9A;
-  --color-platform-worldmeet-on: var(--color-white);
+  --color-platform-worldmeet: #EAB308;
+  --color-platform-worldmeet-on: var(--color-zinc-950);
   --color-platform-studio: #D90092;
   --color-platform-studio-on: var(--color-white);
   --color-platform-arcade: #A3E635;
@@ -292,8 +280,8 @@
   --color-platform-prediction-on: var(--color-white);
   --color-platform-worldspace: #1E6BFF;
   --color-platform-worldspace-on: var(--color-white);
-  --color-platform-xtream: #00CFC7;
-  --color-platform-xtream-on: var(--color-zinc-950);
+  --color-platform-xtream: #E3122A;
+  --color-platform-xtream-on: var(--color-white);
   --color-platform-shop: #EAB308;
   --color-platform-shop-on: var(--color-zinc-950);
   --color-platform-academy: #018437;
@@ -302,7 +290,7 @@
   --color-platform-tap-on: var(--color-zinc-950);
   --color-platform-movie: #E17CF1;
   --color-platform-movie-on: var(--color-zinc-950);
-  --color-platform-embassy: #A2DEFD;
+  --color-platform-embassy: #00BAF4;
   --color-platform-embassy-on: var(--color-zinc-950);
 
   /* legacy: neutral and gray point at zinc until components migrate */
@@ -607,25 +595,25 @@
 [data-platform="worldmeet"],
 [data-platform="worldmeet"] .light,
 .dark .light[data-platform="worldmeet"] {
-  --ws-brand-solid: var(--color-cyan-500);
-  --ws-brand-solid-hover: var(--color-cyan-600);
-  --ws-brand-on-solid: var(--color-white);
-  --ws-brand-text: var(--color-cyan-700);
-  --ws-brand-bg-subtle: var(--color-cyan-50);
-  --ws-brand-border: var(--color-cyan-700);
-  --ws-focus-ring: var(--color-cyan-700);
+  --ws-brand-solid: var(--color-gold-500);
+  --ws-brand-solid-hover: var(--color-gold-400);
+  --ws-brand-on-solid: var(--color-zinc-950);
+  --ws-brand-text: var(--color-gold-800);
+  --ws-brand-bg-subtle: var(--color-gold-50);
+  --ws-brand-border: var(--color-gold-700);
+  --ws-focus-ring: var(--color-gold-700);
 }
 
 .dark[data-platform="worldmeet"],
 .dark [data-platform="worldmeet"],
 [data-platform="worldmeet"] .dark {
-  --ws-brand-solid: var(--color-cyan-500);
-  --ws-brand-solid-hover: var(--color-cyan-600);
-  --ws-brand-on-solid: var(--color-white);
-  --ws-brand-text: var(--color-cyan-400);
-  --ws-brand-bg-subtle: var(--color-cyan-950);
-  --ws-brand-border: var(--color-cyan-800);
-  --ws-focus-ring: var(--color-cyan-200);
+  --ws-brand-solid: var(--color-gold-500);
+  --ws-brand-solid-hover: var(--color-gold-400);
+  --ws-brand-on-solid: var(--color-zinc-950);
+  --ws-brand-text: var(--color-gold-400);
+  --ws-brand-bg-subtle: var(--color-gold-950);
+  --ws-brand-border: var(--color-gold-800);
+  --ws-focus-ring: var(--color-gold-200);
 }
 
 [data-platform="studio"],
@@ -727,25 +715,25 @@
 [data-platform="xtream"],
 [data-platform="xtream"] .light,
 .dark .light[data-platform="xtream"] {
-  --ws-brand-solid: var(--color-aqua-500);
-  --ws-brand-solid-hover: var(--color-aqua-400);
-  --ws-brand-on-solid: var(--color-zinc-950);
-  --ws-brand-text: var(--color-aqua-800);
-  --ws-brand-bg-subtle: var(--color-aqua-50);
-  --ws-brand-border: var(--color-aqua-700);
-  --ws-focus-ring: var(--color-aqua-800);
+  --ws-brand-solid: var(--color-scarlet-500);
+  --ws-brand-solid-hover: var(--color-scarlet-600);
+  --ws-brand-on-solid: var(--color-white);
+  --ws-brand-text: var(--color-scarlet-700);
+  --ws-brand-bg-subtle: var(--color-scarlet-50);
+  --ws-brand-border: var(--color-scarlet-700);
+  --ws-focus-ring: var(--color-scarlet-700);
 }
 
 .dark[data-platform="xtream"],
 .dark [data-platform="xtream"],
 [data-platform="xtream"] .dark {
-  --ws-brand-solid: var(--color-aqua-500);
-  --ws-brand-solid-hover: var(--color-aqua-400);
-  --ws-brand-on-solid: var(--color-zinc-950);
-  --ws-brand-text: var(--color-aqua-400);
-  --ws-brand-bg-subtle: var(--color-aqua-950);
-  --ws-brand-border: var(--color-aqua-800);
-  --ws-focus-ring: var(--color-aqua-200);
+  --ws-brand-solid: var(--color-scarlet-500);
+  --ws-brand-solid-hover: var(--color-scarlet-600);
+  --ws-brand-on-solid: var(--color-white);
+  --ws-brand-text: var(--color-scarlet-300);
+  --ws-brand-bg-subtle: var(--color-scarlet-950);
+  --ws-brand-border: var(--color-scarlet-800);
+  --ws-focus-ring: var(--color-scarlet-200);
 }
 
 [data-platform="shop"],
@@ -852,7 +840,7 @@
   --ws-brand-on-solid: var(--color-zinc-950);
   --ws-brand-text: var(--color-azure-800);
   --ws-brand-bg-subtle: var(--color-azure-50);
-  --ws-brand-border: var(--color-azure-800);
+  --ws-brand-border: var(--color-azure-700);
   --ws-focus-ring: var(--color-azure-800);
 }
 
