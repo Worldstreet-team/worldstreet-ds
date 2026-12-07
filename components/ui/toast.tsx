@@ -249,9 +249,9 @@ export function ToastCard({
       data-slot="toast"
       data-type={type}
       {...props}
-      // drop-shadow, since a box-shadow would be cut off by the squircle clip
+      // no drop-shadow here: a filter on a parent cuts the glass blur off from the page
       className={cn(
-        "relative h-full w-full drop-shadow-overlay",
+        "relative h-full w-full",
         className,
       )}
     >
@@ -262,7 +262,7 @@ export function ToastCard({
           borderRadius: CARD_RADIUS,
           clipPath: outline ? `path('${outline}')` : undefined,
         }}
-        className="relative flex h-full items-center bg-popover"
+        className="relative flex h-full items-center glass"
       >
         {outline && (
           <svg

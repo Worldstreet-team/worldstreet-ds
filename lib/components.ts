@@ -3049,7 +3049,7 @@ export function Toolbar() {
     isNew: true,
     registry: "button",
     description:
-      "A button for actions, in brand, inverse, secondary, outline, ghost, destructive and link styles.",
+      "A button for actions, in brand, inverse, secondary, outline, ghost, glass, destructive and link styles.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/button.tsx`,
     dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
     interaction:
@@ -3057,11 +3057,11 @@ export function Toolbar() {
     props: [
       {
         name: "variant",
-        type: '"default" | "inverse" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
+        type: '"default" | "inverse" | "secondary" | "outline" | "ghost" | "glass" | "destructive" | "link"',
         default: '"default"',
-        options: ["default", "inverse", "secondary", "outline", "ghost", "destructive", "link"],
+        options: ["default", "inverse", "secondary", "outline", "ghost", "glass", "destructive", "link"],
         description:
-          "Visual style. default is the gold primary action; use one per view. inverse is the neutral accent (near white on dark, near black on light) for actions that should not be gold.",
+          "Visual style. default is the gold primary action; use one per view. inverse is the neutral accent (near white on dark, near black on light) for actions that should not be gold. glass is liquid glass, for actions floating over photos, video or scrolling content.",
       },
       {
         name: "size",

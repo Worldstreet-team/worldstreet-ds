@@ -16,6 +16,19 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 6. Add or update it: `npx shadcn@latest add @worldstreet/<name>`. Use `--overwrite` only after carrying local edits across. It also replaces the item's dependencies.
 7. Do what each **Action** says, then type-check and look at the screens at 390px and 1280px, in light and dark.
 
+## 2026-12-06
+
+### Liquid glass
+
+- `foundation`: adds the `glass` material (a translucent tint over a blurred, saturated backdrop, a light rim and a soft lift) and `glass-clear` for use over photos and video. It turns near solid with reduced transparency or more contrast, and plain under forced colors.
+  - Action: update the foundation first. Never wrap a glass layer in a filter, opacity or mask; the blur stops seeing the page.
+- `select`, `navigation-menu`, `sheet`, `toast`, `platform-rail`, `platform-switcher`, `family-drawer`: the floating layer is now glass instead of a solid fill and shadow.
+  - Action: update each item you use. Look at it over real content in light and dark.
+- `button`: new `variant="glass"` for actions floating over photos, video or scrolling content.
+  - Action: update it to use the variant.
+- `app-shell-01`: the header is glass, and the phone tab bar is a floating glass capsule.
+  - Action: update it, and keep page content padded clear of the tab bar.
+
 ## 2026-12-05
 
 ### Removed

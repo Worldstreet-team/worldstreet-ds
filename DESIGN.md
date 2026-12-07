@@ -78,12 +78,15 @@ Use a surface (`bg-surface-default`, borderless) only when:
 | Object that needs a boundary | `bg-surface-default` | None |
 | Field | `bg-surface-hover` | None. Invalid only: red tint and a 2px red bottom line |
 | Tonal button, chip | `bg-surface-hover` | None |
-| Menu, popover, sheet, dialog, toast | `bg-popover` / `bg-surface-elevated` and a shadow | None |
+| Menu, popover, sheet, dialog, toast, floating bar | `glass` (liquid glass) | None: the glass draws its own rim |
+| Button or label floating over photos or video | `Button variant="glass"`, `glass glass-clear` | None |
 | Media in a collection | None | None: the rounded image is the shape |
 
 The only edges allowed: the focus ring, unchecked checkboxes and radios, the invalid-field line, rows of a dense data table, a 2px selection or unread ring, and the outlines that forced or increased contrast add back.
 
 Never outline cards, panels, rows or fields. Never divide a list with lines. Never put a surface inside a surface of the same tone.
+
+Glass is for the layer that floats over content, as on iOS: bars, menus, popovers, sheets, toasts and floating controls. Content stays solid: cards, fields and lists never turn to glass, because glass over a flat canvas reads as gray. Never put glass on glass, and never wrap glass in a filter, opacity or mask, which cuts its blur off from the page. It turns near solid on its own when the reader asks for reduced transparency or more contrast.
 
 ## Color
 

@@ -589,7 +589,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button for actions, in brand, inverse, secondary, outline, ghost, destructive and link styles.",
+      "description": "A button for actions, in brand, inverse, secondary, outline, ghost, glass, destructive and link styles.",
       "dependencies": ["radix-ui", "class-variance-authority"],
       "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
       "files": [

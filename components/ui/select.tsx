@@ -72,7 +72,7 @@ function SelectContent({
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          "relative z-popover max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-panel bg-popover text-fg shadow-overlay transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none",
+          "relative z-popover max-h-(--radix-select-content-available-height) min-w-40 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-panel glass text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none",
           position === "popper" && "min-w-(--radix-select-trigger-width)",
           className,
         )}

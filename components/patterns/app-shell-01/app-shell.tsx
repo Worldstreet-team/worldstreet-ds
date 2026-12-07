@@ -93,7 +93,7 @@ function AppShell({ brand, title, items, value, onValueChange, onBack, actions, 
       </nav>
 
       <div className="flex min-w-0 flex-1 flex-col md:max-w-reading">
-        <header className="sticky top-0 z-header flex h-header shrink-0 items-center gap-stack-sm bg-canvas/90 px-gutter backdrop-blur-md md:px-0">
+        <header className="sticky top-0 z-header flex h-header shrink-0 items-center gap-stack-sm glass px-gutter md:px-0">
           {onBack && (
             <Button variant="ghost" size="icon" aria-label="Back" onClick={onBack} className="-ml-2 rounded-pill">
               <ArrowLeftIcon />
@@ -117,7 +117,7 @@ function AppShell({ brand, title, items, value, onValueChange, onBack, actions, 
 
       <nav
         aria-label={`${brand} tabs`}
-        className="fixed inset-x-0 bottom-0 z-header flex bg-surface-default/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-stack-sm bottom-[max(var(--spacing-stack-sm),env(safe-area-inset-bottom))] z-header flex rounded-pill glass p-1 md:hidden"
       >
         {items.map((item) => (
           <NavButton
