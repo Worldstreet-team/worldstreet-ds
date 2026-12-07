@@ -41,5 +41,8 @@ for (const [name, ramp] of Object.entries(cfg.ramps)) {
   doc.ws.color[name] = out;
 }
 
-writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
+// a platform's identity is the 500 of its ramp
+for (const p of Object.values(doc.ws.platform)) p.$value = doc.ws.color[p.$extensions["ws.platform"].ramp][cfg.anchorStep].$value;
+
+writeFileSync(file,JSON.stringify(doc, null, 2) + "\n");
 console.log(`ramps: wrote ${Object.keys(cfg.ramps).length} ramps to tokens/color.tokens.json`);

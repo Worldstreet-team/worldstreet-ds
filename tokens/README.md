@@ -44,11 +44,40 @@ The JSON has three tiers:
 | --- | --- | --- | --- |
 | Primitive | `ws.color.<hue>.<step>` | `gold.500`, `zinc.950` | Semantic tokens only |
 | Semantic | `theme.dark`, `theme.light` | `text-muted`, `brand-solid`, `error-text` | Components |
+| Platform brand | `platformTheme.<platform>.dark`, `.light` | `brand-solid`, `focus-ring` for Forex | `data-platform` |
 | Ramp settings | `$extensions["ws.ramps"]` | anchors, hue drift, chroma | `npm run tokens:ramps` |
 
-Primitives: `gold`, `zinc`, `emerald`, `red`, `amber`, `blue`, `violet`, `orange`. Each has steps 50 to 950. Tailwind's default palette is turned off, so only these exist.
+Primitives: `gold`, `zinc`, `emerald`, `red`, `amber`, `blue`, `violet`, `orange`, plus the platform ramps below. Each has steps 50 to 950. Tailwind's default palette is turned off, so only these exist.
 
-Platform identity colors live in `ws.platform.<name>` and become `bg-platform-<name>`. They are exact brand values, the same in both themes. Use them only to identify a platform, never for text, actions or state.
+### Platforms
+
+WorldStreet is a family of platforms. Each has one brand color; everything else is shared. Set `data-platform` once on the page root and `brand-*` and `focus-ring` change with it, so components stay as they are. Without it the brand is house gold.
+
+| `data-platform` | Platform | Ramp | Signature (500) | Text on it |
+| --- | --- | --- | --- | --- |
+| `forex` | Forex | sky | `#33BFFF` | dark |
+| `crypto` | Crypto | gold | `#EAB308` | dark |
+| `vsion` | VSion | rose | `#E20055` | white |
+| `worldhealth` | WorldHealth | mint | `#2EE59D` | dark |
+| `worldwork` | WorldWork | coral | `#FF7058` | dark |
+| `worldmeet` | WorldMeet | cyan | `#007C9A` | white |
+| `studio` | Studio | magenta | `#D90092` | white |
+| `arcade` | Arcade | lime | `#A3E635` | dark |
+| `prediction` | Prediction | purple | `#9D3EEE` | white |
+| `worldspace` | WorldSpace | cobalt | `#1E6BFF` | white |
+| `xtream` | Xtream | aqua | `#00CFC7` | dark |
+| `shop` | WorldStore | gold | `#EAB308` | dark |
+| `academy` | Academy | green | `#018437` | white |
+| `tap` | Tap | leaf | `#4BC957` | dark |
+| `movie` | Movie | orchid | `#E17CF1` | dark |
+| `embassy` | E-Embassy | azure | `#A2DEFD` | dark |
+
+- Bright brands (dark text) hover one step lighter; deep brands (white text) hover one step darker.
+- In light, bright brands are under 3:1 against the page, so edge a control that needs a boundary with `border-brand-border`.
+- `bg-platform-<name>` with `text-platform-<name>-on` identifies another platform (switcher, app tile). Same in both themes. Never for text, actions or state.
+- Status, money, neutrals and charts never change per platform.
+- VSion, WorldWork, Crypto, WorldStore, Prediction, WorldSpace and Tap sit near a status hue. Status always carries words and an icon. On VSion and WorldWork, don't place a solid destructive button beside the solid primary.
+- To add a platform: pick a ramp anchor that gives 4.5:1 with white or dark text and sits well away from the others, add its ramp, `ws.platform` and `platformTheme` entries, then run `npm run tokens`.
 
 ### Commands
 

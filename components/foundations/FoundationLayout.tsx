@@ -97,7 +97,7 @@ export function DoDont({ rules }: { rules: Rule[] }) {
   return (
     <div className="grid gap-stack-md md:grid-cols-2">
       {rules.map((r) => (
-        <Card key={r.title} className="gap-stack-sm py-card-sm">
+        <Card key={`${r.good}-${r.title}`} className="gap-stack-sm py-card-sm">
           <CardHeader className="px-card-sm">
             <Badge variant={r.good ? "success" : "destructive"} className="w-fit">
               {r.good ? "Do" : "Don't"}

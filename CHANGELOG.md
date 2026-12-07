@@ -16,6 +16,18 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 6. Add or update it: `npx shadcn@latest add @worldstreet/<name>`. Use `--overwrite` only after carrying local edits across. It also replaces the item's dependencies.
 7. Do what each **Action** says, then type-check and look at the screens at 390px and 1280px, in light and dark.
 
+## 2026-12-07
+
+### Added
+
+- `foundation`: platform brand colors. Set `data-platform="<name>"` on the page root and `brand-*` and `focus-ring` change with it. Fourteen new ramps, 16 platforms, light and dark. `crypto` and `shop` use the house gold.
+- `foundation`: `text-platform-<name>-on`, the readable color on a platform's identity fill.
+
+### Changed
+
+- `bg-platform-vsion`, `-worldmeet`, `-studio` and `-arcade` have new values.
+- `platform-rail`, `platform-switcher`: marks are dark on bright platform colors instead of always white. Action: update `foundation` first, then these items.
+
 ## 2026-12-06
 
 ### Liquid glass

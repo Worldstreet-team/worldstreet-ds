@@ -22,6 +22,7 @@ const doc = JSON.parse(readFileSync(`${root}tokens/color.tokens.json`, "utf8"));
 const ramps = doc.ws.color;
 const themes = doc.theme;
 const platforms = doc.ws.platform;
+const platformThemes = doc.platformTheme;
 const steps = doc.$extensions["ws.ramps"].steps;
 
 const refPath = (v) => v.match(/^\{ws\.color\.([a-z]+)\.(\d+)\}$/);
@@ -118,7 +119,8 @@ function css() {
     for (const s of steps) L.push(`  --color-${name}-${s}: ${oklch(ramp[s].$value)}; /* ${ramp[s].$value.hex} */`);
   }
   L.push("", "  /* platform identity: the same in both themes */");
-  for (const [name, t] of Object.entries(platforms)) L.push(`  --color-platform-${name}: ${t.$value.hex};`);
+  for (const [name, t] of Object.entries(platforms))
+    L.push(`  --color-platform-${name}: ${t.$value.hex};`, `  --color-platform-${name}-on: ${cssOf(t.$extensions["ws.platform"].on)};`);
   L.push("", "  /* legacy: neutral and gray point at zinc until components migrate */");
   for (const n of legacy) for (const s of steps) L.push(`  --color-${n}-${s}: var(--color-zinc-${s});`);
   L.push("}", "");
@@ -133,7 +135,17 @@ function css() {
   // light is the default; .dark comes after so it wins on the same element
   L.push(...block(":root,\n.light", "light", themes.light), ...block(".dark", "dark", themes.dark));
 
-  L.push(":root,\n.light,\n.dark {");
+  // data-platform swaps the brand and focus tokens; theme classes may sit on, above or below it
+  L.push("/* platform brand: set data-platform on <html> or any wrapper */");
+  for (const [name, t] of Object.entries(platformThemes)) {
+    const p = `[data-platform="${name}"]`;
+    const rule = (sel, theme) => [`${sel} {`, ...Object.entries(theme).map(([k, v]) => `  --ws-${k}: ${withAlpha(v)};`), "}", ""];
+    L.push(...rule(`${p},\n${p} .light,\n.dark .light${p}`, t.light));
+    L.push(...rule(`.dark${p},\n.dark ${p},\n${p} .dark`, t.dark));
+  }
+
+  // aliases are redeclared on every scope that changes what they point at
+  L.push(":root,\n.light,\n.dark,\n[data-platform] {");
   for (const [a, b] of money) L.push(`  --ws-${a}: var(--ws-${b});`);
   for (const [a, b] of Object.entries(shadcn)) L.push(`  --${a}: var(--ws-${b});`);
   L.push("  --brand-text: var(--ws-brand-text);", "}", "");
@@ -160,7 +172,10 @@ function figma(theme) {
       return [k, { $type: "color", $value: { ...base, alpha } }];
     }),
   );
-  return JSON.stringify({ ws: { color: ramps, platform: platforms, semantic } }, null, 2) + "\n";
+  const brand = Object.fromEntries(
+    Object.entries(platformThemes).map(([name, t]) => [name, Object.fromEntries(Object.entries(t[theme]).map(([k, v]) => [k, { $type: "color", $value: v.$value }]))]),
+  );
+  return JSON.stringify({ ws: { color: ramps, platform: platforms, platformBrand: brand, semantic } }, null, 2) + "\n";
 }
 
 function contrastChecks() {
@@ -196,6 +211,21 @@ function contrastChecks() {
     test("focus-ring", "surface-elevated", 3);
     test(name === "dark" ? "brand-solid" : "brand-border", "bg-canvas", 3);
     for (let i = 1; i <= 6; i++) test(`chart-${i}`, "bg-canvas", 3);
+  }
+  // every platform brand, laid over each theme
+  for (const [platform, modes] of Object.entries(platformThemes)) {
+    for (const [mode, overrides] of Object.entries(modes)) {
+      const t = { ...themes[mode], ...overrides };
+      const test = (fg, bg, min) => {
+        const ratio = contrast(mixHex(t[fg]), mixHex(t[bg]));
+        results.push({ theme: `${platform} ${mode}`, pair: `${fg} on ${bg}`, ratio, min, pass: ratio >= min });
+      };
+      for (const bg of ["bg-canvas", "surface-default", "surface-elevated", "brand-bg-subtle"]) test("brand-text", bg, 4.5);
+      test("brand-on-solid", "brand-solid", 4.5);
+      test("brand-on-solid", "brand-solid-hover", 4.5);
+      for (const bg of ["bg-canvas", "surface-default", "surface-elevated"]) test("focus-ring", bg, 3);
+      test(mode === "dark" ? "brand-solid" : "brand-border", "bg-canvas", 3);
+    }
   }
   return results;
 }

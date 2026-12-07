@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/table";
 import {
   CONTRAST,
+  PLATFORMS,
   SEMANTIC_GROUPS,
   STATUS,
   STATUS_ROLES,
@@ -209,8 +210,9 @@ const RULES: {
 
 const NAV = [
   ["architecture", "How it is built"],
+  ["platforms", "Platforms"],
   ["palette", "Palette"],
-  ["semantic", "Semantic tokens"],
+  ["semantic","Semantic tokens"],
   ["status", "Status"],
   ["usage", "Usage"],
   ["accessibility", "Accessibility"],
@@ -224,8 +226,9 @@ export default function ColorPage() {
       title="Color"
       intro={
         <>
-          One gold, one cool neutral and six status hues, built in OKLCH for
-          Tailwind CSS v4. Light is the default theme. Every value on this page
+          One house gold, a brand color for each platform, one cool neutral and
+          six status hues, built in OKLCH for Tailwind CSS v4. Light is the
+          default theme. Every value on this page
           is read from <Code>tokens/color.tokens.json</Code>, so it always
           matches the code.
         </>
@@ -277,9 +280,46 @@ export default function ColorPage() {
       </Section>
 
       <Section
+        id="platforms"
+        title="Platforms"
+        intro={
+          <>
+            Each platform sets <Code>data-platform</Code> once, on its page root.
+            Brand and focus tokens follow, so components need no changes.
+            Neutrals, status, money and chart colors stay the same everywhere.
+            Without the attribute the brand is WorldStreet gold. Bright brands
+            carry dark text, deep brands carry white.
+          </>
+        }
+      >
+        <ul className="grid gap-stack-grid sm:grid-cols-2 lg:grid-cols-3">
+          {PLATFORMS.map((p) => (
+            <li key={p.id} data-platform={p.id} className="flex flex-col gap-stack-sm">
+              <div
+                style={{ background: p.hex, color: p.onHex }}
+                className="flex flex-col gap-stack-xs rounded-card p-card"
+              >
+                <span className="type-heading-4">{p.label}</span>
+                <span className="font-mono text-12">
+                  {p.hex} · {p.ramp}-500 · {p.onRatio.toFixed(2)}:1
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-stack-sm">
+                <Button size="sm">Primary</Button>
+                <span className="type-label-sm rounded-pill bg-brand-bg-subtle px-2 py-1 text-brand-text">
+                  Selected
+                </span>
+                <Code>{p.id}</Code>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
         id="palette"
         title="Palette"
-        intro="Eight ramps of eleven steps. Step 500 is the anchor and keeps its exact value; brand gold is the gold 500. Gold, amber and orange warm toward bronze as they darken. Zinc stays cool so gold stands apart. Click a swatch to copy its hex."
+        intro="Ramps of eleven steps. Step 500 is the anchor; brand gold is the gold 500. Eight ramps serve the house brand, neutrals and status, and fourteen more carry the platforms. Click a swatch to copy its hex."
       >
         <div className="flex flex-col gap-8">
           {palette.map((ramp) => (

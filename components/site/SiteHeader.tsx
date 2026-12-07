@@ -15,6 +15,7 @@ import {
   type WorldStreetIcon,
 } from "@worldstreet/icons";
 import { openCommandMenu, preloadCommandMenu } from "@/components/CommandMenuTrigger";
+import PlatformThemeSelect from "@/components/site/PlatformThemeSelect";
 import { navLinkClass, SideNavLinks } from "@/components/site/SideNav";
 import { SkipLink } from "@/components/SkipLink";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -89,6 +90,7 @@ export default function SiteHeader({ className }: { className?: string }) {
           <ul className="flex gap-1">{sections("hidden xl:block")}</ul>
         </nav>
 
+        <PlatformThemeSelect />
         <Button
           variant="secondary"
           size="sm"

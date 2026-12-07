@@ -11,6 +11,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 import { SITE_KEYWORDS, siteJsonLd } from "@/lib/seo";
+import { platformThemeScript } from "@/lib/platform-theme";
 import "./globals.css";
 
 // family names and fallbacks live in tokens/typography.tokens.json
@@ -88,6 +89,7 @@ export default function RootLayout({
       className={`${geist.variable} ${geistMono.variable} ${manrope.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: platformThemeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}

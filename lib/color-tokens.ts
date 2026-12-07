@@ -13,7 +13,7 @@ const themes = tokens.theme as unknown as Record<Theme, Record<string, Semantic>
 export const STEPS = tokens.$extensions["ws.ramps"].steps;
 
 export const RAMP_ROLES: Record<string, string> = {
-  gold: "Brand",
+  gold: "House brand, Crypto, WorldStore",
   zinc: "Neutrals",
   emerald: "Success, gain",
   red: "Error, loss",
@@ -21,7 +21,30 @@ export const RAMP_ROLES: Record<string, string> = {
   blue: "Info",
   violet: "Processing",
   orange: "Dispute",
+  sky: "Forex",
+  rose: "VSion",
+  mint: "WorldHealth",
+  coral: "WorldWork",
+  cyan: "WorldMeet",
+  magenta: "Studio",
+  lime: "Arcade",
+  purple: "Prediction",
+  cobalt: "WorldSpace",
+  aqua: "Xtream",
+  green: "Academy",
+  leaf: "Tap",
+  orchid: "Movie",
+  azure: "E-Embassy",
 };
+
+type PlatformMeta = { label: string; ramp: string; tone: "bright" | "deep"; on: string };
+
+export const PLATFORMS = Object.entries(tokens.ws.platform).map(([id, token]) => {
+  const meta = token.$extensions["ws.platform"] as PlatformMeta;
+  const hex = token.$value.hex;
+  const on = meta.tone === "deep" ? "#FFFFFF" : ramps.zinc["950"].$value.hex;
+  return { id, ...meta, hex, onHex: on, onRatio: contrast(on, hex) };
+});
 
 export type Swatch = {
   name: string;
@@ -83,8 +106,10 @@ export function hexOf(theme: Theme, token: string) {
   return `#${a.map((c, i) => Math.round(c * mix.amount + b[i] * (1 - mix.amount)).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
-const toLinear = (c: number) =>
-  c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+// a declaration, not a const: PLATFORMS above calls contrast() while this module loads
+function toLinear(c: number) {
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) =>

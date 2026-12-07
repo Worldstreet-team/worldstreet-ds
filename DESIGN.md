@@ -91,7 +91,11 @@ Glass is for the layer that floats over content, as on iOS: bars, menus, popover
 ## Color
 
 - Use semantic classes only: `bg-canvas`, `text-fg`, `text-fg-secondary`, `text-fg-muted`, `bg-brand-solid`. No hex, no `rgb()`, no Tailwind palette classes.
-- Gold (`Button` default) is the one primary action per view. An action that must not be gold uses `variant="inverse"`.
+- Each platform sets `data-platform="<name>"` once on its page root: `forex`, `crypto`, `vsion`, `worldhealth`, `worldwork`, `worldmeet`, `studio`, `arcade`, `prediction`, `worldspace`, `xtream`, `shop`, `academy`, `tap`, `movie` or `embassy`. Brand and focus colors follow. Without it the brand is house gold.
+- The brand color (`Button` default) is the one primary action per view. An action that must not be branded uses `variant="inverse"`. Where this document says gold, a platform shows its own brand color.
+- Write `bg-brand-solid` and `text-brand-on-solid`, never a ramp class such as `bg-sky-500`.
+- `bg-platform-<name>` with `text-platform-<name>-on` only identifies another platform, as in a switcher.
+- Status, money, neutrals and charts are the same on every platform. On `vsion` and `worldwork`, whose brand is close to red, don't place a solid destructive button beside the solid primary.
 - Money up or down uses `text-gain-text` and `text-loss-text`, always with an arrow and a sign.
 - The brand tint is for state (selected, current, checked), never hover.
 - Hover is gray: `surface-hover` on the page, `surface-strong` on surfaces and floating layers. Hover text goes to `text-fg`.

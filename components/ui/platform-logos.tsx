@@ -86,16 +86,17 @@ const MARKS = {
 
 type PlatformId = keyof typeof MARKS | keyof typeof PLACEHOLDER_ICONS;
 
-// listed in the order they appear; bg classes are written out so tailwind can see them
+// listed in the order they appear; classes are written out so tailwind can see them
+// the text class colors the mark: dark on bright platforms, white on deep ones
 const PLATFORMS: readonly { id: PlatformId; name: string; color: string }[] = [
-  { id: "forex", name: "Forex", color: "bg-platform-forex" },
-  { id: "crypto", name: "Crypto", color: "bg-platform-crypto" },
-  { id: "vsion", name: "VSion", color: "bg-platform-vsion" },
-  { id: "worldhealth", name: "WorldHealth", color: "bg-platform-worldhealth" },
-  { id: "worldwork", name: "WorldWork", color: "bg-platform-worldwork" },
-  { id: "worldmeet", name: "WorldMeet", color: "bg-platform-worldmeet" },
-  { id: "studio", name: "Studio", color: "bg-platform-studio" },
-  { id: "arcade", name: "Arcade", color: "bg-platform-arcade" },
+  { id: "forex", name: "Forex", color: "bg-platform-forex text-platform-forex-on" },
+  { id: "crypto", name: "Crypto", color: "bg-platform-crypto text-platform-crypto-on" },
+  { id: "vsion", name: "VSion", color: "bg-platform-vsion text-platform-vsion-on" },
+  { id: "worldhealth", name: "WorldHealth", color: "bg-platform-worldhealth text-platform-worldhealth-on" },
+  { id: "worldwork", name: "WorldWork", color: "bg-platform-worldwork text-platform-worldwork-on" },
+  { id: "worldmeet", name: "WorldMeet", color: "bg-platform-worldmeet text-platform-worldmeet-on" },
+  { id: "studio", name: "Studio", color: "bg-platform-studio text-platform-studio-on" },
+  { id: "arcade", name: "Arcade", color: "bg-platform-arcade text-platform-arcade-on" },
   // placeholder icons carry their own background
   { id: "shop", name: "WorldStore", color: "" },
   { id: "prediction", name: "Prediction", color: "" },
